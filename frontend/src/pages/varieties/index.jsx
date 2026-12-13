@@ -1,253 +1,289 @@
-import { useState, useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
-import { FaLeaf, FaSearch, FaTimes, FaMapMarkerAlt, FaCalendarAlt, FaPercent, FaSeedling } from "react-icons/fa";
+import { AnimatePresence, motion } from "framer-motion";
+import { FaSearch, FaTimes, FaThLarge, FaTable } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
 import { cassavaVarieties as viVarieties } from "../../data/cassavaVarieties";
 import { cassavaVarieties as enVarieties } from "../../data/cassavaVarieties_en";
 import AnimatedPage from "../../components/common/AnimatedPage";
+import RangeBar from "./RangeBar";
+import VarietyDetail from "./VarietyDetail";
+import {
+  REGIONS,
+  REGION_STYLES,
+  SORTERS,
+  STARCH_DOMAIN,
+  YIELD_DOMAIN,
+  formatRange,
+  parseCharacteristics,
+  parseRange,
+  regionOf,
+} from "./varietyUtils";
+
+const normalize = (text) => String(text).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
 
 export default function Varieties() {
   const { t, i18n } = useTranslation();
   const [searchParams] = useSearchParams();
   const [searchTerm, setSearchTerm] = useState(searchParams.get("q") || "");
-  const [selectedVarietyId, setSelectedVarietyId] = useState(null);
+  const [region, setRegion] = useState("all");
+  const [sortKey, setSortKey] = useState("featured");
+  const [view, setView] = useState("grid");
+  const [selectedId, setSelectedId] = useState(null);
 
-  const varietiesData = useMemo(() => {
-    if (i18n.language === 'en') return enVarieties;
-    return viVarieties;
-  }, [i18n.language]);
+  const varieties = i18n.language === "en" ? enVarieties : viVarieties;
 
-  const selectedVariety = useMemo(() => {
-    if (!selectedVarietyId) return null;
-    return varietiesData.find(v => v.id === selectedVarietyId) || null;
-  }, [varietiesData, selectedVarietyId]);
+  const stats = useMemo(() => ({
+    total: varieties.length,
+    regions: new Set(varieties.map(regionOf)).size,
+    maxStarch: Math.max(...varieties.map((v) => parseRange(v.starch).hi)),
+    maxYield: Math.max(...varieties.map((v) => parseRange(v.yield).hi)),
+  }), [varieties]);
 
-  // Filter varieties based on search
-  const filteredVarieties = varietiesData.filter(v => 
-    v.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
-    v.origin.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    v.characteristics.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const searched = useMemo(() => {
+    const query = normalize(searchTerm.trim());
+    if (!query) return varieties;
+    return varieties.filter((v) =>
+      [v.name, v.origin, v.creator, v.characteristics].some((field) => normalize(field).includes(query)),
+    );
+  }, [varieties, searchTerm]);
+
+  const regionCounts = useMemo(() => {
+    const counts = Object.fromEntries(REGIONS.map((r) => [r, 0]));
+    searched.forEach((v) => { counts[regionOf(v)] += 1; });
+    return counts;
+  }, [searched]);
+
+  const visible = useMemo(() => {
+    const list = region === "all" ? searched : searched.filter((v) => regionOf(v) === region);
+    return [...list].sort(SORTERS[sortKey]);
+  }, [searched, region, sortKey]);
+
+  const selectedIndex = visible.findIndex((v) => v.id === selectedId);
+  const selected = selectedIndex >= 0 ? visible[selectedIndex] : null;
+
+  const closeDetail = useCallback(() => setSelectedId(null), []);
+  const step = useCallback((delta) => {
+    if (selectedIndex < 0 || visible.length === 0) return;
+    const next = (selectedIndex + delta + visible.length) % visible.length;
+    setSelectedId(visible[next].id);
+  }, [selectedIndex, visible]);
+  const showPrev = useCallback(() => step(-1), [step]);
+  const showNext = useCallback(() => step(1), [step]);
+
+  const hasFilters = searchTerm || region !== "all";
+  const clearFilters = () => { setSearchTerm(""); setRegion("all"); };
 
   return (
-    <AnimatedPage className="pb-20 overflow-hidden">
-      {/* Modern Catalog Header */}
-      <section className="relative w-full pt-32 pb-20 bg-gradient-to-br from-green-50 to-white overflow-hidden border-b border-gray-100">
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
-        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-50/50 rounded-full blur-3xl translate-y-1/2 -translate-x-1/4 pointer-events-none"></div>
+    <AnimatedPage className="pb-20">
+      {/* Header */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-green-50 via-white to-white border-b border-gray-100 pt-36 pb-10">
+        <div className="absolute -top-40 -right-40 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="relative max-w-[1920px] mx-auto px-6 lg:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="max-w-3xl">
+            <h1 className="text-4xl md:text-5xl font-black text-gray-900 leading-tight">
+              {t("var_ui.title_1")} <span className="text-primary">{t("var_ui.title_2")}</span> {t("var_ui.title_3")}
+            </h1>
+            <p className="mt-4 text-lg text-gray-600 leading-relaxed">{t("var_ui.desc")}</p>
+          </motion.div>
 
-        <div className="relative z-10 max-w-[1920px] mx-auto px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-12">
-          
-          {/* Left: Text & Search */}
-          <div className="w-full md:w-3/5 lg:w-1/2">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-            >
-
-              <h1 className="text-3xl lg:text-5xl md:text-6xl lg:text-7xl font-black text-gray-900 mb-6 leading-tight uppercase">
-                {t("var_ui.title_1")} <span className="text-primary">{t("var_ui.title_2")}</span> {t("var_ui.title_3")}
-              </h1>
-              <p className="text-xl text-gray-600 mb-10 max-w-xl leading-relaxed">
-                {t("var_ui.desc")}
-              </p>
-
-              {/* Integrated Search Bar */}
-              <div className="relative max-w-xl shadow-2xl shadow-primary/10 rounded-2xl">
-                <div className="absolute inset-y-0 left-0 pl-6 flex items-center pointer-events-none">
-                  <FaSearch className="text-gray-400 text-xl" />
-                </div>
-                <input
-                  type="text"
-                  className="block w-full pl-14 pr-6 py-5 bg-white border border-gray-200 rounded-2xl text-lg focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all"
-                  placeholder={t("var_ui.search_ph")}
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                />
+          <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 lg:min-w-[560px]">
+            {[
+              [stats.total, t("var_ui.stat_varieties")],
+              [stats.regions, t("var_ui.stat_regions")],
+              [`${stats.maxStarch}%`, t("var_ui.stat_max_starch")],
+              [stats.maxYield, t("var_ui.stat_max_yield"), t("var_ui.unit_yield")],
+            ].map(([value, label, unit]) => (
+              <div key={label} className="rounded-2xl bg-white border border-gray-100 shadow-sm px-4 py-3">
+                <dd className="text-2xl font-black text-primary tabular-nums">
+                  {value}{unit && <span className="text-sm font-bold ml-1">{unit}</span>}
+                </dd>
+                <dt className="text-xs font-medium text-gray-500 mt-0.5">{label}</dt>
               </div>
-            </motion.div>
-          </div>
-
-          {/* Right: Abstract/Decorative Image */}
-          <div className="w-full md:w-2/5 lg:w-1/2 relative hidden md:block">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9, rotate: 5 }}
-              animate={{ opacity: 1, scale: 1, rotate: 0 }}
-              transition={{ duration: 1 }}
-              className="relative rounded-[3rem] overflow-hidden shadow-2xl shadow-gray-300/50 aspect-[4/3] w-full max-w-2xl ml-auto border-8 border-white"
-            >
-              <div className="absolute inset-0 bg-primary/20 z-10 mix-blend-overlay"></div>
-              <img 
-                src="/images/about_biology.png" 
-                alt="Bộ sưu tập sắn" 
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-              />
-            </motion.div>
-          </div>
-          
+            ))}
+          </dl>
         </div>
       </section>
 
-      {/* Grid Layout */}
-      <section className="max-w-[1920px] mx-auto px-6 lg:px-8 py-10">
-        {filteredVarieties.length === 0 ? (
-          <div className="text-center py-20">
-            <p className="text-2xl text-gray-400 font-medium">{t("var_ui.no_result")}</p>
+      {/* Toolbar */}
+      <div className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-gray-100">
+        <div className="max-w-[1920px] mx-auto px-6 lg:px-8 py-4 flex flex-col gap-3">
+          <div className="flex flex-col md:flex-row gap-3 md:items-center">
+            <div className="relative flex-1 max-w-xl">
+              <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true" />
+              <input
+                type="search"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder={t("var_ui.search_ph")}
+                aria-label={t("var_ui.search_ph")}
+                className="w-full pl-11 pr-10 py-3 rounded-xl border border-gray-200 bg-white focus:outline-none focus:ring-4 focus:ring-primary/15 focus:border-primary transition"
+              />
+              {searchTerm && (
+                <button type="button" onClick={() => setSearchTerm("")} aria-label={t("var_ui.clear_filters")}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full text-gray-400 hover:text-gray-700 hover:bg-gray-100 flex items-center justify-center">
+                  <FaTimes className="text-sm" />
+                </button>
+              )}
+            </div>
+
+            <div className="flex items-center gap-3 md:ml-auto">
+              <label className="flex items-center gap-2 text-sm text-gray-600">
+                <span className="hidden sm:inline font-medium">{t("var_ui.sort_label")}</span>
+                <select value={sortKey} onChange={(e) => setSortKey(e.target.value)}
+                  className="rounded-xl border border-gray-200 bg-white px-3 py-2.5 font-medium text-gray-800 focus:outline-none focus:ring-4 focus:ring-primary/15 focus:border-primary">
+                  <option value="featured">{t("var_ui.sort_featured")}</option>
+                  <option value="name">{t("var_ui.sort_name")}</option>
+                  <option value="starch">{t("var_ui.sort_starch")}</option>
+                  <option value="yield">{t("var_ui.sort_yield")}</option>
+                  <option value="year">{t("var_ui.sort_year")}</option>
+                </select>
+              </label>
+              <div className="flex rounded-xl border border-gray-200 p-1 bg-gray-50" role="group" aria-label={t("var_ui.view_grid")}>
+                {[["grid", FaThLarge, t("var_ui.view_grid")], ["table", FaTable, t("var_ui.view_table")]].map(([key, Icon, label]) => (
+                  <button key={key} type="button" onClick={() => setView(key)} aria-pressed={view === key} title={label}
+                    className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors ${view === key ? "bg-white text-primary shadow-sm" : "text-gray-500 hover:text-gray-800"}`}>
+                    <Icon aria-hidden="true" /> <span className="hidden sm:inline">{label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-            {filteredVarieties.map((variety, idx) => (
-              <motion.div
-                key={variety.id}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.4, delay: (idx % 10) * 0.05 }}
-                className="bg-white rounded-3xl overflow-hidden shadow-md shadow-gray-200/50 hover:shadow-2xl hover:shadow-primary/30 transition-all duration-300 group flex flex-col border border-gray-200 hover:border-primary/40"
-              >
-                <div className="relative h-60 overflow-hidden bg-gradient-to-br from-green-50 via-teal-50/30 to-primary/10 flex items-center justify-center group-hover:from-primary/10 group-hover:to-primary/20 transition-colors duration-500">
-                  <FaSeedling className="w-24 h-24 text-primary/40 group-hover:scale-110 group-hover:text-primary/60 transition-all duration-700 drop-shadow-md" />
-                  <div className="absolute top-4 left-4 z-20 bg-white/80 backdrop-blur-md text-primary text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider shadow-sm border border-primary/10">
-                    {t("var_ui.id_prefix")}: #{variety.id.toString().padStart(2, '0')}
-                  </div>
-                </div>
-                <div className="p-6 flex flex-col flex-grow">
-                  <h3 className="text-2xl font-black text-gray-900 mb-2 group-hover:text-primary transition-colors">{variety.name}</h3>
-                  <p className="text-sm text-gray-500 mb-4 line-clamp-2 flex-grow">{variety.origin}</p>
-                  
-                  <div className="flex justify-between items-center mt-4 pt-4 border-t border-gray-100">
-                    <div className="flex gap-4">
-                      <div className="flex flex-col">
-                        <span className="text-[10px] text-gray-400 uppercase font-bold tracking-wider">{t("var_ui.lbl_starch")}</span>
-                        <span className="text-sm font-bold text-gray-700">{variety.starch}%</span>
-                      </div>
-                      <div className="flex flex-col">
-                        <span className="text-[10px] text-gray-400 uppercase font-bold tracking-wider">{t("var_ui.lbl_yield")}</span>
-                        <span className="text-sm font-bold text-gray-700">{variety.yield} t/ha</span>
-                      </div>
-                    </div>
-                    
-                    <button 
-                      onClick={() => setSelectedVarietyId(variety.id)}
-                      className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors"
-                      title={t("var_ui.btn_view")}
-                    >
-                      <FaSearch />
-                    </button>
-                  </div>
-                </div>
-              </motion.div>
+
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 -mb-1">
+            {["all", ...REGIONS].map((key) => {
+              const count = key === "all" ? searched.length : regionCounts[key];
+              const active = region === key;
+              return (
+                <button key={key} type="button" onClick={() => setRegion(key)} aria-pressed={active}
+                  className={`shrink-0 flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold border transition-colors ${active ? "bg-primary text-white border-primary" : "bg-white text-gray-700 border-gray-200 hover:border-primary/50 hover:text-primary"}`}>
+                  {t(`var_ui.region_${key}`)}
+                  <span className={`tabular-nums text-xs rounded-full px-1.5 ${active ? "bg-white/20" : "bg-gray-100 text-gray-500"}`}>{count}</span>
+                </button>
+              );
+            })}
+            <span className="ml-auto shrink-0 pl-4 text-sm text-gray-500 tabular-nums">
+              {t("var_ui.showing", { count: visible.length, total: varieties.length })}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Results */}
+      <section className="max-w-[1920px] mx-auto px-6 lg:px-8 pt-8">
+        {visible.length === 0 ? (
+          <div className="text-center py-24">
+            <p className="text-xl text-gray-500 font-medium">{t("var_ui.no_result")}</p>
+            {hasFilters && (
+              <button type="button" onClick={clearFilters} className="mt-4 rounded-full bg-primary text-white px-5 py-2.5 font-semibold hover:bg-primary-dark transition-colors">
+                {t("var_ui.clear_filters")}
+              </button>
+            )}
+          </div>
+        ) : view === "grid" ? (
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-5">
+            {visible.map((variety) => (
+              <li key={variety.id}>
+                <VarietyCard variety={variety} onOpen={() => setSelectedId(variety.id)} />
+              </li>
             ))}
-          </div>
+          </ul>
+        ) : (
+          <VarietyTable varieties={visible} onOpen={setSelectedId} />
         )}
+        <p className="mt-6 text-xs text-gray-400">{t("var_ui.scale_note", { starch: STARCH_DOMAIN.join("–"), yield: YIELD_DOMAIN.join("–") })}</p>
       </section>
 
-      {/* Modal / Popup Chi Tiết */}
       <AnimatePresence>
-        {selectedVariety && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-12">
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setSelectedVarietyId(null)}
-              className="absolute inset-0 bg-slate-900/80 backdrop-blur-sm cursor-pointer"
-            ></motion.div>
-
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.9, y: 50 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 50 }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="relative w-full max-w-5xl bg-white rounded-[2rem] overflow-hidden shadow-2xl flex flex-col md:flex-row max-h-[90vh]"
-            >
-              <button 
-                onClick={() => setSelectedVarietyId(null)}
-                className="absolute top-4 right-4 z-20 w-10 h-10 bg-white/20 hover:bg-white text-gray-800 backdrop-blur-md rounded-full flex items-center justify-center transition-colors shadow-lg"
-              >
-                <FaTimes className="text-xl" />
-              </button>
-
-              <div className="w-full md:w-2/5 h-64 md:h-auto relative shrink-0 bg-gradient-to-br from-green-600 to-teal-800 flex items-center justify-center overflow-hidden">
-                <div className="absolute inset-0 bg-black/10"></div>
-                <FaSeedling className="w-40 h-40 text-white/10 absolute -right-10 -bottom-10 rotate-12" />
-                <FaSeedling className="w-32 h-32 text-white/90 relative z-10 drop-shadow-2xl" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 md:p-8 z-20">
-                  <span className="text-primary font-bold tracking-widest uppercase text-sm mb-2">{t("var_ui.modal_badge")}</span>
-                  <h2 className="text-2xl lg:text-4xl md:text-5xl font-black text-white">{selectedVariety.name}</h2>
-                </div>
-              </div>
-
-              <div className="w-full md:w-3/5 p-5 md:p-12 overflow-y-auto bg-gray-50">
-                <div className="flex items-center gap-3 mb-8">
-                  <span className="w-12 h-1 bg-primary rounded-full"></span>
-                  <h3 className="text-primary font-bold text-lg uppercase tracking-wider">{t("var_ui.modal_title")}</h3>
-                  <span className="w-12 h-1 bg-primary rounded-full"></span>
-                </div>
-
-                <div className="space-y-8">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex gap-4 items-start">
-                      <div className="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center shrink-0">
-                        <FaLeaf className="text-green-500 text-lg" />
-                      </div>
-                      <div>
-                        <p className="text-xs text-gray-400 font-bold uppercase tracking-wider mb-1">{t("var_ui.lbl_origin")}</p>
-                        <p className="text-gray-900 font-medium">{selectedVariety.origin}</p>
-                      </div>
-                    </div>
-
-                    <div className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex gap-4 items-start">
-                      <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
-                        <FaMapMarkerAlt className="text-blue-500 text-lg" />
-                      </div>
-                      <div>
-                        <p className="text-xs text-gray-400 font-bold uppercase tracking-wider mb-1">{t("var_ui.lbl_creator")}</p>
-                        <p className="text-gray-900 font-medium">{selectedVariety.creator}</p>
-                      </div>
-                    </div>
-
-                    <div className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex gap-4 items-start">
-                      <div className="w-10 h-10 rounded-full bg-orange-50 flex items-center justify-center shrink-0">
-                        <FaCalendarAlt className="text-orange-500 text-lg" />
-                      </div>
-                      <div>
-                        <p className="text-xs text-gray-400 font-bold uppercase tracking-wider mb-1">{t("var_ui.lbl_year")}</p>
-                        <p className="text-gray-900 font-medium">{selectedVariety.year}</p>
-                      </div>
-                    </div>
-
-                    <div className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex gap-4 items-start">
-                      <div className="w-10 h-10 rounded-full bg-purple-50 flex items-center justify-center shrink-0">
-                        <FaPercent className="text-purple-500 text-lg" />
-                      </div>
-                      <div>
-                        <p className="text-xs text-gray-400 font-bold uppercase tracking-wider mb-1">{t("var_ui.lbl_sy")}</p>
-                        <p className="text-gray-900 font-medium">{t("var_ui.val_starch")}: {selectedVariety.starch}% <br/> {t("var_ui.val_yield")}: {selectedVariety.yield} t/ha</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 relative overflow-hidden">
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -mr-10 -mt-10 pointer-events-none"></div>
-                    <h4 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
-                      <FaLeaf className="text-primary" /> {t("var_ui.lbl_chars")}
-                    </h4>
-                    <div className="text-gray-600 leading-relaxed text-justify relative z-10 text-[1.05rem] whitespace-pre-line">
-                      {selectedVariety.characteristics}
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-            </motion.div>
-          </div>
+        {selected && (
+          <VarietyDetail
+            key="detail"
+            variety={selected}
+            position={selectedIndex + 1}
+            total={visible.length}
+            onClose={closeDetail}
+            onPrev={showPrev}
+            onNext={showNext}
+          />
         )}
       </AnimatePresence>
-
     </AnimatedPage>
+  );
+}
+
+function RegionBadge({ variety }) {
+  const { t } = useTranslation();
+  const region = regionOf(variety);
+  return (
+    <span className={`inline-block shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ${REGION_STYLES[region]}`}>
+      {t(`var_ui.region_${region}`)}
+    </span>
+  );
+}
+
+function VarietyCard({ variety, onOpen }) {
+  const { t } = useTranslation();
+  const { intro } = useMemo(() => parseCharacteristics(variety.characteristics), [variety]);
+  const year = variety.year === "N/A" ? t("var_ui.year_unknown") : variety.year;
+
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className="group w-full h-full text-left bg-white rounded-2xl border border-gray-200 p-5 flex flex-col gap-3 shadow-sm hover:shadow-xl hover:shadow-primary/10 hover:border-primary/40 hover:-translate-y-0.5 transition-all duration-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/25"
+    >
+      <div className="flex items-start justify-between gap-3">
+        <h3 className="text-xl font-black text-gray-900 group-hover:text-primary transition-colors leading-snug">{variety.name}</h3>
+        <span className="shrink-0 rounded-lg bg-gray-100 px-2 py-1 text-xs font-semibold text-gray-600 tabular-nums">{year}</span>
+      </div>
+      <div className="flex items-center gap-2 min-w-0">
+        <RegionBadge variety={variety} />
+        <span className="text-xs text-gray-500 truncate" title={variety.creator}>{variety.creator}</span>
+      </div>
+      {intro && <p className="text-sm text-gray-600 leading-relaxed line-clamp-2">{intro}</p>}
+      <div className="mt-auto pt-4 border-t border-gray-100 space-y-3">
+        <RangeBar label={t("var_ui.lbl_starch")} unit="%" range={parseRange(variety.starch)} domain={STARCH_DOMAIN} barClass="bg-amber-500" />
+        <RangeBar label={t("var_ui.lbl_yield")} unit={t("var_ui.unit_yield")} range={parseRange(variety.yield)} domain={YIELD_DOMAIN} barClass="bg-primary-light" />
+      </div>
+    </button>
+  );
+}
+
+function VarietyTable({ varieties, onOpen }) {
+  const { t } = useTranslation();
+  return (
+    <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
+      <table className="w-full text-sm">
+        <thead className="bg-gray-50 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">
+          <tr>
+            <th scope="col" className="px-5 py-3">{t("var_ui.col_variety")}</th>
+            <th scope="col" className="px-5 py-3">{t("var_ui.col_region")}</th>
+            <th scope="col" className="px-5 py-3 text-right">{t("var_ui.col_year")}</th>
+            <th scope="col" className="px-5 py-3 text-right">{t("var_ui.col_starch")}</th>
+            <th scope="col" className="px-5 py-3 text-right">{t("var_ui.col_yield")}</th>
+            <th scope="col" className="px-5 py-3">{t("var_ui.col_creator")}</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-gray-100">
+          {varieties.map((variety) => (
+            <tr key={variety.id} onClick={() => onOpen(variety.id)} className="cursor-pointer hover:bg-green-50/60 transition-colors">
+              <td className="px-5 py-3">
+                <button type="button" onClick={(e) => { e.stopPropagation(); onOpen(variety.id); }}
+                  className="font-bold text-gray-900 hover:text-primary text-left focus:outline-none focus-visible:underline">
+                  {variety.name}
+                </button>
+              </td>
+              <td className="px-5 py-3 whitespace-nowrap"><RegionBadge variety={variety} /></td>
+              <td className="px-5 py-3 text-right tabular-nums text-gray-700 whitespace-nowrap">
+                {variety.year === "N/A" ? t("var_ui.year_unknown") : variety.year}
+              </td>
+              <td className="px-5 py-3 text-right tabular-nums font-semibold text-gray-900 whitespace-nowrap">{formatRange(parseRange(variety.starch))}</td>
+              <td className="px-5 py-3 text-right tabular-nums font-semibold text-gray-900 whitespace-nowrap">{formatRange(parseRange(variety.yield))}</td>
+              <td className="px-5 py-3 text-gray-600 min-w-[240px]">{variety.creator}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
