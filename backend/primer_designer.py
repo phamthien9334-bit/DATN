@@ -52,8 +52,8 @@ def calculate_tm(primer_seq: str) -> float:
     # mt.Tm_NN uses nearest neighbor method, very accurate
     try:
         return mt.Tm_NN(primer_seq)
-    except Exception:
-        # Fallback if there are Ns or something
+    except (ValueError, KeyError):
+        # Nearest-neighbor tables reject ambiguous bases such as N
         return mt.Tm_Wallace(primer_seq)
 
 def calculate_gc(primer_seq: str) -> float:

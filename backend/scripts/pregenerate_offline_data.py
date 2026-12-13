@@ -14,7 +14,8 @@ import sys
 if sys.platform == "win32":
     try:
         sys.stdout.reconfigure(encoding='utf-8')
-    except Exception:
+    except (AttributeError, ValueError):
+        # stdout was replaced by a stream that cannot be reconfigured.
         pass
 
 # Ensure backend directory is in sys.path
@@ -195,7 +196,7 @@ def pregenerate_all_offline_data():
         # Update summary cache with genomicinfo
         try:
             summary_obj = json.loads(data_json_str) if data_json_str else {}
-        except Exception:
+        except (ValueError, TypeError):
             summary_obj = {}
             
         if not summary_obj.get("genomicinfo") or len(summary_obj.get("genomicinfo", [])) == 0:

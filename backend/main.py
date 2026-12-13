@@ -1,9 +1,16 @@
 from contextlib import asynccontextmanager
+import logging
 import os
 
 import uvicorn
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+
+logging.basicConfig(
+    level=os.getenv("LOG_LEVEL", "INFO").upper(),
+    format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+)
 
 from core.security import load_env_files
 load_env_files()
@@ -27,6 +34,14 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(title="Cassava Hub AI API - Refactored", lifespan=lifespan)
 
 ENVIRONMENT = os.getenv("ENV", "development").strip().lower()
+
+
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(_request: Request, exc: Exception):
+    # Starlette re-raises the exception after this response is sent, so the
+    # server log still records the full traceback.
+    detail = str(exc) if ENVIRONMENT == "development" else "Lỗi máy chủ nội bộ"
+    return JSONResponse(status_code=500, content={"detail": detail})
 DEVELOPMENT_ORIGINS = {
     "http://localhost:5173",
     "http://127.0.0.1:5173",

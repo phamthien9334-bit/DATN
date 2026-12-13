@@ -1,8 +1,11 @@
 import sqlite3
 import os
 import json
+import logging
 import time
 import re
+
+logger = logging.getLogger(__name__)
 
 DB_PATH = os.path.join(os.path.dirname(__file__), 'gene_cache.db')
 
@@ -17,12 +20,18 @@ _MEM_ALL_GENES_TIMESTAMP = 0
 # Optional Redis Client for distributed production setup
 REDIS_URL = os.getenv("REDIS_URL")
 redis_client = None
+_REDIS_ERRORS = (ValueError, TypeError)
 if REDIS_URL:
     try:
         import redis  # type: ignore
         redis_client = redis.from_url(REDIS_URL, decode_responses=True)
-    except Exception:
+        _REDIS_ERRORS = (redis.RedisError, ValueError, TypeError)
+    except (ImportError, ValueError) as error:
+        logger.warning("Redis disabled, falling back to SQLite cache: %s", error)
         redis_client = None
+
+# Raised when a cached JSON payload is malformed or not the expected shape.
+_CACHE_DECODE_ERRORS = (ValueError, TypeError, AttributeError)
 
 def init_db():
     conn = sqlite3.connect(DB_PATH)
@@ -58,8 +67,8 @@ def init_db():
         null_count = cursor.fetchone()[0]
         if null_count > 0:
             cursor.execute("UPDATE gene_summary_cache SET locus_tag = json_extract(data_json, '$.locus_tag') WHERE locus_tag IS NULL")
-    except Exception as e:
-        print(f"Locus tag backfill migration note: {e}")
+    except sqlite3.Error as error:
+        logger.warning("Locus tag backfill migration skipped: %s", error)
 
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS gene_fasta_cache (
@@ -180,8 +189,8 @@ def get_search_cache(query: str):
                 res = json.loads(cached)
                 _MEM_SEARCH_CACHE[query] = res
                 return res
-        except Exception:
-            pass
+        except _REDIS_ERRORS as error:
+            logger.warning("Redis cache read failed: %s", error)
 
     # 3. Fallback to Disk DB
     conn = sqlite3.connect(DB_PATH)
@@ -200,8 +209,8 @@ def set_search_cache(query: str, results: list):
     if redis_client:
         try:
             redis_client.setex(f"search:{query}", 86400, json.dumps(results))
-        except Exception:
-            pass
+        except _REDIS_ERRORS as error:
+            logger.warning("Redis cache write failed: %s", error)
 
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
@@ -227,8 +236,8 @@ def get_gene_summary(uid: str):
                 res = json.loads(cached)
                 _MEM_SUMMARY_CACHE[uid] = res
                 return res
-        except Exception:
-            pass
+        except _REDIS_ERRORS as error:
+            logger.warning("Redis cache read failed: %s", error)
 
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
@@ -242,8 +251,8 @@ def get_gene_summary(uid: str):
                 res["ncbi_url"] = f"https://www.ncbi.nlm.nih.gov/gene/{res.get('uid', uid)}"
             _MEM_SUMMARY_CACHE[uid] = res
             return res
-        except Exception:
-            pass
+        except _CACHE_DECODE_ERRORS as error:
+            logger.warning("Skipping corrupt cache entry: %s", error)
     return None
 
 def resolve_gene_id(gene_id: str):
@@ -299,8 +308,8 @@ def resolve_gene_id(gene_id: str):
             # Cache resolved result for fast future lookup
             _MEM_SUMMARY_CACHE[clean_id] = res
             return res
-        except Exception:
-            pass
+        except _CACHE_DECODE_ERRORS as error:
+            logger.warning("Skipping corrupt cache entry: %s", error)
             
     return None
 
@@ -341,8 +350,8 @@ def get_all_genes_paginated(page: int = 1, limit: int = 50, search: str = "", ch
             if "ncbi_url" not in g:
                 g["ncbi_url"] = f"https://www.ncbi.nlm.nih.gov/gene/{g.get('uid', '')}"
             genes.append(g)
-        except Exception:
-            pass
+        except _CACHE_DECODE_ERRORS as error:
+            logger.warning("Skipping corrupt cache entry: %s", error)
             
     total_pages = max(1, (total + limit - 1) // limit) if limit > 0 else 1
     return {
@@ -455,8 +464,8 @@ def search_local_genes(query: str, field: str = "all", limit: int = 50):
             if "ncbi_url" not in g:
                 g["ncbi_url"] = f"https://www.ncbi.nlm.nih.gov/gene/{g.get('uid', '')}"
             results.append(g)
-        except Exception:
-            pass
+        except _CACHE_DECODE_ERRORS as error:
+            logger.warning("Skipping corrupt cache entry: %s", error)
     return results
 
 def set_gene_summary(uid: str, data: dict):
@@ -467,8 +476,8 @@ def set_gene_summary(uid: str, data: dict):
     if redis_client:
         try:
             redis_client.setex(f"summary:{uid}", 86400, json.dumps(data))
-        except Exception:
-            pass
+        except _REDIS_ERRORS as error:
+            logger.warning("Redis cache write failed: %s", error)
 
     name = data.get("name", "")
     desc = data.get("description", "")
@@ -561,8 +570,8 @@ def get_all_cached_genes():
             fasta = row[2]
             summary['fasta'] = fasta
             results.append(summary)
-        except Exception:
-            pass
+        except _CACHE_DECODE_ERRORS as error:
+            logger.warning("Skipping corrupt cache entry: %s", error)
 
     _MEM_ALL_GENES_CACHE = results
     _MEM_ALL_GENES_TIMESTAMP = now
@@ -583,8 +592,8 @@ def get_external_cache(table: str, key_col: str, key_val: str):
             res = json.loads(row[0])
             _MEM_EXTERNAL_CACHE[cache_key] = res
             return res
-        except Exception:
-            pass
+        except _CACHE_DECODE_ERRORS as error:
+            logger.warning("Skipping corrupt cache entry: %s", error)
     return None
 
 def set_external_cache(table: str, key_col: str, key_val: str, data):

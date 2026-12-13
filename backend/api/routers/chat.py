@@ -4,8 +4,10 @@ import os
 import re
 from typing import Literal
 
+import httpx
 from fastapi import APIRouter, HTTPException, status
 from google import genai
+from google.genai import errors as genai_errors
 from google.genai import types
 from pydantic import BaseModel, Field
 
@@ -217,8 +219,9 @@ def generate_chat_response(req: GenerateChatRequest):
             answer = (response.text or "").strip()
             if answer:
                 break
-        except Exception as error:
-            logger.warning("Gemini model %s failed: %s", model_name, type(error).__name__)
+        except (genai_errors.APIError, httpx.HTTPError) as error:
+            # Try the next model; the offline fallback answers if all fail.
+            logger.warning("Gemini model %s failed: %s: %s", model_name, type(error).__name__, error)
 
     if not answer:
         answer = _offline_knowledge_fallback(req.message, req.language, bool(req.image))

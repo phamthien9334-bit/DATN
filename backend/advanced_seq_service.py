@@ -1,7 +1,21 @@
 from Bio.SeqUtils.ProtParam import ProteinAnalysis
 from Bio.SeqUtils import gc_fraction, molecular_weight, MeltingTemp
 from Bio.Seq import Seq
+import logging
 import re
+
+logger = logging.getLogger(__name__)
+
+# Biopython raises these for ambiguous/invalid residues or empty input.
+_BIO_ERRORS = (ValueError, KeyError, ZeroDivisionError)
+
+
+def _safe_metric(label, compute, default):
+    try:
+        return compute()
+    except _BIO_ERRORS as error:
+        logger.debug("Sequence metric %s unavailable: %s", label, error)
+        return default
 
 def analyze_sequence(sequence: str, gene_id: str, header: str):
     """
@@ -59,31 +73,18 @@ def _analyze_protein(sequence: str, gene_id: str, header: str):
     aromaticity = 0
     sec_struct = (0, 0, 0)
     aa_percent = {}
-    
+
     if analysis:
-        try:
-            mw = analysis.molecular_weight()
-        except: pass
-        try:
-            pi = analysis.isoelectric_point()
-        except: pass
-        try:
-            instability = analysis.instability_index()
-        except: pass
-        try:
-            gravy = analysis.gravy()
-        except: pass
-        try:
-            aromaticity = analysis.aromaticity()
-        except: pass
-        try:
-            sec_struct = analysis.secondary_structure_fraction() # Helix, Turn, Sheet
-        except: pass
-        try:
-            aa_percent = analysis.get_amino_acids_percent()
-            # Convert to percentages for easier frontend consumption
-            aa_percent = {k: round(v * 100, 2) for k, v in aa_percent.items()}
-        except: pass
+        mw = _safe_metric("molecular_weight", analysis.molecular_weight, 0)
+        pi = _safe_metric("isoelectric_point", analysis.isoelectric_point, 0)
+        instability = _safe_metric("instability_index", analysis.instability_index, 0)
+        gravy = _safe_metric("gravy", analysis.gravy, 0)
+        aromaticity = _safe_metric("aromaticity", analysis.aromaticity, 0)
+        # Helix, Turn, Sheet
+        sec_struct = _safe_metric("secondary_structure", analysis.secondary_structure_fraction, (0, 0, 0))
+        # Biopython >= 1.85 already reports values as percentages (0-100).
+        aa_values = _safe_metric("amino_acids_percent", lambda: analysis.amino_acids_percent, {})
+        aa_percent = {k: round(v, 2) for k, v in aa_values.items()}
 
     # Count raw amino acids for the whole sequence (including ambiguous)
     counts = {}
@@ -124,16 +125,10 @@ def _analyze_dna(sequence: str, gene_id: str, header: str):
     gc_skew = (g_count - c_count) / (g_count + c_count) if (g_count + c_count) > 0 else 0
     
     # Molecular weight
-    try:
-        mw = molecular_weight(seq_obj)
-    except:
-        mw = 0
-        
+    mw = _safe_metric("dna_molecular_weight", lambda: molecular_weight(seq_obj), 0)
+
     # Melting Temp (approximate using Wallace rule for short, GC fraction for long)
-    try:
-        tm = MeltingTemp.Tm_GC(seq_obj)
-    except:
-        tm = 0
+    tm = _safe_metric("melting_temp", lambda: MeltingTemp.Tm_GC(seq_obj), 0)
 
     # Basic translation (Frame 1)
     pad_len = length - (length % 3)
@@ -153,10 +148,7 @@ def _analyze_dna(sequence: str, gene_id: str, header: str):
     valid_bases = counts.get("A", 0) + counts.get("T", 0) + counts.get("G", 0) + counts.get("C", 0)
     
     # Try reverse complement, fallback to empty if ambiguous
-    try:
-        rev_comp = str(seq_obj.reverse_complement())
-    except:
-        rev_comp = ""
+    rev_comp = _safe_metric("reverse_complement", lambda: str(seq_obj.reverse_complement()), "")
         
     rna_transcript = sequence.replace('T', 'U')
 

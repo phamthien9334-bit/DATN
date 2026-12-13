@@ -88,7 +88,8 @@ def hydrate():
                 
                 success = True
                 break
-            except Exception as e:
+            except (OSError, ValueError, sqlite3.Error) as e:
+                # OSError covers urllib network errors; ValueError covers bad JSON.
                 print(f"Error fetching batch: {e}. Retrying in 2 seconds...")
                 time.sleep(2)
                 

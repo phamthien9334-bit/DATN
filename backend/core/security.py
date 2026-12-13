@@ -1,3 +1,4 @@
+import logging
 import os
 import secrets
 import smtplib
@@ -6,6 +7,8 @@ from email.mime.multipart import MIMEMultipart
 from datetime import datetime, timedelta, timezone
 import bcrypt
 import jwt
+
+logger = logging.getLogger(__name__)
 
 
 def load_env_files():
@@ -48,7 +51,9 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
         pw_bytes = plain_password.encode("utf-8")[:72]
         hash_bytes = hashed_password.encode("utf-8")
         return bcrypt.checkpw(pw_bytes, hash_bytes)
-    except Exception:
+    except ValueError:
+        # Stored value is not a valid bcrypt hash.
+        logger.warning("Rejected login against a malformed password hash")
         return False
 
 
@@ -114,6 +119,6 @@ def send_otp_email(to_email: str, otp_code: str):
         server.sendmail(smtp_user, to_email, text)
         server.quit()
         return True
-    except Exception as e:
-        print(f"❌ Lỗi gửi email thực tế: {e}")
+    except (smtplib.SMTPException, OSError, ValueError) as error:
+        logger.error("Sending verification email failed: %s", error)
         return False

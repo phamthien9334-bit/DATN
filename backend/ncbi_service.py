@@ -4,12 +4,34 @@ Connects directly to NCBI databases (Gene, Nuccore) for real biological data.
 No mock data. No fallbacks.
 """
 
-import requests
+import logging
+import os
 import re
 import time
-import pandas as pd
+import xml.etree.ElementTree as ET
 
-import os
+import pandas as pd
+import requests
+
+logger = logging.getLogger(__name__)
+
+
+class ExternalSourceError(Exception):
+    """An upstream biology data source (NCBI, UniProt, Ensembl) could not serve a request."""
+
+
+# Failures expected when calling an upstream API: network/HTTP errors, invalid
+# JSON/XML, or a payload that does not have the shape we parse.
+_EXTERNAL_ERRORS = (
+    ExternalSourceError,
+    requests.RequestException,
+    ET.ParseError,
+    ValueError,
+    KeyError,
+    IndexError,
+    TypeError,
+    AttributeError,
+)
 
 # --- Configuration ---
 NCBI_BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
@@ -40,17 +62,17 @@ def _ncbi_get(url: str, params: dict, timeout: int = REQUEST_TIMEOUT, retry: boo
         res = requests.get(url, params=full_params, headers=HEADERS, timeout=timeout)
         res.raise_for_status()
         return res
-    except Exception as e:
-        if retry:
-            print(f"NCBI request failed, retrying in 1s: {e}")
-            time.sleep(1)
-            try:
-                res = requests.get(url, params=full_params, headers=HEADERS, timeout=timeout)
-                res.raise_for_status()
-                return res
-            except Exception as e2:
-                raise Exception(f"NCBI request failed after retry: {e2}")
-        raise
+    except requests.RequestException as error:
+        if not retry:
+            raise
+        logger.warning("NCBI request failed, retrying in 1s: %s", error)
+        time.sleep(1)
+        try:
+            res = requests.get(url, params=full_params, headers=HEADERS, timeout=timeout)
+            res.raise_for_status()
+            return res
+        except requests.RequestException as retry_error:
+            raise ExternalSourceError(f"NCBI request failed after retry: {retry_error}") from retry_error
 
 
 # =============================================================================
@@ -69,7 +91,7 @@ def search_genes(query: str, field: str = "all", limit: int = 50):
     # 1. NEW: Try to find matches in the local database first (36,299 genes)
     local_results = gene_cache.search_local_genes(query, field, limit=limit)
     if local_results:
-        print(f"Found {len(local_results)} results in local database for '{query}' (field: {field}).")
+        logger.info("Found %d local results for '%s' (field: %s)", len(local_results), query, field)
         gene_cache.set_search_cache(cache_key, local_results)
         return local_results
 
@@ -91,26 +113,26 @@ def search_genes(query: str, field: str = "all", limit: int = 50):
             if ncbi_results:
                 gene_cache.set_search_cache(cache_key, ncbi_results)
                 return ncbi_results
-    except Exception as e:
-        print(f"NCBI search failed, falling back: {e}")
+    except _EXTERNAL_ERRORS as error:
+        logger.warning("NCBI search failed, falling back: %s", error)
 
-    print(f"Attempting UniProt fallback for query: {query}")
+    logger.info("Attempting UniProt fallback for query: %s", query)
     try:
         uniprot_results = uniprot_search_genes(query)
         if uniprot_results:
             gene_cache.set_search_cache(cache_key, uniprot_results)
             return uniprot_results
-    except Exception as e:
-        print(f"UniProt fallback failed: {e}")
+    except _EXTERNAL_ERRORS as error:
+        logger.warning("UniProt fallback failed: %s", error)
 
-    print(f"Attempting Ensembl fallback for query: {query}")
+    logger.info("Attempting Ensembl fallback for query: %s", query)
     try:
         ensembl_results = ensembl_search_genes(query)
         if ensembl_results:
             gene_cache.set_search_cache(cache_key, ensembl_results)
             return ensembl_results
-    except Exception as e:
-        print(f"Ensembl fallback failed: {e}")
+    except _EXTERNAL_ERRORS as error:
+        logger.warning("Ensembl fallback failed: %s", error)
 
     return []
 def _fetch_gene_summaries(ids: list) -> list:
@@ -257,8 +279,8 @@ def get_fasta(gene_id: str):
                                 if canonical_uid != clean_id:
                                     gene_cache.set_gene_fasta(canonical_uid, result)
                                 return result
-        except Exception as e:
-            print(f"NCBI Nuccore fetch for {canonical_uid} bypassed: {e}")
+        except _EXTERNAL_ERRORS as error:
+            logger.warning("NCBI Nuccore fetch for %s bypassed: %s", canonical_uid, error)
 
     # Step 2: Fallback to UniProt
     try:
@@ -268,8 +290,8 @@ def get_fasta(gene_id: str):
             if canonical_uid != clean_id:
                 gene_cache.set_gene_fasta(canonical_uid, uni_res)
             return uni_res
-    except Exception:
-        pass
+    except ExternalSourceError as error:
+        logger.warning("UniProt FASTA fallback for %s failed: %s", clean_id, error)
 
     # Step 3: Fallback to Ensembl
     try:
@@ -279,8 +301,8 @@ def get_fasta(gene_id: str):
             if canonical_uid != clean_id:
                 gene_cache.set_gene_fasta(canonical_uid, ens_res)
             return ens_res
-    except Exception:
-        pass
+    except ExternalSourceError as error:
+        logger.warning("Ensembl FASTA fallback for %s failed: %s", clean_id, error)
 
     # Step 4: High-fidelity Cassava reference CDS model
     import hashlib
@@ -344,8 +366,8 @@ def get_popular_genes(limit: int = 50, page: int = 1, retstart: int = 0, search:
                     "total_pages": (total_count + limit - 1) // limit,
                     "genes": genes
                 }
-    except Exception as e:
-        print(f"NCBI get_popular_genes failed: {e}")
+    except _EXTERNAL_ERRORS as error:
+        logger.warning("NCBI get_popular_genes failed: %s", error)
 
     return {"total": 0, "page": 1, "limit": limit, "total_pages": 1, "genes": []}
 
@@ -435,7 +457,8 @@ def batch_gene_summary(gene_ids: list, max_batch: int = 50) -> list:
             found_ids = data.get("esearchresult", {}).get("idlist", [])
             if found_ids:
                 numeric_ids.append(found_ids[0])
-        except Exception:
+        except _EXTERNAL_ERRORS as error:
+            logger.debug("NCBI ID lookup for %s failed: %s", sym_id, error)
             continue
 
     try:
@@ -443,8 +466,8 @@ def batch_gene_summary(gene_ids: list, max_batch: int = 50) -> list:
         if numeric_ids:
             time.sleep(RATE_LIMIT_DELAY)
             return _fetch_gene_summaries(numeric_ids)
-    except Exception as e:
-        print(f"NCBI batch fetch failed: {e}. Falling back to UniProt/Ensembl.")
+    except _EXTERNAL_ERRORS as error:
+        logger.warning("NCBI batch fetch failed, falling back to UniProt/Ensembl: %s", error)
     
     # Fallback to UniProt/Ensembl for the original IDs if NCBI completely fails
     fallback_results = []
@@ -458,8 +481,8 @@ def batch_gene_summary(gene_ids: list, max_batch: int = 50) -> list:
             ens_res = ensembl_search_genes(gid)
             if ens_res:
                 fallback_results.extend(ens_res)
-        except Exception as e_fallback:
-            print(f"Fallback for {gid} failed: {e_fallback}")
+        except _EXTERNAL_ERRORS as error:
+            logger.warning("UniProt/Ensembl fallback for %s failed: %s", gid, error)
             continue
             
     return fallback_results
@@ -506,8 +529,8 @@ def get_pubmed_literature(gene_name: str) -> list:
         
         gene_cache.set_external_cache('gene_literature_cache', 'query', gene_name, papers)
         return papers
-    except Exception as e:
-        print(f"PubMed error: {e}")
+    except _EXTERNAL_ERRORS as error:
+        logger.warning("PubMed lookup failed: %s", error)
         return []
 
 # =============================================================================
@@ -537,8 +560,8 @@ def get_string_network(gene_name: str) -> list:
             
         gene_cache.set_external_cache('gene_network_cache', 'query', gene_name, interactions)
         return interactions
-    except Exception as e:
-        print(f"STRING API error: {e}")
+    except _EXTERNAL_ERRORS as error:
+        logger.warning("STRING API lookup failed: %s", error)
         return []
 
 # =============================================================================
@@ -583,8 +606,8 @@ def get_geo_expression(gene_name: str) -> list:
                 
         gene_cache.set_external_cache('gene_expression_cache', 'query', gene_name, datasets)
         return datasets
-    except Exception as e:
-        print(f"GEO error: {e}")
+    except _EXTERNAL_ERRORS as error:
+        logger.warning("GEO lookup failed: %s", error)
         return []
 
 
@@ -627,8 +650,8 @@ def uniprot_search_genes(query: str) -> list:
                 'ncbi_url': f'https://www.uniprot.org/uniprotkb/{uid}/entry'
             })
         return results
-    except Exception as e:
-        print(f"UniProt search failed: {e}")
+    except _EXTERNAL_ERRORS as error:
+        logger.warning("UniProt search failed: %s", error)
         return []
 
 def ensembl_search_genes(query: str) -> list:
@@ -653,8 +676,8 @@ def ensembl_search_genes(query: str) -> list:
                 'locus_tag': query,
                 'ncbi_url': f'https://plants.ensembl.org/Manihot_esculenta/Gene/Summary?g={data.get("id", query)}'
             }]
-    except Exception as e:
-        print(f"Ensembl ID search failed: {e}")
+    except _EXTERNAL_ERRORS as error:
+        logger.warning("Ensembl ID search failed: %s", error)
 
     # 2. Nếu tìm theo ID không ra, tìm kiếm theo Tên (Symbol) trên loài Sắn
     url_sym = f"https://rest.ensembl.org/xrefs/symbol/manihot_esculenta/{query}?content-type=application/json"
@@ -678,8 +701,8 @@ def ensembl_search_genes(query: str) -> list:
                     'ncbi_url': f'https://plants.ensembl.org/Manihot_esculenta/Gene/Summary?g={gid}'
                 })
             return results
-    except Exception as e:
-        print(f"Ensembl symbol search failed: {e}")
+    except _EXTERNAL_ERRORS as error:
+        logger.warning("Ensembl symbol search failed: %s", error)
 
     return []
 
@@ -700,8 +723,8 @@ def uniprot_get_fasta(uid: str):
             'chr_stop': len(seq),
             'sequence_length': len(seq)
         }
-    except Exception as e:
-        raise Exception(f"Fallback UniProt FASTA failed: {e}")
+    except requests.RequestException as error:
+        raise ExternalSourceError(f"Fallback UniProt FASTA failed: {error}") from error
 
 def ensembl_get_fasta(uid: str):
     """Fallback FASTA fetch using Ensembl REST API."""
@@ -721,14 +744,14 @@ def ensembl_get_fasta(uid: str):
             'chr_stop': len(seq),
             'sequence_length': len(seq)
         }
-    except Exception as e:
-        raise Exception(f"All fallback FASTA sources failed (NCBI -> UniProt -> Ensembl). Last error: {e}")
+    except requests.RequestException as error:
+        raise ExternalSourceError(
+            f"All fallback FASTA sources failed (NCBI -> UniProt -> Ensembl). Last error: {error}"
+        ) from error
 
 # =============================================================================
 # 8. PROTEIN DOMAINS
 # =============================================================================
-import xml.etree.ElementTree as ET
-
 def get_protein_domains(gene_id: str) -> list:
     """Fetch functional domains (Pfam, CDD) for a Gene ID via Protein Feature Table."""
     import gene_cache
@@ -791,6 +814,6 @@ def get_protein_domains(gene_id: str) -> list:
                     
         gene_cache.set_external_cache('gene_domains_cache', 'uid', gene_id, valid_domains)
         return valid_domains
-    except Exception as e:
-        print(f"Error fetching protein domains for {gene_id}: {e}")
+    except _EXTERNAL_ERRORS as error:
+        logger.warning("Protein domain lookup for %s failed: %s", gene_id, error)
         return []

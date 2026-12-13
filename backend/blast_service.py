@@ -6,10 +6,13 @@ Pairwise Alignment visualization, and In-Silico PCR Primer Specificity checking.
 
 import sqlite3
 import json
+import logging
 import math
 import re
 from typing import List, Dict, Any, Optional
 import os
+
+logger = logging.getLogger(__name__)
 
 DB_PATH = os.path.join(os.path.dirname(__file__), 'gene_cache.db')
 
@@ -216,7 +219,8 @@ def run_nucleotide_blast(
             lines = fasta_raw.strip().split("\n")
             subject_seq = "".join(lines[1:]).replace(" ", "").upper() if len(lines) > 1 else fasta_raw.upper()
             subject_seq = _clean_seq(subject_seq)
-        except Exception:
+        except (ValueError, TypeError, AttributeError) as error:
+            logger.debug("Skipping gene %s with unreadable FASTA cache: %s", uid, error)
             continue
 
         if not subject_seq:
@@ -380,7 +384,8 @@ def check_primer_pair_specificity(
             lines = fasta_raw.strip().split("\n")
             subject_seq = "".join(lines[1:]).replace(" ", "").upper() if len(lines) > 1 else fasta_raw.upper()
             subject_seq = _clean_seq(subject_seq)
-        except Exception:
+        except (ValueError, TypeError, AttributeError) as error:
+            logger.debug("Skipping gene %s with unreadable FASTA cache: %s", uid, error)
             continue
 
         if not subject_seq:
