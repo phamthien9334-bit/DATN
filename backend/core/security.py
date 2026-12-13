@@ -75,22 +75,24 @@ def generate_otp():
     """Tạo mã OTP 6 số ngẫu nhiên"""
     return f"{secrets.randbelow(900000) + 100000:06d}"
 
-def send_otp_email(to_email: str, otp_code: str):
+def send_otp_email(to_email: str, otp_code: str) -> bool:
     """
-    Gửi OTP qua email. Nếu chưa cấu hình SMTP, in ra console.
+    Gửi OTP qua email và trả về True nếu gửi thành công.
+
+    Khi chưa cấu hình đủ SMTP (chế độ giả lập), mã OTP được ghi vào log backend
+    để kiểm thử. Khi đã cấu hình SMTP, mã OTP không bao giờ được ghi ra log.
     """
     smtp_host = os.getenv("SMTP_HOST")
     smtp_port = os.getenv("SMTP_PORT", 587)
     smtp_user = os.getenv("SMTP_USER")
     smtp_pass = os.getenv("SMTP_PASSWORD")
 
-    print("\n" + "="*50)
-    print(f"📧 [MOCK EMAIL] Gửi tới: {to_email}")
-    print(f"🔑 MÃ OTP CỦA BẠN LÀ: {otp_code}")
-    print("="*50 + "\n")
-
-    if not smtp_user or not smtp_pass:
-        print("⚠️ Chưa cấu hình SMTP_USER và SMTP_PASSWORD. Hệ thống chỉ in mã ra Console ở trên.")
+    if not (smtp_host and smtp_user and smtp_pass):
+        logger.warning(
+            "SMTP is not configured; mock email mode is active. OTP for %s: %s",
+            to_email,
+            otp_code,
+        )
         return True
 
     try:

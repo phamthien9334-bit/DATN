@@ -38,8 +38,8 @@ NCBI_BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 HEADERS = {"User-Agent": "CassavaHub/2.0 (admin@cassavahub.vn)"}
 REQUEST_TIMEOUT = 15
 
-# If you have an NCBI API key, set it here for faster rate limits
-NCBI_API_KEY = os.getenv("NCBI_API_KEY", "e9e36cec1799be3122b7b64a2d03eb1d7508")
+# Optional NCBI API key (env NCBI_API_KEY) for higher rate limits. Never hard-code it.
+NCBI_API_KEY = os.getenv("NCBI_API_KEY", "").strip()
 # NCBI allows 3 requests/sec without API key, 10/sec with key
 RATE_LIMIT_DELAY = 0.11 if NCBI_API_KEY else 0.35
 

@@ -236,7 +236,7 @@ python -m pip install -r requirements.txt
 # Khởi chạy máy chủ FastAPI tại cổng 8000
 python -m uvicorn main:app --reload --port 8000
 ```
-> 💡 **Lưu ý:** Để sử dụng tính năng **Chat AI**, hãy thiết lập biến môi trường `GEMINI_API_KEY` trong tệp `.env` hoặc trên terminal trước khi chạy backend. Nếu chưa cấu hình `SMTP_HOST`, mã OTP khi đăng ký tài khoản sẽ được in trực tiếp ra cửa sổ console của Backend để thuận tiện kiểm thử.
+> 💡 **Lưu ý:** Để sử dụng tính năng **Chat AI**, hãy thiết lập biến môi trường `GEMINI_API_KEY` trong tệp `.env` hoặc trên terminal trước khi chạy backend. Nếu chưa cấu hình đủ `SMTP_HOST`, `SMTP_USER` và `SMTP_PASSWORD`, mã OTP khi đăng ký tài khoản sẽ được ghi vào log của Backend để thuận tiện kiểm thử; khi đã cấu hình SMTP, mã OTP không được ghi ra log. Có thể đặt thêm `NCBI_API_KEY` (không bắt buộc) để tăng giới hạn truy vấn NCBI.
 
 #### Bước 3: Khởi chạy Frontend (Vite + React)
 Mở một terminal thứ hai và thực hiện:

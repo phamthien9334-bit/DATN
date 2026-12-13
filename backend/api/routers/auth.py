@@ -89,7 +89,11 @@ def register(user_req: RegisterRequest, db: Session = Depends(get_db)):
     db.commit()
     
     # Send email
-    send_otp_email(user_req.email, otp)
+    if not send_otp_email(user_req.email, otp):
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Không gửi được email xác nhận. Vui lòng thử lại sau.",
+        )
     
     return {"message": "Mã xác nhận đã được gửi đến email của bạn."}
 
