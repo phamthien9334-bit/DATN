@@ -1,4 +1,10 @@
 {
+  "partners": {
+    "uet": "VNU University of Engineering and Technology",
+    "fat": "Faculty of Agricultural Technology",
+    "vinuni": "VinUniversity",
+    "vinbigdata": "VinBigData"
+  },
   "nav": {
     "home": "Home",
     "about": "About",
@@ -12,6 +18,7 @@
     "primer_design": "Primer Design"
   },
   "footer": {
+    "partners": "Partners",
     "desc": "The leading portal for cassava varieties and plant diseases, supporting farmers in mastering their crops and optimizing yields. A modern, accurate search platform by international standards.",
     "explore": "Explore",
     "varieties": "Plant Varieties",
@@ -42,6 +49,9 @@
     "warning": "AI can make mistakes. Always verify important information."
   },
   "home": {
+    "partners_title": "Partners",
+    "partners_heading": "Supporting Cassava Hub",
+    "partners_subheading": "Built with the support of academic and technology institutions.",
     "hero_title_1": "Information Portal On",
     "hero_title_2": "Cassava Varieties",
     "hero_title_3": "Plant Diseases",

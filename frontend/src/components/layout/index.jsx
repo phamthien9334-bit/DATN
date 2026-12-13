@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "framer-motion";
 import { RiLeafFill, RiMailFill, RiPhoneFill, RiFacebookCircleFill, RiTwitterXFill, RiLinkedinFill, RiYoutubeFill, RiArrowDownSLine, RiMenu3Fill, RiCloseFill } from "react-icons/ri";
 import { useAuth } from "../../providers/AuthProvider";
+import { partners } from "../../data/partners";
 
 export default function Layout() {
   const location = useLocation();
@@ -327,8 +328,35 @@ export default function Layout() {
           </div>
         </div>
 
+        {/* Partners */}
+        <div className="max-w-[1920px] mx-auto px-6 lg:px-8 mt-16 pt-10 border-t border-slate-800">
+          <h4 className="text-slate-400 font-semibold text-sm uppercase tracking-wider text-center lg:text-left mb-6">
+            {t("footer.partners")}
+          </h4>
+          <ul className="flex flex-wrap justify-center lg:justify-start items-center gap-4">
+            {partners.map((partner) => (
+              <li key={partner.id}>
+                <a
+                  href={partner.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={t(partner.nameKey)}
+                  className="flex items-center justify-center h-20 w-40 px-4 py-2.5 rounded-xl bg-white shadow-sm hover:shadow-lg hover:shadow-primary/20 hover:-translate-y-0.5 transition-all duration-300"
+                >
+                  <img
+                    src={partner.logo}
+                    alt={t(partner.nameKey)}
+                    loading="lazy"
+                    className="max-h-full max-w-full object-contain"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         {/* Bottom bar */}
-        <div className="max-w-[1920px] mx-auto px-6 lg:px-8 mt-16 pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500">
+        <div className="max-w-[1920px] mx-auto px-6 lg:px-8 mt-10 pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500">
           <p className="text-lg">{t("footer.copyright")}</p>
           <div className="flex gap-8 text-lg">
             <Link to="/chinh-sach-bao-mat" className="hover:text-white transition-colors">{t("footer.privacy_policy")}</Link>

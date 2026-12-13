@@ -1,4 +1,10 @@
 {
+  "partners": {
+    "uet": "Trường Đại học Công nghệ, ĐHQGHN",
+    "fat": "Khoa Công nghệ Nông nghiệp",
+    "vinuni": "Trường Đại học VinUni",
+    "vinbigdata": "VinBigData"
+  },
   "nav": {
     "home": "Trang chủ",
     "about": "Giới thiệu",
@@ -12,6 +18,7 @@
     "dna_tool": "Phân Tích DNA"
   },
   "footer": {
+    "partners": "Đơn vị đồng hành",
     "desc": "Cổng thông tin điện tử hàng đầu về giống sắn và bệnh cây, hỗ trợ người nông dân làm chủ mùa vụ và tối ưu năng suất. Nền tảng tra cứu hiện đại, chính xác theo chuẩn quốc tế.",
     "explore": "Khám Phá",
     "varieties": "Giống cây trồng",
@@ -42,6 +49,9 @@
     "warning": "AI có thể đưa ra câu trả lời không chính xác. Hãy luôn kiểm tra lại các thông tin quan trọng."
   },
   "home": {
+    "partners_title": "Đơn vị đồng hành",
+    "partners_heading": "Đồng hành cùng Cassava Hub",
+    "partners_subheading": "Dự án được xây dựng với sự đồng hành của các đơn vị đào tạo và công nghệ.",
     "hero_title_1": "Cổng Thông Tin Về",
     "hero_title_2": "Giống Sắn",
     "hero_title_3": "Bệnh Cây",

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import AnimatedPage from "../../components/common/AnimatedPage";
+import { partners } from "../../data/partners";
 
 export default function Home() {
   const { t } = useTranslation();
@@ -282,6 +283,51 @@ export default function Home() {
         </div>
       </motion.div>
     </section>
+
+      {/* Partners Section */}
+      <motion.section
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-50px" }}
+        transition={{ duration: 0.6 }}
+        className="max-w-[1920px] mx-auto px-6 lg:px-8 mt-32"
+        aria-labelledby="partners-heading"
+      >
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <span className="w-8 h-1 bg-primary rounded-full"></span>
+            <h2 className="text-primary font-bold text-lg uppercase tracking-wider">{t("home.partners_title")}</h2>
+            <span className="w-8 h-1 bg-primary rounded-full"></span>
+          </div>
+          <h3 id="partners-heading" className="text-3xl md:text-5xl font-black text-gray-900 mb-6">{t("home.partners_heading")}</h3>
+          <p className="text-gray-500 text-xl">{t("home.partners_subheading")}</p>
+        </div>
+
+        <ul className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+          {partners.map((partner) => (
+            <li key={partner.id}>
+              <a
+                href={partner.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group premium-card premium-hover rounded-2xl h-full flex flex-col items-center justify-center gap-4 p-6 md:p-8 bg-white"
+              >
+                <div className="h-20 md:h-24 w-full flex items-center justify-center">
+                  <img
+                    src={partner.logo}
+                    alt={t(partner.nameKey)}
+                    loading="lazy"
+                    className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <span className="text-sm md:text-base font-semibold text-gray-600 text-center leading-snug group-hover:text-primary transition-colors">
+                  {t(partner.nameKey)}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </motion.section>
 
       {/* CTA Section */}
       <motion.section 
