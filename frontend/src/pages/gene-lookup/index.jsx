@@ -323,7 +323,7 @@ export default function GeneLookup() {
                       <FaRegStar className="text-gray-300 text-3xl" />
                     </div>
                     <h4 className="text-lg font-bold text-gray-400 mb-2">{t("gene.workspace_empty") || "Chưa có gen nào"}</h4>
-                    <p className="text-gray-400 text-sm max-w-xs">{t("gene.workspace_empty_desc") || "Nhấn ⭐ trên kết quả tìm kiếm hoặc trong bảng phân tích để lưu gen vào đây."}</p>
+                    <p className="text-gray-400 text-sm max-w-xs">{t("gene.workspace_empty_desc") || "Nhấn biểu tượng ngôi sao trên kết quả tìm kiếm hoặc trong bảng phân tích để lưu gen vào đây."}</p>
                   </div>
                 ) : (
                   workspace.map(gene => (

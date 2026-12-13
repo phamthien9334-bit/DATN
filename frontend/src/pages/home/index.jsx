@@ -1,4 +1,4 @@
-import { FaMagnifyingGlass, FaArrowRightLong, FaSeedling, FaBug, FaDna, FaLeaf } from "react-icons/fa6";
+import { FaMagnifyingGlass, FaArrowRightLong, FaSeedling, FaBug, FaDna, FaLeaf, FaCheck } from "react-icons/fa6";
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { motion } from "framer-motion";
@@ -182,15 +182,15 @@ export default function Home() {
             
             <ul className="space-y-4 mb-10">
               <li className="flex items-center gap-3 text-gray-700 text-xl font-medium">
-                <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-primary text-sm">✓</span>
+                <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-primary text-xs"><FaCheck /></span>
                 {t("home.intro_li1")}
               </li>
               <li className="flex items-center gap-3 text-gray-700 text-xl font-medium">
-                <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-primary text-sm">✓</span>
+                <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-primary text-xs"><FaCheck /></span>
                 {t("home.intro_li2")}
               </li>
               <li className="flex items-center gap-3 text-gray-700 text-xl font-medium">
-                <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-primary text-sm">✓</span>
+                <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-primary text-xs"><FaCheck /></span>
                 {t("home.intro_li3")}
               </li>
             </ul>

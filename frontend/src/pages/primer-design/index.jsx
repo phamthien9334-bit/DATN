@@ -720,7 +720,9 @@ export default function PrimerDesign() {
                           : 'bg-amber-50/80 text-amber-950 border-amber-200'
                       }`}>
                         <span className="text-base shrink-0 mt-0.5">
-                          {modalResult.specificity_rating === 'HIGH' ? '🟢' : '🟡'}
+                          {modalResult.specificity_rating === 'HIGH'
+                        ? <FaCheck className="text-emerald-600" />
+                        : <FaExclamationTriangle className="text-amber-600" />}
                         </span>
                         <div className="min-w-0">
                           <span className="font-bold text-xs block mb-0.5">

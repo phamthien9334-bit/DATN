@@ -105,18 +105,18 @@ def _offline_knowledge_fallback(message: str, language: str, has_image: bool = F
         gene_hits = gene_cache.search_local_genes(query, limit=3)
         if gene_hits:
             if is_vi:
-                lines = [f"### 🧬 Kết quả tra cứu gen liên quan đến **\"{query}\"** trong CSDL Cassava Hub:\n"]
+                lines = [f"### Kết quả tra cứu gen liên quan đến **\"{query}\"** trong CSDL Cassava Hub:\n"]
                 for g in gene_hits:
                     lines.append(
                         f"- **{g.get('name') or g.get('uid')}** (UID: `{g.get('uid')}`, NST: `{g.get('chromosome') or 'N/A'}`): "
                         f"{g.get('description') or 'Gen mã hóa protein trên Manihot esculenta.'}"
                     )
                 lines.append(
-                    "\n💡 *Bạn có thể mở mục **Tra cứu Gen** (`/tra-cuu-gen`) để xem trình tự FASTA, "
+                    "\n*Bạn có thể mở mục **Tra cứu Gen** (`/tra-cuu-gen`) để xem trình tự FASTA, "
                     "bản đồ IGV.js, thiết kế mồi PCR và chạy Local BLAST cho các gen này.*"
                 )
                 return "\n".join(lines)
-            lines = [f"### 🧬 Cassava Hub Local Gene Matches for **\"{query}\"**:\n"]
+            lines = [f"### Cassava Hub Local Gene Matches for **\"{query}\"**:\n"]
             for g in gene_hits:
                 lines.append(
                     f"- **{g.get('name') or g.get('uid')}** (UID: `{g.get('uid')}`, Chr: `{g.get('chromosome') or 'N/A'}`): "
@@ -127,7 +127,7 @@ def _offline_knowledge_fallback(message: str, language: str, has_image: bool = F
     if has_image:
         if is_vi:
             return (
-                "### 🌿 Hướng dẫn nhận diện triệu chứng bệnh sắn qua hình ảnh\n\n"
+                "### Hướng dẫn nhận diện triệu chứng bệnh sắn qua hình ảnh\n\n"
                 "Hiện tại dịch vụ Gemini Vision trực tuyến chưa được cấu hình khóa API (`GEMINI_API_KEY`), "
                 "dưới đây là các dấu hiệu chẩn đoán nhanh từ Cẩm nang Bệnh hại Cassava Hub:\n\n"
                 "1. **Bệnh Khảm Lá Sắn (CMD - *Cassava Mosaic Disease*):** Phiến lá xuất hiện các mảng xanh đậm - vàng nhạt "
@@ -140,7 +140,7 @@ def _offline_knowledge_fallback(message: str, language: str, has_image: bool = F
                 "4. **Bệnh Thối Củ (*Phytophthora / Fusarium*):** Củ mềm nhũn, có mùi chua/hôi, mô củ chuyển màu nâu đen ở vùng đất ngập úng."
             )
         return (
-            "### 🌿 Cassava Visual Disease Identification Guide\n\n"
+            "### Cassava Visual Disease Identification Guide\n\n"
             "Online Gemini Vision is currently running in offline mode (`GEMINI_API_KEY` not configured). "
             "Key diagnostic indicators from the Cassava Hub encyclopedia:\n\n"
             "- **Cassava Mosaic Disease (CMD):** Chlorotic yellow-green mosaic patches, leaf distortion, and stunting transmitted by whiteflies (*Bemisia tabaci*). Resistant varieties: **HN1, HN3, HN5**.\n"
@@ -151,7 +151,7 @@ def _offline_knowledge_fallback(message: str, language: str, has_image: bool = F
 
     if is_vi:
         return (
-            "### 🌿 Trợ lý Tri thức Cassava Hub (Chế độ Cơ sở dữ liệu Nội bộ)\n\n"
+            "### Trợ lý Tri thức Cassava Hub (Chế độ Cơ sở dữ liệu Nội bộ)\n\n"
             "Tôi có thể hỗ trợ bạn tra cứu các chủ đề trọng tâm về cây sắn (*Manihot esculenta*):\n\n"
             "- **Giống sắn chủ lực:** `KM94`, `KM140`, `KM419`, `HLS11`, `BK`, và các giống kháng bệnh khảm lá `HN1`, `HN3`, `HN5`.\n"
             "- **Sâu bệnh hại & Phòng trừ (IPM):** Bệnh khảm lá sắn (CMD - gen kháng `MeCMD2`), bệnh chổi rồng, cháy lá vi khuẩn, thán thư và thối củ.\n"
@@ -159,7 +159,7 @@ def _offline_knowledge_fallback(message: str, language: str, has_image: bool = F
             "*Hãy đặt câu hỏi cụ thể về giống sắn, triệu chứng bệnh, hoặc mã gen bạn đang quan tâm!*"
         )
     return (
-        "### 🌿 Cassava Hub Knowledge Assistant (Local Knowledge Mode)\n\n"
+        "### Cassava Hub Knowledge Assistant (Local Knowledge Mode)\n\n"
         "I can assist you with *Manihot esculenta* varieties (`KM94`, `KM140`, `KM419`, `HN1`, `HN3`, `HN5`, `HLS11`), "
         "disease management (CMD, Witches' Broom, Bacterial Blight, Root Rot), and genomics lookup across 36,299+ indexed cassava genes."
     )
