@@ -237,7 +237,7 @@ export default function GeneLookup() {
     formData.append("file", selectedFile);
 
     try {
-      const res = await fetch("/api/genes/analyze", {
+      const res = await fetch("/api/genes/analyze-file", {
         method: "POST",
         body: formData
       });

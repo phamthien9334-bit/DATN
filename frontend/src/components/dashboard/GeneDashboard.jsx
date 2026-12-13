@@ -82,7 +82,7 @@ export default function GeneDashboard({
     const tabsRequiringData = ['sequence', 'dna_tool', 'genome_browser', 'blast', 'primer', 'bioinformatics'];
     if (tabsRequiringData.includes(activeTab) && !analysisData && !analysisLoading && !analysisError && gene.uid) {
       setAnalysisLoading(true);
-      fetch(`/api/genes/ncbi/${gene.uid}`)
+      fetch(`/api/genes/${gene.uid}/analyze`)
         .then(res => {
           if (!res.ok) throw new Error(res.status === 404 ? "Không tìm thấy trình tự" : "Lỗi tải trình tự");
           return res.json();
@@ -102,7 +102,7 @@ export default function GeneDashboard({
   useEffect(() => {
     if (activeTab === 'sequence' && !domainsData && !domainsLoading && !domainsError && gene.uid) {
       setDomainsLoading(true);
-      fetch(`/api/genes/domains/${gene.uid}`)
+      fetch(`/api/genes/${gene.uid}/domains`)
         .then(res => {
           if (!res.ok) throw new Error("Chưa có dữ liệu miền chức năng");
           return res.json();
@@ -130,7 +130,7 @@ export default function GeneDashboard({
     if (!customSequence) return;
     setCustomLoading(true);
     try {
-      const response = await fetch('/api/genes/analyze', {
+      const response = await fetch('/api/genes/analyze-sequence', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ sequence: customSequence })

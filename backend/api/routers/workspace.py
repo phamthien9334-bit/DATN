@@ -1,19 +1,8 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
-import advanced_seq_service
 import ncbi_service
 
 router = APIRouter(prefix="/api", tags=["Workspace"])
-
-class SequenceAnalyzeRequest(BaseModel):
-    sequence: str
-
-@router.post("/sequence/analyze")
-def analyze_custom_sequence(req: SequenceAnalyzeRequest):
-    try:
-        return advanced_seq_service.analyze_sequence(req.sequence, "Custom", "Custom Sequence")
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
 
 class BulkFastaRequest(BaseModel):
     gene_ids: list

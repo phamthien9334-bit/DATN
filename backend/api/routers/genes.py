@@ -1,5 +1,5 @@
-from fastapi import APIRouter, HTTPException, Query, UploadFile, File, Request
-from pydantic import BaseModel
+from fastapi import APIRouter, HTTPException, Query, UploadFile, File
+from pydantic import BaseModel, Field
 from typing import Optional, List
 import io
 import pandas as pd
@@ -17,7 +17,7 @@ router = APIRouter(prefix="/api/genes", tags=["Genes"])
 
 # --- Models ---
 class SequenceAnalyzeRequest(BaseModel):
-    sequence: str
+    sequence: str = Field(..., min_length=1)
     gene_id: Optional[str] = "Custom"
     header: Optional[str] = "Custom Sequence"
 
@@ -172,34 +172,12 @@ async def analyze_gene_file(file: UploadFile = File(...)):
     return await _process_uploaded_gene_file(file)
 
 @router.post("/analyze-sequence")
-@router.post("/sequence/analyze")
-def analyze_sequence_explicit(req: SequenceAnalyzeRequest):
+def analyze_custom_sequence(req: SequenceAnalyzeRequest):
     return advanced_seq_service.analyze_sequence(
         req.sequence,
         req.gene_id or "Custom",
         req.header or "Custom Sequence"
     )
-
-@router.post("/analyze")
-async def analyze_unified(request: Request):
-    content_type = request.headers.get("content-type", "").lower()
-    if "application/json" in content_type:
-        try:
-            body = await request.json()
-        except Exception:
-            raise HTTPException(status_code=400, detail="Dữ liệu JSON không hợp lệ")
-        seq = body.get("sequence", "")
-        if not seq:
-            raise HTTPException(status_code=400, detail="Vui lòng cung cấp chuỗi trình tự (sequence)")
-        gene_id = body.get("gene_id", "Custom")
-        header = body.get("header", "Custom Sequence")
-        return advanced_seq_service.analyze_sequence(seq, gene_id, header)
-    else:
-        form = await request.form()
-        file = form.get("file")
-        if not file or not hasattr(file, "filename"):
-            raise HTTPException(status_code=400, detail="Vui lòng cung cấp file upload hoặc chuỗi sequence JSON")
-        return await _process_uploaded_gene_file(file)
 
 @router.post("/blast")
 def blast_search(req: BlastRequest):
@@ -215,7 +193,6 @@ def blast_search(req: BlastRequest):
         raise HTTPException(status_code=500, detail=str(e))
 
 @router.post("/primer-specificity")
-@router.post("/primer-blast")
 def check_primer_specificity(req: PrimerSpecificityRequest):
     try:
         return blast_service.check_primer_pair_specificity(
@@ -253,8 +230,6 @@ def primer_design(req: PrimerDesignRequest):
 
 # --- Parameterized Dynamic Endpoints ---
 
-@router.get("/ncbi/{gene_id}")
-@router.get("/{gene_id}/ncbi")
 @router.get("/{gene_id}/analyze")
 def analyze_gene_sequence(gene_id: str):
     try:
@@ -290,7 +265,6 @@ def get_gene_fasta(gene_id: str):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-@router.get("/domains/{gene_id}")
 @router.get("/{gene_id}/domains")
 def get_domains(gene_id: str):
     domains = ncbi_service.get_protein_domains(gene_id)

@@ -328,7 +328,7 @@ npm run dev
 | `POST` | `/api/genes/primer-specificity` | Kiểm tra độ đặc hiệu của cặp mồi trên toàn hệ gen sắn (*In-Silico PCR / Primer-BLAST*) |
 | `POST` | `/api/genes/blast` | Chạy gióng hàng trình tự Local Nucleotide BLAST trên CSDL hệ gen sắn |
 | `POST` | `/api/genes/analyze-file` | Tải lên tệp `.csv`, `.xlsx`, `.xls` để tự động phát hiện và tra cứu danh sách gen |
-| `POST` | `/api/sequence/analyze` | Phân tích trình tự DNA/RNA tùy chỉnh do người dùng nhập vào |
+| `POST` | `/api/genes/analyze-sequence` | Phân tích trình tự DNA/RNA tùy chỉnh do người dùng nhập vào |
 | `POST` | `/api/workspace/bulk-fasta` | Tải xuống trình tự FASTA hàng loạt cho danh sách mã gen (tối đa 20 gen/lần) |
 
 ### 4. Trợ lý Trí tuệ Nhân tạo (`AI Assistant`)
