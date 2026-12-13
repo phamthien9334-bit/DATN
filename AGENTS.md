@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-Cassava Hub is split into a React/Vite client and a FastAPI service. Put UI work in `frontend/src/`: routes live in `pages/`, reusable UI in `components/`, translations in `locales/{en,vi}/translation.json`, and static assets in `public/` or `src/assets/`. Keep backend endpoints in `backend/api/routers/`, persistence code in `backend/db/`, and domain/integration helpers in `backend/*.py` or `backend/services/`. Dataset utilities and CSV inputs belong in `data/` or `backend/scripts/` as appropriate. Deployment configuration is at the repository root (`docker-compose.yml`, `nginx.conf`).
+Cassava Hub is split into a React/Vite client and a FastAPI service. Put UI work in `frontend/src/`: routes live in `pages/`, reusable UI in `components/`, translations in `locales/{en,vi}/translation.json`, and static assets in `public/` or `src/assets/`. Keep backend endpoints in `backend/api/routers/`, persistence code in `backend/db/`, and domain/integration helpers in `backend/services/`. Dataset utilities and CSV inputs belong in `data/` or `backend/scripts/` as appropriate. Deployment configuration is at the repository root (`docker-compose.yml`, `nginx.conf`).
 
 ## Build, Test, and Development Commands
 

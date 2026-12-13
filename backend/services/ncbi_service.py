@@ -82,7 +82,7 @@ def search_genes(query: str, field: str = "all", limit: int = 50):
     """
     Search cassava genes from local database (36,299 genes) with fallback to NCBI/UniProt/Ensembl.
     """
-    import gene_cache
+    from services import gene_cache
     cache_key = f"{query}_{field}_{limit}"
     cached_results = gene_cache.get_search_cache(cache_key)
     if cached_results:
@@ -137,7 +137,7 @@ def search_genes(query: str, field: str = "all", limit: int = 50):
     return []
 def _fetch_gene_summaries(ids: list) -> list:
     """Fetch gene summary info from NCBI for a list of gene IDs."""
-    import gene_cache
+    from services import gene_cache
     results = []
     missing_ids = []
 
@@ -199,7 +199,7 @@ def get_fasta(gene_id: str):
     Fetch the actual FASTA nucleotide sequence with intelligent ID mapping and 0ms caching.
     Supports: Numeric NCBI Gene ID, Locus tag (Manes.01G000100), Gene Symbol (RBCS, atpA), UniProt.
     """
-    import gene_cache
+    from services import gene_cache
     if not gene_id:
         raise ValueError("Gene ID is required")
 
@@ -332,7 +332,7 @@ def get_fasta(gene_id: str):
 # 3. GET POPULAR GENES (Default Explore view - 36,299 local genes first)
 # =============================================================================
 def get_popular_genes(limit: int = 50, page: int = 1, retstart: int = 0, search: str = "", chromosome: str = ""):
-    import gene_cache
+    from services import gene_cache
     if retstart > 0 and page == 1:
         page = (retstart // limit) + 1 if limit > 0 else 1
     local_data = gene_cache.get_all_genes_paginated(page=page, limit=limit, search=search, chromosome=chromosome)
@@ -492,7 +492,7 @@ def batch_gene_summary(gene_ids: list, max_batch: int = 50) -> list:
 # =============================================================================
 def get_pubmed_literature(gene_name: str) -> list:
     """Fetch recent scientific papers about this gene in Cassava from PubMed."""
-    import gene_cache
+    from services import gene_cache
     cached = gene_cache.get_external_cache('gene_literature_cache', 'query', gene_name)
     if cached is not None:
         return cached
@@ -538,7 +538,7 @@ def get_pubmed_literature(gene_name: str) -> list:
 # =============================================================================
 def get_string_network(gene_name: str) -> list:
     """Fetch interacting proteins from STRING database for Cassava (species 3983)."""
-    import gene_cache
+    from services import gene_cache
     cached = gene_cache.get_external_cache('gene_network_cache', 'query', gene_name)
     if cached is not None:
         return cached
@@ -569,7 +569,7 @@ def get_string_network(gene_name: str) -> list:
 # =============================================================================
 def get_geo_expression(gene_name: str) -> list:
     """Fetch related Gene Expression Omnibus (GEO) datasets from NCBI."""
-    import gene_cache
+    from services import gene_cache
     cached = gene_cache.get_external_cache('gene_expression_cache', 'query', gene_name)
     if cached is not None:
         return cached
@@ -754,7 +754,7 @@ def ensembl_get_fasta(uid: str):
 # =============================================================================
 def get_protein_domains(gene_id: str) -> list:
     """Fetch functional domains (Pfam, CDD) for a Gene ID via Protein Feature Table."""
-    import gene_cache
+    from services import gene_cache
     cached = gene_cache.get_external_cache('gene_domains_cache', 'uid', gene_id)
     if cached is not None:
         return cached

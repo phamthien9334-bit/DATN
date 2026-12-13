@@ -11,9 +11,8 @@ from google.genai import errors as genai_errors
 from google.genai import types
 from pydantic import BaseModel, Field
 
-import chat_cache
-import gene_cache
-
+from services import chat_cache
+from services import gene_cache
 router = APIRouter(prefix="/api/chat", tags=["Chat"])
 logger = logging.getLogger(__name__)
 

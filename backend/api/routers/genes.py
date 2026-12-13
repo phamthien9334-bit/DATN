@@ -10,13 +10,12 @@ import zipfile
 
 import pandas as pd
 
-import gene_cache
-import ncbi_service
-import advanced_seq_service
-import advanced_tools
-import primer_designer
-import blast_service
-
+from services import gene_cache
+from services import ncbi_service
+from services import advanced_seq_service
+from services import advanced_tools
+from services import primer_designer
+from services import blast_service
 logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/genes", tags=["Genes"])

@@ -23,8 +23,7 @@ BACKEND_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if BACKEND_DIR not in sys.path:
     sys.path.insert(0, BACKEND_DIR)
 
-import gene_cache
-
+from services import gene_cache
 DOMAIN_PATTERNS = [
     (["kinase", "cdk", "mapk"], "Pkinase (Protein Kinase)", "Domain xúc tác phosphoryl hóa cơ chất protein, điều hòa tín hiệu tế bào."),
     (["synthase", "synthetase"], "Synthase Catalytic Domain", "Vùng xúc tác phản ứng tổng hợp sinh hóa trong lục lạp và tế bào chất."),

@@ -5,9 +5,8 @@ import sqlite3
 import json
 
 # Ensure the backend directory is in the path so we can import gene_cache
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-import gene_cache
-
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from services import gene_cache
 def import_csv_to_db():
     base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     csv_file = os.path.join(base_dir, "data", "cassava_all_genes_cleaned.csv")

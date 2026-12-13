@@ -137,13 +137,14 @@ Toàn bộ **36.299+ gen**, trình tự FASTA, thông tin nhiễm sắc thể v�
 │   │   ├── database.py             # Kết nối SQLAlchemy (PostgreSQL / SQLite)
 │   │   └── models.py               # Mô hình bảng User, EmailVerification
 │   ├── scripts/                    # Công cụ tiền xử lý dữ liệu & sinh dữ liệu ngoại tuyến
-│   ├── advanced_seq_service.py     # Phân tích hóa lý DNA/RNA/Protein, ORF, Codon, Enzyme
-│   ├── advanced_tools.py           # Thống kê cơ sở dữ liệu hệ thống
-│   ├── blast_service.py            # Công cụ Local BLAST & kiểm tra độ đặc hiệu Primer-BLAST
-│   ├── chat_cache.py               # Quản lý SQLite cache cho câu hỏi AI
-│   ├── gene_cache.py               # Truy vấn tốc độ cao & bộ đệm RAM cho 36,299+ gen sắn
-│   ├── ncbi_service.py             # Tích hợp NCBI Entrez, PubMed, STRING-DB, GEO & Offline DB
-│   ├── primer_designer.py          # Thuật toán thiết kế mồi PCR (SantaLucia Nearest-Neighbor)
+│   ├── services/                   # Logic nghiệp vụ & tích hợp dữ liệu sinh học
+│   │   ├── advanced_seq_service.py # Phân tích hóa lý DNA/RNA/Protein, ORF, Codon, Enzyme
+│   │   ├── advanced_tools.py       # Thống kê cơ sở dữ liệu hệ thống
+│   │   ├── blast_service.py        # Công cụ Local BLAST & kiểm tra độ đặc hiệu Primer-BLAST
+│   │   ├── chat_cache.py           # Quản lý SQLite cache cho câu hỏi AI
+│   │   ├── gene_cache.py           # Truy vấn tốc độ cao & bộ đệm RAM cho 36,299+ gen sắn
+│   │   ├── ncbi_service.py         # Tích hợp NCBI Entrez, PubMed, STRING-DB, GEO & Offline DB
+│   │   └── primer_designer.py      # Thuật toán thiết kế mồi PCR (SantaLucia Nearest-Neighbor)
 │   ├── main.py                     # Điểm khởi chạy ứng dụng FastAPI & cấu hình CORS
 │   ├── requirements.txt            # Danh sách thư viện Python
 │   └── Dockerfile                  # Cấu hình đóng gói container cho Backend

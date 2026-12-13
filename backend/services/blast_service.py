@@ -14,7 +14,7 @@ import os
 
 logger = logging.getLogger(__name__)
 
-DB_PATH = os.path.join(os.path.dirname(__file__), 'gene_cache.db')
+DB_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gene_cache.db')
 
 # Karlin-Altschul parameters for standard blastn (match = +1, mismatch = -3)
 LAMBDA = 1.374

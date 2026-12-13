@@ -6,9 +6,8 @@ import os
 import sys
 
 # Add current dir to path
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-import gene_cache
-
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from services import gene_cache
 NCBI_BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 # Using a realistic User-Agent
 HEADERS = {'User-Agent': 'CassavaHub/2.0'}

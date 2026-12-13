@@ -3,7 +3,7 @@ import os
 from pydantic import BaseModel
 from thefuzz import fuzz
 
-DB_PATH = os.path.join(os.path.dirname(__file__), 'qa_cache.db')
+DB_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'qa_cache.db')
 
 def init_db():
     conn = sqlite3.connect(DB_PATH)

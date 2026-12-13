@@ -1,6 +1,5 @@
 from thefuzz import fuzz
-import gene_cache
-
+from services import gene_cache
 def get_database_stats():
     """Return statistics from the local cache to be displayed on the dashboard."""
     return gene_cache.get_stats()

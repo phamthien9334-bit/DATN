@@ -2,8 +2,7 @@ import logging
 
 from fastapi import APIRouter
 from pydantic import BaseModel
-import ncbi_service
-
+from services import ncbi_service
 logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api", tags=["Workspace"])
