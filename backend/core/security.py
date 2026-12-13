@@ -39,7 +39,14 @@ SECRET_KEY = os.getenv("JWT_SECRET_KEY")
 if not SECRET_KEY or SECRET_KEY.startswith("replace-with-"):
     if os.getenv("ENV", "development").strip().lower() == "production":
         raise RuntimeError("JWT_SECRET_KEY must be set when ENV=production.")
-    SECRET_KEY = "cassava-hub-dev-jwt-secret-key-2026"
+    # No fixed fallback: a key published in the source would let anyone forge
+    # tokens. Generate a random one per process; set JWT_SECRET_KEY in
+    # backend/.env to keep sessions across restarts.
+    SECRET_KEY = secrets.token_urlsafe(32)
+    logger.warning(
+        "JWT_SECRET_KEY is not set; using a random key for this process. "
+        "Logins will not survive a restart."
+    )
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24 * 7  # 7 days
 
