@@ -137,7 +137,7 @@ export default function GeneCustomAnalysisTab({
                         }} 
                         className="bg-primary/10 hover:bg-primary/20 text-primary px-3 py-1 rounded-lg text-xs flex items-center gap-1.5 font-semibold transition-colors"
                       >
-                        {copiedRC ? <><FaCheck className="text-emerald-600" /> Đã sao chép</> : <><FaCopy /> Sao chép</>}
+                        {copiedRC ? <><FaCheck className="text-primary" /> Đã sao chép</> : <><FaCopy /> Sao chép</>}
                       </button>
                     </div>
                     <div className="bg-gray-50 rounded-2xl p-4 min-h-14 max-h-48 overflow-y-auto custom-scrollbar font-mono text-sm break-all border border-gray-100">
@@ -156,7 +156,7 @@ export default function GeneCustomAnalysisTab({
                         }} 
                         className="bg-primary/10 hover:bg-primary/20 text-primary px-3 py-1 rounded-lg text-xs flex items-center gap-1.5 font-semibold transition-colors"
                       >
-                        {copiedRNA ? <><FaCheck className="text-emerald-600" /> Đã sao chép</> : <><FaCopy /> Sao chép</>}
+                        {copiedRNA ? <><FaCheck className="text-primary" /> Đã sao chép</> : <><FaCopy /> Sao chép</>}
                       </button>
                     </div>
                     <div className="bg-gray-50 rounded-2xl p-4 min-h-14 max-h-48 overflow-y-auto custom-scrollbar font-mono text-sm text-gray-700 break-all border border-gray-100">

@@ -93,7 +93,7 @@ export default function BlastPage() {
     <AnimatedPage>
       <div className="relative bg-gray-50 min-h-screen pt-32 pb-24 overflow-hidden">
         {/* Decorative background glow */}
-        <div className="absolute top-0 right-0 w-[650px] h-[650px] bg-emerald-100/40 rounded-full blur-3xl -translate-y-1/3 translate-x-1/3 pointer-events-none z-0"></div>
+        <div className="absolute top-0 right-0 w-[650px] h-[650px] bg-green-100/40 rounded-full blur-3xl -translate-y-1/3 translate-x-1/3 pointer-events-none z-0"></div>
         <div className="absolute bottom-0 left-0 w-[750px] h-[750px] bg-primary/5 rounded-full blur-3xl translate-y-1/3 -translate-x-1/4 pointer-events-none z-0"></div>
 
         <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
@@ -108,11 +108,10 @@ export default function BlastPage() {
                   <FaDna />
                 </div>
                 <div>
-                  <div className="inline-flex items-center gap-2 text-primary font-semibold text-xs md:text-sm mb-1">
-                    <span className="w-4 h-[2px] bg-primary"></span>
+                  <p className="text-xs md:text-sm font-bold uppercase tracking-wider text-primary-light mb-1">
                     {t("blast_ui.badge")}
-                  </div>
-                  <h1 className="text-2xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
+                  </p>
+                  <h1 className="text-2xl md:text-4xl font-black text-gray-900 leading-tight">
                     {t("blast_ui.title")}
                   </h1>
                   <p className="text-gray-600 mt-1 font-normal text-base md:text-lg">
@@ -213,8 +212,8 @@ export default function BlastPage() {
                     <div className="space-y-4 text-sm">
                       <div>
                         <label className="block text-gray-700 font-semibold mb-1.5 text-xs md:text-sm">{t("blast_ui.db_label")}</label>
-                        <div className="p-3 bg-emerald-50 border border-emerald-100 text-emerald-900 rounded-xl font-semibold flex items-center gap-2 text-xs md:text-sm">
-                          <FaCheckCircle className="text-emerald-600 shrink-0" />
+                        <div className="p-3 bg-green-50 border border-green-100 text-primary-dark rounded-xl font-semibold flex items-center gap-2 text-xs md:text-sm">
+                          <FaCheckCircle className="text-primary shrink-0" />
                           <span>{t("blast_ui.db_val")}</span>
                         </div>
                         <p className="text-xs text-gray-500 mt-1">{t("blast_ui.db_sub")}</p>
@@ -297,7 +296,7 @@ export default function BlastPage() {
               <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                 <div>
                   <div className="flex items-center gap-3 mb-1.5">
-                    <div className="w-9 h-9 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center font-bold">
+                    <div className="w-9 h-9 bg-green-100 text-primary rounded-full flex items-center justify-center font-bold">
                       <FaCheckCircle />
                     </div>
                     <h2 className="text-xl md:text-2xl font-bold text-gray-900">
@@ -312,7 +311,7 @@ export default function BlastPage() {
                 <div className="flex flex-wrap gap-3">
                   <div className="bg-gray-50 px-4 py-2 rounded-2xl border border-gray-200 text-center">
                     <span className="text-xs text-gray-500 font-semibold block">{t("blast_ui.kpi_ident")}</span>
-                    <span className="text-xl font-bold text-emerald-600">{blastResult.hits[0].identity_percent}%</span>
+                    <span className="text-xl font-bold text-primary">{blastResult.hits[0].identity_percent}%</span>
                   </div>
                   <div className="bg-gray-50 px-4 py-2 rounded-2xl border border-gray-200 text-center">
                     <span className="text-xs text-gray-500 font-semibold block">{t("blast_ui.kpi_evalue")}</span>
@@ -362,7 +361,7 @@ export default function BlastPage() {
                                 </span>
                               </td>
                               <td className="py-4 px-4 text-center">
-                                <span className={`px-2.5 py-1 rounded-full text-xs font-semibold ${hit.identity_percent >= 90 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>
+                                <span className={`px-2.5 py-1 rounded-full text-xs font-semibold ${hit.identity_percent >= 90 ? 'bg-green-100 text-primary-dark' : 'bg-amber-100 text-amber-800'}`}>
                                   {hit.identity_percent}%
                                 </span>
                               </td>
@@ -409,7 +408,7 @@ export default function BlastPage() {
                                           onClick={() => {
                                             navigate('/thiet-ke-moi', { state: { sequence: hit.subject_seq } });
                                           }}
-                                          className="px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold rounded-xl text-xs flex items-center gap-2 transition-colors border border-emerald-200"
+                                          className="px-3.5 py-2 bg-green-50 hover:bg-green-100 text-primary-dark font-semibold rounded-xl text-xs flex items-center gap-2 transition-colors border border-green-200"
                                         >
                                           <FaLayerGroup /> {t("blast_ui.btn_primer_for_gene")}
                                         </button>
@@ -445,7 +444,7 @@ export default function BlastPage() {
 
                                       <div className="bg-gray-900 text-gray-100 p-5 rounded-2xl font-mono text-sm overflow-x-auto shadow-inner space-y-2">
                                         <div className="flex items-center gap-3">
-                                          <span className="text-emerald-400 font-bold w-14 shrink-0">Query</span>
+                                          <span className="text-primary-light font-bold w-14 shrink-0">Query</span>
                                           <span className="text-gray-400 text-xs w-10 text-right shrink-0">{hit.query_start}</span>
                                           <span className="text-white tracking-widest break-all">
                                             {hit.query_seq}
@@ -456,7 +455,7 @@ export default function BlastPage() {
                                         <div className="flex items-center gap-3">
                                           <span className="w-14 shrink-0"></span>
                                           <span className="w-10 shrink-0"></span>
-                                          <span className="text-emerald-400 tracking-widest select-none whitespace-pre">
+                                          <span className="text-primary-light tracking-widest select-none whitespace-pre">
                                             {hit.midline}
                                           </span>
                                           <span className="w-10 shrink-0"></span>

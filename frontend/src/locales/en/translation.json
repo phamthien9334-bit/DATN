@@ -42,11 +42,50 @@
   "chat_ai": {
     "welcome": "Hello! I am an AI expert assistant on cassava from the Cassava Hub system. \n\nI can help you answer questions about plant varieties, diseases, farming techniques, or biological data analysis. How can I help you today?",
     "connection_error": "The AI assistant is temporarily unavailable. Please try again later.",
-    "title_1": "Assistant",
-    "title_2": "AI Cassava",
+    "title_1": "Cassava",
+    "title_2": "AI Assistant",
     "subtitle": "Large language model specializing in Biology & Agriculture",
-    "placeholder": "Ask the AI assistant about Cassava Hub (Press Enter to send, Shift+Enter for a new line)...",
-    "warning": "AI can make mistakes. Always verify important information."
+    "placeholder": "Ask the AI assistant about Cassava Hub (Enter to send, Shift+Enter for a new line)...",
+    "warning": "AI can make mistakes. Always verify important information.",
+    "welcome_title": "Hello! I am the Cassava AI Assistant.",
+    "welcome_intro": "I can help you look up cassava varieties, diagnose diseases (including from photos), analyse data and summarise scientific papers.",
+    "welcome_outro": "Pick a suggestion above or type your question below.",
+    "topics": {
+      "varieties": {
+        "title": "Variety lookup",
+        "desc": "Information, origin, traits",
+        "prompt": "Tell me the origin, traits and yield of the cassava variety "
+      },
+      "diseases": {
+        "title": "Disease diagnosis",
+        "desc": "Symptoms, identification, control",
+        "prompt": "My cassava plants show these symptoms. What disease could it be and how do I control it: "
+      },
+      "data": {
+        "title": "Data analysis",
+        "desc": "Yield, traits, comparison",
+        "prompt": "Please analyse and compare the following data: "
+      },
+      "papers": {
+        "title": "Summarise papers",
+        "desc": "Articles, reports, research",
+        "prompt": "Please summarise the key points of the following text: "
+      }
+    },
+    "new_chat": "New chat",
+    "history": "Chat history",
+    "history_empty": "No conversations yet",
+    "close_history": "Close history",
+    "session_options": "Chat options",
+    "delete_chat": "Delete chat",
+    "image_chat": "Question with image",
+    "upload_image": "Upload image",
+    "image_preview": "Image to send",
+    "remove_image": "Remove image",
+    "uploaded_image": "Uploaded image",
+    "send": "Send",
+    "typing": "The assistant is typing...",
+    "placeholder_short": "Ask about cassava..."
   },
   "home": {
     "partners_title": "Partners",
@@ -80,9 +119,10 @@
     "intro_li2": "Smart plant disease image recognition",
     "intro_li3": "Continuous updates from leading research institutes",
     "btn_details": "View Details",
-    "cta_heading": "Need help analyzing data?",
     "cta_subheading": "The expert cassava AI assistant is ready to answer all your questions 24/7.",
-    "btn_chat_ai": "Chat with AI now"
+    "btn_chat_ai": "Chat with AI now",
+    "cta_heading_1": "Need help",
+    "cta_heading_2": "analyzing data?"
   },
   "about": {
     "hero_title_1": "Understanding The",
@@ -129,7 +169,7 @@
   "contact": {
     "badge": "Connect With Us",
     "title_1": "Contact",
-    "title_2": "CASSAVA HUB",
+    "title_2": "Cassava Hub",
     "desc": "We are always ready to listen and support you. Please leave a message, our team of experts will respond as soon as possible.",
     "info_title_1": "Contact",
     "info_title_2": "Information",
@@ -316,7 +356,11 @@
     "genome_region": "Gene Region",
     "genome_external": "View on External Genome Browser",
     "genome_no_data_title": "No location data available",
-    "genome_no_data_desc": "This gene does not have chromosome position information (genomicinfo) from NCBI."
+    "genome_no_data_desc": "This gene does not have chromosome position information (genomicinfo) from NCBI.",
+    "stats_total": "Genes in database",
+    "tab_blast": "Nucleotide BLAST",
+    "tab_primer": "PCR primer design",
+    "explore_btn": "Explore {{count}} genes"
   },
   "var_ui": {
     "region_all": "All",
@@ -332,12 +376,11 @@
     "sort_yield": "Highest yield",
     "sort_year": "Newest",
     "view_grid": "Cards",
-    "view_table": "Compare table",
-    "showing": "{{count}} of {{total}} varieties",
-    "stat_varieties": "varieties",
-    "stat_regions": "regions",
-    "stat_max_starch": "peak starch",
-    "stat_max_yield": "peak yield",
+    "view_table": "Table",
+    "stat_varieties": "Varieties",
+    "stat_regions": "Regions",
+    "stat_max_starch": "Peak starch content",
+    "stat_max_yield": "Peak root yield",
     "col_variety": "Variety",
     "col_region": "Region",
     "col_year": "Year",
@@ -351,11 +394,7 @@
     "close": "Close",
     "clear_filters": "Clear filters",
     "scale_note": "Bars share one scale for easy comparison: starch {{starch}}%, yield {{yield}} t/ha.",
-    "title_1": "Global",
-    "title_2": "Cassava Variety",
-    "title_3": "Library",
-    "desc": "Quickly look up detailed information, origin, and biological characteristics of 50 typical domestic and international cassava varieties.",
-    "search_ph": "Search by variety name, origin...",
+    "search_ph": "Search by variety, origin, research institute...",
     "no_result": "No matching cassava varieties found.",
     "id_prefix": "ID",
     "lbl_starch": "Starch",
@@ -369,7 +408,44 @@
     "lbl_sy": "Starch & Yield",
     "val_starch": "Starch",
     "val_yield": "Yield",
-    "lbl_chars": "Main Characteristics"
+    "lbl_chars": "Main Characteristics",
+    "eyebrow": "Cassava germplasm database",
+    "hero_title": "Global cassava variety library",
+    "hero_desc": "Look up the origin, agronomic traits, disease resistance and uses of cassava varieties worldwide, for research, breeding and production.",
+    "filters_title": "Filters",
+    "reset": "Reset",
+    "filter_region": "Region / Country",
+    "filter_starch": "Starch content (%)",
+    "filter_yield": "Root yield (t/ha)",
+    "filter_year": "Release year",
+    "filter_year_note": "Narrowing the year range hides varieties with an unknown year.",
+    "filter_saved_title": "Saved varieties",
+    "filter_saved": "Show saved varieties only",
+    "filter_min": "From",
+    "filter_max": "To",
+    "search_btn": "Search",
+    "clear_search": "Clear search",
+    "advanced": "Advanced search",
+    "results": "{{count}} results",
+    "view_label": "View",
+    "save": "Save variety",
+    "unsave": "Remove from saved",
+    "compare_select": "Select to compare",
+    "compare_full": "You can compare up to {{max}} varieties",
+    "compare_selected": "{{count}}/{{max}} selected",
+    "compare": "Compare",
+    "compare_clear": "Clear",
+    "compare_remove": "Remove from comparison",
+    "compare_min": "Select at least 2 varieties to compare",
+    "compare_title": "Compare cassava varieties",
+    "pagination": "Pagination",
+    "page_prev": "Previous page",
+    "page_next": "Next page",
+    "page_n": "Page {{n}}",
+    "illustration": "Illustration",
+    "illustration_alt": "Illustration for {{name}}",
+    "illustration_note": "Card images are generic illustrations, not photos of each variety.",
+    "results_one": "{{count}} result"
   },
   "dis_ui": {
     "tab_all": "All",
@@ -386,7 +462,9 @@
     "sec_symptoms": "Symptoms",
     "sec_epi": "Life Cycle & Epidemiology",
     "sec_mgm": "Management & Control",
-    "pls_select": "Please select a disease from the list on the left to view details."
+    "pls_select": "Please select a disease from the list on the left to view details.",
+    "page_title": "Cassava disease handbook",
+    "page_desc": "Identify symptoms, pathogens and management measures for common cassava diseases."
   },
   "botchat": {
     "bot_tooltip": "Cassava AI Assistant"

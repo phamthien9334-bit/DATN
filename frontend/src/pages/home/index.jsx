@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import AnimatedPage from "../../components/common/AnimatedPage";
 import { partners } from "../../data/partners";
+import AiCta from "./AiCta";
 
 export default function Home() {
   const { t } = useTranslation();
@@ -329,36 +330,8 @@ export default function Home() {
         </ul>
       </motion.section>
 
-      {/* CTA Section */}
-      <motion.section 
-        initial={{ opacity: 0, scale: 0.95 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: false, margin: "-100px" }}
-        transition={{ duration: 0.6 }}
-        className="max-w-[1920px] mx-auto px-6 lg:px-8 mt-32 mb-10"
-      >
-        <div className="bg-gradient-to-br from-primary to-primary-light rounded-[3rem] p-6 md:p-12 lg:p-20 text-center text-white relative overflow-hidden shadow-2xl premium-hover">
-          <div className="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
-          <h2 className="text-3xl md:text-5xl font-black mb-6 relative z-10">{t("home.cta_heading")}</h2>
-          <p className="text-xl md:text-2xl mb-10 max-w-3xl mx-auto relative z-10 text-green-50 font-medium">
-            {t("home.cta_subheading")}
-          </p>
-          <Link 
-            to="/tro-chuyen-ai"
-            className="bg-white text-primary hover:bg-slate-50 px-5 md:px-10 py-5 rounded-full font-bold text-xl transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1 relative z-10 flex items-center gap-3 mx-auto w-fit"
-          >
-            {t("home.btn_chat_ai")} <BotIcon className="w-6 h-6" />
-          </Link>
-        </div>
-      </motion.section>
+      {/* AI assistant section */}
+      <AiCta />
     </AnimatedPage>
   );
-}
-
-function BotIcon(props) {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>
-    </svg>
-  )
 }

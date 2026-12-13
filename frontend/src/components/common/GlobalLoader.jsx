@@ -19,7 +19,7 @@ export default function GlobalLoader() {
             repeat: Infinity, 
             ease: "linear" 
           }}
-          className="w-24 h-24 rounded-full border-4 border-gray-100 border-t-primary border-r-teal-400 flex items-center justify-center mb-8 shadow-[0_0_40px_rgba(45,212,191,0.2)]"
+          className="w-24 h-24 rounded-full border-4 border-gray-100 border-t-primary border-r-primary-light flex items-center justify-center mb-8 shadow-[0_0_40px_rgba(45,212,191,0.2)]"
         >
           <motion.div
             animate={{ scale: [0.8, 1.2, 0.8] }}
@@ -54,7 +54,7 @@ export default function GlobalLoader() {
           transition={{ delay: 0.8 }}
         >
           <motion.div 
-            className="h-full bg-gradient-to-r from-primary to-teal-400"
+            className="h-full bg-gradient-to-r from-primary to-primary-light"
             initial={{ width: "0%" }}
             animate={{ width: "100%" }}
             transition={{ duration: 1.5, ease: "easeInOut" }}

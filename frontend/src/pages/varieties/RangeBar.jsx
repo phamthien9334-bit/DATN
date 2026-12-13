@@ -18,7 +18,7 @@ export default function RangeBar({ label, unit, range, domain, barClass, size = 
       <div
         className={`relative w-full rounded-full bg-gray-100 ${size === "lg" ? "h-3" : "h-2"}`}
         role="img"
-        aria-label={`${label}: ${valueText}`}
+        aria-label={label ? `${label}: ${valueText}` : valueText}
       >
         <div className={`absolute inset-y-0 rounded-full ${barClass}`} style={{ left: `${left}%`, width: `${width}%` }} />
       </div>

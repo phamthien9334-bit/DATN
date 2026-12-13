@@ -1,6 +1,12 @@
 // Helpers for the variety library: region grouping, numeric parsing and
 // splitting the free-text characteristics into labelled sections.
 
+import { cassavaVarieties as viVarieties } from "../../data/cassavaVarieties";
+
+export const SCIENTIFIC_NAME = "Manihot esculenta Crantz";
+export const PAGE_SIZE = 9;
+export const COMPARE_MAX = 3;
+
 export const REGIONS = ["vn", "th", "africa", "latam", "asia"];
 
 // Breeding/origin region per variety id (same ids in the vi and en data).
@@ -29,6 +35,19 @@ export const REGION_STYLES = {
 // Shared scales so every bar on the page is comparable.
 export const STARCH_DOMAIN = [18, 34];
 export const YIELD_DOMAIN = [10, 60];
+export const YEAR_DOMAIN = [1970, 2025];
+
+// The English data has no image field; images are keyed by the shared id.
+// They are generic illustrations, not photos of each variety.
+const imageById = Object.fromEntries(viVarieties.map((v) => [v.id, v.image]));
+export const imageOf = (variety) => variety.image || imageById[variety.id] || "/images/var_farm.png";
+
+// Lower-case, strip Vietnamese diacritics, so "giong san" matches "giống sắn".
+export const normalize = (text) =>
+  String(text).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+
+// Does a variety's [lo, hi] range overlap the selected [min, max]?
+export const overlaps = ({ lo, hi }, [min, max]) => hi >= min && lo <= max;
 
 export function parseRange(value) {
   const [lo, hi] = String(value).split("-").map((part) => parseFloat(part));

@@ -214,7 +214,7 @@ export default function GeneDashboard({
             <span className="font-extrabold text-gray-900 text-lg">{gene.name || gene.symbol || gene.uid}</span>
             <span className="text-xs text-gray-500 italic">(Manihot esculenta)</span>
             {gene.chromosome && (
-              <span className="text-xs font-semibold bg-emerald-50 text-primary border border-emerald-200 px-2.5 py-0.5 rounded-full">
+              <span className="text-xs font-semibold bg-green-50 text-primary border border-green-200 px-2.5 py-0.5 rounded-full">
                 NST {gene.chromosome}
               </span>
             )}
@@ -266,7 +266,7 @@ export default function GeneDashboard({
                 className={`group flex flex-col items-center justify-center text-center py-3 px-2 rounded-xl md:rounded-2xl transition-all duration-200 relative ${
                   isActive
                     ? 'bg-primary text-white shadow-md shadow-primary/25 font-bold scale-[1.02]'
-                    : 'bg-white/60 text-gray-700 hover:text-primary hover:bg-emerald-50/70 hover:shadow-xs font-semibold border border-transparent hover:border-emerald-100'
+                    : 'bg-white/60 text-gray-700 hover:text-primary hover:bg-green-50/70 hover:shadow-xs font-semibold border border-transparent hover:border-green-100'
                 }`}
               >
                 <span className={`text-lg md:text-xl mb-1.5 transition-transform duration-200 group-hover:scale-110 ${

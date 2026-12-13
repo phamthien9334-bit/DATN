@@ -93,13 +93,13 @@ export default function BlastTool({ initialSequence = '', onSelectGene, onSendTo
   return (
     <div className="w-full space-y-8">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-primary p-6 md:p-8 rounded-3xl text-white shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+      <div className="bg-gradient-to-r from-primary-dark via-primary to-primary-light p-6 md:p-8 rounded-3xl text-white shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div className="flex items-center gap-5">
           <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-2xl backdrop-blur-md border border-white/20 shrink-0">
             <FaDna />
           </div>
           <div>
-            <div className="inline-flex items-center gap-2 text-emerald-100 font-semibold text-xs mb-1">
+            <div className="inline-flex items-center gap-2 text-green-100 font-semibold text-xs mb-1">
               {t("blast_ui.badge")}
             </div>
             <h2 className="text-xl md:text-2xl font-bold tracking-tight">
@@ -194,8 +194,8 @@ export default function BlastTool({ initialSequence = '', onSelectGene, onSendTo
               <div className="space-y-3.5 text-xs font-semibold">
                 <div>
                   <label className="block text-gray-600 mb-1">{t("blast_ui.db_label")}</label>
-                  <div className="p-2.5 bg-emerald-50 border border-emerald-100 text-emerald-900 rounded-xl flex items-center gap-2">
-                    <FaCheckCircle className="text-emerald-600 shrink-0" />
+                  <div className="p-2.5 bg-green-50 border border-green-100 text-primary-dark rounded-xl flex items-center gap-2">
+                    <FaCheckCircle className="text-primary shrink-0" />
                     <span>{t("blast_ui.db_val")}</span>
                   </div>
                 </div>
@@ -271,7 +271,7 @@ export default function BlastTool({ initialSequence = '', onSelectGene, onSendTo
           <div className="bg-white rounded-3xl p-5 md:p-6 border border-gray-200 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
               <h3 className="text-xl font-bold text-gray-900 flex items-center gap-2">
-                <FaCheckCircle className="text-emerald-500" />
+                <FaCheckCircle className="text-primary-light" />
                 {t("blast_ui.results_title")} ({blastResult.hits.length} {t("blast_ui.results_count")})
               </h3>
               <p className="text-xs md:text-sm text-gray-600 mt-0.5">
@@ -280,11 +280,11 @@ export default function BlastTool({ initialSequence = '', onSelectGene, onSendTo
             </div>
 
             <div className="flex gap-2.5 text-xs">
-              <div className="bg-emerald-50 text-emerald-800 px-3 py-1.5 rounded-xl border border-emerald-100 text-center font-semibold">
+              <div className="bg-green-50 text-primary-dark px-3 py-1.5 rounded-xl border border-green-100 text-center font-semibold">
                 <span className="text-[10px] text-gray-500 block">{t("blast_ui.kpi_ident")}</span>
-                <span className="text-base font-bold text-emerald-600">{blastResult.hits[0].identity_percent}%</span>
+                <span className="text-base font-bold text-primary">{blastResult.hits[0].identity_percent}%</span>
               </div>
-              <div className="bg-purple-50 text-purple-800 px-3 py-1.5 rounded-xl border border-purple-100 text-center font-semibold">
+              <div className="bg-amber-50 text-amber-800 px-3 py-1.5 rounded-xl border border-amber-100 text-center font-semibold">
                 <span className="text-[10px] text-gray-500 block">{t("blast_ui.kpi_evalue")}</span>
                 <span className="text-base font-bold text-primary font-mono">{blastResult.hits[0].e_value}</span>
               </div>
@@ -331,7 +331,7 @@ export default function BlastTool({ initialSequence = '', onSelectGene, onSendTo
                             </span>
                           </td>
                           <td className="py-4 px-4 text-center">
-                            <span className={`px-2.5 py-1 rounded-full text-xs font-semibold ${hit.identity_percent >= 90 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>
+                            <span className={`px-2.5 py-1 rounded-full text-xs font-semibold ${hit.identity_percent >= 90 ? 'bg-green-100 text-primary-dark' : 'bg-amber-100 text-amber-800'}`}>
                               {hit.identity_percent}%
                             </span>
                           </td>
@@ -385,7 +385,7 @@ export default function BlastTool({ initialSequence = '', onSelectGene, onSendTo
                                       <button
                                         type="button"
                                         onClick={() => onSendToPrimer(hit.subject_seq)}
-                                        className="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold rounded-xl text-xs flex items-center gap-1.5 transition-colors border border-emerald-200"
+                                        className="px-3 py-1.5 bg-green-50 hover:bg-green-100 text-primary-dark font-semibold rounded-xl text-xs flex items-center gap-1.5 transition-colors border border-green-200"
                                       >
                                         <FaLayerGroup /> {t("blast_ui.btn_primer")}
                                       </button>
@@ -415,7 +415,7 @@ export default function BlastTool({ initialSequence = '', onSelectGene, onSendTo
 
                                   <div className="bg-gray-900 text-gray-100 p-4 rounded-xl font-mono text-xs overflow-x-auto shadow-inner space-y-1.5">
                                     <div className="flex items-center gap-3">
-                                      <span className="text-emerald-400 font-bold w-12 shrink-0">Query</span>
+                                      <span className="text-primary-light font-bold w-12 shrink-0">Query</span>
                                       <span className="text-gray-400 text-[10px] w-8 text-right shrink-0">{hit.query_start}</span>
                                       <span className="text-white tracking-widest break-all">
                                         {hit.query_seq}
@@ -426,7 +426,7 @@ export default function BlastTool({ initialSequence = '', onSelectGene, onSendTo
                                     <div className="flex items-center gap-3">
                                       <span className="w-12 shrink-0"></span>
                                       <span className="w-8 shrink-0"></span>
-                                      <span className="text-emerald-400 tracking-widest select-none whitespace-pre">
+                                      <span className="text-primary-light tracking-widest select-none whitespace-pre">
                                         {hit.midline}
                                       </span>
                                       <span className="w-8 shrink-0"></span>

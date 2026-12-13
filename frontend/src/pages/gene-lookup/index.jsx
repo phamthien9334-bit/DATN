@@ -12,6 +12,10 @@ import BlastTool from '../../components/tools/BlastTool';
 import PrimerTool from '../../components/tools/PrimerTool';
 import { useTranslation } from "react-i18next";
 import AnimatedPage from '../../components/common/AnimatedPage';
+import StatTiles from '../../components/common/StatTiles';
+
+// Size of the local cassava gene database browsed by /api/genes/all (Manihot esculenta v6.1).
+const TOTAL_GENES = 36299;
 
 // ========================
 // My Workspace (localStorage)
@@ -289,7 +293,7 @@ export default function GeneLookup() {
     <AnimatedPage className="min-h-screen flex flex-col w-full relative overflow-x-clip bg-gradient-to-br from-green-50 to-white pb-20 border-b border-gray-100">
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
         <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
-        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-50/50 rounded-full blur-3xl translate-y-1/2 -translate-x-1/4"></div>
+        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-green-50/50 rounded-full blur-3xl translate-y-1/2 -translate-x-1/4"></div>
       </div>
 
       {/* Workspace Sidebar Drawer */}
@@ -306,7 +310,7 @@ export default function GeneLookup() {
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
               className="fixed right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl z-50 flex flex-col"
             >
-              <div className="p-6 bg-gradient-to-r from-primary to-teal-500 text-white flex items-center justify-between">
+              <div className="p-6 bg-gradient-to-r from-primary to-primary-light text-white flex items-center justify-between">
                 <div>
                   <h3 className="text-xl font-black">{t("gene.workspace_title") || "My Workspace"}</h3>
                   <p className="text-white/80 text-sm">{workspace.length} {t("gene.workspace_genes") || "gen đã lưu"}</p>
@@ -417,7 +421,7 @@ export default function GeneLookup() {
 
             {/* Header */}
             <div className={`transition-all duration-500 ease-in-out flex flex-col items-center w-full ${mode !== 'search' || results.length > 0 || analysisResult || loading || error ? 'mt-0' : 'mt-2 md:mt-6'}`}>
-              <h1 className="text-3xl md:text-5xl font-extrabold text-gray-900 mb-3 text-center tracking-tight relative z-10">
+              <h1 className="text-4xl md:text-5xl font-black text-gray-900 mb-3 text-center leading-tight relative z-10">
                 {t("gene.title_1") || "Tra cứu"} <span className="text-primary">{t("gene.title_2") || "gen sắn"}</span>
               </h1>
               <p className="text-base md:text-lg text-gray-600 mb-6 text-center max-w-2xl leading-relaxed">
@@ -426,31 +430,12 @@ export default function GeneLookup() {
 
               {/* Dashboard Statistics Panel (Only on main search mode) */}
               {stats && mode === 'search' && !isExploreMode && results.length === 0 && (
-                <motion.div 
-                  initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-                  className="w-full max-w-3xl grid grid-cols-1 md:grid-cols-3 gap-4 mb-8 z-10"
-                >
-                  <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-5 border border-gray-100 shadow-sm text-center hover:shadow-md hover:border-primary/20 transition-all">
-                    <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-2">
-                      <FaDatabase className="text-primary w-5 h-5" />
-                    </div>
-                    <p className="text-2xl font-bold text-gray-900">{(stats.total_genes_indexed || 36299).toLocaleString()}</p>
-                    <p className="text-sm font-semibold text-gray-600 mt-1">Kho dữ liệu gen sắn</p>
-                  </div>
-                  <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-5 border border-gray-100 shadow-sm text-center hover:shadow-md hover:border-primary/20 transition-all">
-                    <div className="w-10 h-10 bg-teal-500/10 rounded-xl flex items-center justify-center mx-auto mb-2">
-                      <FaSearch className="text-teal-600 w-5 h-5" />
-                    </div>
-                    <p className="text-2xl font-bold text-gray-900">{stats.total_searches_cached || 0}</p>
-                    <p className="text-sm font-semibold text-gray-600 mt-1">{t("gene.stats_searches") || "Lượt truy vấn"}</p>
-                  </div>
-                  <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-5 border border-gray-100 shadow-sm text-center hover:shadow-md hover:border-primary/20 transition-all">
-                    <div className="w-10 h-10 bg-blue-500/10 rounded-xl flex items-center justify-center mx-auto mb-2">
-                      <FaDna className="text-blue-600 w-5 h-5" />
-                    </div>
-                    <p className="text-2xl font-bold text-gray-900">{stats.total_fastas_downloaded || 0}</p>
-                    <p className="text-sm font-semibold text-gray-600 mt-1">{t("gene.stats_fastas") || "Trình tự FASTA"}</p>
-                  </div>
+                <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="w-full max-w-4xl mb-8 z-10">
+                  <StatTiles items={[
+                    { icon: FaDatabase, value: TOTAL_GENES.toLocaleString(), label: t("gene.stats_total") },
+                    { icon: FaSearch, value: stats.total_searches_cached || 0, label: t("gene.stats_searches") },
+                    { icon: FaDna, value: stats.total_fastas_downloaded || 0, label: t("gene.stats_fastas") },
+                  ]} />
                 </motion.div>
               )}
 
@@ -465,15 +450,15 @@ export default function GeneLookup() {
                   </button>
                   <button
                     onClick={() => { setMode('blast'); setIsExploreMode(false); setError(null); }}
-                    className={`flex-1 min-w-[140px] py-3 px-5 rounded-full font-semibold text-sm md:text-base transition-all flex items-center justify-center gap-2 ${mode === 'blast' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/30' : 'text-gray-600 hover:text-emerald-600'}`}
+                    className={`flex-1 min-w-[140px] py-3 px-5 rounded-full font-semibold text-sm md:text-base transition-all flex items-center justify-center gap-2 ${mode === 'blast' ? 'bg-primary text-white shadow-md shadow-primary/30' : 'text-gray-600 hover:text-primary'}`}
                   >
-                    <FaDna className="w-4 h-4" /> Nucleotide BLAST
+                    <FaDna className="w-4 h-4" /> {t("gene.tab_blast")}
                   </button>
                   <button
                     onClick={() => { setMode('primer'); setIsExploreMode(false); setError(null); }}
-                    className={`flex-1 min-w-[160px] py-3 px-5 rounded-full font-semibold text-sm md:text-base transition-all flex items-center justify-center gap-2 ${mode === 'primer' ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30' : 'text-gray-600 hover:text-blue-600'}`}
+                    className={`flex-1 min-w-[160px] py-3 px-5 rounded-full font-semibold text-sm md:text-base transition-all flex items-center justify-center gap-2 ${mode === 'primer' ? 'bg-primary text-white shadow-md shadow-primary/30' : 'text-gray-600 hover:text-primary'}`}
                   >
-                    <FaFlask className="w-4 h-4" /> Thiết kế mồi PCR
+                    <FaFlask className="w-4 h-4" /> {t("gene.tab_primer")}
                   </button>
                   <button
                     onClick={() => { setMode('analyze'); setIsExploreMode(false); setError(null); }}
@@ -485,9 +470,9 @@ export default function GeneLookup() {
                 
                 <button
                   onClick={onExploreGenes}
-                  className={`text-white shadow-md hover:shadow-lg px-6 py-3 rounded-full font-semibold text-sm md:text-base transition-all whitespace-nowrap border flex items-center gap-2 ${isExploreMode ? 'bg-teal-700 border-teal-600 ring-2 ring-teal-400' : 'bg-teal-600 hover:bg-teal-700 border-teal-500'}`}
+                  className={`shadow-md hover:shadow-lg px-6 py-3 rounded-full font-semibold text-sm md:text-base transition-all whitespace-nowrap border flex items-center gap-2 ${isExploreMode ? 'bg-primary text-white border-primary' : 'bg-white text-primary border-primary/30 hover:bg-green-50'}`}
                 >
-                  <FaCompass className="w-4 h-4" /> Khám phá 36.299 gen
+                  <FaCompass className="w-4 h-4" /> {t("gene.explore_btn", { count: TOTAL_GENES.toLocaleString() })}
                 </button>
               </div>
 
@@ -712,7 +697,7 @@ export default function GeneLookup() {
                               {gene.name}
                             </h4>
                             {gene.chromosome && (
-                              <span className="inline-block mt-1.5 bg-teal-50 text-teal-800 border border-teal-200 text-xs md:text-sm font-semibold px-3 py-1 rounded-full">
+                              <span className="inline-block mt-1.5 bg-green-50 text-primary-dark border border-green-200 text-xs md:text-sm font-semibold px-3 py-1 rounded-full">
                                 NST {gene.chromosome}
                               </span>
                             )}
@@ -782,7 +767,7 @@ export default function GeneLookup() {
                 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}
                 className="mt-12 w-full max-w-4xl mx-auto bg-white rounded-3xl shadow-xl shadow-gray-200/50 overflow-hidden border border-gray-100"
               >
-                <div className="bg-gradient-to-r from-primary to-teal-600 p-6 md:p-8 text-white flex items-center justify-between">
+                <div className="bg-gradient-to-r from-primary to-primary p-6 md:p-8 text-white flex items-center justify-between">
                   <div>
                     <h3 className="text-2xl md:text-3xl font-bold mb-2">Báo cáo phân tích tệp dữ liệu</h3>
                     <p className="text-white/90 flex items-center gap-2 text-sm md:text-base">

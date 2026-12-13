@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaFacebookF, FaLinkedinIn, FaYoutube, FaEnvelopeOpenText, FaCheckCircle, FaSpinner } from 'react-icons/fa';
+import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaFacebookF, FaLinkedinIn, FaYoutube, FaCheckCircle, FaSpinner } from 'react-icons/fa';
 import { useTranslation } from "react-i18next";
+import PageHeader from '../../components/common/PageHeader';
 
 const ContactInfo = ({ icon, title, content }) => (
   <div className="flex items-start gap-5">
@@ -42,60 +43,19 @@ export default function Contact() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col pt-24 font-sans bg-transparent">
+    <div className="min-h-screen flex flex-col font-sans bg-transparent">
       
-      {/* Header Section */}
-      <motion.section 
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-        className="bg-white border border-gray-100 py-12 px-5 md:px-8 lg:px-16 w-[calc(100%-3rem)] lg:w-[calc(100%-6rem)] max-w-[1920px] mx-auto rounded-[2.5rem] shadow-xl shadow-gray-200/50 relative overflow-hidden mt-32 mb-12"
-      >
-        <div className="absolute inset-0 pointer-events-none overflow-hidden -z-10 flex justify-center">
-           <div className="w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl absolute -top-40 opacity-50" />
-        </div>
-
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-12 relative z-10 w-full">
-          
-          {/* Left Text */}
-          <div className="w-full lg:w-1/2 text-left lg:pr-8">
-            <div className="inline-flex items-center gap-3 mb-6">
-              <span className="text-primary font-bold uppercase tracking-widest text-sm bg-primary/10 px-4 py-2 rounded-full">{t("contact.badge")}</span>
-            </div>
-            <h1 className="text-3xl lg:text-[4rem] font-black text-gray-900 mb-6 leading-[1.1] tracking-tight uppercase">
-              {t("contact.title_1")} <span className="text-primary">{t("contact.title_2")}</span>
-            </h1>
-            <p className="text-xl text-gray-500 max-w-xl leading-relaxed">
-              {t("contact.desc")}
-            </p>
-          </div>
-
-          {/* Right Illustration (CSS/Icons) */}
-          <div className="w-full lg:w-1/2 flex justify-center lg:justify-end mt-8 lg:mt-0">
-            <div className="relative w-[300px] h-[300px] md:w-[380px] md:h-[380px] flex items-center justify-center group cursor-default">
-               {/* Decorative background blob */}
-               <div className="absolute inset-0 bg-gradient-to-tr from-primary/30 to-teal-100 rounded-full blur-2xl group-hover:scale-110 transition-transform duration-700"></div>
-               
-               {/* Main Icon Card */}
-               <div className="relative bg-white/90 backdrop-blur-sm p-14 rounded-[3rem] shadow-2xl shadow-primary/20 rotate-[-5deg] group-hover:rotate-0 transition-all duration-500 border border-white">
-                 <FaEnvelopeOpenText className="text-8xl text-primary drop-shadow-md" />
-                 
-                 {/* Floating Badges */}
-                 <div className="absolute -top-6 -right-6 bg-green-50 p-4 rounded-2xl shadow-lg rotate-12 group-hover:rotate-[24deg] group-hover:-translate-y-2 transition-all duration-500 border border-green-100">
-                   <FaPhoneAlt className="text-3xl text-green-600" />
-                 </div>
-                 <div className="absolute -bottom-6 -left-6 bg-blue-50 p-4 rounded-2xl shadow-lg -rotate-12 group-hover:-rotate-[24deg] group-hover:translate-y-2 transition-all duration-500 border border-blue-100">
-                   <FaMapMarkerAlt className="text-3xl text-blue-600" />
-                 </div>
-               </div>
-            </div>
-          </div>
-
-        </div>
-      </motion.section>
+      {/* Header */}
+      <PageHeader
+        eyebrow={t("contact.badge")}
+        title={t("contact.title_1")}
+        accent={t("contact.title_2")}
+        description={t("contact.desc")}
+        image="/images/intro.png"
+      />
 
       {/* Main Content */}
-      <section className="max-w-[1920px] mx-auto px-6 lg:px-12 py-20 w-full relative z-10">
+      <section className="max-w-[1600px] mx-auto px-6 lg:px-8 py-12 w-full relative z-10">
         <div className="flex flex-col lg:flex-row gap-16">
           
           {/* Left Column: Contact Info */}
@@ -122,7 +82,7 @@ export default function Contact() {
                 <ContactInfo 
                   icon={<FaEnvelope />} 
                   title={t("contact.email_label")} 
-                  content="support@cassavahub.vn\ncontact@cassavahub.vn" 
+                  content={"support@cassavahub.vn\ncontact@cassavahub.vn"} 
                 />
               </div>
 

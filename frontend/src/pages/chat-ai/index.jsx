@@ -1,24 +1,69 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaPaperPlane, FaRobot, FaUser, FaMagic, FaExclamationTriangle, FaImage, FaTimes, FaPlus, FaCommentAlt, FaTrash } from "react-icons/fa";
+import {
+  LuChartColumn,
+  LuFileText,
+  LuFlaskConical,
+  LuHistory,
+  LuImage,
+  LuPlus,
+  LuSend,
+  LuShieldPlus,
+  LuSprout,
+  LuTriangleAlert,
+  LuUser,
+  LuX,
+} from 'react-icons/lu';
 import ReactMarkdown from 'react-markdown';
 import AnimatedPage from '../../components/common/AnimatedPage';
 import { useAuth } from '../../providers/AuthProvider';
+import ChatHeader from './ChatHeader';
+import ChatSidebar from './ChatSidebar';
+
+const SESSIONS_KEY = 'cassava_chat_sessions';
+const TITLE_LENGTH = 40;
 
 // Helper for generating unique IDs
 const generateId = () => Math.random().toString(36).substring(2, 9);
+
+// Starter topics shown above an empty conversation; clicking one fills the input.
+const TOPICS = [
+  { key: 'varieties', icon: LuSprout },
+  { key: 'diseases', icon: LuShieldPlus },
+  { key: 'data', icon: LuChartColumn },
+  { key: 'papers', icon: LuFileText },
+];
+
+function BotAvatar() {
+  return (
+    <div className="w-11 h-11 md:w-12 md:h-12 rounded-full bg-primary flex items-center justify-center text-white shadow-md shadow-primary/30 ring-4 ring-green-50">
+      <LuFlaskConical className="w-5 h-5 md:w-6 md:h-6" aria-hidden="true" />
+    </div>
+  );
+}
+
+function WelcomeCard() {
+  const { t } = useTranslation();
+  return (
+    <div className="text-gray-700 leading-relaxed">
+      <p className="font-bold text-gray-900">{t('chat_ai.welcome_title')}</p>
+      <p className="mt-1">{t('chat_ai.welcome_intro')}</p>
+      <p className="mt-2 text-sm text-gray-500">{t('chat_ai.welcome_outro')}</p>
+    </div>
+  );
+}
 
 export default function ChatAI() {
   const { t, i18n } = useTranslation();
   const { token } = useAuth();
   const [searchParams] = useSearchParams();
-  
+
   // Sessions state from LocalStorage
   const [sessions, setSessions] = useState(() => {
     try {
-      const saved = localStorage.getItem('cassava_chat_sessions');
+      const saved = localStorage.getItem(SESSIONS_KEY);
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
@@ -32,6 +77,7 @@ export default function ChatAI() {
   const [input, setInput] = useState(searchParams.get("q") || '');
   const [selectedImage, setSelectedImage] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
 
   // Load a session
   const loadSession = (sessionId) => {
@@ -39,6 +85,7 @@ export default function ChatAI() {
     if (session) {
       setCurrentSessionId(session.id);
       setMessages(session.messages);
+      setHistoryOpen(false);
     }
   };
 
@@ -48,14 +95,14 @@ export default function ChatAI() {
     setMessages([{ role: 'model', content: t('chat_ai.welcome') }]);
     setInput('');
     setSelectedImage(null);
+    setHistoryOpen(false);
   };
 
   // Delete a session
-  const deleteSession = (e, sessionId) => {
-    e.stopPropagation();
+  const deleteSession = (sessionId) => {
     const newSessions = sessions.filter(s => s.id !== sessionId);
     setSessions(newSessions);
-    localStorage.setItem('cassava_chat_sessions', JSON.stringify(newSessions));
+    localStorage.setItem(SESSIONS_KEY, JSON.stringify(newSessions));
     if (currentSessionId === sessionId) {
       startNewChat();
     }
@@ -75,14 +122,18 @@ export default function ChatAI() {
         const newSessions = [...prevSessions];
         const idx = newSessions.findIndex(s => s.id === activeSessionId);
         if (idx !== -1) {
+          // Opening a saved chat sets the same messages again; don't bump its timestamp.
+          if (newSessions[idx].messages.length === messages.length) return prevSessions;
           newSessions[idx] = {
             ...newSessions[idx],
             messages,
             timestamp: new Date().toISOString()
           };
         } else {
-          const firstUserMsg = messages.find(m => m.role === 'user');
-          const title = firstUserMsg ? firstUserMsg.content.substring(0, 30) + "..." : "Đoạn chat mới";
+          const firstText = messages.find(m => m.role === 'user')?.content?.trim() || '';
+          const title = !firstText
+            ? t('chat_ai.image_chat')
+            : firstText.length > TITLE_LENGTH ? `${firstText.substring(0, TITLE_LENGTH).trimEnd()}…` : firstText;
           newSessions.unshift({
             id: activeSessionId,
             title,
@@ -90,26 +141,21 @@ export default function ChatAI() {
             messages
           });
         }
-        localStorage.setItem('cassava_chat_sessions', JSON.stringify(newSessions));
+        localStorage.setItem(SESSIONS_KEY, JSON.stringify(newSessions));
         return newSessions;
       });
     }
-  }, [messages, currentSessionId]);
+  }, [messages, currentSessionId, t]);
 
 
-  const messagesEndRef = useRef(null);
   const chatContainerRef = useRef(null);
   const textareaRef = useRef(null);
   const fileInputRef = useRef(null);
 
-  const scrollToBottom = () => {
+  useEffect(() => {
     if (chatContainerRef.current) {
       chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
     }
-  };
-
-  useEffect(() => {
-    scrollToBottom();
   }, [messages, isLoading]);
 
   useEffect(() => {
@@ -124,7 +170,7 @@ export default function ChatAI() {
 
     const userMessage = input.trim();
     const userImage = selectedImage;
-    
+
     setInput('');
     setSelectedImage(null);
     setMessages(prev => [...prev, { role: 'user', content: userMessage, image: userImage }]);
@@ -206,235 +252,254 @@ export default function ChatAI() {
     }
   };
 
+  const readImage = (file) => {
+    const reader = new FileReader();
+    reader.onloadend = () => setSelectedImage(reader.result);
+    reader.readAsDataURL(file);
+  };
+
   const handleImageUpload = (e) => {
     const file = e.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setSelectedImage(reader.result);
-      };
-      reader.readAsDataURL(file);
-    }
+    if (file) readImage(file);
+    e.target.value = '';
   };
 
   const handlePaste = (e) => {
     const items = e.clipboardData?.items;
     if (!items) return;
-
     for (let i = 0; i < items.length; i++) {
       if (items[i].type.indexOf('image') !== -1) {
         const file = items[i].getAsFile();
-        if (file) {
-          const reader = new FileReader();
-          reader.onloadend = () => {
-            setSelectedImage(reader.result);
-          };
-          reader.readAsDataURL(file);
-        }
+        if (file) readImage(file);
       }
     }
   };
 
+  const applyTopic = (key) => {
+    setInput(t(`chat_ai.topics.${key}.prompt`));
+    requestAnimationFrame(() => {
+      const el = textareaRef.current;
+      if (el) {
+        el.focus();
+        el.setSelectionRange(el.value.length, el.value.length);
+      }
+    });
+  };
+
+  const isEmptyChat = messages.length === 1;
+  const isNarrow = window.matchMedia('(max-width: 639px)').matches;
+
+  const sidebarProps = {
+    sessions,
+    currentSessionId,
+    onSelect: loadSession,
+    onNew: startNewChat,
+    onDelete: deleteSession,
+  };
+
   return (
-    <AnimatedPage className="min-h-screen pt-32 pb-8 px-4 lg:px-8 max-w-[1600px] mx-auto w-full flex flex-col">
-      {/* Header */}
-      <motion.div 
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="mb-8 text-center"
-      >
-        <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-3xl text-primary mb-4 shadow-inner border border-primary/20">
-          <FaMagic className="w-8 h-8" />
-        </div>
-        <h1 className="text-2xl lg:text-4xl md:text-5xl font-black text-gray-900 tracking-tight uppercase">{t('chat_ai.title_1')} <span className="text-primary">{t('chat_ai.title_2')}</span></h1>
-        <p className="text-gray-500 mt-3 text-lg">{t('chat_ai.subtitle')}</p>
-      </motion.div>
+    <AnimatedPage className="min-h-screen pb-10">
+      <ChatHeader />
 
-      {/* Main Layout Container */}
-      <motion.div 
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="flex-1 bg-white/80 backdrop-blur-xl border border-white/50 rounded-[2.5rem] shadow-xl shadow-gray-200/50 flex flex-col md:flex-row overflow-hidden relative max-h-[85vh]"
-      >
-        
-        {/* Sidebar (Chat History) */}
-        <div className="w-full md:w-72 bg-gray-50/80 border-r border-gray-100 flex flex-col hidden md:flex shrink-0">
-          <div className="p-4 border-b border-gray-100">
-            <button 
-              onClick={startNewChat}
-              className="w-full bg-white border border-gray-200 hover:border-primary hover:text-primary text-gray-700 font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-all shadow-sm"
-            >
-              <FaPlus className="w-4 h-4" /> Đoạn chat mới
-            </button>
-          </div>
-          
-          <div className="flex-1 overflow-y-auto p-3 space-y-1">
-            {sessions.length === 0 ? (
-              <p className="text-center text-sm text-gray-400 mt-4">Chưa có lịch sử chat</p>
-            ) : (
-              sessions.map(session => (
-                <div 
-                  key={session.id}
-                  onClick={() => loadSession(session.id)}
-                  className={`w-full text-left p-3 rounded-xl flex items-center justify-between cursor-pointer group transition-all ${currentSessionId === session.id ? 'bg-primary/10 text-primary font-semibold' : 'hover:bg-white text-gray-600'}`}
-                >
-                  <div className="flex items-center gap-3 overflow-hidden">
-                    <FaCommentAlt className="w-4 h-4 shrink-0 opacity-60" />
-                    <span className="truncate text-sm">{session.title}</span>
-                  </div>
-                  <button 
-                    onClick={(e) => deleteSession(e, session.id)}
-                    className="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
-                  >
-                    <FaTrash className="w-3 h-3" />
-                  </button>
-                </div>
-              ))
-            )}
-          </div>
-        </div>
+      <div className="-mt-6 px-4 lg:px-8 max-w-[1600px] mx-auto w-full">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="relative flex h-[80vh] min-h-[560px] max-h-[920px] overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-xl shadow-gray-200/60"
+        >
+          {/* Sidebar (desktop) */}
+          <aside className="hidden md:block w-80 shrink-0 border-r border-gray-100" aria-label={t('chat_ai.history')}>
+            <ChatSidebar {...sidebarProps} />
+          </aside>
 
-        {/* Chat Area */}
-        <div className="flex-1 flex flex-col relative w-full overflow-hidden">
-          {/* Messages Area */}
-          <div ref={chatContainerRef} className="flex-1 overflow-y-auto p-4 md:p-8 space-y-6 md:space-y-8 scroll-smooth bg-transparent">
-            {messages.map((msg, idx) => (
-              <motion.div 
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                key={idx} 
-                className={`flex gap-3 md:gap-6 ${msg.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}
+          {/* Sidebar (mobile overlay) */}
+          <AnimatePresence>
+            {historyOpen && (
+              <motion.aside
+                initial={{ x: '-100%' }}
+                animate={{ x: 0 }}
+                exit={{ x: '-100%' }}
+                transition={{ type: 'tween', duration: 0.2 }}
+                className="md:hidden absolute inset-y-0 left-0 z-30 w-[85%] max-w-xs border-r border-gray-100 shadow-2xl"
+                aria-label={t('chat_ai.history')}
               >
-                {/* Avatar */}
-                <div className="shrink-0">
-                  {msg.role === 'user' ? (
-                    <div className="w-10 h-10 md:w-12 md:h-12 bg-gray-900 rounded-full flex items-center justify-center text-white shadow-md">
-                      <FaUser className="w-5 h-5" />
-                    </div>
-                  ) : msg.role === 'error' ? (
-                    <div className="w-10 h-10 md:w-12 md:h-12 bg-red-100 rounded-full flex items-center justify-center text-red-600 shadow-md border border-red-200">
-                      <FaExclamationTriangle className="w-5 h-5" />
-                    </div>
-                  ) : (
-                    <div className="w-10 h-10 md:w-12 md:h-12 bg-primary rounded-full flex items-center justify-center text-white shadow-md shadow-primary/30 border border-primary-light">
-                      <FaRobot className="w-6 h-6" />
-                    </div>
-                  )}
-                </div>
-
-                {/* Message Bubble */}
-                <div className={`max-w-[95%] md:max-w-[90%] ${msg.role === 'user' ? 'flex flex-col items-end' : 'flex flex-col items-start'}`}>
-                  <div className={`px-5 py-3 md:px-6 md:py-4 rounded-[1.5rem] ${
-                    msg.role === 'user' 
-                      ? 'bg-gray-900 text-white rounded-tr-sm shadow-md' 
-                      : msg.role === 'error'
-                        ? 'bg-red-50 text-red-700 rounded-tl-sm border border-red-100'
-                        : 'bg-white text-gray-800 shadow-sm border border-gray-100 rounded-tl-sm'
-                  }`}>
-                    {msg.image && (
-                      <div className="mb-3">
-                        <img src={msg.image} alt="User Upload" className="max-w-full rounded-xl max-h-60 object-contain bg-black/10" />
-                      </div>
-                    )}
-                    {msg.content && msg.role === 'user' && (
-                      <p className="text-[15px] md:text-base leading-relaxed whitespace-pre-wrap font-medium">{msg.content}</p>
-                    )}
-                    {msg.content && msg.role !== 'user' && (
-                      <div className="text-[15px] md:text-base leading-relaxed font-medium prose prose-sm md:prose-base max-w-none prose-headings:text-gray-800 prose-p:text-gray-800 prose-strong:text-gray-900 prose-ul:text-gray-800 prose-li:marker:text-primary">
-                        <ReactMarkdown>{msg.content}</ReactMarkdown>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-
-            {/* Typing Indicator */}
-            {isLoading && (
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex gap-4 md:gap-6 flex-row">
-                <div className="shrink-0">
-                  <div className="w-10 h-10 md:w-12 md:h-12 bg-primary rounded-full flex items-center justify-center text-white shadow-md shadow-primary/30 border border-primary-light">
-                    <FaRobot className="w-6 h-6" />
-                  </div>
-                </div>
-                <div className="bg-white border border-gray-100 shadow-sm rounded-[1.5rem] rounded-tl-sm px-6 py-5 flex items-center gap-2">
-                  <div className="w-2.5 h-2.5 bg-primary/40 rounded-full animate-bounce"></div>
-                  <div className="w-2.5 h-2.5 bg-primary/60 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
-                  <div className="w-2.5 h-2.5 bg-primary/80 rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></div>
-                </div>
-              </motion.div>
+                <ChatSidebar {...sidebarProps} onClose={() => setHistoryOpen(false)} />
+              </motion.aside>
             )}
-            <div ref={messagesEndRef} className="h-4" />
-          </div>
+          </AnimatePresence>
 
-          {/* Input Area */}
-          <div className="p-3 md:p-6 bg-white/50 backdrop-blur-md border-t border-gray-100 flex flex-col items-center shrink-0">
-            <div className="max-w-4xl w-full relative flex flex-col bg-white rounded-[2rem] border-2 border-gray-100 p-2 shadow-lg focus-within:border-primary/50 focus-within:shadow-primary/10 transition-all">
-              
-              {/* Image Preview */}
-              <AnimatePresence>
-                {selectedImage && (
-                  <motion.div 
-                    initial={{ opacity: 0, height: 0, marginBottom: 0 }}
-                    animate={{ opacity: 1, height: 'auto', marginBottom: 12 }}
-                    exit={{ opacity: 0, height: 0, marginBottom: 0 }}
-                    className="px-4 pt-2 relative overflow-hidden"
+          {/* Chat Area */}
+          <div className="flex-1 min-w-0 flex flex-col bg-gradient-to-b from-white to-gray-50/60">
+            {/* Mobile bar */}
+            <div className="md:hidden flex items-center gap-2 px-4 py-3 border-b border-gray-100">
+              <button type="button" onClick={() => setHistoryOpen(true)}
+                className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-primary hover:bg-green-50">
+                <LuHistory className="w-4 h-4" aria-hidden="true" /> {t('chat_ai.history')}
+              </button>
+              <button type="button" onClick={startNewChat}
+                className="ml-auto inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-white">
+                <LuPlus className="w-4 h-4" aria-hidden="true" /> {t('chat_ai.new_chat')}
+              </button>
+            </div>
+
+            {/* Messages Area */}
+            <div ref={chatContainerRef} className="flex-1 overflow-y-auto px-4 md:px-8 py-6 space-y-6 scroll-smooth">
+              {isEmptyChat && (
+                <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
+                  {TOPICS.map(({ key, icon: Icon }) => (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => applyTopic(key)}
+                      className="group flex items-center gap-3 md:gap-4 rounded-2xl border border-gray-200 bg-white px-4 py-4 text-left shadow-sm hover:border-primary/40 hover:shadow-md hover:-translate-y-0.5 transition-all"
+                    >
+                      <Icon className="w-7 h-7 md:w-8 md:h-8 shrink-0 text-primary" aria-hidden="true" />
+                      <span className="min-w-0">
+                        <span className="block font-bold text-gray-900 group-hover:text-primary transition-colors">{t(`chat_ai.topics.${key}.title`)}</span>
+                        <span className="hidden sm:block mt-0.5 text-xs text-gray-500 truncate">{t(`chat_ai.topics.${key}.desc`)}</span>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {messages.map((msg, idx) => {
+                const isUser = msg.role === 'user';
+                const isError = msg.role === 'error';
+                const isWelcome = idx === 0 && msg.role === 'model';
+                return (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    key={idx}
+                    className={`flex gap-3 md:gap-5 ${isUser ? 'flex-row-reverse' : 'flex-row'}`}
                   >
-                    <div className="relative inline-block">
-                      <img src={selectedImage} alt="Preview" className="h-20 md:h-24 object-contain rounded-xl border border-gray-200 shadow-sm" />
-                      <button 
-                        onClick={() => setSelectedImage(null)}
-                        className="absolute -top-2 -right-2 bg-gray-800 text-white p-1 rounded-full hover:bg-red-500 transition-colors shadow-md"
-                      >
-                        <FaTimes className="w-3 h-3" />
-                      </button>
+                    <div className="shrink-0">
+                      {isUser ? (
+                        <div className="w-10 h-10 md:w-11 md:h-11 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center ring-4 ring-white">
+                          <LuUser className="w-5 h-5" aria-hidden="true" />
+                        </div>
+                      ) : isError ? (
+                        <div className="w-11 h-11 md:w-12 md:h-12 rounded-full bg-red-50 text-red-600 flex items-center justify-center ring-4 ring-red-50/50">
+                          <LuTriangleAlert className="w-5 h-5" aria-hidden="true" />
+                        </div>
+                      ) : (
+                        <BotAvatar />
+                      )}
+                    </div>
+
+                    <div className={`min-w-0 max-w-[92%] md:max-w-[85%] flex flex-col ${isUser ? 'items-end' : 'items-start'}`}>
+                      <div className={`rounded-2xl px-5 py-4 md:px-6 ${
+                        isUser
+                          ? 'bg-primary text-white rounded-tr-md shadow-md shadow-primary/20'
+                          : isError
+                            ? 'bg-red-50 text-red-700 rounded-tl-md border border-red-100'
+                            : 'bg-white text-gray-800 rounded-tl-md border border-gray-200 shadow-sm'
+                      }`}>
+                        {msg.image && (
+                          <img src={msg.image} alt={t('chat_ai.uploaded_image')} className="mb-3 max-w-full max-h-60 rounded-xl object-contain bg-black/10" />
+                        )}
+                        {isWelcome ? (
+                          <WelcomeCard />
+                        ) : isUser ? (
+                          msg.content && <p className="text-[15px] md:text-base leading-relaxed whitespace-pre-wrap">{msg.content}</p>
+                        ) : (
+                          msg.content && (
+                            <div className="text-[15px] md:text-base leading-relaxed prose prose-sm md:prose-base max-w-none prose-headings:text-gray-900 prose-p:text-gray-800 prose-strong:text-gray-900 prose-ul:text-gray-800 prose-li:marker:text-primary">
+                              <ReactMarkdown>{msg.content}</ReactMarkdown>
+                            </div>
+                          )
+                        )}
+                      </div>
                     </div>
                   </motion.div>
-                )}
-              </AnimatePresence>
+                );
+              })}
 
-              <div className="flex items-end gap-2 w-full">
-                <button 
-                  onClick={() => fileInputRef.current?.click()}
-                  className="p-3 md:p-4 text-gray-400 hover:text-primary hover:bg-gray-50 rounded-full transition-colors shrink-0 mb-1 ml-1"
-                  title="Tải ảnh lên"
-                >
-                  <FaImage className="w-6 h-6" />
-                </button>
-                <input 
-                  type="file" 
-                  accept="image/*" 
-                  ref={fileInputRef} 
-                  onChange={handleImageUpload} 
-                  className="hidden" 
-                />
-
-                <textarea
-                  ref={textareaRef}
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  onKeyDown={handleKeyDown}
-                  onPaste={handlePaste}
-                  placeholder={t('chat_ai.placeholder')}
-                  className="flex-1 bg-transparent border-none px-2 py-4 max-h-[200px] text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-0 resize-none text-[15px] md:text-base leading-relaxed"
-                  rows={1}
-                />
-                <button 
-                  onClick={handleSend}
-                  disabled={isLoading || (!input.trim() && !selectedImage)}
-                  className="bg-primary hover:bg-primary-dark disabled:bg-gray-300 disabled:cursor-not-allowed text-white p-4 rounded-full transition-colors shrink-0 mb-1 mr-1"
-                >
-                  <FaPaperPlane className="w-5 h-5" />
-                </button>
-              </div>
+              {/* Typing Indicator */}
+              {isLoading && (
+                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex gap-3 md:gap-5" aria-live="polite">
+                  <BotAvatar />
+                  <div className="bg-white border border-gray-200 shadow-sm rounded-2xl rounded-tl-md px-6 py-5 flex items-center gap-2">
+                    <span className="sr-only">{t('chat_ai.typing')}</span>
+                    <div className="w-2.5 h-2.5 bg-primary/40 rounded-full animate-bounce"></div>
+                    <div className="w-2.5 h-2.5 bg-primary/60 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                    <div className="w-2.5 h-2.5 bg-primary/80 rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></div>
+                  </div>
+                </motion.div>
+              )}
             </div>
-            <p className="text-center text-xs text-gray-400 mt-4 font-medium hidden md:block">
-              {t('chat_ai.warning')}
-            </p>
-          </div>
-        </div>
 
-      </motion.div>
+            {/* Input Area */}
+            <div className="shrink-0 px-4 md:px-8 pt-3 pb-4 md:pb-5 flex flex-col items-center">
+              <div className="w-full max-w-4xl rounded-[1.75rem] border border-gray-200 bg-white shadow-lg shadow-gray-200/60 focus-within:border-primary/50 focus-within:ring-4 focus-within:ring-primary/10 transition-all">
+                {/* Image Preview */}
+                <AnimatePresence>
+                  {selectedImage && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      className="px-5 pt-4 overflow-hidden"
+                    >
+                      <div className="relative inline-block">
+                        <img src={selectedImage} alt={t('chat_ai.image_preview')} className="h-20 md:h-24 object-contain rounded-xl border border-gray-200 shadow-sm" />
+                        <button
+                          type="button"
+                          onClick={() => setSelectedImage(null)}
+                          aria-label={t('chat_ai.remove_image')}
+                          className="absolute -top-2 -right-2 bg-gray-800 text-white p-1 rounded-full hover:bg-red-500 transition-colors shadow-md"
+                        >
+                          <LuX className="w-3 h-3" />
+                        </button>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                <div className="flex items-end gap-2 p-2">
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="w-11 h-11 shrink-0 flex items-center justify-center rounded-full text-gray-600 hover:text-primary hover:bg-gray-50 transition-colors"
+                    title={t('chat_ai.upload_image')}
+                    aria-label={t('chat_ai.upload_image')}
+                  >
+                    <LuImage className="w-6 h-6" />
+                  </button>
+                  <span className="mb-3 h-6 w-px bg-gray-200 shrink-0" aria-hidden="true" />
+                  <input type="file" accept="image/*" ref={fileInputRef} onChange={handleImageUpload} className="hidden" />
+
+                  <textarea
+                    ref={textareaRef}
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    onKeyDown={handleKeyDown}
+                    onPaste={handlePaste}
+                    placeholder={isNarrow ? t('chat_ai.placeholder_short') : t('chat_ai.placeholder')}
+                    aria-label={t('chat_ai.placeholder')}
+                    className="flex-1 min-w-0 bg-transparent border-none px-2 py-2.5 max-h-[200px] text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-0 resize-none text-[15px] md:text-base leading-relaxed"
+                    rows={1}
+                  />
+                  <button
+                    type="button"
+                    onClick={handleSend}
+                    disabled={isLoading || (!input.trim() && !selectedImage)}
+                    aria-label={t('chat_ai.send')}
+                    title={t('chat_ai.send')}
+                    className="w-11 h-11 md:w-12 md:h-12 shrink-0 flex items-center justify-center rounded-full bg-primary text-white shadow-md shadow-primary/30 hover:bg-primary-dark disabled:bg-gray-300 disabled:shadow-none disabled:cursor-not-allowed transition-colors"
+                  >
+                    <LuSend className="w-5 h-5 -translate-x-px translate-y-px" />
+                  </button>
+                </div>
+              </div>
+              <p className="mt-3 text-center text-xs italic text-gray-500 hidden md:block">
+                {t('chat_ai.warning')}
+              </p>
+            </div>
+          </div>
+        </motion.div>
+      </div>
     </AnimatedPage>
   );
 }

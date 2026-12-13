@@ -44,7 +44,7 @@ export default function GeneBrowserTab({ gene, analysisData, analysisLoading }) 
         ) : hasGenomicInfo && analysisData?.sequence ? (
           <div className="space-y-6">
             {/* Chromosome Bar Location Card */}
-            <div className="bg-gradient-to-r from-primary/5 to-teal-500/5 rounded-3xl p-6 md:p-8 border border-primary/10">
+            <div className="bg-gradient-to-r from-primary/5 to-primary-light/5 rounded-3xl p-6 md:p-8 border border-primary/10">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
                   <FaDna className="text-primary text-lg" />
@@ -71,7 +71,7 @@ export default function GeneBrowserTab({ gene, analysisData, analysisLoading }) 
                     initial={{ scaleX: 0, opacity: 0 }}
                     animate={{ scaleX: 1, opacity: 1 }}
                     transition={{ delay: 0.2, duration: 0.7, ease: 'easeOut' }}
-                    className="absolute top-0 bottom-0 bg-gradient-to-r from-primary to-teal-400 rounded-full shadow-md shadow-primary/30 min-w-[10px]"
+                    className="absolute top-0 bottom-0 bg-gradient-to-r from-primary to-primary-light rounded-full shadow-md shadow-primary/30 min-w-[10px]"
                     style={{ left: `${posPercent}%`, width: `${widthPercent}%` }}
                   >
                     <div className="absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap">
@@ -123,15 +123,15 @@ export default function GeneBrowserTab({ gene, analysisData, analysisLoading }) 
               <hr className="border-gray-200 my-6" />
               
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-8 h-8 bg-teal-500/10 rounded-lg flex items-center justify-center">
-                  <FaMapMarkerAlt className="text-teal-600" />
+                <div className="w-8 h-8 bg-primary-light/10 rounded-lg flex items-center justify-center">
+                  <FaMapMarkerAlt className="text-primary" />
                 </div>
                 <h4 className="font-bold text-gray-900 text-base">Trình xem tương tác Genome (IGV.js)</h4>
               </div>
               
               <Suspense fallback={
                 <div className="bg-gray-50 rounded-2xl p-8 border border-gray-100 flex flex-col items-center justify-center text-center my-4">
-                  <FaSpinner className="animate-spin text-3xl text-teal-600 mb-3" />
+                  <FaSpinner className="animate-spin text-3xl text-primary mb-3" />
                   <p className="font-bold text-gray-700">Đang khởi tạo trình xem genome tương tác (IGV.js)...</p>
                 </div>
               }>

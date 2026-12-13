@@ -90,7 +90,7 @@ export default function GeneBioinfoTab({ analysisData }) {
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 max-h-[420px] overflow-y-auto custom-scrollbar pr-2">
                 {calculateCodonUsage(analysisData.sequence).map(([codon, count]) => (
-                  <div key={codon} className="bg-gray-50 rounded-2xl p-3.5 border border-gray-100 hover:border-primary/40 hover:bg-emerald-50/50 transition-colors flex flex-col items-center justify-center">
+                  <div key={codon} className="bg-gray-50 rounded-2xl p-3.5 border border-gray-100 hover:border-primary/40 hover:bg-green-50/50 transition-colors flex flex-col items-center justify-center">
                     <span className="text-base font-mono font-bold text-gray-800">
                       <ColoredSequence sequence={codon} />
                     </span>

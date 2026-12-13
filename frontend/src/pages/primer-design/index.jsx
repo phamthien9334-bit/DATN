@@ -168,7 +168,7 @@ export default function PrimerDesign() {
     <AnimatedPage>
       <div className="relative bg-gray-50 min-h-screen pt-32 pb-24 overflow-hidden">
         {/* Background decorative elements */}
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-100/40 rounded-full blur-3xl -translate-y-1/3 translate-x-1/3 pointer-events-none z-0"></div>
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-green-100/40 rounded-full blur-3xl -translate-y-1/3 translate-x-1/3 pointer-events-none z-0"></div>
         <div className="absolute bottom-0 left-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl translate-y-1/3 -translate-x-1/4 pointer-events-none z-0"></div>
 
         <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
@@ -202,11 +202,10 @@ export default function PrimerDesign() {
                   <FaDna />
                 </div>
                 <div>
-                  <div className="inline-flex items-center gap-2 text-primary font-semibold text-xs md:text-sm mb-1">
-                    <span className="w-4 h-[2px] bg-primary"></span>
+                  <p className="text-xs md:text-sm font-bold uppercase tracking-wider text-primary-light mb-1">
                     {t("primer_ui.badge")}
-                  </div>
-                  <h1 className="text-2xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
+                  </p>
+                  <h1 className="text-2xl md:text-4xl font-black text-gray-900 leading-tight">
                     {t("primer_ui.title")}
                   </h1>
                   <p className="text-gray-600 mt-1 font-normal text-base md:text-lg">
@@ -341,19 +340,19 @@ export default function PrimerDesign() {
             {/* TAB 2: SPECIFICITY & PRIMER-BLAST MODE */}
             {activeTab === 'specificity' && (
               <div className="space-y-8">
-                <div className="bg-emerald-50/60 p-5 md:p-6 rounded-3xl border border-emerald-100 text-emerald-950">
-                  <h3 className="text-base md:text-lg font-bold flex items-center gap-2 mb-1.5 text-emerald-900">
-                    <FaShieldAlt className="text-emerald-600" /> {t("primer_ui.spec_banner_title")}
+                <div className="bg-green-50/60 p-5 md:p-6 rounded-3xl border border-green-100 text-primary-dark">
+                  <h3 className="text-base md:text-lg font-bold flex items-center gap-2 mb-1.5 text-primary-dark">
+                    <FaShieldAlt className="text-primary" /> {t("primer_ui.spec_banner_title")}
                   </h3>
-                  <p className="text-xs md:text-sm text-emerald-800 leading-relaxed">
+                  <p className="text-xs md:text-sm text-primary-dark leading-relaxed">
                     {t("primer_ui.spec_banner_desc")}
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   {/* Forward Input */}
-                  <div className="bg-blue-50/40 p-5 md:p-6 rounded-3xl border border-blue-100">
-                    <label className="block text-blue-900 font-bold text-xs md:text-sm mb-2">
+                  <div className="bg-green-50/40 p-5 md:p-6 rounded-3xl border border-green-100">
+                    <label className="block text-primary-dark font-bold text-xs md:text-sm mb-2">
                       {t("primer_ui.spec_fwd_label")}
                     </label>
                     <ColoredSequenceInput
@@ -365,8 +364,8 @@ export default function PrimerDesign() {
                   </div>
 
                   {/* Reverse Input */}
-                  <div className="bg-purple-50/40 p-5 md:p-6 rounded-3xl border border-purple-100">
-                    <label className="block text-purple-900 font-bold text-xs md:text-sm mb-2">
+                  <div className="bg-amber-50/40 p-5 md:p-6 rounded-3xl border border-amber-100">
+                    <label className="block text-amber-900 font-bold text-xs md:text-sm mb-2">
                       {t("primer_ui.spec_rev_label")}
                     </label>
                     <ColoredSequenceInput
@@ -422,7 +421,7 @@ export default function PrimerDesign() {
                 <button
                   onClick={() => runSpecificityCheck()}
                   disabled={specLoading || !specForward || !specReverse}
-                  className="w-full bg-emerald-600 hover:bg-emerald-700 disabled:bg-gray-200 text-white font-bold py-4 rounded-2xl shadow-md flex items-center justify-center gap-3 text-base md:text-lg transition-all"
+                  className="w-full bg-primary hover:bg-primary-dark disabled:bg-gray-200 text-white font-bold py-4 rounded-2xl shadow-md flex items-center justify-center gap-3 text-base md:text-lg transition-all"
                 >
                   {specLoading ? <FaCogs className="animate-spin text-xl" /> : <FaShieldAlt className="text-lg" />}
                   <span>{specLoading ? t("primer_ui.btn_running_spec") : t("primer_ui.btn_run_spec")}</span>
@@ -435,7 +434,7 @@ export default function PrimerDesign() {
                     {/* Specificity Verdict Banner */}
                     <div className={`p-5 md:p-6 rounded-3xl border ${
                       specResult.specificity_rating === 'HIGH' 
-                        ? 'bg-emerald-50 border-emerald-200 text-emerald-950' 
+                        ? 'bg-green-50 border-green-200 text-primary-dark' 
                         : specResult.specificity_rating === 'MODERATE'
                         ? 'bg-amber-50 border-amber-200 text-amber-950'
                         : 'bg-red-50 border-red-200 text-red-950'
@@ -443,7 +442,7 @@ export default function PrimerDesign() {
                       <div className="flex items-center gap-4">
                         <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-xl shrink-0 ${
                           specResult.specificity_rating === 'HIGH'
-                            ? 'bg-emerald-100 text-emerald-600'
+                            ? 'bg-green-100 text-primary'
                             : specResult.specificity_rating === 'MODERATE'
                             ? 'bg-amber-100 text-amber-600'
                             : 'bg-red-100 text-red-600'
@@ -486,7 +485,7 @@ export default function PrimerDesign() {
                             </thead>
                             <tbody className="divide-y divide-gray-100">
                               {specResult.amplicons.map((amp, idx) => (
-                                <tr key={idx} className={amp.is_target ? 'bg-emerald-50/40' : 'hover:bg-gray-50'}>
+                                <tr key={idx} className={amp.is_target ? 'bg-green-50/40' : 'hover:bg-gray-50'}>
                                   <td className="py-3.5 px-6">
                                     <div className="font-bold text-gray-900">{amp.gene_name}</div>
                                     <div className="text-xs text-gray-500 max-w-xs truncate">{amp.description || amp.locus_tag}</div>
@@ -499,14 +498,14 @@ export default function PrimerDesign() {
                                     <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${
                                       amp.fw_end3_mismatches === 0 && amp.rv_end3_mismatches === 0 
                                         ? 'bg-red-100 text-red-700' 
-                                        : 'bg-emerald-100 text-emerald-800'
+                                        : 'bg-green-100 text-primary-dark'
                                     }`}>
                                       {amp.fw_end3_mismatches === 0 && amp.rv_end3_mismatches === 0 ? t("primer_ui.tag_tight") : `${amp.fw_end3_mismatches + amp.rv_end3_mismatches} mismatch`}
                                     </span>
                                   </td>
                                   <td className="py-3.5 px-6 text-center">
                                     {amp.is_target ? (
-                                      <span className="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-xs font-semibold">{t("primer_ui.tag_target")}</span>
+                                      <span className="bg-green-100 text-primary-dark px-3 py-1 rounded-full text-xs font-semibold">{t("primer_ui.tag_target")}</span>
                                     ) : amp.amplification_risk === 'High' ? (
                                       <span className="bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-semibold">{t("primer_ui.tag_high_risk")}</span>
                                     ) : (
@@ -546,11 +545,11 @@ export default function PrimerDesign() {
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-xl shadow-sm border border-emerald-200">
+                  <div className="w-10 h-10 bg-green-100 text-primary rounded-full flex items-center justify-center text-xl shadow-sm border border-green-200">
                     <FaCheckCircle />
                   </div>
                   <h2 className="text-2xl font-bold text-gray-900 tracking-tight">
-                    {t("primer_ui.results_title")} <span className="text-emerald-600">({results.length})</span>
+                    {t("primer_ui.results_title")} <span className="text-primary">({results.length})</span>
                   </h2>
                 </div>
               </div>
@@ -579,7 +578,7 @@ export default function PrimerDesign() {
                       <div className="flex flex-wrap items-center gap-2.5">
                         <button
                           onClick={() => openQuickCheck(p, idx)}
-                          className="px-3.5 py-1.5 bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-800 font-semibold rounded-xl text-xs transition-all border border-emerald-200 flex items-center gap-1.5 shadow-sm"
+                          className="px-3.5 py-1.5 bg-green-50 hover:bg-primary hover:text-white text-primary-dark font-semibold rounded-xl text-xs transition-all border border-green-200 flex items-center gap-1.5 shadow-sm"
                         >
                           <FaShieldAlt /> {t("primer_ui.btn_check_spec")}
                         </button>
@@ -591,17 +590,17 @@ export default function PrimerDesign() {
                     
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                       {/* Forward */}
-                      <div className="bg-blue-50/30 border border-blue-100/80 rounded-2xl p-5 shadow-xs">
+                      <div className="bg-green-50/30 border border-green-100/80 rounded-2xl p-5 shadow-xs">
                         <div className="flex justify-between items-center mb-3">
-                          <span className="font-semibold text-blue-900 text-xs md:text-sm flex items-center gap-2">
-                            <span className="w-2 h-2 rounded-full bg-blue-500"></span>
+                          <span className="font-semibold text-primary-dark text-xs md:text-sm flex items-center gap-2">
+                            <span className="w-2 h-2 rounded-full bg-primary-light"></span>
                             {t("primer_ui.fwd_label")}
                           </span>
-                          <button onClick={() => navigator.clipboard.writeText(p.forward)} className="text-blue-600 hover:text-blue-800 p-2 bg-white rounded-lg shadow-xs border border-blue-100 text-xs" title={t("primer_ui.copy_fwd")}>
+                          <button onClick={() => navigator.clipboard.writeText(p.forward)} className="text-primary hover:text-primary-dark p-2 bg-white rounded-lg shadow-xs border border-green-100 text-xs" title={t("primer_ui.copy_fwd")}>
                             <FaCopy />
                           </button>
                         </div>
-                        <div className="font-mono text-base md:text-lg font-bold text-gray-900 tracking-wider mb-4 bg-white p-4 rounded-xl border border-blue-50 shadow-inner break-all">
+                        <div className="font-mono text-base md:text-lg font-bold text-gray-900 tracking-wider mb-4 bg-white p-4 rounded-xl border border-green-50 shadow-inner break-all">
                           <ColoredSequence sequence={p.forward} />
                         </div>
                         <div className="grid grid-cols-3 gap-2.5 text-xs">
@@ -621,17 +620,17 @@ export default function PrimerDesign() {
                       </div>
 
                       {/* Reverse */}
-                      <div className="bg-purple-50/30 border border-purple-100/80 rounded-2xl p-5 shadow-xs">
+                      <div className="bg-amber-50/30 border border-amber-100/80 rounded-2xl p-5 shadow-xs">
                         <div className="flex justify-between items-center mb-3">
-                          <span className="font-semibold text-purple-900 text-xs md:text-sm flex items-center gap-2">
-                            <span className="w-2 h-2 rounded-full bg-purple-500"></span>
+                          <span className="font-semibold text-amber-900 text-xs md:text-sm flex items-center gap-2">
+                            <span className="w-2 h-2 rounded-full bg-amber-500"></span>
                             {t("primer_ui.rev_label")}
                           </span>
-                          <button onClick={() => navigator.clipboard.writeText(p.reverse)} className="text-purple-600 hover:text-purple-800 p-2 bg-white rounded-lg shadow-xs border border-purple-100 text-xs" title={t("primer_ui.copy_rev")}>
+                          <button onClick={() => navigator.clipboard.writeText(p.reverse)} className="text-amber-600 hover:text-amber-800 p-2 bg-white rounded-lg shadow-xs border border-amber-100 text-xs" title={t("primer_ui.copy_rev")}>
                             <FaCopy />
                           </button>
                         </div>
-                        <div className="font-mono text-base md:text-lg font-bold text-gray-900 tracking-wider mb-4 bg-white p-4 rounded-xl border border-purple-50 shadow-inner break-all">
+                        <div className="font-mono text-base md:text-lg font-bold text-gray-900 tracking-wider mb-4 bg-white p-4 rounded-xl border border-amber-50 shadow-inner break-all">
                           <ColoredSequence sequence={p.reverse} />
                         </div>
                         <div className="grid grid-cols-3 gap-2.5 text-xs">
@@ -674,7 +673,7 @@ export default function PrimerDesign() {
                   {/* Header */}
                   <div className="flex justify-between items-center border-b border-gray-100 pb-3">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-sm font-bold shadow-xs">
+                      <div className="w-8 h-8 bg-green-100 text-primary rounded-xl flex items-center justify-center text-sm font-bold shadow-xs">
                         <FaShieldAlt />
                       </div>
                       <div>
@@ -697,7 +696,7 @@ export default function PrimerDesign() {
                   {/* Body */}
                   {modalLoading ? (
                     <div className="py-8 text-center text-gray-500 space-y-2">
-                      <FaCogs className="animate-spin text-2xl text-emerald-600 mx-auto" />
+                      <FaCogs className="animate-spin text-2xl text-primary mx-auto" />
                       <p className="font-semibold text-xs text-gray-700">{t("primer_ui.modal_searching")}</p>
                     </div>
                   ) : modalError ? (
@@ -716,12 +715,12 @@ export default function PrimerDesign() {
                       {/* Verdict */}
                       <div className={`p-3 rounded-xl border text-xs flex items-start gap-2.5 ${
                         modalResult.specificity_rating === 'HIGH' 
-                          ? 'bg-emerald-50/80 text-emerald-950 border-emerald-200' 
+                          ? 'bg-green-50/80 text-primary-dark border-green-200' 
                           : 'bg-amber-50/80 text-amber-950 border-amber-200'
                       }`}>
                         <span className="text-base shrink-0 mt-0.5">
                           {modalResult.specificity_rating === 'HIGH'
-                        ? <FaCheck className="text-emerald-600" />
+                        ? <FaCheck className="text-primary" />
                         : <FaExclamationTriangle className="text-amber-600" />}
                         </span>
                         <div className="min-w-0">
@@ -744,7 +743,7 @@ export default function PrimerDesign() {
                             modalResult.amplicons.map((amp, idx) => (
                               <div 
                                 key={idx} 
-                                className="p-2.5 bg-gray-50/90 rounded-xl border border-gray-200/70 flex justify-between items-center text-xs hover:bg-emerald-50/30 transition-colors"
+                                className="p-2.5 bg-gray-50/90 rounded-xl border border-gray-200/70 flex justify-between items-center text-xs hover:bg-green-50/30 transition-colors"
                               >
                                 <div className="min-w-0 flex-1 pr-2">
                                   <div className="font-bold text-gray-900 truncate text-xs">
@@ -757,7 +756,7 @@ export default function PrimerDesign() {
                                 <span className={`px-2 py-0.5 rounded text-[10px] font-bold shrink-0 ${
                                   amp.fw_end3_mismatches === 0 && amp.rv_end3_mismatches === 0 
                                     ? 'bg-amber-100 text-amber-800 border border-amber-200' 
-                                    : 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                                    : 'bg-green-100 text-primary-dark border border-green-200'
                                 }`}>
                                   3' Mis: {amp.fw_end3_mismatches + amp.rv_end3_mismatches}
                                 </span>
@@ -778,7 +777,7 @@ export default function PrimerDesign() {
                     <button 
                       type="button"
                       onClick={() => setModalOpen(false)} 
-                      className="px-4 py-2 bg-gray-900 hover:bg-gray-800 text-white rounded-xl font-bold text-xs transition-colors shadow-sm"
+                      className="px-4 py-2 bg-primary hover:bg-primary-dark text-white rounded-xl font-bold text-xs transition-colors shadow-sm"
                     >
                       {t("primer_ui.modal_close")}
                     </button>

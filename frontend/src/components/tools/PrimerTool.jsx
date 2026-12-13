@@ -226,13 +226,13 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
 
   return (
     <div ref={toolTopRef} className="w-full space-y-8 scroll-mt-24">
-      <div className="bg-gradient-to-r from-blue-600 via-indigo-600 to-primary p-6 md:p-8 rounded-3xl text-white shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+      <div className="bg-gradient-to-r from-primary-dark via-primary to-primary-light p-6 md:p-8 rounded-3xl text-white shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div className="flex items-center gap-5">
           <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-2xl backdrop-blur-md border border-white/20 shrink-0">
             <FaFlask />
           </div>
           <div>
-            <div className="inline-flex items-center gap-2 text-blue-100 font-semibold text-xs mb-1">
+            <div className="inline-flex items-center gap-2 text-green-100 font-semibold text-xs mb-1">
               {t("primer_ui.badge")}
             </div>
             <h2 className="text-xl md:text-2xl font-bold tracking-tight">
@@ -409,7 +409,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
               className="space-y-6 scroll-mt-24"
             >
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center font-bold">
+                <div className="w-9 h-9 bg-green-100 text-primary rounded-xl flex items-center justify-center font-bold">
                   <FaCheckCircle />
                 </div>
                 <h3 className="text-xl font-bold text-gray-900">
@@ -442,7 +442,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
                         <button
                           type="button"
                           onClick={() => openQuickCheck(p, idx)}
-                          className="px-3.5 py-1.5 bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-800 font-semibold rounded-xl text-xs transition-all border border-emerald-200 flex items-center gap-1.5 shadow-sm"
+                          className="px-3.5 py-1.5 bg-green-50 hover:bg-primary hover:text-white text-primary-dark font-semibold rounded-xl text-xs transition-all border border-green-200 flex items-center gap-1.5 shadow-sm"
                         >
                           <FaShieldAlt /> {t("primer_ui.btn_check_spec")}
                         </button>
@@ -454,7 +454,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
                             handleTabChange('specificity');
                             runSpecificityCheck(p.forward, p.reverse);
                           }}
-                          className="px-3.5 py-1.5 bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-700 font-semibold rounded-xl text-xs transition-all border border-blue-200 flex items-center gap-1.5 shadow-sm"
+                          className="px-3.5 py-1.5 bg-green-50 hover:bg-primary hover:text-white text-primary-dark font-semibold rounded-xl text-xs transition-all border border-green-200 flex items-center gap-1.5 shadow-sm"
                         >
                           <FaArrowRight /> {t("primer_ui.tab_spec")}
                         </button>
@@ -466,19 +466,19 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                       {/* Forward */}
-                      <div className="bg-blue-50/40 border border-blue-100 rounded-2xl p-4">
+                      <div className="bg-green-50/40 border border-green-100 rounded-2xl p-4">
                         <div className="flex justify-between items-center mb-2.5">
-                          <span className="font-semibold text-blue-900 text-xs">{t("primer_ui.fwd_label")}</span>
+                          <span className="font-semibold text-primary-dark text-xs">{t("primer_ui.fwd_label")}</span>
                           <button 
                             type="button"
                             onClick={() => navigator.clipboard.writeText(p.forward)} 
-                            className="text-blue-600 hover:text-blue-800 p-1.5 bg-white rounded-lg border border-blue-100 text-xs" 
+                            className="text-primary hover:text-primary-dark p-1.5 bg-white rounded-lg border border-green-100 text-xs" 
                             title={t("primer_ui.copy_fwd")}
                           >
                             <FaCopy />
                           </button>
                         </div>
-                        <div className="font-mono text-sm font-bold tracking-wider mb-3.5 bg-white p-3 rounded-xl border border-blue-50 break-all">
+                        <div className="font-mono text-sm font-bold tracking-wider mb-3.5 bg-white p-3 rounded-xl border border-green-50 break-all">
                           <ColoredSequence sequence={p.forward} />
                         </div>
                         <div className="grid grid-cols-3 gap-2 text-xs text-center font-semibold">
@@ -498,19 +498,19 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
                       </div>
 
                       {/* Reverse */}
-                      <div className="bg-purple-50/40 border border-purple-100 rounded-2xl p-4">
+                      <div className="bg-amber-50/40 border border-amber-100 rounded-2xl p-4">
                         <div className="flex justify-between items-center mb-2.5">
-                          <span className="font-semibold text-purple-900 text-xs">{t("primer_ui.rev_label")}</span>
+                          <span className="font-semibold text-amber-900 text-xs">{t("primer_ui.rev_label")}</span>
                           <button 
                             type="button"
                             onClick={() => navigator.clipboard.writeText(p.reverse)} 
-                            className="text-purple-600 hover:text-purple-800 p-1.5 bg-white rounded-lg border border-purple-100 text-xs" 
+                            className="text-amber-600 hover:text-amber-800 p-1.5 bg-white rounded-lg border border-amber-100 text-xs" 
                             title={t("primer_ui.copy_rev")}
                           >
                             <FaCopy />
                           </button>
                         </div>
-                        <div className="font-mono text-sm font-bold tracking-wider mb-3.5 bg-white p-3 rounded-xl border border-purple-50 break-all">
+                        <div className="font-mono text-sm font-bold tracking-wider mb-3.5 bg-white p-3 rounded-xl border border-amber-50 break-all">
                           <ColoredSequence sequence={p.reverse} />
                         </div>
                         <div className="grid grid-cols-3 gap-2 text-xs text-center font-semibold">
@@ -544,23 +544,23 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
         <div className="space-y-6">
           
           {/* Banner & Explanation */}
-          <div className="bg-emerald-50/70 p-5 md:p-6 rounded-3xl border border-emerald-200 text-emerald-950">
-            <h4 className="font-bold text-base mb-1.5 flex items-center gap-2 text-emerald-900">
-              <FaShieldAlt className="text-emerald-600 text-lg" /> {t("primer_ui.spec_banner_title")}
+          <div className="bg-green-50/70 p-5 md:p-6 rounded-3xl border border-green-200 text-primary-dark">
+            <h4 className="font-bold text-base mb-1.5 flex items-center gap-2 text-primary-dark">
+              <FaShieldAlt className="text-primary text-lg" /> {t("primer_ui.spec_banner_title")}
             </h4>
-            <p className="text-xs md:text-sm text-emerald-800 leading-relaxed mb-4">
+            <p className="text-xs md:text-sm text-primary-dark leading-relaxed mb-4">
               {t("primer_ui.spec_banner_desc")}
             </p>
 
             {/* Quick 1-Click Samples */}
-            <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-emerald-100">
-              <span className="text-xs font-semibold text-emerald-700">{t("blast_ui.sample_label")}</span>
+            <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-green-100">
+              <span className="text-xs font-semibold text-primary-dark">{t("blast_ui.sample_label")}</span>
               {samplePrimerPairs.map((sample, idx) => (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => loadSamplePair(sample)}
-                  className="text-xs font-semibold bg-white hover:bg-emerald-600 hover:text-white text-emerald-800 px-3 py-1.5 rounded-xl border border-emerald-200 transition-all shadow-sm flex items-center gap-1.5"
+                  className="text-xs font-semibold bg-white hover:bg-primary hover:text-white text-primary-dark px-3 py-1.5 rounded-xl border border-green-200 transition-all shadow-sm flex items-center gap-1.5"
                 >
                   <FaFlask className="text-[10px]" /> {sample.label}
                 </button>
@@ -571,7 +571,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <div className="bg-white p-5 md:p-6 rounded-3xl border border-gray-200 shadow-sm">
               <div className="flex justify-between items-center mb-2">
-                <label className="block text-blue-900 font-bold text-xs md:text-sm">
+                <label className="block text-primary-dark font-bold text-xs md:text-sm">
                   {t("primer_ui.spec_fwd_label")}
                 </label>
                 <span className="text-xs text-gray-500 font-semibold">{specForward.replace(/[^ATCG]/gi, '').length} bp</span>
@@ -586,7 +586,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
 
             <div className="bg-white p-5 md:p-6 rounded-3xl border border-gray-200 shadow-sm">
               <div className="flex justify-between items-center mb-2">
-                <label className="block text-purple-900 font-bold text-xs md:text-sm">
+                <label className="block text-amber-900 font-bold text-xs md:text-sm">
                   {t("primer_ui.spec_rev_label")}
                 </label>
                 <span className="text-xs text-gray-500 font-semibold">{specReverse.replace(/[^ATCG]/gi, '').length} bp</span>
@@ -644,7 +644,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
             type="button"
             onClick={() => runSpecificityCheck()}
             disabled={specLoading || !specForward || !specReverse}
-            className="w-full bg-emerald-600 hover:bg-emerald-700 disabled:bg-gray-200 text-white font-bold py-3.5 rounded-2xl shadow-sm flex items-center justify-center gap-2.5 text-base transition-all"
+            className="w-full bg-primary hover:bg-primary-dark disabled:bg-gray-200 text-white font-bold py-3.5 rounded-2xl shadow-sm flex items-center justify-center gap-2.5 text-base transition-all"
           >
             {specLoading ? <FaCogs className="animate-spin text-lg" /> : <FaShieldAlt className="text-base" />}
             <span>{specLoading ? t("primer_ui.btn_running_spec") : t("primer_ui.btn_run_spec")}</span>
@@ -655,14 +655,14 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-6 mt-6">
               <div className={`p-5 md:p-6 rounded-3xl border ${
                 specResult.specificity_rating === 'HIGH' 
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-950' 
+                  ? 'bg-green-50 border-green-200 text-primary-dark' 
                   : specResult.specificity_rating === 'MODERATE'
                   ? 'bg-amber-50 border-amber-200 text-amber-950'
                   : 'bg-red-50 border-red-200 text-red-950'
               }`}>
                 <div className="flex items-start gap-4">
                   <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-xl shrink-0 ${
-                    specResult.specificity_rating === 'HIGH' ? 'bg-emerald-100 text-emerald-600' : 'bg-amber-100 text-amber-600'
+                    specResult.specificity_rating === 'HIGH' ? 'bg-green-100 text-primary' : 'bg-amber-100 text-amber-600'
                   }`}>
                     {specResult.specificity_rating === 'HIGH' ? <FaCheck /> : <FaExclamationTriangle />}
                   </div>
@@ -701,7 +701,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
                       </thead>
                       <tbody className="divide-y divide-gray-100">
                         {specResult.amplicons.map((amp, idx) => (
-                          <tr key={idx} className={amp.is_target ? 'bg-emerald-50/40' : 'hover:bg-gray-50'}>
+                          <tr key={idx} className={amp.is_target ? 'bg-green-50/40' : 'hover:bg-gray-50'}>
                             <td className="py-3.5 px-6">
                               <div className="font-bold text-gray-900">{amp.gene_name}</div>
                               <div className="text-xs text-gray-500 max-w-xs truncate">{amp.locus_tag || amp.uid}</div>
@@ -712,14 +712,14 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
                             <td className="py-3.5 px-4 text-center font-mono text-xs">{amp.rv_mismatches} bp</td>
                             <td className="py-3.5 px-4 text-center">
                               <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${
-                                amp.fw_end3_mismatches === 0 && amp.rv_end3_mismatches === 0 ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-800'
+                                amp.fw_end3_mismatches === 0 && amp.rv_end3_mismatches === 0 ? 'bg-red-100 text-red-700' : 'bg-green-100 text-primary-dark'
                               }`}>
                                 {amp.fw_end3_mismatches === 0 && amp.rv_end3_mismatches === 0 ? t("primer_ui.tag_tight") : `${amp.fw_end3_mismatches + amp.rv_end3_mismatches} mismatch`}
                               </span>
                             </td>
                             <td className="py-3.5 px-6 text-center">
                               {amp.is_target ? (
-                                <span className="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full font-semibold text-xs">{t("primer_ui.tag_target")}</span>
+                                <span className="bg-green-100 text-primary-dark px-3 py-1 rounded-full font-semibold text-xs">{t("primer_ui.tag_target")}</span>
                               ) : (
                                 <span className="bg-gray-100 text-gray-600 px-3 py-1 rounded-full font-semibold text-xs">{t("primer_ui.tag_low_risk")}</span>
                               )}
@@ -755,7 +755,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
               {/* Header */}
               <div className="flex justify-between items-center border-b border-gray-100 pb-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-sm font-bold shadow-xs">
+                  <div className="w-8 h-8 bg-green-100 text-primary rounded-xl flex items-center justify-center text-sm font-bold shadow-xs">
                     <FaShieldAlt />
                   </div>
                   <div>
@@ -778,7 +778,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
               {/* Body */}
               {modalLoading ? (
                 <div className="py-8 text-center text-gray-500 space-y-2">
-                  <FaCogs className="animate-spin text-2xl text-emerald-600 mx-auto" />
+                  <FaCogs className="animate-spin text-2xl text-primary mx-auto" />
                   <p className="font-semibold text-xs text-gray-700">{t("primer_ui.modal_searching")}</p>
                 </div>
               ) : modalError ? (
@@ -797,12 +797,12 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
                   {/* Verdict */}
                   <div className={`p-3 rounded-xl border text-xs flex items-start gap-2.5 ${
                     modalResult.specificity_rating === 'HIGH' 
-                      ? 'bg-emerald-50/80 text-emerald-950 border-emerald-200' 
+                      ? 'bg-green-50/80 text-primary-dark border-green-200' 
                       : 'bg-amber-50/80 text-amber-950 border-amber-200'
                   }`}>
                     <span className="text-base shrink-0 mt-0.5">
                       {modalResult.specificity_rating === 'HIGH'
-                        ? <FaCheck className="text-emerald-600" />
+                        ? <FaCheck className="text-primary" />
                         : <FaExclamationTriangle className="text-amber-600" />}
                     </span>
                     <div className="min-w-0">
@@ -825,7 +825,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
                         modalResult.amplicons.map((amp, idx) => (
                           <div 
                             key={idx} 
-                            className="p-2.5 bg-gray-50/90 rounded-xl border border-gray-200/70 flex justify-between items-center text-xs hover:bg-emerald-50/30 transition-colors"
+                            className="p-2.5 bg-gray-50/90 rounded-xl border border-gray-200/70 flex justify-between items-center text-xs hover:bg-green-50/30 transition-colors"
                           >
                             <div className="min-w-0 flex-1 pr-2">
                               <div className="font-bold text-gray-900 truncate text-xs">
@@ -838,7 +838,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
                             <span className={`px-2 py-0.5 rounded text-[10px] font-bold shrink-0 ${
                               amp.fw_end3_mismatches === 0 && amp.rv_end3_mismatches === 0 
                                 ? 'bg-amber-100 text-amber-800 border border-amber-200' 
-                                : 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                                : 'bg-green-100 text-primary-dark border border-green-200'
                             }`}>
                               3' Mis: {amp.fw_end3_mismatches + amp.rv_end3_mismatches}
                             </span>
@@ -859,7 +859,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
                 <button 
                   type="button"
                   onClick={() => setModalOpen(false)} 
-                  className="px-4 py-2 bg-gray-900 hover:bg-gray-800 text-white rounded-xl font-bold text-xs transition-colors shadow-sm"
+                  className="px-4 py-2 bg-primary hover:bg-primary-dark text-white rounded-xl font-bold text-xs transition-colors shadow-sm"
                 >
                   {t("primer_ui.modal_close")}
                 </button>

@@ -6,8 +6,10 @@ import { FaChevronLeft, FaChevronRight, FaTimes } from "react-icons/fa";
 import RangeBar from "./RangeBar";
 import {
   REGION_STYLES,
+  SCIENTIFIC_NAME,
   STARCH_DOMAIN,
   YIELD_DOMAIN,
+  imageOf,
   parseCharacteristics,
   parseRange,
   regionOf,
@@ -55,7 +57,7 @@ export default function VarietyDetail({ variety, onClose, onPrev, onNext, positi
         className="relative w-full sm:max-w-3xl bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col max-h-[92vh]"
       >
         {/* Header */}
-        <div className="relative shrink-0 bg-gradient-to-br from-primary to-primary-light text-white px-6 sm:px-8 pt-6 pb-7 rounded-t-3xl">
+        <div className="relative shrink-0 bg-gradient-to-br from-primary to-primary-light text-white px-6 sm:px-8 pt-6 pb-7 rounded-t-3xl sm:rounded-t-3xl">
           <div className="flex items-center justify-between gap-3 mb-5">
             <div className="flex min-w-0 flex-wrap items-center gap-2 text-xs font-semibold">
               <span className="whitespace-nowrap rounded-full bg-white/15 px-3 py-1">{t(`var_ui.region_${region}`)}</span>
@@ -77,8 +79,18 @@ export default function VarietyDetail({ variety, onClose, onPrev, onNext, positi
               </button>
             </div>
           </div>
-          <h2 id="variety-detail-title" className="text-3xl sm:text-4xl font-black leading-tight">{variety.name}</h2>
-          <p className="mt-2 text-white/85">{variety.origin}</p>
+          <div className="flex items-end gap-5">
+            <figure className="hidden sm:block shrink-0">
+              <img src={imageOf(variety)} alt={t("var_ui.illustration_alt", { name: variety.name })}
+                className="w-28 h-28 rounded-2xl object-cover ring-4 ring-white/20 bg-white/10" />
+              <figcaption className="mt-1 text-[10px] text-white/60 text-center">{t("var_ui.illustration")}</figcaption>
+            </figure>
+            <div className="min-w-0">
+              <h2 id="variety-detail-title" className="text-3xl sm:text-4xl font-black leading-tight">{variety.name}</h2>
+              <p className="mt-1 font-serif italic text-white/80">{SCIENTIFIC_NAME}</p>
+              <p className="mt-2 text-white/85">{variety.origin}</p>
+            </div>
+          </div>
         </div>
 
         {/* Body */}

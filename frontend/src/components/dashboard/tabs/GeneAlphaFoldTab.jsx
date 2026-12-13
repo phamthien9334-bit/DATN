@@ -20,14 +20,14 @@ export default function GeneAlphaFoldTab({ gene }) {
         </h2>
         
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-          <div className="lg:col-span-2 bg-gradient-to-br from-emerald-50 via-teal-50/40 to-white rounded-3xl p-6 md:p-8 border border-emerald-100 shadow-xs flex flex-col justify-between">
+          <div className="lg:col-span-2 bg-gradient-to-br from-green-50 via-green-50/40 to-white rounded-3xl p-6 md:p-8 border border-green-100 shadow-xs flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 bg-emerald-600 text-white rounded-2xl flex items-center justify-center text-xl shadow-sm">
+                <div className="w-12 h-12 bg-primary text-white rounded-2xl flex items-center justify-center text-xl shadow-sm">
                   <FaBrain />
                 </div>
                 <div>
-                  <span className="text-xs uppercase font-extrabold tracking-wider text-emerald-700 bg-emerald-100/80 px-2.5 py-0.5 rounded-md">
+                  <span className="text-xs uppercase font-extrabold tracking-wider text-primary-dark bg-green-100/80 px-2.5 py-0.5 rounded-md">
                     DeepMind AlphaFold 2 / 3
                   </span>
                   <h3 className="font-extrabold text-gray-900 text-xl md:text-2xl mt-1">
@@ -41,12 +41,12 @@ export default function GeneAlphaFoldTab({ gene }) {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-emerald-200/60">
+            <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-green-200/60">
               <a 
                 href={`https://alphafold.ebi.ac.uk/search/text/${geneId}`} 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-6 rounded-2xl transition-all flex items-center justify-center gap-2.5 shadow-sm text-sm"
+                className="bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-6 rounded-2xl transition-all flex items-center justify-center gap-2.5 shadow-sm text-sm"
               >
                 Mở trình tương tác 3D trên AlphaFold DB <FaExternalLinkAlt className="w-3 h-3" />
               </a>
@@ -76,7 +76,7 @@ export default function GeneAlphaFoldTab({ gene }) {
             </div>
 
             <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-xs">
-              <div className="flex items-center gap-2.5 text-teal-600 font-bold text-sm mb-2">
+              <div className="flex items-center gap-2.5 text-primary font-bold text-sm mb-2">
                 <FaDna /> pLDDT Confidence Score
               </div>
               <p className="text-xs text-gray-600 leading-relaxed">

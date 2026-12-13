@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { cassavaDiseases as viDiseases } from "../../data/cassavaDiseases";
 import { cassavaDiseases as enDiseases } from "../../data/cassavaDiseases_en";
 import AnimatedPage from "../../components/common/AnimatedPage";
+import PageHeader from "../../components/common/PageHeader";
 
 export default function Diseases() {
   const { t, i18n } = useTranslation();
@@ -58,64 +59,53 @@ export default function Diseases() {
   }, [categories, selectedCategory]);
 
   return (
-    <AnimatedPage className="min-h-screen flex flex-col pt-24 font-sans bg-transparent">
+    <AnimatedPage className="min-h-screen flex flex-col font-sans bg-transparent">
       
-      {/* Header Section */}
-      <motion.section 
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: "easeOut" }}
-        className="bg-transparent py-8 px-6 lg:px-12 shrink-0 z-20 relative"
+      {/* Header */}
+      <PageHeader
+        width="max-w-[1920px]"
+        eyebrow={t("dis_ui.badge")}
+        title={t("dis_ui.page_title")}
+        description={t("dis_ui.page_desc")}
+        image="/images/about_disease.png"
+        aside={
+          <div className="relative w-full lg:w-96">
+            <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true" />
+            <input
+              type="search"
+              className="block w-full pl-11 pr-4 py-3 bg-white border border-gray-200 rounded-xl shadow-sm focus:outline-none focus:ring-4 focus:ring-primary/15 focus:border-primary transition-all"
+              placeholder={t("dis_ui.search_ph")}
+              aria-label={t("dis_ui.search_ph")}
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+          </div>
+        }
       >
-        <div className="max-w-[1920px] mx-auto flex flex-col gap-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div>
-              <div className="inline-flex items-center gap-2 text-primary font-bold tracking-wider uppercase text-sm mb-3">
-                <span className="w-8 h-[2px] bg-primary"></span>
-                {t("dis_ui.badge")}
-              </div>
-              <h1 className="text-2xl lg:text-4xl md:text-5xl font-black text-gray-900 leading-tight uppercase">
-                {t("dis_ui.title_1")} <span className="text-primary">{t("dis_ui.title_2")}</span> {t("dis_ui.title_3")}
-              </h1>
-            </div>
-            
-            <div className="relative w-full md:w-96 shrink-0">
-              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                <FaSearch className="text-gray-400" />
-              </div>
-              <input
-                type="text"
-                className="block w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-md focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
-                placeholder={t("dis_ui.search_ph")}
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
-            </div>
-          </div>
-
-          <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-5 py-2.5 rounded-full font-bold whitespace-nowrap transition-all duration-300 ${
-                  selectedCategory === cat
-                    ? "bg-primary text-white shadow-md shadow-primary/30"
-                    : "text-gray-700 hover:bg-primary/10 hover:text-primary"
-                }`}
-              >
-                {cat === "Tất cả" ? t("dis_ui.tab_all") : cat}
-              </button>
-            ))}
-          </div>
+        <div className="mt-8 flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setSelectedCategory(cat)}
+              aria-pressed={selectedCategory === cat}
+              className={`shrink-0 px-4 py-2 rounded-full text-sm font-semibold border whitespace-nowrap transition-colors ${
+                selectedCategory === cat
+                  ? "bg-primary text-white border-primary"
+                  : "bg-white text-gray-700 border-gray-200 hover:border-primary/50 hover:text-primary"
+              }`}
+            >
+              {cat === "Tất cả" ? t("dis_ui.tab_all") : cat}
+            </button>
+          ))}
         </div>
-      </motion.section>
+      </PageHeader>
 
       {/* Master-Detail Layout - Modern Web Scroll */}
-      <section className="flex-grow flex flex-col lg:flex-row max-w-[1920px] mx-auto w-full items-start relative gap-6 px-4 lg:px-8">
+      <section className="flex-grow flex flex-col lg:flex-row max-w-[1920px] mx-auto w-full items-start relative gap-6 px-4 lg:px-8 pt-8">
         
         {/* Left Pane (Sticky Sidebar) */}
-        <div className="w-full lg:w-1/3 xl:w-1/4 lg:sticky lg:top-[96px] h-auto lg:h-[calc(100vh-120px)] overflow-y-auto overscroll-contain custom-scrollbar z-10 pb-10">
+        <div className="w-full lg:w-1/3 xl:w-1/4 lg:sticky lg:top-6 h-auto lg:h-[calc(100vh-48px)] overflow-y-auto overscroll-contain custom-scrollbar z-10 pb-10">
           <div className="p-4">
             <p className="text-sm font-bold text-gray-500 mb-4 px-2 uppercase tracking-wide">
               {filteredDiseases.length} {t("dis_ui.lbl_results")}
@@ -172,10 +162,10 @@ export default function Diseases() {
               >
                 {/* Disease Header */}
                 <div className="mb-10">
-                  <span className="inline-block px-4 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-bold uppercase tracking-wider mb-4 border border-primary/20">
+                  <span className="inline-block px-3 py-1 bg-green-50 text-primary rounded-full text-xs font-bold uppercase tracking-wider mb-4 ring-1 ring-primary/20">
                     {t("dis_ui.lbl_cat")}: {selectedDisease.category}
                   </span>
-                  <h2 className="text-2xl lg:text-5xl font-black text-gray-900 mb-2 leading-tight">
+                  <h2 className="text-3xl lg:text-4xl font-black text-gray-900 mb-2 leading-tight">
                     {selectedDisease.name}
                   </h2>
                   <p className="text-xl text-gray-500 italic font-medium">
@@ -183,10 +173,13 @@ export default function Diseases() {
                   </p>
                 </div>
 
-                {/* Empty Image Box */}
-                <div className="w-full aspect-[21/9] bg-gradient-to-br from-gray-200 to-gray-100 rounded-3xl mb-12 flex flex-col items-center justify-center border border-gray-200/60 shadow-inner">
-                   <p className="text-gray-400 font-medium text-lg uppercase tracking-widest">{t("dis_ui.img_placeholder")}</p>
-                </div>
+                {selectedDisease.image && (
+                  <img
+                    src={selectedDisease.image}
+                    alt={selectedDisease.name}
+                    className="w-full aspect-[21/9] object-cover rounded-3xl mb-12 border border-gray-100"
+                  />
+                )}
 
                 {/* Detailed Information Sections */}
                 <div className="space-y-12">

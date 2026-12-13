@@ -32,7 +32,7 @@ export default function GeneOverviewTab({
               <h2 className="text-3xl md:text-4xl font-black text-gray-900 tracking-tight">
                 {gene.name || gene.symbol || gene.uid}
               </h2>
-              <span className="px-3.5 py-1 bg-emerald-100 text-primary font-bold rounded-full text-xs md:text-sm border border-emerald-200">
+              <span className="px-3.5 py-1 bg-green-100 text-primary font-bold rounded-full text-xs md:text-sm border border-green-200">
                 {t("gene.auth_record") || "Hồ sơ chính thức"}
               </span>
             </div>
@@ -125,7 +125,7 @@ export default function GeneOverviewTab({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <button 
                 onClick={() => onNavigateTab('sequence')}
-                className="flex items-center gap-3 p-4 bg-emerald-50/60 hover:bg-emerald-100/70 border border-emerald-100 rounded-2xl text-left transition-all group"
+                className="flex items-center gap-3 p-4 bg-green-50/60 hover:bg-green-100/70 border border-green-100 rounded-2xl text-left transition-all group"
               >
                 <div className="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shrink-0">
                   <FaDna />
@@ -138,26 +138,26 @@ export default function GeneOverviewTab({
 
               <button 
                 onClick={() => onNavigateTab('genome_browser')}
-                className="flex items-center gap-3 p-4 bg-teal-50/60 hover:bg-teal-100/70 border border-teal-100 rounded-2xl text-left transition-all group"
+                className="flex items-center gap-3 p-4 bg-green-50/60 hover:bg-green-100/70 border border-green-100 rounded-2xl text-left transition-all group"
               >
-                <div className="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shrink-0">
                   <FaMapMarkerAlt />
                 </div>
                 <div>
-                  <p className="font-bold text-gray-900 text-sm group-hover:text-teal-700 transition-colors">Mở Trình duyệt Gen</p>
+                  <p className="font-bold text-gray-900 text-sm group-hover:text-primary-dark transition-colors">Mở Trình duyệt Gen</p>
                   <p className="text-xs text-gray-500">Bản đồ NST và trực quan hóa IGV</p>
                 </div>
               </button>
 
               <button 
                 onClick={() => onNavigateTab('blast')}
-                className="flex items-center gap-3 p-4 bg-blue-50/60 hover:bg-blue-100/70 border border-blue-100 rounded-2xl text-left transition-all group"
+                className="flex items-center gap-3 p-4 bg-green-50/60 hover:bg-green-100/70 border border-green-100 rounded-2xl text-left transition-all group"
               >
-                <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shrink-0">
                   <FaDna />
                 </div>
                 <div>
-                  <p className="font-bold text-gray-900 text-sm group-hover:text-blue-700 transition-colors">Nucleotide BLAST</p>
+                  <p className="font-bold text-gray-900 text-sm group-hover:text-primary-dark transition-colors">Nucleotide BLAST</p>
                   <p className="text-xs text-gray-500">Đối sánh đồng vị trí trên hệ gen sắn</p>
                 </div>
               </button>

@@ -260,7 +260,7 @@ export default function GeneSequenceTab({
                       setTimeout(() => setCopied?.(false), 2000);
                     }}
                     className={`flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-semibold transition-all ${
-                      copied ? 'bg-emerald-600 text-white shadow-md' : 'bg-gray-900 hover:bg-black text-white shadow-sm'
+                      copied ? 'bg-primary-light text-white shadow-md' : 'bg-primary hover:bg-primary-dark text-white shadow-sm'
                     }`}
                   >
                     {copied ? <><FaCheck /> Đã sao chép</> : <><FaCopy /> Sao chép</>}
