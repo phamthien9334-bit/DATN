@@ -345,13 +345,14 @@ npm run dev
 Trước khi đóng gói hoặc đẩy mã nguồn lên môi trường Production, bạn có thể kiểm tra chất lượng mã nguồn với các lệnh sau:
 
 ```bash
+# Chạy bộ kiểm thử tự động Backend (pytest)
+cd backend
+python -m pytest -v
+
 # Kiểm tra quy chuẩn mã nguồn (ESLint) và đóng gói bản dựng Frontend
 cd frontend
 npm run lint
 npm run build
-
-# Kiểm tra phản hồi của Backend API
-curl http://127.0.0.1:8000/api/status
 ```
 
 ---
