@@ -5,7 +5,9 @@ import {
   FaDna, FaSearch, FaCogs, FaCheckCircle, FaExclamationTriangle, 
   FaCopy, FaFilter, FaLayerGroup 
 } from 'react-icons/fa';
+import TermHelp from '../common/TermHelp';
 import { ColoredSequenceInput, NucleotideLegend } from '../common/ColoredSequence';
+import { CMD2_FRAGMENT, GBSS1_FRAGMENT, GBSS1_PRIMER } from "../../data/sampleSequences";
 
 export default function BlastTool({ initialSequence = '', onSelectGene, onSendToPrimer }) {
   const { t } = useTranslation();
@@ -14,7 +16,7 @@ export default function BlastTool({ initialSequence = '', onSelectGene, onSendTo
   const [querySequence, setQuerySequence] = useState(initialSequence || '');
   const [chromosome, setChromosome] = useState('all');
   const [eValueCutoff, setEValueCutoff] = useState(10.0);
-  const [wordSize, setWordSize] = useState(7);
+  const [wordSize, setWordSize] = useState(11);
   const [maxHits, setMaxHits] = useState(50);
   
   // Execution state
@@ -34,22 +36,22 @@ export default function BlastTool({ initialSequence = '', onSelectGene, onSendTo
   const sampleSequences = [
     {
       label: t("blast_ui.sample_gbss1"),
-      seq: "ATGGCAGCGACAGAGGTGGCTAATGGAGCAGCAGGAGCAGCATCTCCAGCGGCTGTGGCAACTGCAGCAGCAGCTGCTGGAGGAACAGTTAGATCAGCTGCAGCTGCAGCAGCAACAGCAGCAGCAGGAGCAGCAG"
+      seq: GBSS1_FRAGMENT
     },
     {
       label: t("blast_ui.sample_cmd2"),
-      seq: "ATGGAGATCGTGGCTCGTCTTGTCGATCTCTTCTTCAAGACTCTCCCTGATCAGACTGAGCTCTTCCGCAAGCTCTTCCGCAGGGTTCTCGAGGATCAGCTTCAGAAGGACTTTGAGACTCTTGTCG"
+      seq: CMD2_FRAGMENT
     },
     {
       label: t("blast_ui.sample_primer"),
-      seq: "AATACCATATACAGAAATACCTTCAATAC"
+      seq: GBSS1_PRIMER
     }
   ];
 
   const handleRunBlast = async () => {
     const clean = querySequence.toUpperCase().replace(/[^ATCGN]/g, '');
     if (!clean || clean.length < wordSize) {
-      setError(`Vui lòng nhập trình tự DNA có độ dài tối thiểu ${wordSize} nucleotide.`);
+      setError(t("blast_ui.err_length", { len: wordSize }));
       return;
     }
 
@@ -71,20 +73,20 @@ export default function BlastTool({ initialSequence = '', onSelectGene, onSendTo
         })
       });
 
-      if (!response.ok) throw new Error(`Lỗi máy chủ: ${response.status}`);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
       
       if (data.status === 'error') {
-        setError(data.message || 'Lỗi khi chạy BLAST.');
+        setError(data.message || t("blast_ui.err_server"));
       } else if (!data.hits || data.hits.length === 0) {
-        setError('Không tìm thấy đoạn gen tương đồng nào thỏa mãn ngưỡng E-value này trong CSDL Sắn.');
+        setError(t("blast_ui.err_nomatch"));
         setBlastResult(data);
       } else {
         setBlastResult(data);
         setExpandedHit(0);
       }
     } catch {
-      setError('Không thể kết nối đến máy chủ BLAST. Vui lòng kiểm tra lại Backend.');
+      setError(t("blast_ui.err_server"));
     } finally {
       setLoading(false);
     }
@@ -235,7 +237,7 @@ export default function BlastTool({ initialSequence = '', onSelectGene, onSendTo
                     >
                       <option value="7">{t("blast_ui.word_7")}</option>
                       <option value="11">{t("blast_ui.word_11")}</option>
-                      <option value="15">{t("blast_ui.word_15")}</option>
+                      <option value="12">{t("blast_ui.word_12")}</option>
                     </select>
                   </div>
                 </div>
@@ -259,6 +261,7 @@ export default function BlastTool({ initialSequence = '', onSelectGene, onSendTo
               <p>• {t("blast_ui.guide_ident")}</p>
               <p>• {t("blast_ui.guide_evalue")}</p>
             </div>
+            <TermHelp terms={["evalue", "word", "identity", "cover", "bit"]} />
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { authError } from './authError';
 import './Auth.css';
 
 const Register = () => {
@@ -28,13 +29,13 @@ const Register = () => {
 
       const data = await response.json();
       if (response.ok) {
-        setSuccess('OTP verification code has been sent to your email.');
+        setSuccess(t('auth.code_sent'));
         setStep(2);
       } else {
-        setError(data.detail || 'Registration error.');
+        setError(authError(t, response.status, data, 'auth.err_register'));
       }
     } catch {
-      setError('Connection error.');
+      setError(t('auth.err_connection'));
     } finally {
       setIsLoading(false);
     }
@@ -49,18 +50,18 @@ const Register = () => {
       const response = await fetch('/api/auth/verify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, otp_code: otp })
+        body: JSON.stringify({ email, otp_code: otp, password })
       });
 
       const data = await response.json();
       if (response.ok) {
-        setSuccess('Verified successfully! Redirecting...');
+        setSuccess(t('auth.verified'));
         setTimeout(() => navigate('/login'), 2000);
       } else {
-        setError(data.detail || 'Invalid verification code.');
+        setError(authError(t, response.status, data, 'auth.err_code'));
       }
     } catch {
-      setError('Connection error.');
+      setError(t('auth.err_connection'));
     } finally {
       setIsLoading(false);
     }
@@ -69,11 +70,11 @@ const Register = () => {
   return (
     <div className="auth-container">
       <div className="auth-card">
-        <h2>{step === 1 ? t("auth.register_title") : 'Verify Email'}</h2>
+        <h2>{step === 1 ? t("auth.register_title") : t("auth.verify_title")}</h2>
         <p className="auth-subtitle">
           {step === 1 
             ? t("auth.register_sub") 
-            : `Enter 6-digit code sent to ${email}`}
+            : t("auth.verify_sub", { email })}
         </p>
         
         {error && <div className="auth-error">{error}</div>}
@@ -111,9 +112,11 @@ const Register = () => {
         ) : (
           <form onSubmit={handleVerify} className="auth-form">
             <div className="form-group">
-              <label>OTP Code</label>
+              <label>{t("auth.code_label")}</label>
               <input 
                 type="text" 
+                inputMode="numeric"
+                autoComplete="one-time-code"
                 value={otp} 
                 onChange={(e) => setOtp(e.target.value)} 
                 placeholder="123456"
@@ -123,15 +126,15 @@ const Register = () => {
               />
             </div>
             <button type="submit" className="auth-submit-btn" disabled={isLoading}>
-              {isLoading ? '...' : 'Verify & Complete'}
+              {isLoading ? '...' : t("auth.btn_verify")}
             </button>
             <button 
               type="button" 
               className="auth-link-btn" 
-              onClick={() => setStep(1)}
+              onClick={() => { setStep(1); setError(''); setSuccess(''); }}
               style={{marginTop: '10px'}}
             >
-              Change Email
+              {t("auth.change_email")}
             </button>
           </form>
         )}

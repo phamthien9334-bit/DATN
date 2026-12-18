@@ -24,3 +24,14 @@ loglevel = os.getenv("LOG_LEVEL", "info")
 
 # Process naming
 proc_name = "cassava_backend_api"
+
+
+def on_starting(server):
+    """Load the BLAST index once before forking: workers share its memory and
+    the first visitor does not wait for it."""
+    from services import sequence_store
+
+    try:
+        sequence_store.get_index()
+    except Exception as error:
+        server.log.warning("BLAST index was not preloaded: %s", error)

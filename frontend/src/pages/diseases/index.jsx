@@ -67,7 +67,7 @@ export default function Diseases() {
         eyebrow={t("dis_ui.badge")}
         title={t("dis_ui.page_title")}
         description={t("dis_ui.page_desc")}
-        image="/images/about_disease.png"
+        image="/images/about_disease.webp"
         aside={
           <div className="relative w-full lg:w-96">
             <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true" />
@@ -105,7 +105,7 @@ export default function Diseases() {
       <section className="flex-grow flex flex-col lg:flex-row max-w-[1920px] mx-auto w-full items-start relative gap-6 px-4 lg:px-8 pt-8">
         
         {/* Left Pane (Sticky Sidebar) */}
-        <div className="w-full lg:w-1/3 xl:w-1/4 lg:sticky lg:top-6 h-auto lg:h-[calc(100vh-48px)] overflow-y-auto overscroll-contain custom-scrollbar z-10 pb-10">
+        <div className="w-full lg:w-1/3 xl:w-1/4 lg:sticky lg:top-28 h-auto lg:h-[calc(100vh-136px)] overflow-y-auto overscroll-contain custom-scrollbar z-10 pb-10">
           <div className="p-4">
             <p className="text-sm font-bold text-gray-500 mb-4 px-2 uppercase tracking-wide">
               {filteredDiseases.length} {t("dis_ui.lbl_results")}
@@ -226,7 +226,21 @@ export default function Diseases() {
                     <p className="text-gray-800 text-[1.1rem] leading-relaxed whitespace-pre-line font-medium">
                       {selectedDisease.management}
                     </p>
+                    <p className="mt-5 rounded-xl bg-amber-50 px-4 py-3 text-gray-800 leading-relaxed">{t("dis_ui.pesticide_note")}</p>
                   </div>
+
+                  {selectedDisease.sources && (
+                    <div className="px-2">
+                      <h3 className="font-bold text-gray-900 mb-2">{t("dis_ui.sources")}</h3>
+                      <ul className="list-disc pl-5 space-y-1 text-primary">
+                        {selectedDisease.sources.map((source) => (
+                          <li key={source.url}>
+                            <a href={source.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-primary-dark">{source.title}</a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
 
                 </div>
 

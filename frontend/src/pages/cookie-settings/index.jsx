@@ -2,18 +2,10 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from "react-i18next";
 import PageHeader from '../../components/common/PageHeader';
-import { FaCheckCircle } from 'react-icons/fa';
 
 export default function CookieSettings() {
   const { t } = useTranslation();
   const [activeSection, setActiveSection] = useState('c1');
-  const [isSaved, setIsSaved] = useState(false);
-
-  // States for toggle buttons
-  const [performanceCookie, setPerformanceCookie] = useState(true);
-  const [functionalCookie, setFunctionalCookie] = useState(true);
-  const [thirdPartyCookie, setThirdPartyCookie] = useState(false);
-
   const sections = useMemo(() => [
     { id: 'c1', title: t("cookie.c1_title") },
     { id: 'c2', title: t("cookie.c2_title") },
@@ -49,18 +41,6 @@ export default function CookieSettings() {
     }
   };
 
-  const handleSave = () => {
-    setIsSaved(true);
-    setTimeout(() => setIsSaved(false), 3000);
-  };
-
-  const handleAcceptAll = () => {
-    setPerformanceCookie(true);
-    setFunctionalCookie(true);
-    setThirdPartyCookie(true);
-    handleSave();
-  };
-
   return (
     <div className="min-h-screen pb-24 font-sans">
       <PageHeader
@@ -72,7 +52,7 @@ export default function CookieSettings() {
         
         {/* Sidebar / Table of Contents */}
         <aside className="w-full lg:w-1/4 hidden lg:block shrink-0">
-          <div className="sticky top-6 bg-white rounded-3xl p-5 md:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100">
+          <div className="sticky top-28 bg-white rounded-3xl p-5 md:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100">
             <h3 className="text-sm font-bold text-gray-400 uppercase tracking-widest mb-6">{t("cookie.toc")}</h3>
             <ul className="space-y-4">
               {sections.map((section) => (
@@ -115,69 +95,6 @@ export default function CookieSettings() {
                   <li dangerouslySetInnerHTML={{ __html: t("cookie.c2_desc_l2") }}></li>
                   <li dangerouslySetInnerHTML={{ __html: t("cookie.c2_desc_l3") }}></li>
                 </ul>
-
-                {/* Toggles UI (Interactive part) */}
-                <div className="mt-10 p-5 md:p-8 bg-gray-50 rounded-3xl border border-gray-200 not-prose">
-                  <div className="space-y-6">
-                    
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <h4 className="font-bold text-gray-900 text-lg">Cookie Thiết Yếu (Essential)</h4>
-                        <p className="text-sm text-gray-500 mt-1">Bắt buộc cho hoạt động của website.</p>
-                      </div>
-                      <div className="relative inline-block w-12 h-6 rounded-full bg-primary/50 cursor-not-allowed">
-                        <span className="absolute left-1 top-1 w-4 h-4 rounded-full bg-white transition-transform transform translate-x-6"></span>
-                      </div>
-                    </div>
-
-                    <hr className="border-gray-200" />
-
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <h4 className="font-bold text-gray-900 text-lg">Cookie Hiệu Suất (Performance)</h4>
-                        <p className="text-sm text-gray-500 mt-1">Hỗ trợ đo lường tốc độ và lưu lượng tải trang.</p>
-                      </div>
-                      <button onClick={() => setPerformanceCookie(!performanceCookie)} className={`relative inline-block w-12 h-6 rounded-full transition-colors duration-300 ${performanceCookie ? 'bg-primary' : 'bg-gray-300'}`}>
-                        <span className={`absolute left-1 top-1 w-4 h-4 rounded-full bg-white transition-transform duration-300 ${performanceCookie ? 'translate-x-6' : 'translate-x-0'}`}></span>
-                      </button>
-                    </div>
-
-                    <hr className="border-gray-200" />
-
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <h4 className="font-bold text-gray-900 text-lg">Cookie Chức Năng (Functional)</h4>
-                        <p className="text-sm text-gray-500 mt-1">Ghi nhớ các cài đặt cá nhân như ngôn ngữ hiển thị.</p>
-                      </div>
-                      <button onClick={() => setFunctionalCookie(!functionalCookie)} className={`relative inline-block w-12 h-6 rounded-full transition-colors duration-300 ${functionalCookie ? 'bg-primary' : 'bg-gray-300'}`}>
-                        <span className={`absolute left-1 top-1 w-4 h-4 rounded-full bg-white transition-transform duration-300 ${functionalCookie ? 'translate-x-6' : 'translate-x-0'}`}></span>
-                      </button>
-                    </div>
-
-                    <hr className="border-gray-200" />
-
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <h4 className="font-bold text-gray-900 text-lg">Cookie Bên Thứ Ba (Third-party)</h4>
-                        <p className="text-sm text-gray-500 mt-1">Chia sẻ dữ liệu cho mục đích phân tích (Google Analytics).</p>
-                      </div>
-                      <button onClick={() => setThirdPartyCookie(!thirdPartyCookie)} className={`relative inline-block w-12 h-6 rounded-full transition-colors duration-300 ${thirdPartyCookie ? 'bg-primary' : 'bg-gray-300'}`}>
-                        <span className={`absolute left-1 top-1 w-4 h-4 rounded-full bg-white transition-transform duration-300 ${thirdPartyCookie ? 'translate-x-6' : 'translate-x-0'}`}></span>
-                      </button>
-                    </div>
-
-                  </div>
-
-                  <div className="mt-8 flex flex-wrap gap-4 items-center">
-                    <button onClick={handleAcceptAll} className="px-6 py-3 bg-primary text-white rounded-xl font-bold hover:bg-primary-dark transition-colors">
-                      {t("cookie.btn_accept_all")}
-                    </button>
-                    <button onClick={handleSave} className="px-6 py-3 bg-white text-primary border border-primary/30 rounded-xl font-bold hover:bg-green-50 transition-colors flex items-center gap-2">
-                      {t("cookie.btn_save_pref")}
-                      {isSaved && <FaCheckCircle className="text-primary" />}
-                    </button>
-                  </div>
-                </div>
               </section>
 
               <section id="c3" className="scroll-mt-8 not-first:mt-12">

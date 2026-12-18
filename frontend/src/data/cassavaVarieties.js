@@ -8,7 +8,7 @@ export const cassavaVarieties = [
     yield: "33.0 - 45.0",
     starch: "27.0 - 29.0",
     characteristics: "Được mệnh danh là 'vua sắn' tại Việt Nam trong suốt thập niên 90 và 2000 nhờ khả năng thích ứng tuyệt vời.\n\n• Hình thái: Thân cây màu xanh bạc, phân cành cao (thường trên 1m), lá có 7 thùy nhọn, rễ cái cắm sâu giúp cây đứng vững.\n• Nông học: Chịu hạn cực tốt, phát triển mạnh mẽ ngay cả trên đất xám bạc màu ở Đông Nam Bộ và đất đỏ Bazan Tây Nguyên.\n• Kháng bệnh: Kháng được nhện đỏ và bệnh đốm nâu ở mức khá. Tuy nhiên, điểm yếu lớn nhất là hiện nay giống này bị mẫn cảm và nhiễm rất nặng bệnh Khảm lá sắn (CMD).\n• Ứng dụng: Ruột củ trắng tuyết, mủ nhiều, là nguyên liệu hàng đầu cho công nghiệp tinh bột và chế biến cồn sinh học.",
-    image: "/images/var_km94.png"
+    image: "/images/var_km94.webp"
   },
   {
     id: 2,
@@ -19,7 +19,7 @@ export const cassavaVarieties = [
     yield: "35.0 - 40.0",
     starch: "26.0 - 28.5",
     characteristics: "Một trong những giống lai nội địa thành công nhất, thay thế dần KM94 tại nhiều vùng khô hạn.\n\n• Hình thái: Cây cao trung bình, thân nhẵn, lóng nhặt, cuống lá màu đỏ tím rất đặc trưng. Phân cành sớm tạo tán che phủ đất nhanh, hạn chế cỏ dại.\n• Nông học: Chịu hạn cực kỳ ấn tượng, tỷ lệ nảy mầm sau khi cắm hom lên tới 98%. Củ hình trụ thon dài, vỏ nâu nhạt, xếp thành chùm rất đều.\n• Kháng bệnh: Chống chịu nhện đỏ và rệp sáp khá. Ít bị nấm rễ tấn công trong mùa mưa.\n• Ứng dụng: Tỷ lệ thu hồi tinh bột cao. Đặc biệt vỏ lụa dễ bóc nên rất được nông dân ưa chuộng khi sơ chế thủ công.",
-    image: "/images/var_red_petiole.png"
+    image: "/images/var_red_petiole.webp"
   },
   {
     id: 3,
@@ -30,7 +30,7 @@ export const cassavaVarieties = [
     yield: "38.0 - 55.0",
     starch: "28.0 - 30.0",
     characteristics: "Giống sắn đột phá mang lại năng suất sinh khối và củ tươi cao kỷ lục tại Việt Nam.\n\n• Hình thái: Thân cây vươn thẳng tắp, gần như không phân cành (hoặc phân cành rất muộn), giúp tăng mật độ trồng lên tới 12.000 cây/ha. Lá to, xanh đậm, sinh khối lá lớn.\n• Nông học: Năng suất củ tươi có thể đạt ngưỡng 55 tấn/ha ở điều kiện thâm canh tốt. Thời gian thu hoạch rất linh hoạt, có thể nhổ sớm ở tháng thứ 7 mà vẫn cho bột khá.\n• Kháng bệnh: Hơi mẫn cảm với bệnh chổi rồng (Witches' Broom) và Khảm lá (CMD).\n• Ứng dụng: Củ khổng lồ, là lựa chọn số 1 cho các nhà máy sắn lát xuất khẩu và chế biến thức ăn chăn nuôi quy mô công nghiệp.",
-    image: "/images/var_giant.png"
+    image: "/images/var_giant.webp"
   },
   {
     id: 4,
@@ -41,7 +41,7 @@ export const cassavaVarieties = [
     yield: "35.0 - 45.0",
     starch: "27.0 - 28.0",
     characteristics: "Giống chiến lược thế hệ mới được tung ra nhằm đối phó với đại dịch Khảm lá sắn đang tàn phá.\n\n• Hình thái: Dáng cây lai giữa KM140 và KM94, phân cành bậc 1 ở độ cao 80-90cm. Tán lá xum xuê, cuống xanh viền đỏ.\n• Nông học: Hệ rễ phát triển mạnh, củ ăn sâu và phình to đều. Thích ứng mạnh với vùng đất pha cát ở Tây Ninh và Bình Phước.\n• Kháng bệnh: Mang gen kháng (chống chịu) bệnh Khảm lá (CMD) ở mức độ vừa đến khá. Khi bị nhiễm, lá chỉ nhăn nhẹ chứ không teo tóp, cây vẫn tạo củ bình thường.\n• Ứng dụng: Đảm bảo sinh kế cho nông dân vùng dịch, cân bằng giữa năng suất và sự an toàn sinh học.",
-    image: "/images/var_cmd.png"
+    image: "/images/var_cmd.webp"
   },
   {
     id: 5,
@@ -52,7 +52,7 @@ export const cassavaVarieties = [
     yield: "30.0 - 40.0",
     starch: "29.0 - 32.0",
     characteristics: "Giống sắn Thái Lan nổi tiếng thế giới với danh hiệu 'Siêu tinh bột'.\n\n• Hình thái: Cây mọc thẳng, cao trên 2m, không phân cành. Lá có 5-7 thùy, mỏng và hẹp.\n• Nông học: Điểm đặc biệt nhất là hàm lượng tinh bột có thể chạm mức 32% (rất hiếm có). Sinh trưởng tốt nhất vào đầu mùa mưa.\n• Kháng bệnh: Kháng tốt bệnh bạc lá vi khuẩn (CBB) và đốm nâu. Mẫn cảm nhẹ với rệp sáp bột hồng.\n• Ứng dụng: Rất cứng và đắng do hàm lượng mủ cao. Tuyệt đối không dùng để luộc ăn. Chủ yếu xuất khẩu tinh bột biến tính (Modified Starch) chất lượng cao.",
-    image: "/images/var_farm.png"
+    image: "/images/var_farm.webp"
   },
   {
     id: 6,
@@ -63,7 +63,7 @@ export const cassavaVarieties = [
     yield: "30.0 - 42.0",
     starch: "26.0 - 28.0",
     characteristics: "Huyền thoại sắn của Châu Á, là vật liệu gốc cho rất nhiều thế hệ lai tạo sau này.\n\n• Hình thái: Dáng cây to khỏe, thân nhám, màu nâu xanh. Phân cành bậc 1 rất cao. Sức sống mãnh liệt.\n• Nông học: Thích nghi vô song với mọi điều kiện từ khô hạn khốc liệt đến đất nghèo kiệt quệ. Nếu thiếu nước, cây tự rụng bớt lá để bảo vệ củ.\n• Kháng bệnh: Kháng sâu đục thân và các loại nấm rễ.\n• Ứng dụng: Phổ cập rộng rãi toàn khu vực tiểu vùng sông Mekong. Tạo ra hàng triệu USD doanh thu từ xuất khẩu sắn lát.",
-    image: "/images/var_km94.png"
+    image: "/images/var_km94.webp"
   },
   {
     id: 7,
@@ -74,7 +74,7 @@ export const cassavaVarieties = [
     yield: "35.0 - 42.0",
     starch: "27.5 - 28.5",
     characteristics: "Giống mới đang dần chiếm lĩnh diện tích tại khu vực Đông Nam Bộ.\n\n• Hình thái: Thân lóng ngắn, nhặt mắt, dự trữ lượng lớn tinh bột trong hom giống giúp nảy mầm nhanh chớp nhoáng (chỉ sau 5-7 ngày).\n• Nông học: Tạo củ tập trung, vỏ củ mỏng, dễ thu hoạch bằng máy kéo cơ giới mà không bị gãy vỡ củ.\n• Kháng bệnh: Thể hiện tính kháng vi-rút khảm lá ở mức độ đồng ruộng tốt. Lá giữ được màu xanh đen đến tận khi thu hoạch.\n• Ứng dụng: Phù hợp cho mô hình canh tác cánh đồng mẫu lớn, kết hợp cơ giới hóa toàn diện.",
-    image: "/images/var_farm.png"
+    image: "/images/var_farm.webp"
   },
   {
     id: 8,
@@ -85,7 +85,7 @@ export const cassavaVarieties = [
     yield: "38.0 - 45.0",
     starch: "28.0 - 29.5",
     characteristics: "Biến thể ưu tú với khả năng sinh khối cực kỳ mạnh mẽ.\n\n• Hình thái: Tán lá rậm rạp như một chiếc ô khổng lồ, che phủ hoàn toàn mặt đất chỉ sau 3 tháng trồng.\n• Nông học: Giữ ẩm đất rất tốt nhờ bóng râm của tán, tiết kiệm chi phí làm cỏ cho nông dân. Năng suất sinh học (thân lá) và năng suất củ đều đạt đỉnh.\n• Kháng bệnh: Hạn chế được sự bùng phát của nhện đỏ (do môi trường rợp bóng làm giảm nhiệt độ bề mặt đất).\n• Ứng dụng: Toàn năng. Có thể ủ chua thân lá làm thức ăn cho bò sữa, và bán củ cho nhà máy tinh bột.",
-    image: "/images/var_cmd.png"
+    image: "/images/var_cmd.webp"
   },
   {
     id: 9,
@@ -96,7 +96,7 @@ export const cassavaVarieties = [
     yield: "25.0 - 35.0",
     starch: "22.0 - 25.0",
     characteristics: "Cứu tinh của Châu Phi trước đại dịch Khảm lá sắn Châu Phi (ACMD).\n\n• Hình thái: Dáng cao lêu nghêu đặc trưng của sắn hoang dã. Vỏ lụa của củ có màu hồng nhạt rất đẹp.\n• Nông học: Năng suất không quá cao nhưng cực kỳ ổn định qua các mùa vụ và miễn nhiễm hoàn toàn với các tác động của thời tiết thất thường.\n• Kháng bệnh: Sở hữu gen kháng CMD trội (CMD2), bảo vệ cây 100% trước virus.\n• Ứng dụng: Mềm, bở, hàm lượng độc tố HCN cực thấp. Rất được phụ nữ Tây Phi ưa chuộng để giã làm bột Gari và bánh Fufu truyền thống.",
-    image: "/images/var_farm.png"
+    image: "/images/var_farm.webp"
   },
   {
     id: 10,
@@ -106,8 +106,8 @@ export const cassavaVarieties = [
     year: "1977",
     yield: "20.0 - 30.0",
     starch: "20.0 - 24.0",
-    characteristics: "Biểu tượng của cuộc cách mạng xanh tại lục địa đen.\n\n• Hình thái: Cây phân cành rất thấp và rộng, tạo thành dạng bụi xum xuê.\n• Nông học: Phát triển mạnh trên nền đất feralit đỏ vàng, chịu được mưa dầm rề rã vùng nhiệt đới xích đạo.\n• Kháng bệnh: Kháng đa yếu tố: Bạc lá vi khuẩn (CBB), Khảm lá (CMD), và Bệnh thán thư.\n• Ứng dụng: Giống sắn an ninh lương thực. Có thể luộc ăn ngay sau khi thu hoạch. Hom giống dễ bảo quản.",
-    image: "/images/var_short.png"
+    characteristics: "Biểu tượng của cuộc cách mạng xanh tại lục địa đen.\n\n• Hình thái: Cây phân cành rất thấp và rộng, tạo thành dạng bụi xum xuê.\n• Nông học: Phát triển mạnh trên nền đất feralit đỏ vàng, chịu được mưa dầm rề rã vùng nhiệt đới xích đạo.\n• Kháng bệnh: Kháng đa yếu tố: Bạc lá vi khuẩn (CBB), Khảm lá (CMD), và Bệnh thán thư.\n• Ứng dụng: Giống sắn an ninh lương thực. Củ có thể chứa độc tố HCN, cần chế biến đúng cách trước khi ăn. Hom giống dễ bảo quản.",
+    image: "/images/var_short.webp"
   },
   {
     id: 11,
@@ -118,7 +118,7 @@ export const cassavaVarieties = [
     yield: "25.0 - 30.0",
     starch: "25.0 - 27.0",
     characteristics: "Một trong những dòng giống thuần Việt đầu tiên.\n\n• Hình thái: Thân xanh lợt, cành tỏa tròn. Vỏ ngoài của củ sần sùi.\n• Nông học: Dễ tính, không đòi hỏi bón lót nhiều phân hóa học. Sinh trưởng đều đặn.\n• Ứng dụng: Thường được bà con miền núi trồng xen canh với ngô hoặc lạc. Chất lượng bột tơi xốp, dùng làm bánh tráng, miến dong rất dai và ngon.",
-    image: "/images/var_short.png"
+    image: "/images/var_short.webp"
   },
   {
     id: 12,
@@ -129,7 +129,7 @@ export const cassavaVarieties = [
     yield: "22.0 - 28.0",
     starch: "24.0 - 26.0",
     characteristics: "Giống 'chạy lụt' lừng danh của đồng bào miền Trung.\n\n• Nông học: Điểm đặc sắc là thời gian sinh trưởng cực ngắn (thu hoạch ở 6.5 - 7 tháng). Giúp nông dân kịp thu hoạch chạy lũ trước tháng 10 Âm lịch.\n• Kháng bệnh: Thân mọng nước nhưng chịu ngập úng nhẹ trong 3-5 ngày không thối rễ.\n• Ứng dụng: Lựa chọn số một cho cơ cấu mùa vụ hẹp tại Duyên hải miền Trung.",
-    image: "/images/var_flood.png"
+    image: "/images/var_flood.webp"
   },
   {
     id: 13,
@@ -140,7 +140,7 @@ export const cassavaVarieties = [
     yield: "30.0 - 35.0",
     starch: "26.0 - 28.0",
     characteristics: "Sự kết hợp hoàn hảo giữa năng suất và chất lượng tinh bột.\n\n• Hình thái: Cây cứng cáp, mắt nhặt. Vỏ củ mỏng màu nâu sáng, dễ cạo rửa.\n• Nông học: Tích lũy tinh bột rất sớm. Ít bị hiện tượng 'sượng củ' khi gặp mưa trái mùa trước lúc thu hoạch.\n• Kháng bệnh: Kháng nấm đốm lá (Cercospora) xuất sắc.",
-    image: "/images/var_km94.png"
+    image: "/images/var_km94.webp"
   },
   {
     id: 14,
@@ -151,7 +151,7 @@ export const cassavaVarieties = [
     yield: "35.0 - 42.0",
     starch: "27.0 - 28.5",
     characteristics: "Dòng sắn nguyên liệu cao cấp.\n\n• Hình thái: Tán lá vươn cao, cuống lá viền đỏ. Tạo củ thành chùm tròn trịa xung quanh gốc.\n• Nông học: Năng suất bùng nổ nếu được bón đủ Kali ở giai đoạn tạo củ. Hom nảy mầm mạnh.\n• Ứng dụng: Cho tỷ lệ củ loại 1 (to, dài) rất cao, phù hợp đưa vào dây chuyền gọt vỏ tự động.",
-    image: "/images/var_giant.png"
+    image: "/images/var_giant.webp"
   },
   {
     id: 15,
@@ -162,7 +162,7 @@ export const cassavaVarieties = [
     yield: "32.0 - 45.0",
     starch: "25.0 - 27.0",
     characteristics: "Cỗ máy tạo sinh khối khổng lồ của Thái Lan.\n\n• Hình thái: Cây cực lớn, đường kính gốc có thể to bằng cổ tay người lớn. Rễ cắm cực sâu.\n• Nông học: Năng suất củ rất khủng (củ dài có thể tới 80cm). Tuy nhiên tích lũy tinh bột chậm, phải trồng đủ 11-12 tháng mới đạt đỉnh.\n• Ứng dụng: Trồng để sấy nguyên củ làm thức ăn gia súc (châu Âu, Trung Quốc rất ưa chuộng).",
-    image: "/images/var_giant.png"
+    image: "/images/var_giant.webp"
   },
   {
     id: 16,
@@ -173,7 +173,7 @@ export const cassavaVarieties = [
     yield: "30.0 - 42.0",
     starch: "26.0 - 28.0",
     characteristics: "Giống thương mại bùng nổ mạnh nhờ sự hợp tác giữa Viện nghiên cứu và doanh nghiệp Tapioca.\n\n• Nông học: Khởi đầu sinh trưởng rễ bùng nổ, tạo củ sớm, né được sự cạnh tranh của cỏ dại. Củ thon nhỏ nhưng số lượng củ trên khóm rất nhiều (15-20 củ).\n• Ứng dụng: Rất dễ nhổ bằng cơ giới hóa, tiết kiệm 40% chi phí nhân công thu hoạch.",
-    image: "/images/var_farm.png"
+    image: "/images/var_farm.webp"
   },
   {
     id: 17,
@@ -184,7 +184,7 @@ export const cassavaVarieties = [
     yield: "35.0 - 45.0",
     starch: "27.0 - 29.0",
     characteristics: "Bản nâng cấp toàn diện của Huay Bong 60.\n\n• Kháng bệnh: Cải thiện rõ rệt khả năng chống bệnh bạc lá và cháy lá vi khuẩn.\n• Nông học: Khả năng giữ hàm lượng tinh bột trên đồng ruộng rất tốt (chậm bị giảm bột khi có mưa muộn). Năng suất củ tươi vô cùng ấn tượng trên đất feralit.",
-    image: "/images/var_cmd.png"
+    image: "/images/var_cmd.webp"
   },
   {
     id: 18,
@@ -194,8 +194,8 @@ export const cassavaVarieties = [
     year: "N/A",
     yield: "15.0 - 20.0",
     starch: "20.0 - 22.0",
-    characteristics: "Món quà ẩm thực truyền thống của người Việt.\n\n• Hình thái: Cây thấp, phân cành dầy đặc. Lá mảnh, có màu xanh nõn chuối tơ.\n• Nông học: Sinh trưởng rất dài (trên 12 tháng). Năng suất thấp nhưng không thoái hóa gen.\n• Ứng dụng: Hàm lượng Acid Cyanhydric (HCN) cực thấp (dưới 30mg/kg), hoàn toàn an toàn để luộc, hấp mỡ hành, làm xôi sắn, chè sắn lừng danh.",
-    image: "/images/var_flower.png"
+    characteristics: "Món quà ẩm thực truyền thống của người Việt.\n\n• Hình thái: Cây thấp, phân cành dầy đặc. Lá mảnh, có màu xanh nõn chuối tơ.\n• Nông học: Sinh trưởng rất dài (trên 12 tháng). Năng suất thấp nhưng không thoái hóa gen.\n• Ứng dụng: Nhóm sắn ngọt, có hàm lượng HCN thấp hơn sắn công nghiệp. Cần gọt vỏ, ngâm nước và luộc chín kỹ trước khi làm món hấp, xôi hoặc chè.",
+    image: "/images/var_flower.webp"
   },
   {
     id: 19,
@@ -206,7 +206,7 @@ export const cassavaVarieties = [
     yield: "18.0 - 25.0",
     starch: "22.0 - 24.0",
     characteristics: "Biến thể sắn ngọt cổ truyền.\n\n• Hình thái: Cuống lá đỏ chót, vỏ lụa củ có màu hồng tím sậm. Ruột hơi ngả vàng.\n• Kháng bệnh: Kháng sâu bệnh hoàn toàn tự nhiên nhờ sự tiến hóa lâu đời.\n• Ứng dụng: Rất thơm, khi luộc củ nứt bung như hoa, bở tơi. Thường được trồng ở góc vườn phục vụ gia đình.",
-    image: "/images/var_red.png"
+    image: "/images/var_red.webp"
   },
   {
     id: 20,
@@ -217,7 +217,7 @@ export const cassavaVarieties = [
     yield: "25.0 - 30.0",
     starch: "24.0 - 26.0",
     characteristics: "Kho báu di truyền của thế giới.\n\n• Giá trị cốt lõi: Mang trong mình hệ thống gen kháng nhện đỏ (Red mite) và bọ trĩ (Thrips) vô song nhờ lớp lông tơ vi rỉ dày đặc trên bề mặt lá dưới.\n• Ứng dụng: Ít dùng để sản xuất trực tiếp nhưng là cây mẹ/bố không thể thiếu trong mọi chương trình lai tạo sắn hiện đại trên thế giới.",
-    image: "/images/var_farm.png"
+    image: "/images/var_farm.webp"
   },
   {
     id: 21,
@@ -228,7 +228,7 @@ export const cassavaVarieties = [
     yield: "30.0 - 35.0",
     starch: "26.0 - 28.0",
     characteristics: "Sự kết tinh của công nghệ lai tạo tại Colombia.\n\n• Nông học: Thân cây trơn nhẵn bóng, không có khía sâu, ngăn chặn triệt để sâu đục thân đẻ trứng. Tỷ lệ nảy mầm đạt mức hoàn hảo.\n• Ứng dụng: Được phân phối miễn phí cho các quốc gia đang phát triển để đánh giá sinh thái.",
-    image: "/images/var_km94.png"
+    image: "/images/var_km94.webp"
   },
   {
     id: 22,
@@ -239,7 +239,7 @@ export const cassavaVarieties = [
     yield: "30.0 - 40.0",
     starch: "24.0 - 26.0",
     characteristics: "Phiên bản nâng cấp công nghệ sinh học.\n\n• Hình thái: Tăng cường hệ thống mô mạch dẫn nước. Củ mập và ngắn hơn bản gốc, giúp thu hoạch không bị gãy đoạn giữa.\n• Kháng bệnh: Giữ nguyên gen kháng CMD2 siêu cường, tăng cường kháng bệnh Thối rễ (Root rot disease).",
-    image: "/images/var_cmd.png"
+    image: "/images/var_cmd.webp"
   },
   {
     id: 23,
@@ -250,7 +250,7 @@ export const cassavaVarieties = [
     yield: "25.0 - 35.0",
     starch: "23.0 - 25.0",
     characteristics: "Sản phẩm của dự án HarvestPlus - Công cụ chống suy dinh dưỡng.\n\n• Tính chất: Ruột củ có màu vàng rực rỡ (Yellow Cassava) do chứa hàm lượng cao Beta-carotene (Tiền chất Vitamin A).\n• Ứng dụng: Nhằm xóa bỏ căn bệnh mù lòa ở trẻ em Châu Phi do thiếu hụt Vitamin A trong chế độ ăn rễ củ nghèo nàn.",
-    image: "/images/var_yellow.png"
+    image: "/images/var_yellow.webp"
   },
   {
     id: 24,
@@ -261,7 +261,7 @@ export const cassavaVarieties = [
     yield: "20.0 - 30.0",
     starch: "22.0 - 24.0",
     characteristics: "Tấm khiên chống lại thảm họa CBSD.\n\n• Kháng bệnh: Bệnh Hoại tử Sọc Nâu sắn (CBSD) làm củ thối đen từ bên trong. CBR 1 là giống hiếm hoi mang gen chặn đứng vi-rút CBSV, giữ cho ruột củ trắng ngần.\n• Nhược điểm: Lá bản rộng thoát hơi nước nhiều, kém chịu hạn.",
-    image: "/images/var_farm.png"
+    image: "/images/var_farm.webp"
   },
   {
     id: 25,
@@ -272,7 +272,7 @@ export const cassavaVarieties = [
     yield: "35.0 - 40.0",
     starch: "27.0 - 29.0",
     characteristics: "Dòng triển vọng của phía Bắc Việt Nam.\n\n• Nông học: Thích ứng cực tốt với mùa đông lạnh giá ở các tỉnh miền núi phía Bắc. Lá chịu sương giá nhẹ không bị cháy.\n• Ứng dụng: Giúp rải vụ thu hoạch ra cả mùa xuân thay vì dồn ứ vào cuối mùa đông.",
-    image: "/images/var_short.png"
+    image: "/images/var_short.webp"
   },
   {
     id: 26,
@@ -283,7 +283,7 @@ export const cassavaVarieties = [
     yield: "38.0 - 48.0",
     starch: "27.5 - 29.0",
     characteristics: "Sự trỗi dậy của giống kháng bệnh.\n\n• Kháng bệnh: Được đánh giá mang mức độ chống chịu CMD cấp 1 (gần như không nhiễm). Đang là 'vàng trắng' tại vùng dịch bệnh Tây Ninh và Campuchia.\n• Nông học: Củ dài đồng đều, xếp 2 lớp, năng suất đánh bại cả KM94 thời kỳ đỉnh cao.",
-    image: "/images/var_giant.png"
+    image: "/images/var_giant.webp"
   },
   {
     id: 27,
@@ -294,7 +294,7 @@ export const cassavaVarieties = [
     yield: "15.0 - 22.0",
     starch: "20.0 - 23.0",
     characteristics: "Báu vật văn hóa của rừng Amazon.\n\n• Đặc điểm: Thân lá đỏ thẫm rực rỡ, chứa chất chống oxy hóa Anthocyanin tự nhiên cao. Rất đắng (độc tố HCN cao).\n• Ứng dụng: Dùng để ủ rượu lên men truyền thống của các bộ lạc, vỏ cây dùng trong y học bản địa.",
-    image: "/images/var_red.png"
+    image: "/images/var_red.webp"
   },
   {
     id: 28,
@@ -305,7 +305,7 @@ export const cassavaVarieties = [
     yield: "35.0 - 48.0",
     starch: "28.0 - 30.0",
     characteristics: "Thế hệ tinh bột mới nhất.\n\n• Kháng bệnh: Cải thiện rõ sức kháng đốm lá (Brown leaf spot). Cây nhặt mắt, dự trữ nước ở lõi thân rất lớn, sống sót qua các đợt El Nino hạn hán gay gắt kéo dài 3-4 tháng.",
-    image: "/images/var_km94.png"
+    image: "/images/var_km94.webp"
   },
   {
     id: 29,
@@ -316,7 +316,7 @@ export const cassavaVarieties = [
     yield: "32.0 - 40.0",
     starch: "26.0 - 28.0",
     characteristics: "Sự tiến hóa vi mô.\n\n• Nông học: Qua hơn 20 năm trồng liên tục tại Tây Ninh, dòng KU50 này đã tự biến dị để thích ứng tuyệt đối với nền nhiệt độ cao và chế độ tưới phun mưa tự động của vùng đất này. Hom nảy mầm nhanh hơn KU50 gốc.",
-    image: "/images/var_farm.png"
+    image: "/images/var_farm.webp"
   },
   {
     id: 30,
@@ -327,7 +327,7 @@ export const cassavaVarieties = [
     yield: "28.0 - 35.0",
     starch: "26.0 - 27.5",
     characteristics: "Chiến binh luân canh lúa nước.\n\n• Nông học: Thời gian sinh trưởng chỉ 7.5 tháng. Lá rụng đồng loạt khi củ chín báo hiệu ngày thu hoạch. Bờ bao gốc hẹp.\n• Ứng dụng: Tuyệt vời để trồng vụ phụ trên đất ruộng, giúp cắt đứt mầm bệnh của cây lúa.",
-    image: "/images/var_short.png"
+    image: "/images/var_short.webp"
   },
   {
     id: 31,
@@ -338,7 +338,7 @@ export const cassavaVarieties = [
     yield: "30.0 - 38.0",
     starch: "27.0 - 29.0",
     characteristics: "Giống chuyên chống xói mòn.\n\n• Hình thái: Tán cây mở rộng rạp sát mặt đất, phân cành thấp (dưới 40cm). Rễ cắm ngang, ôm chặt đất.\n• Ứng dụng: Được quy hoạch trồng rào dọc theo các dốc đồi núi Tây Nguyên để giữ mùn, chống sạt lở đất đỏ.",
-    image: "/images/var_short.png"
+    image: "/images/var_short.webp"
   },
   {
     id: 32,
@@ -349,7 +349,7 @@ export const cassavaVarieties = [
     yield: "20.0 - 28.0",
     starch: "25.0 - 26.5",
     characteristics: "Bậc thầy sinh tồn trên sa mạc cát.\n\n• Nông học: Sống sót và cho củ trên những vùng đồi cát ven biển mặn chát của Bình Thuận, nơi lượng mưa dưới 800mm/năm. Lá có lớp sáp dày chống bốc hơi nước cực đoan.",
-    image: "/images/var_drought.png"
+    image: "/images/var_drought.webp"
   },
   {
     id: 33,
@@ -360,7 +360,7 @@ export const cassavaVarieties = [
     yield: "25.0 - 35.0",
     starch: "26.0 - 28.0",
     characteristics: "Chúa tể đất Bazan.\n\n• Nông học: Tận dụng tối đa lượng Sắt và Nhôm trong đất đỏ Bazan rỉ sắt để tổng hợp diệp lục. Thân cây to lực lưỡng, kháng được gió lốc xoáy giật cấp 7-8 trong mùa mưa Tây Nguyên.",
-    image: "/images/var_giant.png"
+    image: "/images/var_giant.webp"
   },
   {
     id: 34,
@@ -371,7 +371,7 @@ export const cassavaVarieties = [
     yield: "28.0 - 36.0",
     starch: "25.0 - 27.0",
     characteristics: "Cây bố mẹ huyền thoại của ngành lai giống.\n\n• Ứng dụng: Mang nguồn gen quy định số lượng củ trên khóm lớn (có thể tạo 20-25 củ con). Thường dùng thụ phấn chéo để lai tạo các dòng cao sản thế hệ mới.",
-    image: "/images/var_km94.png"
+    image: "/images/var_km94.webp"
   },
   {
     id: 35,
@@ -382,7 +382,7 @@ export const cassavaVarieties = [
     yield: "22.0 - 32.0",
     starch: "22.0 - 25.0",
     characteristics: "Vua kháng đa bệnh vùng nhiệt đới.\n\n• Kháng bệnh: Đề kháng tuyệt đối với thán thư (Anthracnose) và lở cổ rễ. Đặc biệt lá cây có lớp biểu bì nhám khiến côn trùng chích hút khó tấn công. An toàn sinh học cực cao.",
-    image: "/images/var_cmd.png"
+    image: "/images/var_cmd.webp"
   },
   {
     id: 36,
@@ -393,7 +393,7 @@ export const cassavaVarieties = [
     yield: "18.0 - 25.0",
     starch: "23.0 - 25.0",
     characteristics: "Di sản sinh học được bảo tồn.\n\n• Nông học: Một trong những mẫu vật lâu đời nhất trong ngân hàng gen vô tính. Phản ánh hình thái sắn hoang dã chưa bị can thiệp bởi con người. Giúp các nhà khoa học nghiên cứu tiến hóa thực vật.",
-    image: "/images/var_farm.png"
+    image: "/images/var_farm.webp"
   },
   {
     id: 37,
@@ -404,7 +404,7 @@ export const cassavaVarieties = [
     yield: "20.0 - 25.0",
     starch: "22.0 - 24.0",
     characteristics: "Cuộc cách mạng nông nghiệp trên đất cằn.\n\n• Nông học: Giống sắn hiếm hoi được thuần hóa để trồng tại khu vực khí hậu nóng nực, bán hoang mạc của Nam Á. Có thể chịu đựng biên độ nhiệt ngày và đêm lên tới 20 độ C.",
-    image: "/images/var_km94.png"
+    image: "/images/var_km94.webp"
   },
   {
     id: 38,
@@ -415,7 +415,7 @@ export const cassavaVarieties = [
     yield: "30.0 - 38.0",
     starch: "26.0 - 28.0",
     characteristics: "Giống thương mại chủ lực của bang Kerala, Ấn Độ.\n\n• Nông học: Ngắn ngày (7-8 tháng), củ to và sẫm màu. Lá non được người dân địa phương tận dụng luộc làm rau ăn nhờ hàm lượng đạm sinh học dồi dào.",
-    image: "/images/var_short.png"
+    image: "/images/var_short.webp"
   },
   {
     id: 39,
@@ -426,7 +426,7 @@ export const cassavaVarieties = [
     yield: "35.0 - 40.0",
     starch: "27.0 - 29.0",
     characteristics: "Ông hoàng xen canh bóng râm.\n\n• Ứng dụng: Tính trạng đặc biệt nhất là khả năng quang hợp tốt ngay cả dưới bóng râm (chiếu sáng 60%). Đây là giống duy nhất chuyên dùng trồng dưới tán rừng dừa hoặc cao su kiến thiết cơ bản.",
-    image: "/images/var_farm.png"
+    image: "/images/var_farm.webp"
   },
   {
     id: 40,
@@ -437,7 +437,7 @@ export const cassavaVarieties = [
     yield: "25.0 - 30.0",
     starch: "24.0 - 26.0",
     characteristics: "Giống sắn tốc hành.\n\n• Nông học: Kỷ lục về thời gian sinh trưởng ngắn (chỉ 6 tháng cho thu hoạch). Củ hình cầu ngắn, ruột bở tơi. Trồng lấp khoảng trống xen canh hoàn hảo.",
-    image: "/images/var_short.png"
+    image: "/images/var_short.webp"
   },
   {
     id: 41,
@@ -448,7 +448,7 @@ export const cassavaVarieties = [
     yield: "25.0 - 32.0",
     starch: "23.0 - 25.0",
     characteristics: "Linh hồn của ngành Tapioca Pearl.\n\n• Ứng dụng: Củ có kết cấu tinh bột amyloid đặc biệt, tạo độ dai dẻo hoàn hảo khi gia nhiệt. Đây là giống chuyên dùng để chiết xuất làm trân châu trà sữa (Tapioca pearls) nổi danh xuất khẩu khắp Châu Á.",
-    image: "/images/var_giant.png"
+    image: "/images/var_giant.webp"
   },
   {
     id: 42,
@@ -459,7 +459,7 @@ export const cassavaVarieties = [
     yield: "20.0 - 25.0",
     starch: "22.0 - 24.0",
     characteristics: "Vua của các loại snack (Keripik Singkong).\n\n• Nông học: Sắn cực ngọt, vỏ rất dễ lột bằng tay. Thịt củ giòn, không bị chai sượng. Cắt lát mỏng đem chiên ngập dầu cho ra thành phẩm vàng rụm, hương thơm ngọt bùi lôi cuốn.",
-    image: "/images/var_yellow.png"
+    image: "/images/var_yellow.webp"
   },
   {
     id: 43,
@@ -470,7 +470,7 @@ export const cassavaVarieties = [
     yield: "30.0 - 35.0",
     starch: "25.0 - 27.0",
     characteristics: "Dòng sắn công nghiệp đắng.\n\n• Kháng bệnh: Vỏ lụa cực kỳ dày và đắng chát, giúp củ không bao giờ bị dế mèn hay chuột đồng gặm nhấm phá hoại. Thích hợp trồng phó mặc cho tự nhiên tại các đảo hoang vu.",
-    image: "/images/var_km94.png"
+    image: "/images/var_km94.webp"
   },
   {
     id: 44,
@@ -481,7 +481,7 @@ export const cassavaVarieties = [
     yield: "25.0 - 30.0",
     starch: "24.0 - 26.0",
     characteristics: "Chuyên gia bão tố.\n\n• Hình thái: Cây dáng lùn (dưới 1.5m), thân gỗ cực kỳ cứng và mập. Chống chịu được sức tàn phá của các cơn bão cuồng phong thường xuyên quét qua dải đảo Philippines mà không bị gãy đổ dập nát.",
-    image: "/images/var_short.png"
+    image: "/images/var_short.webp"
   },
   {
     id: 45,
@@ -492,7 +492,7 @@ export const cassavaVarieties = [
     yield: "15.0 - 22.0",
     starch: "20.0 - 23.0",
     characteristics: "Viên ngọc vàng của nông thôn.\n\n• Hình thái: Không chỉ ruột củ vàng rực, mà cả lá, gân lá và đọt non đều có màu vàng chanh ánh kim rất bắt mắt. Trồng làm cảnh quan nông nghiệp sinh thái cực kỳ đẹp và hấp dẫn khách du lịch.",
-    image: "/images/var_yellow.png"
+    image: "/images/var_yellow.webp"
   },
   {
     id: 46,
@@ -503,7 +503,7 @@ export const cassavaVarieties = [
     yield: "28.0 - 34.0",
     starch: "25.0 - 27.0",
     characteristics: "Quái kiệt đất đầm lầy.\n\n• Kháng bệnh: Được lai tạo để khắc chế vùng đất than bùn (Peat soil) chua loét ở Malaysia. Rễ tiết ra một loại enzyme trung hòa pH xunh quanh vùng tạo củ, giúp cây sinh trưởng bình thường trong môi trường ngập úng nhẹ.",
-    image: "/images/var_cmd.png"
+    image: "/images/var_cmd.webp"
   },
   {
     id: 47,
@@ -514,7 +514,7 @@ export const cassavaVarieties = [
     yield: "22.0 - 28.0",
     starch: "24.0 - 26.0",
     characteristics: "Huyền thoại sắn đen cổ đại.\n\n• Hình thái: Thân cây, cuống lá mang màu xanh đen xỉn huyền bí. Vỏ củ khi bóc ra tiết rất nhiều nhựa trắng. Gỗ thân rất dai, ngày xưa người dân thường dùng cành sắn để đan lát rổ rá.",
-    image: "/images/var_black.png"
+    image: "/images/var_black.webp"
   },
   {
     id: 48,
@@ -525,7 +525,7 @@ export const cassavaVarieties = [
     yield: "25.0 - 30.0",
     starch: "23.0 - 25.0",
     characteristics: "Chiến binh vùng vịnh biển.\n\n• Nông học: Chịu được sương muối và hơi nước mặn thổi vào từ bờ biển Caribe. Không bị cháy lá khi trồng ở vùng duyên hải sát thềm lục địa mặn mòi gió biển.",
-    image: "/images/var_farm.png"
+    image: "/images/var_farm.webp"
   },
   {
     id: 49,
@@ -536,7 +536,7 @@ export const cassavaVarieties = [
     yield: "35.0 - 45.0",
     starch: "27.0 - 29.0",
     characteristics: "Niềm tự hào Nam Mỹ thời hiện đại.\n\n• Nông học: Được áp dụng công nghệ chỉnh sửa gen đánh dấu phân tử, củ sắn phình to vượt trội và kháng tuyệt đối với bệnh cháy lá thán thư tàn phá rừng rậm nhiệt đới ẩm ướt Amazon.",
-    image: "/images/var_giant.png"
+    image: "/images/var_giant.webp"
   },
   {
     id: 50,
@@ -547,6 +547,6 @@ export const cassavaVarieties = [
     yield: "18.0 - 25.0",
     starch: "22.0 - 25.0",
     characteristics: "Món quà tinh túy của tạo hóa.\n\n• Ứng dụng: 'Manteiga' trong tiếng Bồ Đào Nha có nghĩa là Bơ. Thịt sắn vàng ươm, khi nướng lên thơm lừng mùi bơ sữa béo ngậy tan chảy, là thành phần không thể thiếu trong món nướng Churrasco truyền thống của người dân Brazil.",
-    image: "/images/var_yellow.png"
+    image: "/images/var_yellow.webp"
   }
 ];

@@ -1,4 +1,4 @@
-import { FaMagnifyingGlass, FaArrowRightLong, FaSeedling, FaBug, FaDna, FaLeaf, FaCheck } from "react-icons/fa6";
+import { FaMagnifyingGlass, FaArrowRightLong, FaSeedling, FaBug, FaDna, FaLeaf } from "react-icons/fa6";
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { motion } from "framer-motion";
@@ -6,114 +6,77 @@ import { useTranslation } from "react-i18next";
 import AnimatedPage from "../../components/common/AnimatedPage";
 import { partners } from "../../data/partners";
 import AiCta from "./AiCta";
+import NewsPortal from "./NewsPortal";
+
+// Decide which section answers a home page search. Words are compared whole, so
+// "at" or "os" inside another word does not send the visitor to the wrong page.
+const DISEASE = /bệnh|xoăn lá|khảm|chổi rồng|đốm|bạc lá|cháy lá|thán thư|rệp|bọ phấn|nhện đỏ|vi khuẩn|virus|nấm|thối|héo|vàng lá|disease|mosaic|blight|whitefly|mealybug/i;
+const VARIETY = /giống|năng suất|thu hoạch|variet|yield|^(km|hn|sm|bk|hl|hls|ku|kmc|rayong|huay)[\s-]*\d*/i;
+const GENE = /\bgene?s?\b|protein|trình tự|\bmã\b|^manes\b|^loc\d|^\d{6,}$|synthase|starch|transport|kinase|enzyme/i;
+
+const routeFor = (query) => {
+  if (GENE.test(query)) return "/tra-cuu-gen";
+  if (DISEASE.test(query)) return "/benh-cay";
+  if (VARIETY.test(query)) return "/giong-cay";
+  // One short code such as SWEET or MeGBSS1 is a gene name; a sentence is a question.
+  if (/^[a-z][a-z0-9._-]*$/i.test(query)) return "/tra-cuu-gen";
+  return "/tro-chuyen-ai";
+};
 
 export default function Home() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [searchQuery, setSearchQuery] = useState("");
-  const [currentSlide, setCurrentSlide] = useState(0);
   const navigate = useNavigate();
-
-  const heroImages = [
-    '/images/hero-bg.png',
-    '/images/hero-bg-2.png'
-  ];
 
   const handleSearch = (e) => {
     e.preventDefault();
-    const query = searchQuery.trim().toLowerCase();
-    if (query) {
-      const diseaseKeywords = ["bệnh", "xoăn lá", "khảm", "chổi rồng", "đốm", "rệp", "nhện đỏ", "vi khuẩn", "virus", "nấm", "thối", "héo", "vàng lá"];
-      const varietyKeywords = ["giống", "km", "hn", "sm", "bk", "năng suất", "tinh bột", "thu hoạch", "kháng", "củ", "đột biến"];
-      const geneKeywords = ["gen", "gene", "protein", "trình tự", "mã", "manes", "arabidopsis", "lúa", "at", "os"];
-
-      const hasDisease = diseaseKeywords.some(kw => query.includes(kw));
-      const hasVariety = varietyKeywords.some(kw => query.includes(kw));
-      const hasGene = geneKeywords.some(kw => query.includes(kw));
-
-      if (hasDisease) {
-        navigate(`/benh-cay?q=${encodeURIComponent(searchQuery)}`);
-      } else if (hasVariety) {
-        navigate(`/giong-cay?q=${encodeURIComponent(searchQuery)}`);
-      } else if (hasGene) {
-        navigate(`/tra-cuu-gen?q=${encodeURIComponent(searchQuery)}`);
-      } else {
-        navigate(`/tro-chuyen-ai?q=${encodeURIComponent(searchQuery)}`);
-      }
-    }
+    const query = searchQuery.trim();
+    if (query) navigate(`${routeFor(query)}?q=${encodeURIComponent(query)}`);
   };
 
   const categories = [
     {
-      title: t("home.cat_varieties_title"),
+      title: t("nav.varieties"),
       desc: t("home.cat_varieties_desc"),
       icon: <FaSeedling className="w-10 h-10 text-primary mb-4" />,
       link: "/giong-cay",
-      bgImage: "/images/cat-giong.png"
+      bgImage: "/images/cat-giong.webp"
     },
     {
-      title: t("home.cat_diseases_title"),
+      title: t("nav.diseases"),
       desc: t("home.cat_diseases_desc"),
       icon: <FaBug className="w-10 h-10 text-[#E76F51] mb-4" />,
       link: "/benh-cay",
-      bgImage: "/images/cat-benh.png"
+      bgImage: "/images/cat-benh.webp"
     },
     {
-      title: t("home.cat_genes_title"),
+      title: t("nav.gene_lookup"),
       desc: t("home.cat_genes_desc"),
       icon: <FaDna className="w-10 h-10 text-[#2A9D8F] mb-4" />,
       link: "/tra-cuu-gen",
-      bgImage: "/images/cat-gen.png"
+      bgImage: "/images/cat-gen.webp"
     }
   ];
 
   return (
     <AnimatedPage className="pb-20">
-      {/* Hero Section */}
-      <section className="relative h-[650px] lg:h-[750px] flex items-center justify-center pt-20 w-full overflow-hidden">
-        <div 
-          className="absolute inset-0 flex transition-transform duration-1000 ease-in-out z-0 cursor-pointer"
-          style={{ transform: `translateX(-${currentSlide * 100}%)` }}
-          onClick={() => setCurrentSlide((prev) => (prev + 1) % heroImages.length)}
-        >
-          {heroImages.map((img) => (
-            <div 
-              key={img}
-              className="w-full h-full flex-shrink-0 bg-cover bg-center bg-no-repeat"
-              style={{ backgroundImage: `url('${img}')` }}
-            ></div>
-          ))}
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-black/60 z-0 pointer-events-none"></div>
-        
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="relative z-10 text-center px-4 w-full max-w-[1920px] mx-auto mt-16 flex flex-col items-center"
-        >
-          <h1 className="text-3xl md:text-5xl lg:text-7xl font-black text-white mb-6 drop-shadow-xl uppercase tracking-tight max-w-5xl leading-tight">
-            {t("home.hero_title_1")} <br/><span className="text-[#E9C46A]">{t("home.hero_title_2")}</span> & <span className="text-[#E9C46A]">{t("home.hero_title_3")}</span>
-          </h1>
-          <p className="text-gray-100 text-lg md:text-2xl mb-12 font-medium drop-shadow-md max-w-3xl mx-auto leading-relaxed">
-            {t("home.hero_desc")}
-          </p>
-          
-          <form onSubmit={handleSearch} className="premium-glass rounded-full p-2.5 flex items-center w-full max-w-3xl premium-hover">
-            <FaMagnifyingGlass className="text-primary ml-5 w-7 h-7" />
-            <input 
-              type="text" 
+      <NewsPortal
+        search={(
+          <form onSubmit={handleSearch} role="search" className="flex h-12 overflow-hidden rounded-lg border border-gray-300 bg-white focus-within:border-primary">
+            <input
+              type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t("home.search_placeholder")}
-              className="flex-1 bg-transparent border-none outline-none px-5 text-gray-800 text-lg md:text-xl placeholder-gray-400 font-medium"
+              aria-label={t("home.search_btn")}
+              className="min-w-0 flex-1 bg-transparent px-4 text-gray-900 outline-none placeholder-gray-500"
             />
-            <button type="submit" className="bg-primary hover:bg-primary-dark text-white font-bold py-3.5 px-5 md:px-10 rounded-full transition-colors text-lg flex items-center gap-2 shadow-md">
-              {t("home.search_btn")}
+            <button type="submit" aria-label={t("home.search_btn")} className="flex w-14 shrink-0 items-center justify-center bg-primary text-white transition-colors hover:bg-primary-dark">
+              <FaMagnifyingGlass />
             </button>
           </form>
-        </motion.div>
-      </section>
+        )}
+      />
 
       {/* Stats Banner */}
       <motion.section 
@@ -125,107 +88,23 @@ export default function Home() {
       >
         <div className="premium-card rounded-2xl p-5 md:p-8 lg:p-10 flex flex-wrap justify-around items-center divide-y md:divide-y-0 md:divide-x divide-gray-100 gap-y-8 premium-hover">
           <div className="text-center px-4 w-1/2 md:w-1/4 mb-4 md:mb-0">
-            <h4 className="text-3xl md:text-4xl font-black text-primary mb-1">50+</h4>
+            <h4 className="text-3xl md:text-4xl font-black text-primary mb-1">50</h4>
             <p className="text-gray-500 font-medium">{t("home.stats_varieties")}</p>
           </div>
           <div className="text-center px-4 w-1/2 md:w-1/4 mb-4 md:mb-0">
-            <h4 className="text-3xl md:text-4xl font-black text-primary mb-1">20+</h4>
+            <h4 className="text-3xl md:text-4xl font-black text-primary mb-1">20</h4>
             <p className="text-gray-500 font-medium">{t("home.stats_diseases")}</p>
           </div>
           <div className="text-center px-4 w-1/2 md:w-1/4">
-            <h4 className="text-3xl md:text-4xl font-black text-primary mb-1">1000+</h4>
+            <h4 className="text-3xl md:text-4xl font-black text-primary mb-1">{(36299).toLocaleString(i18n.language)}</h4>
             <p className="text-gray-500 font-medium">{t("home.stats_genes")}</p>
           </div>
           <div className="text-center px-4 w-1/2 md:w-1/4">
-            <h4 className="text-3xl md:text-4xl font-black text-primary mb-1">24/7</h4>
+            <h4 className="text-3xl md:text-4xl font-black text-primary mb-1">{(29735).toLocaleString(i18n.language)}</h4>
             <p className="text-gray-500 font-medium">{t("home.stats_ai")}</p>
           </div>
         </div>
       </motion.section>
-
-      {/* Intro Section - Balanced Split Layout */}
-      <section className="max-w-[1920px] mx-auto mt-32 relative">
-        {/* Subtle Watermark Icons */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden -z-10">
-          <FaLeaf className="absolute -top-10 -left-10 w-64 h-64 text-primary/15 -rotate-45" />
-          <FaSeedling className="absolute bottom-10 right-0 md:-right-20 w-80 h-80 text-primary/15 rotate-12" />
-        </div>
-
-        <motion.div 
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
-          className="px-6 lg:px-8"
-        >
-          <div className="flex flex-col lg:flex-row gap-16 items-stretch">
-          <div className="w-full lg:w-1/2 relative group cursor-pointer">
-            <div className="absolute inset-0 bg-primary/10 rounded-3xl transform -translate-x-4 translate-y-4 group-hover:-translate-x-6 group-hover:translate-y-6 transition-transform duration-500"></div>
-            <img 
-              src="/images/intro.png" 
-              alt="Nông dân thu hoạch sắn" 
-              className="relative z-10 rounded-3xl shadow-2xl object-cover h-full min-h-[500px] w-full group-hover:scale-[1.02] transition-transform duration-500"
-            />
-          </div>
-          
-          <div className="w-full lg:w-1/2 flex flex-col justify-center">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="w-12 h-1 bg-primary rounded-full"></span>
-              <h2 className="text-primary font-bold text-lg uppercase tracking-wider">{t("home.intro_label")}</h2>
-              <span className="w-12 h-1 bg-primary rounded-full"></span>
-            </div>
-            <h3 className="text-3xl md:text-5xl font-black text-gray-900 mb-6 leading-tight">
-              {t("home.intro_heading")}
-            </h3>
-            <div className="space-y-6 text-gray-600 text-xl leading-relaxed mb-10 text-justify">
-              <p>{t("home.intro_p1")}</p>
-              <p dangerouslySetInnerHTML={{ __html: t("home.intro_p2").replace('cung cấp nguồn nguyên liệu sinh học, tinh bột xuất khẩu và thức ăn chăn nuôi chất lượng cao', '<strong class="text-primary">$&</strong>') }} />
-            </div>
-            
-            <ul className="space-y-4 mb-10">
-              <li className="flex items-center gap-3 text-gray-700 text-xl font-medium">
-                <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-primary text-xs"><FaCheck /></span>
-                {t("home.intro_li1")}
-              </li>
-              <li className="flex items-center gap-3 text-gray-700 text-xl font-medium">
-                <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-primary text-xs"><FaCheck /></span>
-                {t("home.intro_li2")}
-              </li>
-              <li className="flex items-center gap-3 text-gray-700 text-xl font-medium">
-                <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-primary text-xs"><FaCheck /></span>
-                {t("home.intro_li3")}
-              </li>
-            </ul>
-
-            <Link 
-              to="/gioi-thieu" 
-              className="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white px-5 md:px-8 py-4 rounded-full font-bold transition-all duration-300 group shadow-lg shadow-primary/30 hover:shadow-xl hover:-translate-y-1"
-            >
-              {t("home.btn_details")} <FaArrowRightLong className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-        </div>
-      </motion.div>
-    </section>
-
-      {/* Decorative Transition / Floating Icons */}
-      <div className="relative w-full max-w-[1920px] mx-auto h-0 pointer-events-none flex justify-center -z-10">
-        <div className="absolute -top-16 left-1/4 w-40 h-40 opacity-70 text-primary/20">
-          <FaLeaf className="w-full h-full -rotate-12" />
-        </div>
-        <div className="absolute -top-24 right-1/4 w-56 h-56 opacity-60 text-[#2A9D8F]/20">
-          <FaDna className="w-full h-full rotate-45" />
-        </div>
-        <div className="absolute -top-6 left-1/2 w-32 h-32 opacity-60 text-primary/20 -translate-x-1/2">
-          <FaSeedling className="w-full h-full rotate-[15deg]" />
-        </div>
-        <div className="absolute top-8 right-[10%] w-24 h-24 opacity-70 text-primary/20">
-          <FaLeaf className="w-full h-full rotate-[60deg]" />
-        </div>
-        <div className="absolute -top-12 left-[10%] w-28 h-28 opacity-60 text-[#2A9D8F]/20">
-          <FaBug className="w-full h-full -rotate-45" />
-        </div>
-      </div>
 
       {/* Cards Section - The "Xem thêm" features */}
       <section className="max-w-[1920px] mx-auto mt-24 relative">
@@ -304,7 +183,7 @@ export default function Home() {
           <p className="text-gray-500 text-xl">{t("home.partners_subheading")}</p>
         </div>
 
-        <ul className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6">
           {partners.map((partner) => (
             <li key={partner.id}>
               <a

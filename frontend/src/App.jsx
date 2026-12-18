@@ -1,12 +1,11 @@
-import React, { useState, useEffect, lazy, Suspense } from "react";
+import React, { useState, lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Refine } from "@refinedev/core";
-import { dataProvider } from "./providers/dataProvider";
 
 import Layout from "./components/layout";
 import ScrollToTop from "./components/common/ScrollToTop";
 import GlobalLoader from "./components/common/GlobalLoader";
+import ErrorBoundary from "./components/common/ErrorBoundary";
 import PageSkeletonLoader from "./components/common/PageSkeletonLoader";
 
 import { AuthProvider } from "./providers/AuthProvider";
@@ -27,17 +26,23 @@ const Blast = lazy(() => import("./pages/blast"));
 const ChatAI = lazy(() => import("./pages/chat-ai"));
 const Login = lazy(() => import("./pages/auth/Login"));
 const Register = lazy(() => import("./pages/auth/Register"));
+const ForgotPassword = lazy(() => import("./pages/auth/ForgotPassword"));
+const Guide = lazy(() => import("./pages/guide"));
+const News = lazy(() => import("./pages/news"));
+const NotFound = lazy(() => import("./pages/not-found"));
 
 function AnimatedRoutes() {
   const location = useLocation();
+  const [firstKey] = useState(location.key);
   return (
-    <Suspense fallback={<PageSkeletonLoader />}>
+    <Suspense fallback={location.key === firstKey ? <GlobalLoader /> : <PageSkeletonLoader />}>
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
           <Route element={<Layout />}>
             {/* Auth Routes */}
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/quen-mat-khau" element={<ForgotPassword />} />
 
             {/* Protected Advanced Feature Routes */}
             <Route element={<ProtectedRoute />}>
@@ -45,6 +50,8 @@ function AnimatedRoutes() {
               <Route path="/gioi-thieu" element={<About />} />
               <Route path="/giong-cay" element={<Varieties />} />
               <Route path="/benh-cay" element={<Diseases />} />
+              <Route path="/tin-moi" element={<News />} />
+              <Route path="/huong-dan" element={<Guide />} />
               <Route path="/lien-he" element={<Contact />} />
               <Route path="/dieu-khoan-su-dung" element={<TermsOfUse />} />
               <Route path="/chinh-sach-bao-mat" element={<PrivacyPolicy />} />
@@ -54,6 +61,7 @@ function AnimatedRoutes() {
               <Route path="/thiet-ke-moi" element={<PrimerDesign />} />
               <Route path="/blast" element={<Blast />} />
             </Route>
+            <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
       </AnimatePresence>
@@ -62,38 +70,15 @@ function AnimatedRoutes() {
 }
 
 function App() {
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 2000);
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
-    <AnimatePresence mode="wait">
-      {isLoading ? (
-        <GlobalLoader key="loader" />
-      ) : (
-        <motion.div
-          key="main-app"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="w-full h-full min-h-screen"
-        >
-          <AuthProvider>
-            <BrowserRouter>
-              <Refine dataProvider={dataProvider("/api")}>
-                <ScrollToTop />
-                <AnimatedRoutes />
-              </Refine>
-            </BrowserRouter>
-          </AuthProvider>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <AuthProvider>
+      <BrowserRouter>
+        <ScrollToTop />
+        <ErrorBoundary>
+          <AnimatedRoutes />
+        </ErrorBoundary>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
 

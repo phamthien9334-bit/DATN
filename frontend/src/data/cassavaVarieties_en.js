@@ -8,7 +8,7 @@ export const cassavaVarieties = [
     "yield": "33.0 - 45.0",
     "starch": "27.0 - 29.0",
     "characteristics": "Dubbed the 'cassava king' in Vietnam during the 90s and 2000s thanks to its excellent adaptability.\n\n• Morphology: The trunk is silvery green, has high branches (usually over 1 meter), the leaves have 7 pointed lobes, and the deep taproot helps the tree stand firmly.\n• Agronomy: Extremely drought resistant, grows strongly even on degraded gray soil in the Southeast and Basalt red soil in the Central Highlands.\n• Disease resistance: Fairly resistant to red spider mites and brown spot diseases. However, the biggest weakness is that this variety is currently sensitive and severely infected with Cassava Mosaic Disease (CMD).\n• Application: Snow-white tuber pulp, abundant latex, is a leading raw material for starch industry and bio-ethanol processing.",
-    "image": "/images/var_km94.png"
+    "image": "/images/var_km94.webp"
   },
   {
     "id": 2,
@@ -19,7 +19,7 @@ export const cassavaVarieties = [
     "yield": "35.0 - 40.0",
     "starch": "26.0 - 28.5",
     "characteristics": "One of the most successful domestic hybrids, gradually replacing KM94 in many arid regions.\n\n• Morphology: Medium tall tree, smooth stem, narrow internodes, very characteristic purple-red leaf petioles. Early branching creates quick soil cover and reduces weeds.\n• Agronomy: Extremely impressive drought resistance, germination rate after planting cuttings is up to 98%. The tubers are elongated and cylindrical in shape, with light brown skin, arranged in very even clusters.\n• Disease resistance: Good resistance to red spider mites and mealybugs. Less likely to be attacked by mycorrhizal fungi during the rainy season.\n• Application: High starch recovery rate. In particular, silk skins are easy to peel, so they are very popular with farmers when processing them manually.",
-    "image": "/images/var_red_petiole.png"
+    "image": "/images/var_red_petiole.webp"
   },
   {
     "id": 3,
@@ -30,7 +30,7 @@ export const cassavaVarieties = [
     "yield": "38.0 - 55.0",
     "starch": "28.0 - 30.0",
     "characteristics": "Breakthrough cassava variety brings record high biomass and fresh tuber yields in Vietnam.\n\n• Morphology: The tree trunk stretches straight, with almost no branches (or very late branching), helping to increase planting density up to 12,000 trees/ha. Large, dark green leaves, large leaf biomass.\n• Agronomy: Fresh tuber yield can reach 55 tons/ha under good intensive farming conditions. Harvest time is very flexible, you can pluck it as early as 7 months and still produce good powder.\n• Disease resistance: Slightly susceptible to Witches' Broom and Mosaic Leaf Disease (CMD).\n• Application: Giant tubers, the number 1 choice for export cassava chip factories and industrial-scale animal feed processing.",
-    "image": "/images/var_giant.png"
+    "image": "/images/var_giant.webp"
   },
   {
     "id": 4,
@@ -41,7 +41,7 @@ export const cassavaVarieties = [
     "yield": "35.0 - 45.0",
     "starch": "27.0 - 28.0",
     "characteristics": "The new generation strategic variety was launched in response to the devastating Cassava Leaf Mosaic epidemic.\n\n• Morphology: Plant shape is a cross between KM140 and KM94, with first-order branches at a height of 80-90cm. Lush foliage, green stems with red edges.\n• Agronomy: The root system develops strongly, the tubers penetrate deeply and swell evenly. Strongly adapted to sandy soils in Tay Ninh and Binh Phuoc.\n• Disease resistance: Carrying the gene for resistance (tolerance) to Mosaic Leaf Disease (CMD) at a moderate to high level. When infected, the leaves only slightly wrinkle, not shriveled, and the plant still produces tubers normally.\n• Application: Ensuring livelihoods for farmers in epidemic areas, balancing productivity and biosecurity.",
-    "image": "/images/var_cmd.png"
+    "image": "/images/var_cmd.webp"
   },
   {
     "id": 5,
@@ -52,7 +52,7 @@ export const cassavaVarieties = [
     "yield": "30.0 - 40.0",
     "starch": "29.0 - 32.0",
     "characteristics": "Thai cassava variety is world famous with the title 'Super Starch'.\n\n• Morphology: The tree grows straight, over 2m high, without branches. Leaves have 5-7 lobes, thin and narrow.\n• Agronomy: The most special feature is that the starch content can reach 32% (very rare). Best growth at the beginning of the rainy season.\n• Disease resistance: Good resistance to bacterial leaf blight (CBB) and brown spot. Slightly sensitive to pink mealybug.\n• Application: Very hard and bitter due to high latex content. Absolutely do not use it to boil and eat. Mainly exporting high quality Modified Starch.",
-    "image": "/images/var_farm.png"
+    "image": "/images/var_farm.webp"
   },
   {
     "id": 6,
@@ -63,7 +63,7 @@ export const cassavaVarieties = [
     "yield": "30.0 - 42.0",
     "starch": "26.0 - 28.0",
     "characteristics": "The legendary cassava of Asia is the source material for many future generations of hybridization.\n\n• Morphology: Big and strong tree shape, rough trunk, greenish brown color. Level 1 branching is very high. Intense vitality.\n• Agronomy: Unrivaled adaptation to all conditions from severe drought to exhausted poor soils. If there is a lack of water, the plant will lose its leaves to protect the tuber.\n• Disease resistance: Resistant to stem borers and mycorrhizal fungi.\n• Application: Widely spread throughout the Mekong sub-region. Generate millions of dollars in revenue from exporting cassava chips.",
-    "image": "/images/var_km94.png"
+    "image": "/images/var_km94.webp"
   },
   {
     "id": 7,
@@ -74,7 +74,7 @@ export const cassavaVarieties = [
     "yield": "35.0 - 42.0",
     "starch": "27.5 - 28.5",
     "characteristics": "New varieties are gradually taking over the area in the Southeast region.\n\n• Morphology: The stem is short, has no eyes, and stores a large amount of starch in the cuttings to help germinate quickly (after only 5-7 days).\n• Agronomy: Creates concentrated tubers, thin skin, easy to harvest with motorized tractors without breaking the tubers.\n• Disease resistance: Shows good resistance to leaf mosaic virus at field level. The leaves retain their dark green color until harvest.\n• Application: Suitable for large-scale field farming models, combined with comprehensive mechanization.",
-    "image": "/images/var_farm.png"
+    "image": "/images/var_farm.webp"
   },
   {
     "id": 8,
@@ -85,7 +85,7 @@ export const cassavaVarieties = [
     "yield": "38.0 - 45.0",
     "starch": "28.0 - 29.5",
     "characteristics": "Elite variant with extremely strong biomass ability.\n\n• Appearance: Dense foliage like a giant umbrella, completely covering the ground after only 3 months of planting.\n• Agronomy: Maintains soil moisture very well thanks to canopy shade, saving weeding costs for farmers. Biological productivity (leaf stems) and tuber productivity both peaked.\n• Disease resistance: Limits red spider outbreaks (because shady environments reduce soil surface temperatures).\n• Application: Omnipotent. You can ferment the stems and leaves as food for dairy cows, and sell the tubers to starch factories.",
-    "image": "/images/var_cmd.png"
+    "image": "/images/var_cmd.webp"
   },
   {
     "id": 9,
@@ -96,7 +96,7 @@ export const cassavaVarieties = [
     "yield": "25.0 - 35.0",
     "starch": "22.0 - 25.0",
     "characteristics": "Africa's savior before the African Cassava Mosaic Mosaic (ACMD) pandemic.\n\n• Morphology: Lanky appearance typical of wild cassava. The silk skin of the tuber has a very beautiful light pink color.\n• Agronomy: Productivity is not too high but extremely stable throughout the seasons and completely immune to the effects of erratic weather.\n• Disease resistance: Possessing a dominant CMD resistance gene (CMD2), protects plants 100% against viruses.\n• Application: Soft, friable, extremely low HCN toxin content. Very popular with West African women for pounding Gari powder and traditional Fufu cakes.",
-    "image": "/images/var_farm.png"
+    "image": "/images/var_farm.webp"
   },
   {
     "id": 10,
@@ -106,8 +106,8 @@ export const cassavaVarieties = [
     "year": "1977",
     "yield": "20.0 - 30.0",
     "starch": "20.0 - 24.0",
-    "characteristics": "Symbol of the green revolution on the dark continent.\n\n• Morphology: The tree branches very low and wide, forming a luxuriant bush.\n• Agronomy: Grows strongly on red-yellow feralit soil, can withstand heavy rain in the equatorial tropics.\n• Disease resistance: Multifactor resistance: Bacterial leaf blight (CBB), Mosaic leaf blight (CMD), and Anthracnose.\n• Application: Cassava varieties for food security. Can be boiled and eaten immediately after harvesting. Seed cuttings are easy to preserve.",
-    "image": "/images/var_short.png"
+    "characteristics": "Symbol of the green revolution on the dark continent.\n\n• Morphology: The tree branches very low and wide, forming a luxuriant bush.\n• Agronomy: Grows strongly on red-yellow feralit soil, can withstand heavy rain in the equatorial tropics.\n• Disease resistance: Multifactor resistance: Bacterial leaf blight (CBB), Mosaic leaf blight (CMD), and Anthracnose.\n• Application: Cassava varieties for food security. Roots may contain toxic HCN and must be properly processed before eating. Seed cuttings are easy to preserve.",
+    "image": "/images/var_short.webp"
   },
   {
     "id": 11,
@@ -118,7 +118,7 @@ export const cassavaVarieties = [
     "yield": "25.0 - 30.0",
     "starch": "25.0 - 27.0",
     "characteristics": "One of the first pure Vietnamese breeds.\n\n• Morphology: Light green trunk, rounded branches. The outer skin of the tuber is rough.\n• Agronomy: Easy to use, does not require much chemical fertilizer. Grows steadily.\n• Application: Often grown intercropped with corn or peanuts by mountainous people. The quality of the dough is spongy and can be used to make rice paper and vermicelli, which is very chewy and delicious.",
-    "image": "/images/var_short.png"
+    "image": "/images/var_short.webp"
   },
   {
     "id": 12,
@@ -129,7 +129,7 @@ export const cassavaVarieties = [
     "yield": "22.0 - 28.0",
     "starch": "24.0 - 26.0",
     "characteristics": "The famous 'flood running' variety of the people of the Central region.\n\n• Agronomy: The unique feature is the extremely short growing time (harvest in 6.5 - 7 months). Help farmers harvest and avoid floods before the 10th lunar month.\n• Disease resistance: Stems are succulent but can withstand light waterlogging for 3-5 days without root rot.\n• Application: Number one choice for narrow crop structure in the Central Coast.",
-    "image": "/images/var_flood.png"
+    "image": "/images/var_flood.webp"
   },
   {
     "id": 13,
@@ -140,7 +140,7 @@ export const cassavaVarieties = [
     "yield": "30.0 - 35.0",
     "starch": "26.0 - 28.0",
     "characteristics": "The perfect combination of productivity and starch quality.\n\n• Morphology: The tree is sturdy and has clear eyes. The tuber's skin is thin and light brown, easy to scrape and clean.\n• Agronomy: Accumulates starch very early. Less prone to the phenomenon of 'sagging tubers' when exposed to unseasonal rain before harvest.\n• Disease resistance: Excellent resistance to leaf spot fungus (Cercospora).",
-    "image": "/images/var_km94.png"
+    "image": "/images/var_km94.webp"
   },
   {
     "id": 14,
@@ -151,7 +151,7 @@ export const cassavaVarieties = [
     "yield": "35.0 - 42.0",
     "starch": "27.0 - 28.5",
     "characteristics": "High quality raw cassava line.\n\n• Appearance: Tall foliage, red-edged leaf petioles. Form the tubers into plump clusters around the base.\n• Agronomy: Yields explode if enough potassium is applied at the tuber formation stage. The cuttings germinate strongly.\n• Application: Very high percentage of type 1 tubers (big, long), suitable for automatic peeling line.",
-    "image": "/images/var_giant.png"
+    "image": "/images/var_giant.webp"
   },
   {
     "id": 15,
@@ -162,7 +162,7 @@ export const cassavaVarieties = [
     "yield": "32.0 - 45.0",
     "starch": "25.0 - 27.0",
     "characteristics": "Thailand's giant biomass generating machine.\n\n• Morphology: Extremely large tree, base diameter can be as big as an adult's wrist. The roots are extremely deep.\n• Agronomy: The tuber yield is huge (the tuber can be up to 80cm long). However, starch accumulation is slow, it takes 11-12 months to reach its peak.\n• Application: Cultivated to dry whole tubers for animal feed (very popular in Europe and China).",
-    "image": "/images/var_giant.png"
+    "image": "/images/var_giant.webp"
   },
   {
     "id": 16,
@@ -173,7 +173,7 @@ export const cassavaVarieties = [
     "yield": "30.0 - 42.0",
     "starch": "26.0 - 28.0",
     "characteristics": "Commercial varieties have boomed thanks to the cooperation between Tapioca Research Institute and Enterprise.\n\n• Agronomy: Initiate explosive root growth, form early tubers, avoid competition from weeds. The tubers are slim and small but the number of tubers per cluster is very large (15-20 tubers).\n• Application: Very easy to mechanize plucking, saving 40% of harvesting labor costs.",
-    "image": "/images/var_farm.png"
+    "image": "/images/var_farm.webp"
   },
   {
     "id": 17,
@@ -184,7 +184,7 @@ export const cassavaVarieties = [
     "yield": "35.0 - 45.0",
     "starch": "27.0 - 29.0",
     "characteristics": "Comprehensive upgrade of Huay Bong 60.\n\n• Disease resistance: Significantly improved resistance to leaf blight and bacterial leaf blight.\n• Agronomy: Ability to retain starch content in the field very well (slow loss of starch when there is late rain). The yield of fresh tubers is extremely impressive on feralit soil.",
-    "image": "/images/var_cmd.png"
+    "image": "/images/var_cmd.webp"
   },
   {
     "id": 18,
@@ -194,8 +194,8 @@ export const cassavaVarieties = [
     "year": "N/A",
     "yield": "15.0 - 20.0",
     "starch": "20.0 - 22.0",
-    "characteristics": "Traditional Vietnamese culinary gift.\n\n• Morphology: Low tree, densely branched. The leaves are thin, pale green in color.\n• Agronomy: Grows very long (over 12 months). Low yield but no genetic degeneration.\n• Application: Cyanhydric Acid (HCN) content is extremely low (less than 30mg/kg), completely safe for boiling, steaming onions, making cassava sticky rice, and famous cassava tea.",
-    "image": "/images/var_flower.png"
+    "characteristics": "Traditional Vietnamese culinary gift.\n\n• Morphology: Low tree, densely branched. The leaves are thin, pale green in color.\n• Agronomy: Grows very long (over 12 months). Low yield but no genetic degeneration.\n• Application: A sweet type with less HCN than industrial cassava. Peel, soak and boil thoroughly before using it in steamed dishes, sticky rice or sweet soup.",
+    "image": "/images/var_flower.webp"
   },
   {
     "id": 19,
@@ -206,7 +206,7 @@ export const cassavaVarieties = [
     "yield": "18.0 - 25.0",
     "starch": "22.0 - 24.0",
     "characteristics": "Variation of traditional sweet cassava.\n\n• Morphology: Leaf petioles are red, tuber silk skin is dark pink-purple. The intestines are slightly yellow.\n• Disease resistance: Pest resistance is completely natural thanks to long-standing evolution.\n• Application: Very fragrant, when boiled, the tubers burst open like flowers and become friable. Often grown in the corner of the garden to serve the family.",
-    "image": "/images/var_red.png"
+    "image": "/images/var_red.webp"
   },
   {
     "id": 20,
@@ -217,7 +217,7 @@ export const cassavaVarieties = [
     "yield": "25.0 - 30.0",
     "starch": "24.0 - 26.0",
     "characteristics": "The world's genetic treasure.\n\n• Core value: Carrying with it an unparalleled genetic system of resistance to Red mite and Thrips thanks to the dense layer of microscopic hairs on the surface of the lower leaves.\n• Application: Rarely used for direct production but is an indispensable mother/father plant in all modern cassava breeding programs in the world.",
-    "image": "/images/var_farm.png"
+    "image": "/images/var_farm.webp"
   },
   {
     "id": 21,
@@ -228,7 +228,7 @@ export const cassavaVarieties = [
     "yield": "30.0 - 35.0",
     "starch": "26.0 - 28.0",
     "characteristics": "The crystallization of hybrid technology in Colombia.\n\n• Agronomy: The tree trunk is smooth and shiny, without deep grooves, completely preventing stem borers from laying eggs. Germination rate is perfect.\n• Application: Distributed free of charge to developing countries for ecological assessment.",
-    "image": "/images/var_km94.png"
+    "image": "/images/var_km94.webp"
   },
   {
     "id": 22,
@@ -239,7 +239,7 @@ export const cassavaVarieties = [
     "yield": "30.0 - 40.0",
     "starch": "24.0 - 26.0",
     "characteristics": "Biotechnology upgraded version.\n\n• Morphology: Strengthens the water-conducting vascular tissue system. The tubers are fatter and shorter than the original, helping to harvest without breaking in the middle.\n• Disease resistance: Maintains the super strong CMD2 resistance gene, enhancing resistance to Root rot disease.",
-    "image": "/images/var_cmd.png"
+    "image": "/images/var_cmd.webp"
   },
   {
     "id": 23,
@@ -250,7 +250,7 @@ export const cassavaVarieties = [
     "yield": "25.0 - 35.0",
     "starch": "23.0 - 25.0",
     "characteristics": "Product of HarvestPlus project - Tool to fight malnutrition.\n\n• Properties: The root of the tuber has a bright yellow color (Yellow Cassava) due to its high content of Beta-carotene (Vitamin A precursor).\n• Application: To eliminate blindness in African children due to Vitamin A deficiency in poor root diets.",
-    "image": "/images/var_yellow.png"
+    "image": "/images/var_yellow.webp"
   },
   {
     "id": 24,
@@ -261,7 +261,7 @@ export const cassavaVarieties = [
     "yield": "20.0 - 30.0",
     "starch": "22.0 - 24.0",
     "characteristics": "Shield against disaster CBSD.\n\n• Disease resistance: Cassava Brown Striped Necrosis Disease (CBSD) causes the tubers to rot black from the inside. CBR 1 is a rare variety that carries a gene that stops the CBSV virus, keeping the tuber's intestines white.\n• Disadvantages: Wide leaves release a lot of water, poor drought tolerance.",
-    "image": "/images/var_farm.png"
+    "image": "/images/var_farm.webp"
   },
   {
     "id": 25,
@@ -272,7 +272,7 @@ export const cassavaVarieties = [
     "yield": "35.0 - 40.0",
     "starch": "27.0 - 29.0",
     "characteristics": "Prospects of Northern Vietnam.\n\n• Agronomy: Extremely well adapted to cold winters in the northern mountainous provinces. Leaves withstand light frosts and do not burn.\n• Application: Helps spread the harvest throughout the spring instead of storing it up at the end of winter.",
-    "image": "/images/var_short.png"
+    "image": "/images/var_short.webp"
   },
   {
     "id": 26,
@@ -283,7 +283,7 @@ export const cassavaVarieties = [
     "yield": "38.0 - 48.0",
     "starch": "27.5 - 29.0",
     "characteristics": "The rise of disease-resistant varieties.\n\n• Disease resistance: Evaluated as level 1 CMD resistance (almost uninfected). Currently \"white gold\" in epidemic areas of Tay Ninh and Cambodia.\n• Agronomy: Roots are uniformly long, arranged in 2 layers, yield beats even KM94 at its peak.",
-    "image": "/images/var_giant.png"
+    "image": "/images/var_giant.webp"
   },
   {
     "id": 27,
@@ -294,7 +294,7 @@ export const cassavaVarieties = [
     "yield": "15.0 - 22.0",
     "starch": "20.0 - 23.0",
     "characteristics": "Cultural treasures of the Amazon forest.\n\n• Characteristics: Vibrant dark red leaf stems, containing high natural Anthocyanin antioxidants. Very bitter (high HCN toxicity).\n• Application: Used to brew traditional tribal fermented wine, bark used in indigenous medicine.",
-    "image": "/images/var_red.png"
+    "image": "/images/var_red.webp"
   },
   {
     "id": 28,
@@ -305,7 +305,7 @@ export const cassavaVarieties = [
     "yield": "35.0 - 48.0",
     "starch": "28.0 - 30.0",
     "characteristics": "Latest generation starch.\n\n• Disease resistance: Significantly improved resistance to Brown leaf spot. The tree picks up eyes, has a large water reserve in the core of the trunk, and survives severe El Nino droughts lasting 3-4 months.",
-    "image": "/images/var_km94.png"
+    "image": "/images/var_km94.webp"
   },
   {
     "id": 29,
@@ -316,7 +316,7 @@ export const cassavaVarieties = [
     "yield": "32.0 - 40.0",
     "starch": "26.0 - 28.0",
     "characteristics": "Microevolution.\n\n• Agronomy: After more than 20 years of continuous cultivation in Tay Ninh, this KU50 line has mutated to perfectly adapt to the high temperatures and automatic sprinkler irrigation regime of this land. The cuttings germinate faster than the original KU50.",
-    "image": "/images/var_farm.png"
+    "image": "/images/var_farm.webp"
   },
   {
     "id": 30,
@@ -327,7 +327,7 @@ export const cassavaVarieties = [
     "yield": "28.0 - 35.0",
     "starch": "26.0 - 27.5",
     "characteristics": "Warriors rotate wet rice cultivation.\n\n• Agronomy: Growth time is only 7.5 months. Leaves fall simultaneously when the tubers ripen, signaling harvest time. The original border is narrow.\n• Application: Great for growing secondary crops on rice fields, helping to cut off pathogens of rice plants.",
-    "image": "/images/var_short.png"
+    "image": "/images/var_short.webp"
   },
   {
     "id": 31,
@@ -338,7 +338,7 @@ export const cassavaVarieties = [
     "yield": "30.0 - 38.0",
     "starch": "27.0 - 29.0",
     "characteristics": "Varieties that specialize in preventing erosion.\n\n• Morphology: Canopy expands close to the ground, branches are low (under 40cm). The roots are planted horizontally, hugging the soil tightly.\n• Application: It is planned to plant hedges along the hilly slopes of the Central Highlands to preserve humus and prevent red soil landslides.",
-    "image": "/images/var_short.png"
+    "image": "/images/var_short.webp"
   },
   {
     "id": 32,
@@ -349,7 +349,7 @@ export const cassavaVarieties = [
     "yield": "20.0 - 28.0",
     "starch": "25.0 - 26.5",
     "characteristics": "Master of sand desert survival.\n\n• Agronomy: Survive and produce tubers in the salty coastal sand dunes of Binh Thuan, where rainfall is less than 800mm/year. The leaves have a thick layer of wax that prevents extreme water evaporation.",
-    "image": "/images/var_drought.png"
+    "image": "/images/var_drought.webp"
   },
   {
     "id": 33,
@@ -360,7 +360,7 @@ export const cassavaVarieties = [
     "yield": "25.0 - 35.0",
     "starch": "26.0 - 28.0",
     "characteristics": "Lord of Bazan land.\n\n• Agronomy: Make the most of Iron and Aluminum in rusty Basalt red soil to synthesize chlorophyll. The tree trunk is large and strong, resistant to tornado winds of level 7-8 during the rainy season in the Central Highlands.",
-    "image": "/images/var_giant.png"
+    "image": "/images/var_giant.webp"
   },
   {
     "id": 34,
@@ -371,7 +371,7 @@ export const cassavaVarieties = [
     "yield": "28.0 - 36.0",
     "starch": "25.0 - 27.0",
     "characteristics": "Legendary parent tree of the breeding industry.\n\n• Application: Carry genetic resources that regulate the number of tubers on a large clump (can create 20-25 baby tubers). Cross-pollination is often used to breed new generation high-yielding lines.",
-    "image": "/images/var_km94.png"
+    "image": "/images/var_km94.webp"
   },
   {
     "id": 35,
@@ -382,7 +382,7 @@ export const cassavaVarieties = [
     "yield": "22.0 - 32.0",
     "starch": "22.0 - 25.0",
     "characteristics": "King of tropical multi-disease resistance.\n\n• Disease resistance: Absolute resistance to anthracnose and root rot. In particular, leaves have rough cuticles that make it difficult for sucking insects to attack. Extremely high biological safety.",
-    "image": "/images/var_cmd.png"
+    "image": "/images/var_cmd.webp"
   },
   {
     "id": 36,
@@ -393,7 +393,7 @@ export const cassavaVarieties = [
     "yield": "18.0 - 25.0",
     "starch": "23.0 - 25.0",
     "characteristics": "Biological heritage is preserved.\n\n• Agronomy: One of the oldest specimens in the clonal gene bank. Reflects the morphology of wild cassava that has not been interfered with by humans. Helps scientists study plant evolution.",
-    "image": "/images/var_farm.png"
+    "image": "/images/var_farm.webp"
   },
   {
     "id": 37,
@@ -404,7 +404,7 @@ export const cassavaVarieties = [
     "yield": "20.0 - 25.0",
     "starch": "22.0 - 24.0",
     "characteristics": "Agricultural revolution on barren land.\n\n• Agronomy: Rare cassava varieties were domesticated for cultivation in hot, semi-desert climates of South Asia. Can endure day and night temperature fluctuations up to 20 degrees Celsius.",
-    "image": "/images/var_km94.png"
+    "image": "/images/var_km94.webp"
   },
   {
     "id": 38,
@@ -415,7 +415,7 @@ export const cassavaVarieties = [
     "yield": "30.0 - 38.0",
     "starch": "26.0 - 28.0",
     "characteristics": "Main commercial variety of Kerala state, India.\n\n• Agronomy: Short day (7-8 months), large and dark tubers. Young leaves are used by local people to boil as vegetables thanks to their rich biological protein content.",
-    "image": "/images/var_short.png"
+    "image": "/images/var_short.webp"
   },
   {
     "id": 39,
@@ -426,7 +426,7 @@ export const cassavaVarieties = [
     "yield": "35.0 - 40.0",
     "starch": "27.0 - 29.0",
     "characteristics": "The king of intercropping in the shade.\n\n• Application: The most special trait is the ability to photosynthesize well even under shade (60% illumination). This is the only variety specifically used for planting under the canopy of coconut forests or basic rubber trees.",
-    "image": "/images/var_farm.png"
+    "image": "/images/var_farm.webp"
   },
   {
     "id": 40,
@@ -437,7 +437,7 @@ export const cassavaVarieties = [
     "yield": "25.0 - 30.0",
     "starch": "24.0 - 26.0",
     "characteristics": "Express cassava variety.\n\n• Agronomy: Record of short growing time (only 6 months for harvest). The tubers are short, spherical in shape and have loose flesh. Perfect intercropping gap planting.",
-    "image": "/images/var_short.png"
+    "image": "/images/var_short.webp"
   },
   {
     "id": 41,
@@ -448,7 +448,7 @@ export const cassavaVarieties = [
     "yield": "25.0 - 32.0",
     "starch": "23.0 - 25.0",
     "characteristics": "The soul of the Tapioca Pearl industry.\n\n• Application: The tuber has a special amyloid starch structure, creating perfect flexibility when heated. This is a specialized variety used to extract milk tea pearls (Tapioca pearls) famous for export throughout Asia.",
-    "image": "/images/var_giant.png"
+    "image": "/images/var_giant.webp"
   },
   {
     "id": 42,
@@ -459,7 +459,7 @@ export const cassavaVarieties = [
     "yield": "20.0 - 25.0",
     "starch": "22.0 - 24.0",
     "characteristics": "King of snacks (Keripik Singkong).\n\n• Agronomy: Cassava is extremely sweet, the skin is easy to peel by hand. The flesh is crispy and not hard. Cut into thin slices and deep fry in oil until the finished product is golden brown and has an attractive sweet aroma.",
-    "image": "/images/var_yellow.png"
+    "image": "/images/var_yellow.webp"
   },
   {
     "id": 43,
@@ -470,7 +470,7 @@ export const cassavaVarieties = [
     "yield": "30.0 - 35.0",
     "starch": "25.0 - 27.0",
     "characteristics": "Bitter industrial cassava.\n\n• Disease resistance: The silk skin is extremely thick and bitter, helping the tubers never be destroyed by crickets or voles. Suitable for growing and leaving it to nature on deserted islands.",
-    "image": "/images/var_km94.png"
+    "image": "/images/var_km94.webp"
   },
   {
     "id": 44,
@@ -481,7 +481,7 @@ export const cassavaVarieties = [
     "yield": "25.0 - 30.0",
     "starch": "24.0 - 26.0",
     "characteristics": "Storm expert.\n\n• Morphology: Dwarf tree (under 1.5m), extremely hard and fat trunk. Withstands the devastation of typhoons that regularly sweep across the Philippine islands without breaking or crushing.",
-    "image": "/images/var_short.png"
+    "image": "/images/var_short.webp"
   },
   {
     "id": 45,
@@ -492,7 +492,7 @@ export const cassavaVarieties = [
     "yield": "15.0 - 22.0",
     "starch": "20.0 - 23.0",
     "characteristics": "Golden gem of the countryside.\n\n• Appearance: Not only the tuber's intestines are bright yellow, but also the leaves, leaf veins and buds are a very eye-catching metallic lemon yellow color. Planted as an extremely beautiful and attractive ecological agricultural landscape for tourists.",
-    "image": "/images/var_yellow.png"
+    "image": "/images/var_yellow.webp"
   },
   {
     "id": 46,
@@ -503,7 +503,7 @@ export const cassavaVarieties = [
     "yield": "28.0 - 34.0",
     "starch": "25.0 - 27.0",
     "characteristics": "Damn the swamp land.\n\n• Disease resistance: Bred to overcome acidic peat soil in Malaysia. The roots secrete an enzyme that neutralizes pH around the tuber formation area, helping the plant grow normally in a slightly flooded environment.",
-    "image": "/images/var_cmd.png"
+    "image": "/images/var_cmd.webp"
   },
   {
     "id": 47,
@@ -514,7 +514,7 @@ export const cassavaVarieties = [
     "yield": "22.0 - 28.0",
     "starch": "24.0 - 26.0",
     "characteristics": "Legend of ancient black cassava.\n\n• Morphology: The tree trunk and leaf petioles are a mysterious dull green-black color. When peeled, the tuber's skin secretes a lot of white sap. The wood is very tough, in the past people often used cassava branches to weave baskets.",
-    "image": "/images/var_black.png"
+    "image": "/images/var_black.webp"
   },
   {
     "id": 48,
@@ -525,7 +525,7 @@ export const cassavaVarieties = [
     "yield": "25.0 - 30.0",
     "starch": "23.0 - 25.0",
     "characteristics": "Warriors of the Gulf Coast.\n\n• Agronomy: Resistant to frost and salt water vapor blown in from the Caribbean coast. No leaf scorch when grown in coastal areas close to the continental shelf exposed to salty sea breezes.",
-    "image": "/images/var_farm.png"
+    "image": "/images/var_farm.webp"
   },
   {
     "id": 49,
@@ -536,7 +536,7 @@ export const cassavaVarieties = [
     "yield": "35.0 - 45.0",
     "starch": "27.0 - 29.0",
     "characteristics": "Modern South American pride.\n\n• Agronomy: Applying molecular marker gene editing technology, cassava tubers swell exceptionally well and are absolutely resistant to the anthracnose leaf blight disease that devastates the humid tropical Amazon jungle.",
-    "image": "/images/var_giant.png"
+    "image": "/images/var_giant.webp"
   },
   {
     "id": 50,
@@ -547,6 +547,6 @@ export const cassavaVarieties = [
     "yield": "18.0 - 25.0",
     "starch": "22.0 - 25.0",
     "characteristics": "The quintessential gift of creation.\n\n• Application: 'Manteiga' means Butter in Portuguese. The golden cassava meat, when grilled, is fragrant with the smell of melted buttermilk. It is an indispensable ingredient in the traditional Brazilian Churrasco grilled dish.",
-    "image": "/images/var_yellow.png"
+    "image": "/images/var_yellow.webp"
   }
 ];

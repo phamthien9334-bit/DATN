@@ -40,7 +40,7 @@ export default function GeneDashboard({
     setActiveTab(tabId);
     if (tabNavRef.current) {
       const rect = tabNavRef.current.getBoundingClientRect();
-      if (rect.top < 10) {
+      if (rect.top < 112) {
         tabNavRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
@@ -84,7 +84,7 @@ export default function GeneDashboard({
       setAnalysisLoading(true);
       fetch(`/api/genes/${gene.uid}/analyze`)
         .then(res => {
-          if (!res.ok) throw new Error(res.status === 404 ? "Không tìm thấy trình tự" : "Lỗi tải trình tự");
+          if (!res.ok) throw new Error(res.status === 404 ? 'not_found' : 'network');
           return res.json();
         })
         .then(data => {
@@ -104,7 +104,7 @@ export default function GeneDashboard({
       setDomainsLoading(true);
       fetch(`/api/genes/${gene.uid}/domains`)
         .then(res => {
-          if (!res.ok) throw new Error("Chưa có dữ liệu miền chức năng");
+          if (!res.ok) throw new Error('network');
           return res.json();
         })
         .then(data => {
@@ -135,7 +135,7 @@ export default function GeneDashboard({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ sequence: customSequence })
       });
-      if (!response.ok) throw new Error("Phân tích chuỗi thất bại");
+      if (!response.ok) throw new Error('analyze');
       const data = await response.json();
       setCustomResult({
         length: data.length || customSequence.length,
@@ -144,11 +144,11 @@ export default function GeneDashboard({
         t: (data.counts?.T || 0) + (data.counts?.U || 0),
         g: data.counts?.G || 0,
         c: data.counts?.C || 0,
-        reverseComplement: data.reverse_complement || "Không hỗ trợ cho chuỗi này",
-        rnaTranscript: data.rna_transcript || "Không hỗ trợ cho chuỗi này"
+        reverseComplement: data.reverse_complement || t("gd.unsupported"),
+        rnaTranscript: data.rna_transcript || t("gd.unsupported")
       });
     } catch {
-      alert("Không thể kết nối đến Backend API phân tích chuỗi.");
+      alert(t("gd.analyze_failed"));
     } finally {
       setCustomLoading(false);
     }
@@ -178,7 +178,7 @@ export default function GeneDashboard({
     },
     {
       id: 'primer',
-      label: 'Thiết kế mồi & BLAST',
+      label: t("gd.tab_primer"),
       icon: <FaFlask />
     },
     {
@@ -193,7 +193,7 @@ export default function GeneDashboard({
     },
     {
       id: 'experimental',
-      label: 'Cấu trúc 3D (AlphaFold)',
+      label: t("gd.tab_3d"),
       icon: <FaReact />
     }
   ];
@@ -215,7 +215,7 @@ export default function GeneDashboard({
             <span className="text-xs text-gray-500 italic">(Manihot esculenta)</span>
             {gene.chromosome && (
               <span className="text-xs font-semibold bg-green-50 text-primary border border-green-200 px-2.5 py-0.5 rounded-full">
-                NST {gene.chromosome}
+                {t("gd.chr_short", { chr: gene.chromosome })}
               </span>
             )}
           </div>
@@ -251,7 +251,7 @@ export default function GeneDashboard({
       {/* Horizontal Tab Navigation Bar - Balanced & Evenly Distributed Across Full Width */}
       <div 
         ref={tabNavRef}
-        className="sticky top-2 sm:top-4 z-40 w-full bg-white/95 backdrop-blur-md rounded-2xl md:rounded-3xl p-2 border border-gray-200/80 shadow-md transition-shadow scroll-mt-2 sm:scroll-mt-4"
+        className="sm:sticky sm:top-28 z-40 w-full bg-white/95 backdrop-blur-md rounded-2xl md:rounded-3xl p-2 border border-gray-200/80 shadow-md transition-shadow scroll-mt-28"
       >
         <nav 
           aria-label="Gene details tabs" 

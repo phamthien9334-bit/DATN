@@ -1,6 +1,6 @@
 import { formatRange } from "./varietyUtils";
 
-// A low–high range drawn on a fixed scale, so bars on different varieties
+// A low-high range drawn on a fixed scale, so bars on different varieties
 // can be compared at a glance.
 export default function RangeBar({ label, unit, range, domain, barClass, size = "sm" }) {
   const [min, max] = domain;

@@ -25,6 +25,7 @@ import {
   YEAR_DOMAIN,
   YIELD_DOMAIN,
   formatRange,
+  compact,
   normalize,
   overlaps,
   parseRange,
@@ -86,7 +87,7 @@ export default function Varieties() {
     const query = normalize(searchTerm.trim());
     const yearFull = isFullRange(filters.year, YEAR_DOMAIN);
     return varieties.filter((v) => {
-      if (query && ![v.name, v.origin, v.creator, v.characteristics].some((field) => normalize(field).includes(query))) return false;
+      if (query && !compact(v.name).includes(compact(query)) && ![v.origin, v.creator, v.characteristics].some((field) => normalize(field).includes(query))) return false;
       if (!overlaps(parseRange(v.starch), filters.starch)) return false;
       if (!overlaps(parseRange(v.yield), filters.yield)) return false;
       if (!yearFull) {
@@ -170,16 +171,17 @@ export default function Varieties() {
         title={t("var_ui.hero_title")}
         subtitle={SCIENTIFIC_NAME}
         description={t("var_ui.hero_desc")}
-        image="/images/about_biology.png"
+        image="/images/about_biology.webp"
       >
         <StatTiles className="mt-8" items={statTiles} />
+        <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-gray-800">{t("var_ui.data_note")}</p>
       </PageHeader>
 
       {/* Filters + results */}
-      <section className="max-w-[1600px] mx-auto px-6 lg:px-8 pt-8 scroll-mt-4" ref={resultsRef}>
+      <section className="max-w-[1600px] mx-auto px-6 lg:px-8 pt-8 scroll-mt-20" ref={resultsRef}>
         <div className={`grid gap-6 ${filtersOpen ? "lg:grid-cols-[300px_minmax(0,1fr)]" : ""}`}>
           {filtersOpen && (
-            <aside className="lg:sticky lg:top-6 lg:self-start" aria-label={t("var_ui.filters_title")}>
+            <aside className="lg:sticky lg:top-28 lg:self-start" aria-label={t("var_ui.filters_title")}>
               <FilterPanel
                 filters={filters}
                 setFilters={changeFilters}
@@ -293,7 +295,7 @@ export default function Varieties() {
 
             <Pagination page={currentPage} pageCount={pageCount} onChange={goToPage} />
             <p className="mt-8 text-xs text-gray-400">
-              {t("var_ui.scale_note", { starch: STARCH_DOMAIN.join("–"), yield: YIELD_DOMAIN.join("–") })} {t("var_ui.illustration_note")}
+              {t("var_ui.scale_note", { starch: STARCH_DOMAIN.join("-"), yield: YIELD_DOMAIN.join("-") })} {t("var_ui.illustration_note")}
             </p>
           </div>
         </div>

@@ -1,5 +1,5 @@
-from fastapi import APIRouter, HTTPException, Query, UploadFile, File
-from pydantic import BaseModel, Field
+from fastapi import APIRouter, HTTPException, Query, Request, UploadFile, File
+from pydantic import BaseModel, Field, model_validator
 from typing import Optional, List
 import asyncio
 import io
@@ -16,6 +16,7 @@ from services import advanced_seq_service
 from services import advanced_tools
 from services import primer_designer
 from services import blast_service
+from core.rate_limit import RateLimit, client_ip
 logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/genes", tags=["Genes"])
@@ -27,56 +28,85 @@ _DATA_SOURCE_ERRORS = (sqlite3.Error, ncbi_service.ExternalSourceError)
 # Errors pandas/openpyxl raise for files that are not valid CSV/Excel.
 _SPREADSHEET_ERRORS = (ValueError, KeyError, ImportError, zipfile.BadZipFile)
 
+# Compute-heavy tools are open to everyone, so each visitor gets a share.
+_tool_runs = RateLimit(limit=20, seconds=60, name="tools")
+
+MAX_SEQUENCE_CHARS = 500_000
+MAX_UPLOAD_BYTES = 5 * 1024 * 1024
+# Primer design checks every start position and length, so its cost grows with
+# both. These bounds keep one request to well under a minute.
+MAX_PRIMER_TEMPLATE = 20_000
+MAX_PRIMER_LENGTH_SPAN = 12
+
+
+def _limit_tools(request: Request) -> None:
+    _tool_runs.use(client_ip(request))
+
+
 # --- Models ---
 class SequenceAnalyzeRequest(BaseModel):
-    sequence: str = Field(..., min_length=1)
-    gene_id: Optional[str] = "Custom"
-    header: Optional[str] = "Custom Sequence"
+    sequence: str = Field(..., min_length=1, max_length=MAX_SEQUENCE_CHARS)
+    gene_id: Optional[str] = Field("Custom", max_length=200)
+    header: Optional[str] = Field("Custom Sequence", max_length=1000)
 
 class BlastRequest(BaseModel):
-    sequence: str
+    sequence: str = Field(..., max_length=MAX_SEQUENCE_CHARS)
     chromosome: Optional[str] = None
-    max_hits: Optional[int] = 50
+    max_hits: Optional[int] = Field(50, ge=1, le=500)
     e_value_cutoff: Optional[float] = 10.0
-    word_size: Optional[int] = 7
+    word_size: Optional[int] = 11
 
 class PrimerSpecificityRequest(BaseModel):
-    forwardPrimer: str
-    reversePrimer: str
-    targetGeneId: Optional[str] = None
+    forwardPrimer: str = Field(..., max_length=100)
+    reversePrimer: str = Field(..., max_length=100)
+    targetGeneId: Optional[str] = Field(None, max_length=200)
     minAmpliconSize: Optional[int] = 50
     maxAmpliconSize: Optional[int] = 3000
     maxMismatch: Optional[int] = 3
 
 class PrimerDesignRequest(BaseModel):
-    sequence: str
-    productMinSize: int
-    productMaxSize: int
-    primerMinSize: int
-    primerMaxSize: int
-    primerOptSize: int
-    primerMinTm: float
-    primerMaxTm: float
-    primerOptTm: float
-    primerMinGC: float
-    primerMaxGC: float
-    maxTmDiff: float
+    sequence: str = Field(..., max_length=MAX_SEQUENCE_CHARS)
+    productMinSize: int = Field(..., ge=40, le=5000)
+    productMaxSize: int = Field(..., ge=40, le=5000)
+    primerMinSize: int = Field(..., ge=12, le=40)
+    primerMaxSize: int = Field(..., ge=12, le=40)
+    primerOptSize: int = Field(..., ge=12, le=40)
+    primerMinTm: float = Field(..., ge=30, le=90)
+    primerMaxTm: float = Field(..., ge=30, le=90)
+    primerOptTm: float = Field(..., ge=30, le=90)
+    primerMinGC: float = Field(..., ge=0, le=100)
+    primerMaxGC: float = Field(..., ge=0, le=100)
+    maxTmDiff: float = Field(..., ge=0, le=20)
+
+    @model_validator(mode="after")
+    def _ranges_make_sense(self):
+        if self.productMinSize > self.productMaxSize:
+            raise ValueError("productMinSize must not exceed productMaxSize")
+        if self.primerMinSize > self.primerMaxSize:
+            raise ValueError("primerMinSize must not exceed primerMaxSize")
+        if self.primerMaxSize - self.primerMinSize > MAX_PRIMER_LENGTH_SPAN:
+            raise ValueError(f"primer length range must span at most {MAX_PRIMER_LENGTH_SPAN} bases")
+        if self.primerMinTm > self.primerMaxTm or self.primerMinGC > self.primerMaxGC:
+            raise ValueError("minimum must not exceed maximum")
+        return self
 
 
 # --- Helper for file processing ---
 async def _process_uploaded_gene_file(file: UploadFile):
-    if not file.filename.endswith(('.csv', '.xlsx', '.xls')):
+    if not (file.filename or "").lower().endswith(('.csv', '.xlsx', '.xls')):
         raise HTTPException(status_code=400, detail="Chỉ hỗ trợ định dạng CSV hoặc Excel (.xlsx, .xls)")
 
-    contents = await file.read()
+    contents = await file.read(MAX_UPLOAD_BYTES + 1)
+    if len(contents) > MAX_UPLOAD_BYTES:
+        raise HTTPException(status_code=413, detail="File quá lớn. Dung lượng tối đa là 5 MB.")
     try:
-        if file.filename.endswith('.csv'):
+        if file.filename.lower().endswith('.csv'):
             df = await asyncio.to_thread(pd.read_csv, io.BytesIO(contents))
         else:
             df = await asyncio.to_thread(pd.read_excel, io.BytesIO(contents))
     except _SPREADSHEET_ERRORS as error:
         logger.info("Rejected unreadable upload %s: %s", file.filename, error)
-        raise HTTPException(status_code=400, detail=f"Lỗi xử lý file: {error}") from error
+        raise HTTPException(status_code=400, detail="Không đọc được file. Hãy kiểm tra lại định dạng CSV hoặc Excel.") from error
 
     total_rows = len(df)
     columns = df.columns.tolist()
@@ -99,6 +129,21 @@ async def _process_uploaded_gene_file(file: UploadFile):
         "ncbi_genes": ncbi_genes,
         "preview": df.head(5).fillna("").to_dict(orient="records")
     }
+
+
+def _fasta_or_404(gene_id: str) -> dict:
+    try:
+        return ncbi_service.get_fasta(gene_id)
+    except ncbi_service.SequenceNotFoundError as error:
+        raise HTTPException(status_code=404, detail=f"Chưa có trình tự cho gen '{gene_id}'.") from error
+
+
+def _external(lookup, name: str):
+    """Report an unreachable source as an error, so it is not mistaken for "no data"."""
+    try:
+        return lookup(name)
+    except ncbi_service.ExternalSourceError as error:
+        raise HTTPException(status_code=502, detail="Nguồn dữ liệu bên ngoài đang lỗi. Vui lòng thử lại sau.") from error
 
 
 # --- Static GET routes (Must come before /{param} to prevent route shadowing) ---
@@ -125,12 +170,7 @@ def search_genes(
         return genes
     except _DATA_SOURCE_ERRORS as e:
         logger.exception("Gene search for %r failed", q)
-        return [{
-            "uid": q,
-            "name": f"Gene {q}",
-            "description": f"Lỗi tìm kiếm: {str(e)[:80]}...",
-            "organism": {"scientificname": "Manihot esculenta"}
-        }]
+        raise HTTPException(status_code=503, detail="Tra cứu gen đang tạm gián đoạn, vui lòng thử lại.") from e
 
 @router.get("/all")
 def get_all_genes(
@@ -151,7 +191,7 @@ def get_all_genes(
                 if "ncbi_url" not in g:
                     g["ncbi_url"] = f"https://www.ncbi.nlm.nih.gov/gene/{g.get('uid', '')}"
         return data
-    except _DATA_SOURCE_ERRORS as e:
+    except _DATA_SOURCE_ERRORS:
         logger.exception("Listing genes failed")
         return {
             "total": 0,
@@ -160,31 +200,33 @@ def get_all_genes(
             "total_pages": 1,
             "chromosome": chromosome or "all",
             "genes": [],
-            "error": str(e)
+            "error": "unavailable",
         }
 
 @router.get("/stats")
 def get_gene_stats():
     try:
         return advanced_tools.get_database_stats()
-    except sqlite3.Error as e:
+    except sqlite3.Error:
         logger.exception("Loading database stats failed")
         return {
             "total_searches_cached": 0,
             "total_genes_indexed": 0,
             "total_fastas_downloaded": 0,
-            "error": str(e)
+            "error": "unavailable",
         }
 
 
 # --- POST Endpoints ---
 
 @router.post("/analyze-file")
-async def analyze_gene_file(file: UploadFile = File(...)):
+async def analyze_gene_file(request: Request, file: UploadFile = File(...)):
+    _limit_tools(request)
     return await _process_uploaded_gene_file(file)
 
 @router.post("/analyze-sequence")
-def analyze_custom_sequence(req: SequenceAnalyzeRequest):
+def analyze_custom_sequence(req: SequenceAnalyzeRequest, request: Request):
+    _limit_tools(request)
     return advanced_seq_service.analyze_sequence(
         req.sequence,
         req.gene_id or "Custom",
@@ -192,28 +234,37 @@ def analyze_custom_sequence(req: SequenceAnalyzeRequest):
     )
 
 @router.post("/blast")
-def blast_search(req: BlastRequest):
+def blast_search(req: BlastRequest, request: Request):
+    _limit_tools(request)
     return blast_service.run_nucleotide_blast(
         query_sequence=req.sequence,
         chromosome_filter=req.chromosome,
         max_hits=req.max_hits or 50,
         e_value_cutoff=req.e_value_cutoff or 10.0,
-        word_size=req.word_size or 7
+        word_size=req.word_size or 11
     )
 
 @router.post("/primer-specificity")
-def check_primer_specificity(req: PrimerSpecificityRequest):
+def check_primer_specificity(req: PrimerSpecificityRequest, request: Request):
+    _limit_tools(request)
     return blast_service.check_primer_pair_specificity(
         forward_primer=req.forwardPrimer,
         reverse_primer=req.reversePrimer,
         target_gene_id=req.targetGeneId,
         min_amplicon_size=req.minAmpliconSize or 50,
         max_amplicon_size=req.maxAmpliconSize or 3000,
-        max_primer_mismatch=req.maxMismatch or 3
+        max_primer_mismatch=3 if req.maxMismatch is None else req.maxMismatch
     )
 
 @router.post("/primer-design")
-def primer_design(req: PrimerDesignRequest):
+def primer_design(req: PrimerDesignRequest, request: Request):
+    template_length = len(re.sub(r"[^ATCG]", "", req.sequence.upper()))
+    if template_length > MAX_PRIMER_TEMPLATE:
+        raise HTTPException(
+            status_code=413,
+            detail=f"Trình tự khuôn dài quá {MAX_PRIMER_TEMPLATE:,} nucleotide. Hãy chọn vùng ngắn hơn.".replace(",", "."),
+        )
+    _limit_tools(request)
     results = primer_designer.design_primers(
         sequence=req.sequence,
         product_min_size=req.productMinSize,
@@ -235,7 +286,7 @@ def primer_design(req: PrimerDesignRequest):
 
 @router.get("/{gene_id}/analyze")
 def analyze_gene_sequence(gene_id: str):
-    fasta_data = ncbi_service.get_fasta(gene_id)
+    fasta_data = _fasta_or_404(gene_id)
     fasta_text = fasta_data.get("fasta", "")
     
     if '\\n' in fasta_text and '\n' not in fasta_text:
@@ -255,29 +306,30 @@ def analyze_gene_sequence(gene_id: str):
     result["chr_start"] = fasta_data.get("chr_start")
     result["chr_stop"] = fasta_data.get("chr_stop")
     result["fasta"] = fasta_text
+    for key in ("sequence_type", "source", "strand", "chromosome_length"):
+        result[key] = fasta_data.get(key)
     
     return result
 
 @router.get("/{gene_id}/fasta")
 def get_gene_fasta(gene_id: str):
-    return ncbi_service.get_fasta(gene_id)
+    return _fasta_or_404(gene_id)
 
 @router.get("/{gene_id}/domains")
 def get_domains(gene_id: str):
-    domains = ncbi_service.get_protein_domains(gene_id)
-    return {"domains": domains}
+    return {"domains": _external(ncbi_service.get_protein_domains, gene_id)}
 
 @router.get("/{gene_name}/literature")
 def get_literature(gene_name: str):
-    return ncbi_service.get_pubmed_literature(gene_name)
+    return _external(ncbi_service.get_pubmed_literature, gene_name)
 
 @router.get("/{gene_name}/network")
 def get_network(gene_name: str):
-    return ncbi_service.get_string_network(gene_name)
+    return _external(ncbi_service.get_string_network, gene_name)
 
 @router.get("/{gene_name}/expression")
 def get_geo_expression(gene_name: str):
-    return ncbi_service.get_geo_expression(gene_name)
+    return _external(ncbi_service.get_geo_expression, gene_name)
 
 @router.get("/{gene_id}")
 def get_gene_details(gene_id: str):

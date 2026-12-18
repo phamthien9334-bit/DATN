@@ -47,7 +47,7 @@ export default function RangeFilter({ label, domain, step = 1, value, onChange }
           onChange={(e) => setLo(Number(e.target.value))}
           aria-label={`${label}: ${t("var_ui.filter_min")}`}
         />
-        <span className="text-gray-400" aria-hidden="true">–</span>
+        <span className="text-gray-400" aria-hidden="true">-</span>
         <input
           type="number" className={inputClass} min={lo} max={max} step={step} value={hi}
           onChange={(e) => setHi(Number(e.target.value))}

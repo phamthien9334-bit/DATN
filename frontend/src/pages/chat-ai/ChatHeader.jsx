@@ -10,7 +10,7 @@ export default function ChatHeader() {
     <section className="relative overflow-hidden bg-gradient-to-b from-green-50 via-green-50/60 to-transparent pt-28 pb-14">
       <Helix className="hidden md:block absolute -left-4 top-16 w-40 h-80 text-primary/10 -rotate-12" />
       <img
-        src="/images/var_km94.png"
+        src="/images/var_km94.webp"
         alt=""
         aria-hidden="true"
         className="hidden lg:block absolute right-0 top-0 h-full w-[34%] object-cover opacity-80 pointer-events-none select-none"

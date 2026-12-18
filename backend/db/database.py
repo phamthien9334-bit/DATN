@@ -1,4 +1,4 @@
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 import os
@@ -28,6 +28,16 @@ else:
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
+
+
+def create_tables():
+    """Create missing tables. Gunicorn workers start together, so PostgreSQL
+    takes a lock to stop them creating the same table at the same time."""
+    with engine.begin() as connection:
+        if engine.dialect.name == "postgresql":
+            connection.execute(text("SELECT pg_advisory_xact_lock(3983)"))
+        Base.metadata.create_all(bind=connection)
+
 
 # Dependency for FastAPI routers
 def get_db():

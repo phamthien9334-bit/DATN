@@ -1,4 +1,4 @@
-from sqlalchemy import Column, String, Text, DateTime, func
+from sqlalchemy import Column, Integer, String, Text, DateTime, func
 from db.database import Base
 
 class SearchCache(Base):
@@ -59,3 +59,12 @@ class EmailVerification(Base):
     email = Column(String, primary_key=True, index=True)
     otp_code = Column(String, nullable=False)
     expires_at = Column(DateTime, nullable=False)
+
+class ContactMessage(Base):
+    __tablename__ = "contact_messages"
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    name = Column(String, nullable=False)
+    email = Column(String, nullable=False)
+    subject = Column(String, nullable=False)
+    message = Column(Text, nullable=False)
+    created_at = Column(DateTime, server_default=func.now())

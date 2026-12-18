@@ -85,13 +85,13 @@ export default function GeneSequenceTab({
               <FaExclamationTriangle />
             </div>
             <h3 className="text-xl font-bold text-gray-900 mb-2">
-              {analysisError.includes("kết nối") || analysisError.includes("fetch") || analysisError.includes("Network") 
-                ? "Mất kết nối máy chủ backend" 
+              {analysisError !== 'not_found'
+                ? t("gd.offline") 
                 : (t("gene.no_sequence_title") || "Dữ liệu trình tự chưa có sẵn")}
             </h3>
             <p className="text-gray-600 max-w-lg text-sm leading-relaxed">
-              {analysisError.includes("kết nối") || analysisError.includes("fetch") || analysisError.includes("Network")
-                ? "Không thể kết nối đến máy chủ API backend (cổng 8000). Vui lòng đảm bảo backend đang chạy."
+              {analysisError !== 'not_found'
+                ? t("gd.offline_desc")
                 : (t("gene.no_sequence_desc") || "Hệ thống đang đồng bộ dữ liệu trình tự từ NCBI cho locus này.")}
             </p>
           </div>
@@ -106,7 +106,7 @@ export default function GeneSequenceTab({
               <div className="w-full xl:w-1/3 flex flex-col gap-6">
                 <div className="bg-gradient-to-br from-gray-50 to-white rounded-3xl p-6 border border-gray-100 shadow-xs flex flex-col justify-between h-48 relative overflow-hidden">
                   <div className="flex justify-between items-start">
-                    <h3 className="font-bold text-gray-900 text-lg">{t("gene.seq_length") || "Độ dài trình tự"}</h3>
+                    <h3 className="font-bold text-gray-900 text-lg">{t("gene.seq_length") || t("gd.length")}</h3>
                     <FaDna className="text-primary/70 opacity-40 text-xl" />
                   </div>
                   <div>
@@ -122,7 +122,7 @@ export default function GeneSequenceTab({
 
                 {analysisData.type === 'DNA' ? (
                   <div className="bg-gradient-to-br from-gray-50 to-white rounded-3xl p-6 border border-gray-100 shadow-xs flex flex-col justify-center items-center h-56 relative">
-                    <h3 className="font-bold text-gray-900 text-base md:text-lg absolute top-6 left-6">Hàm lượng GC</h3>
+                    <h3 className="font-bold text-gray-900 text-base md:text-lg absolute top-6 left-6">{t("gd.gc_content")}</h3>
                     <div className="relative w-28 h-28 mt-4">
                       <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
                         <circle cx="50" cy="50" r="40" fill="transparent" stroke="#f3f4f6" strokeWidth="8" />
@@ -136,7 +136,7 @@ export default function GeneSequenceTab({
                       </svg>
                       <div className="absolute inset-0 flex flex-col items-center justify-center">
                         <span className="text-2xl font-extrabold text-gray-900">{analysisData.gc_content}%</span>
-                        <span className="text-xs font-semibold text-gray-500 mt-0.5">Tỷ lệ GC</span>
+                        <span className="text-xs font-semibold text-gray-500 mt-0.5">{t("gd.gc_ratio")}</span>
                       </div>
                     </div>
                   </div>
@@ -158,7 +158,7 @@ export default function GeneSequenceTab({
                         </svg>
                         <div className="absolute inset-0 flex flex-col items-center justify-center">
                           <span className="text-2xl font-extrabold text-gray-900">{pStats.isoelectric_point || 0}</span>
-                          <span className="text-xs font-semibold text-gray-500 mt-0.5">Điểm pH</span>
+                          <span className="text-xs font-semibold text-gray-500 mt-0.5">{t("gd.ph")}</span>
                         </div>
                       </div>
                     </div>
@@ -171,7 +171,7 @@ export default function GeneSequenceTab({
                 <div>
                   <div className="flex justify-between items-center mb-6">
                     <h3 className="font-bold text-gray-900 text-lg">
-                      {analysisData.type === 'DNA' ? 'Thành phần nucleotide' : 'Thành phần amino acid'}
+                      {analysisData.type === 'DNA' ? t("gd.comp_nuc") : t("gd.comp_aa")}
                     </h3>
                     <FaChartBar className="text-gray-400 text-xl" />
                   </div>
@@ -182,7 +182,7 @@ export default function GeneSequenceTab({
                       const pct = ((count / total) * 100).toFixed(1);
                       const names = {
                         A: 'Adenin (A)', T: 'Thymin (T)', G: 'Guanin (G)', C: 'Cytosin (C)',
-                        U: 'Uracil (U)', N: 'Chưa xác định (N)'
+                        U: 'Uracil (U)', N: t("gd.base_n")
                       };
                       const colors = { 
                         A: '#10b981', T: '#ef4444', U: '#ef4444', C: '#3b82f6', G: '#f59e0b'
@@ -208,28 +208,28 @@ export default function GeneSequenceTab({
                 {/* Bottom Stats Grid */}
                 <div className="grid grid-cols-3 gap-4 pt-4 border-t border-gray-100">
                   <div className="bg-gray-50 rounded-2xl p-4 text-center">
-                    <p className="text-xs font-semibold text-gray-600 mb-1">Độ dài</p>
+                    <p className="text-xs font-semibold text-gray-600 mb-1">{t("gd.length")}</p>
                     <p className="text-xl font-bold text-gray-900 font-mono">{analysisData.length}</p>
                   </div>
                   {analysisData.type === 'DNA' ? (
                     <>
                       <div className="bg-gray-50 rounded-2xl p-4 text-center">
-                        <p className="text-xs font-semibold text-gray-600 mb-1">Hàm lượng GC</p>
+                        <p className="text-xs font-semibold text-gray-600 mb-1">{t("gd.gc_content")}</p>
                         <p className="text-xl font-bold text-gray-900 font-mono">{analysisData.gc_content}%</p>
                       </div>
                       <div className="bg-gray-50 rounded-2xl p-4 text-center">
-                        <p className="text-xs font-semibold text-gray-600 mb-1">Nhiệt độ Tm</p>
+                        <p className="text-xs font-semibold text-gray-600 mb-1">{t("gd.tm")}</p>
                         <p className="text-xl font-bold text-gray-900 font-mono">{analysisData.melting_temp}°C</p>
                       </div>
                     </>
                   ) : (
                     <>
                       <div className="bg-gray-50 rounded-2xl p-4 text-center">
-                        <p className="text-xs font-semibold text-gray-600 mb-1">Độ không ổn định</p>
+                        <p className="text-xs font-semibold text-gray-600 mb-1">{t("gd.instability")}</p>
                         <p className="text-xl font-bold text-gray-900 font-mono">{(analysisData.translated_protein_stats || analysisData)?.instability_index || 0}</p>
                       </div>
                       <div className="bg-gray-50 rounded-2xl p-4 text-center">
-                        <p className="text-xs font-semibold text-gray-600 mb-1">Trọng lượng PT</p>
+                        <p className="text-xs font-semibold text-gray-600 mb-1">{t("gd.mw")}</p>
                         <p className="text-xl font-bold text-gray-900 font-mono">{((analysisData.molecular_weight || 0)/1000).toFixed(1)} kDa</p>
                       </div>
                     </>
@@ -242,7 +242,7 @@ export default function GeneSequenceTab({
             <div className="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
               <div className="flex flex-col md:flex-row md:items-center justify-between p-6 border-b border-gray-100 bg-gray-50/50 gap-4">
                 <h3 className="font-bold text-gray-800 text-lg flex items-center gap-2">
-                  <FaBookOpen className="text-primary" /> Trình tự chuẩn FASTA
+                  <FaBookOpen className="text-primary" /> {t("gd.fasta")}
                 </h3>
                 <div className="flex items-center gap-4">
                   <label className="flex items-center gap-2 cursor-pointer group">
@@ -263,7 +263,7 @@ export default function GeneSequenceTab({
                       copied ? 'bg-primary-light text-white shadow-md' : 'bg-primary hover:bg-primary-dark text-white shadow-sm'
                     }`}
                   >
-                    {copied ? <><FaCheck /> Đã sao chép</> : <><FaCopy /> Sao chép</>}
+                    {copied ? <><FaCheck /> {t("gd.copied")}</> : <><FaCopy /> {t("gd.copy")}</>}
                   </button>
                 </div>
               </div>
@@ -279,8 +279,8 @@ export default function GeneSequenceTab({
               </div>
 
               <div className="px-6 py-4 bg-gray-50/50 border-t border-gray-100 flex justify-between items-center text-sm font-semibold text-gray-600">
-                <span>Độ dài: <strong className="text-gray-900">{analysisData.length} bp</strong></span>
-                <span className="flex items-center gap-1.5 text-primary"><FaCheck className="w-3.5 h-3.5"/> Đã tải toàn bộ trình tự</span>
+                <span>{t("gd.length")}: <strong className="text-gray-900">{analysisData.length} bp</strong></span>
+                <span className="flex items-center gap-1.5 text-primary"><FaCheck className="w-3.5 h-3.5"/> {t("gd.seq_loaded")}</span>
               </div>
             </div>
 
@@ -307,13 +307,12 @@ export default function GeneSequenceTab({
                 {domainsLoading ? (
                   <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100 border-dashed text-center flex flex-col items-center justify-center flex-1">
                     <FaSpinner className="animate-spin text-3xl text-primary/50 mb-3" />
-                    <p className="text-gray-600 font-medium">Đang phân tích vùng chức năng...</p>
+                    <p className="text-gray-600 font-medium">{t("gd.dom_loading")}</p>
                   </div>
                 ) : domainsError ? (
                   <div className="bg-red-50 rounded-2xl p-5 border border-red-100 flex flex-col items-center justify-center flex-1 text-center">
                     <FaExclamationTriangle className="text-red-400 text-2xl mb-2" />
-                    <p className="text-red-700 font-semibold mb-1">Lỗi tải dữ liệu vùng chức năng</p>
-                    <p className="text-red-600/80 text-sm">{domainsError}</p>
+                    <p className="text-red-700 font-semibold mb-1">{t("gd.dom_error")}</p>
                   </div>
                 ) : domainsData && domainsData.length > 0 ? (
                   <div className="flex-1 overflow-y-auto max-h-[300px] pr-2 space-y-3 custom-scrollbar">
@@ -358,11 +357,11 @@ export default function GeneSequenceTab({
                   </div>
                   <div className="bg-gray-50 rounded-2xl p-4 border border-gray-100">
                     <p className="text-xs font-semibold text-gray-600 mb-1">{t("gene.seq_organism") || "Sinh vật"}</p>
-                    <p className="text-sm font-bold text-gray-900 italic">{gene.organism ? gene.organism.scientificname : "Manihot esculenta"}</p>
+                    <p className="text-sm font-bold text-gray-900 italic">{gene.organism?.scientificname || "Manihot esculenta"}</p>
                   </div>
                   <div className="bg-gray-50 rounded-2xl p-4 border border-gray-100">
                     <p className="text-xs font-semibold text-gray-600 mb-1">{t("gene.seq_assembly") || "Hệ gen lắp ráp"}</p>
-                    <p className="text-sm font-bold text-gray-900">{gene.chromosome ? `Chr ${gene.chromosome} (v6.1)` : "Cassava AM560-2"}</p>
+                    <p className="text-sm font-bold text-gray-900">{gene.chromosome ? `Chr ${gene.chromosome} (v8)` : "Cassava AM560-2"}</p>
                   </div>
                 </div>
               </div>

@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../providers/AuthProvider';
+import { authError } from './authError';
 import './Auth.css';
 
 const Login = () => {
@@ -12,6 +13,26 @@ const Login = () => {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
   const { login } = useAuth();
+  const [demo, setDemo] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/auth/demo-account')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data?.enabled) setDemo(data);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const fillDemo = () => {
+    setEmail(demo.email);
+    setPassword(demo.password);
+    setError('');
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -37,10 +58,10 @@ const Login = () => {
         login(data.access_token);
         navigate('/');
       } else {
-        setError(data.detail || 'Login failed.');
+        setError(authError(t, response.status, data, 'auth.err_login'));
       }
     } catch {
-      setError('Connection error.');
+      setError(t('auth.err_connection'));
     } finally {
       setIsLoading(false);
     }
@@ -73,15 +94,32 @@ const Login = () => {
               value={password} 
               onChange={(e) => setPassword(e.target.value)} 
               placeholder="••••••••"
-              required 
+              required
             />
+            <Link to="/quen-mat-khau" className="auth-forgot-link">{t("auth.forgot_link")}</Link>
           </div>
           
           <button type="submit" className="auth-submit-btn" disabled={isLoading}>
             {isLoading ? '...' : t("auth.btn_login")}
           </button>
         </form>
-        
+
+        {demo && (
+          <div className="auth-demo">
+            <div className="auth-demo-title">{t("auth.demo_title")}</div>
+            <p className="auth-demo-sub">{t("auth.demo_sub")}</p>
+            <dl className="auth-demo-creds">
+              <dt>{t("auth.email")}</dt>
+              <dd>{demo.email}</dd>
+              <dt>{t("auth.password")}</dt>
+              <dd>{demo.password}</dd>
+            </dl>
+            <button type="button" className="auth-demo-btn" onClick={fillDemo}>
+              {t("auth.demo_fill")}
+            </button>
+          </div>
+        )}
+
         <div className="auth-footer">
           {t("auth.no_account")} <Link to="/register">{t("auth.register_now")}</Link>
         </div>

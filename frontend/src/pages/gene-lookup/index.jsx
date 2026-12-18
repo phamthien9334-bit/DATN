@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   FaSearch, FaDna, FaSpinner, FaExclamationCircle, FaUpload, FaFileCsv, 
@@ -13,9 +13,13 @@ import PrimerTool from '../../components/tools/PrimerTool';
 import { useTranslation } from "react-i18next";
 import AnimatedPage from '../../components/common/AnimatedPage';
 import StatTiles from '../../components/common/StatTiles';
+import ExpressionPanel from '../../components/common/ExpressionPanel';
+import { isManesId, lookupExpression } from '../../components/common/expressionApi';
+import { useAuth } from '../../providers/AuthProvider';
 
-// Size of the local cassava gene database browsed by /api/genes/all (Manihot esculenta v6.1).
+// Size of the local cassava gene database browsed by /api/genes/all (Manihot esculenta v8).
 const TOTAL_GENES = 36299;
+const EXAMPLE_SEARCHES = ['MeGBSS1', 'SWEET', 'starch synthase', '110616119'];
 
 // ========================
 // My Workspace (localStorage)
@@ -54,25 +58,45 @@ function useWorkspace() {
 
 export default function GeneLookup() {
   const { t } = useTranslation();
-  const [searchParams] = useSearchParams();
-  const [mode, setMode] = useState(() => sessionStorage.getItem('geneLookupMode') || 'search');
-  const [searchQuery, setSearchQuery] = useState(() => sessionStorage.getItem('geneLookupQuery') || searchParams.get("q") || '');
-  const [searchField, setSearchField] = useState(() => sessionStorage.getItem('geneLookupField') || 'all');
+  const [searchParams, setSearchParams] = useSearchParams();
+  // A link such as ?q=RBCS beats whatever was searched earlier in this tab.
+  const [isNewLink] = useState(() => {
+    const linked = searchParams.get("q");
+    return Boolean(linked) && linked !== sessionStorage.getItem('geneLookupQuery');
+  });
+  const { token } = useAuth();
+  const [mode, setMode] = useState(() => (!isNewLink && sessionStorage.getItem('geneLookupMode')) || 'search');
+  const [searchQuery, setSearchQuery] = useState(() => (isNewLink ? searchParams.get("q") : sessionStorage.getItem('geneLookupQuery')) || '');
+  // What the results on screen belong to; searchQuery is only what is typed.
+  const [submittedQuery, setSubmittedQuery] = useState(searchQuery);
+  const [searchField, setSearchField] = useState(() => (!isNewLink && sessionStorage.getItem('geneLookupField')) || 'all');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+
+  // Private tissue expression. Never written to sessionStorage; looked up again
+  // after a reload for the restored query.
+  const [expression, setExpression] = useState(null);
+  const [restoredQuery] = useState(searchQuery);
+  // Number of the latest search; answers to earlier ones are dropped.
+  const latestSearch = useRef(0);
+  useEffect(() => {
+    let active = true;
+    lookupExpression(restoredQuery, token).then(result => { if (active && latestSearch.current === 0) setExpression(result); });
+    return () => { active = false; };
+  }, [restoredQuery, token]);
   
   // Search state
   const [results, setResults] = useState(() => {
-    const saved = sessionStorage.getItem('geneLookupResults');
+    const saved = !isNewLink && sessionStorage.getItem('geneLookupResults');
     return saved ? JSON.parse(saved) : [];
   });
   const [selectedGene, setSelectedGene] = useState(() => {
-    const saved = sessionStorage.getItem('geneLookupSelectedGene');
+    const saved = !isNewLink && sessionStorage.getItem('geneLookupSelectedGene');
     return saved ? JSON.parse(saved) : null;
   });
 
   useEffect(() => sessionStorage.setItem('geneLookupMode', mode), [mode]);
-  useEffect(() => sessionStorage.setItem('geneLookupQuery', searchQuery), [searchQuery]);
+  useEffect(() => sessionStorage.setItem('geneLookupQuery', submittedQuery), [submittedQuery]);
   useEffect(() => sessionStorage.setItem('geneLookupField', searchField), [searchField]);
   useEffect(() => sessionStorage.setItem('geneLookupResults', JSON.stringify(results)), [results]);
   useEffect(() => {
@@ -126,29 +150,6 @@ export default function GeneLookup() {
       .catch(() => {});
   }, []);
 
-  // Auto search on mount if q is provided (and we don't already have results or selected gene)
-  useEffect(() => {
-    const q = searchParams.get("q");
-    if (q && results.length === 0 && !selectedGene) {
-      const autoSearch = async () => {
-        setLoading(true);
-        try {
-          const searchUrl = `/api/genes/search?q=${encodeURIComponent(q)}&field=${searchField}&limit=100`;
-          const res = await fetch(searchUrl);
-          if (!res.ok) throw new Error(t("gene.err_network"));
-          const data = await res.json();
-          setResults(data);
-          setTotalCount(data.length);
-        } catch (err) {
-          setError(err.message || "Lỗi kết nối Backend");
-        } finally {
-          setLoading(false);
-        }
-      };
-      autoSearch();
-    }
-  }, [searchParams, t, results.length, searchField, selectedGene]);
-
   const fetchGenes = async (query, field) => {
     try {
       const searchUrl = `/api/genes/search?q=${encodeURIComponent(query)}&field=${field}&limit=100`;
@@ -163,56 +164,105 @@ export default function GeneLookup() {
     }
   };
 
-  const onSearchSubmit = async (e) => {
-    e.preventDefault();
-    if (!searchQuery.trim()) return;
+  // The ?q= of a link is opened once. Any other search removes it from the URL,
+  // so a reload restores that search instead of the link.
+  const openedLink = useRef(
+    isNewLink || (mode === 'search' && results.length === 0 && !selectedGene) ? null : searchParams.get("q")
+  );
+  const leaveLink = (query) => {
+    const linked = searchParams.get("q");
+    if (linked === null || linked === query) return;
+    openedLink.current = null;
+    setSearchParams({}, { replace: true });
+  };
 
+  const runSearch = async (query, field) => {
+    if (!query.trim()) return;
+
+    const searchId = ++latestSearch.current;
+    leaveLink(query);
+    // A locus ID is matched as a whole, so the field filter does not apply to it.
+    if (isManesId(query)) {
+      field = 'all';
+      setSearchField('all');
+    }
+    setSearchQuery(query);
+    setSubmittedQuery(query);
     setLoading(true);
     setError(null);
     setResults([]);
     setSelectedGene(null);
     setAnalysisResult(null);
     setIsExploreMode(false);
+    setExpression(null);
 
     try {
-      const data = await fetchGenes(searchQuery, searchField);
+      // A match stops here: the public search would forward the ID to NCBI,
+      // UniProt and Ensembl, which know nothing about this dataset.
+      const found = await lookupExpression(query, token);
+      if (searchId !== latestSearch.current) return;
+      setExpression(found);
+      if (found?.status === 'ok') return;
+
+      const data = await fetchGenes(query, field);
+      if (searchId !== latestSearch.current) return;
       setResults(data);
       setTotalCount(data.length);
       setPage(1);
       setTotalPages(1);
     } catch (err) {
-      setError(err.message);
+      if (searchId === latestSearch.current) setError(err.message);
     } finally {
-      setLoading(false);
+      if (searchId === latestSearch.current) setLoading(false);
     }
   };
 
+  useEffect(() => {
+    const linked = searchParams.get("q");
+    if (!linked || linked === openedLink.current) return;
+    openedLink.current = linked;
+    setMode('search');
+    runSearch(linked, 'all');
+    // Only a new link may start a search, not a change of results or token.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
+
+  const onSearchSubmit = (e) => {
+    e.preventDefault();
+    runSearch(searchQuery, searchField);
+  };
+
   const loadExploreGenes = async (pageNum = 1, chr = selectedChromosome) => {
+    const searchId = ++latestSearch.current;
+    leaveLink("");
+    setSearchQuery("");
+    setSubmittedQuery("");
     setLoading(true);
     setError(null);
     setSelectedGene(null);
     setAnalysisResult(null);
     setMode('search');
     setIsExploreMode(true);
+    setExpression(null);
 
     try {
       const chrParam = chr && chr !== 'all' ? `&chromosome=${encodeURIComponent(chr)}` : '';
       const res = await fetch(`/api/genes/all?page=${pageNum}&limit=50${chrParam}`);
-      if (!res.ok) throw new Error("Lỗi kết nối Backend");
+      if (!res.ok) throw new Error(t("gene.err_network"));
       const data = await res.json();
+      if (searchId !== latestSearch.current) return;
       setResults(data.genes || []);
       setPage(data.page || pageNum);
       setTotalPages(data.total_pages || 1);
       setTotalCount(data.total || (data.genes || []).length);
     } catch (err) {
-      setError(err.message);
+      if (searchId === latestSearch.current) setError(err.message);
     } finally {
-      setLoading(false);
+      if (searchId === latestSearch.current) setLoading(false);
     }
   };
 
   const onExploreGenes = () => {
-    setSearchQuery("");
     loadExploreGenes(1, selectedChromosome);
   };
 
@@ -248,7 +298,7 @@ export default function GeneLookup() {
       
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.detail || "Lỗi phân tích file");
+        throw new Error(data.detail || t("gd.file_error"));
       }
       
       setAnalysisResult(data);
@@ -283,7 +333,7 @@ export default function GeneLookup() {
       a.click();
       URL.revokeObjectURL(url);
     } catch (err) {
-      alert("Lỗi tải FASTA: " + err.message);
+      alert(`${t("gd.fasta_error")}: ${err.message}`);
     } finally {
       setBulkDownloading(false);
     }
@@ -302,13 +352,13 @@ export default function GeneLookup() {
           <>
             <motion.div 
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/30 backdrop-blur-sm z-50"
+              className="fixed inset-0 bg-black/30 backdrop-blur-sm z-[60]"
               onClick={() => setShowWorkspace(false)}
             />
             <motion.div
               initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="fixed right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl z-50 flex flex-col"
+              className="fixed right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl z-[60] flex flex-col"
             >
               <div className="p-6 bg-gradient-to-r from-primary to-primary-light text-white flex items-center justify-between">
                 <div>
@@ -440,31 +490,31 @@ export default function GeneLookup() {
               )}
 
               {/* Mode Toggle Tabs */}
-              <div className="sticky top-2 sm:top-4 z-30 flex flex-col md:flex-row gap-4 items-center justify-center w-full max-w-4xl mb-8">
-                <div className="flex bg-white/95 backdrop-blur-md rounded-full p-1.5 shadow-md border border-gray-200/80 w-full flex-wrap justify-center gap-1">
+              <div className="xl:sticky xl:top-28 xl:z-30 flex flex-col xl:flex-row gap-4 items-center justify-center w-full max-w-4xl xl:max-w-6xl mb-8">
+                <div className="grid grid-cols-2 lg:flex bg-white/95 backdrop-blur-md rounded-full p-1.5 shadow-md border border-gray-200/80 w-full gap-1">
                   <button
                     onClick={() => { setMode('search'); setIsExploreMode(false); setError(null); }}
-                    className={`flex-1 min-w-[120px] py-3 px-5 rounded-full font-semibold text-sm md:text-base transition-all flex items-center justify-center gap-2 ${mode === 'search' && !isExploreMode ? 'bg-primary text-white shadow-md' : 'text-gray-600 hover:text-primary'}`}
+                    className={`lg:flex-auto lg:whitespace-nowrap py-3 px-3 xl:px-4 rounded-full font-semibold text-sm xl:text-base transition-all flex items-center justify-center gap-2 ${mode === 'search' && !isExploreMode ? 'bg-primary text-white shadow-md' : 'text-gray-600 hover:text-primary'}`}
                   >
-                    <FaSearch className="w-4 h-4" /> {t("gene.tab_search") || "Tra cứu gen"}
+                    <FaSearch className="w-4 h-4 shrink-0" /> {t("gene.tab_search") || "Tra cứu gen"}
                   </button>
                   <button
                     onClick={() => { setMode('blast'); setIsExploreMode(false); setError(null); }}
-                    className={`flex-1 min-w-[140px] py-3 px-5 rounded-full font-semibold text-sm md:text-base transition-all flex items-center justify-center gap-2 ${mode === 'blast' ? 'bg-primary text-white shadow-md shadow-primary/30' : 'text-gray-600 hover:text-primary'}`}
+                    className={`lg:flex-auto lg:whitespace-nowrap py-3 px-3 xl:px-4 rounded-full font-semibold text-sm xl:text-base transition-all flex items-center justify-center gap-2 ${mode === 'blast' ? 'bg-primary text-white shadow-md shadow-primary/30' : 'text-gray-600 hover:text-primary'}`}
                   >
-                    <FaDna className="w-4 h-4" /> {t("gene.tab_blast")}
+                    <FaDna className="w-4 h-4 shrink-0" /> {t("gene.tab_blast")}
                   </button>
                   <button
                     onClick={() => { setMode('primer'); setIsExploreMode(false); setError(null); }}
-                    className={`flex-1 min-w-[160px] py-3 px-5 rounded-full font-semibold text-sm md:text-base transition-all flex items-center justify-center gap-2 ${mode === 'primer' ? 'bg-primary text-white shadow-md shadow-primary/30' : 'text-gray-600 hover:text-primary'}`}
+                    className={`lg:flex-auto lg:whitespace-nowrap py-3 px-3 xl:px-4 rounded-full font-semibold text-sm xl:text-base transition-all flex items-center justify-center gap-2 ${mode === 'primer' ? 'bg-primary text-white shadow-md shadow-primary/30' : 'text-gray-600 hover:text-primary'}`}
                   >
-                    <FaFlask className="w-4 h-4" /> {t("gene.tab_primer")}
+                    <FaFlask className="w-4 h-4 shrink-0" /> {t("gene.tab_primer")}
                   </button>
                   <button
                     onClick={() => { setMode('analyze'); setIsExploreMode(false); setError(null); }}
-                    className={`flex-1 min-w-[120px] py-3 px-5 rounded-full font-semibold text-sm md:text-base transition-all flex items-center justify-center gap-2 ${mode === 'analyze' ? 'bg-primary text-white shadow-md' : 'text-gray-600 hover:text-primary'}`}
+                    className={`lg:flex-auto lg:whitespace-nowrap py-3 px-3 xl:px-4 rounded-full font-semibold text-sm xl:text-base transition-all flex items-center justify-center gap-2 ${mode === 'analyze' ? 'bg-primary text-white shadow-md' : 'text-gray-600 hover:text-primary'}`}
                   >
-                    <FaChartBar className="w-4 h-4" /> {t("gene.tab_analyze") || "Phân tích CSV"}
+                    <FaChartBar className="w-4 h-4 shrink-0" /> {t("gene.tab_analyze") || "Phân tích CSV"}
                   </button>
                 </div>
                 
@@ -480,25 +530,29 @@ export default function GeneLookup() {
               {mode === 'search' && !isExploreMode && (
                 <form onSubmit={onSearchSubmit} className="w-full max-w-4xl relative group">
                   <div className="absolute inset-0 bg-primary/20 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                  <div className="relative flex items-center bg-white border-2 border-gray-100 rounded-full p-2 shadow-2xl shadow-gray-200/50 hover:border-primary/30 focus-within:border-primary transition-all duration-300">
-                    <div className="pl-6 pr-2 text-gray-500 border-r border-gray-100 flex items-center">
+                  <div className="relative flex flex-wrap sm:flex-nowrap items-center bg-white border-2 border-gray-100 rounded-3xl sm:rounded-full p-2 shadow-2xl shadow-gray-200/50 hover:border-primary/30 focus-within:border-primary transition-all duration-300">
+                    <div className="order-last sm:order-none w-full sm:w-auto mt-2 sm:mt-0 pt-2 pb-1 sm:py-0 pl-4 sm:pl-6 pr-2 text-gray-500 border-t sm:border-t-0 sm:border-r border-gray-100 flex items-center">
                       <FaSearch className="w-5 h-5 mr-3 text-gray-400" />
                       <select 
                         value={searchField}
                         onChange={(e) => setSearchField(e.target.value)}
-                        className="bg-transparent border-none text-sm md:text-base font-semibold text-gray-700 focus:outline-none focus:ring-0 cursor-pointer"
+                        className="flex-1 sm:flex-none min-w-0 py-2 sm:py-0 bg-transparent border-none text-sm md:text-base font-semibold text-gray-700 focus:outline-none focus:ring-0 cursor-pointer"
                       >
-                        <option value="all">Tất cả</option>
+                        <option value="all">{t("gd.f_all")}</option>
                         <option value="id">ID / UID</option>
-                        <option value="name">Tên gen / Locus</option>
-                        <option value="description">Chức năng</option>
-                        <option value="chromosome">Vị trí NST</option>
+                        <option value="name">{t("gd.f_name")}</option>
+                        <option value="description">{t("gd.f_desc")}</option>
+                        <option value="chromosome">{t("gd.f_chr")}</option>
                       </select>
                     </div>
                     <input
                       type="text"
                       value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
+                      onChange={(e) => {
+                        setSearchQuery(e.target.value);
+                        if (isManesId(e.target.value)) setSearchField('all');
+                      }}
+                      aria-describedby="gene-search-hint"
                       placeholder={t("gene.search_ph") || "Tìm gen sắn: RBCS, DREB, atpA, 110616119, Manes..."}
                       className="flex-1 bg-transparent border-none px-4 py-3.5 text-base md:text-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-0 min-w-0"
                     />
@@ -510,7 +564,24 @@ export default function GeneLookup() {
                       {loading ? <FaSpinner className="animate-spin w-5 h-5" /> : (t("gene.btn_search") || "Tìm kiếm")}
                     </button>
                   </div>
+                  <p id="gene-search-hint" className="relative mt-4 px-6 text-center text-sm text-gray-600">{t("expression.search_hint")}</p>
                 </form>
+              )}
+              {mode === 'search' && !isExploreMode && results.length === 0 && !loading && (
+                <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm text-gray-600">
+                  <span>{t("gd.try")}</span>
+                  {EXAMPLE_SEARCHES.map((example) => (
+                    <button
+                      key={example}
+                      type="button"
+                      onClick={() => { setSearchField('all'); runSearch(example, 'all'); }}
+                      className="px-3 py-1.5 rounded-full bg-white border border-gray-200 font-semibold text-gray-700 hover:border-primary hover:text-primary transition-colors"
+                    >
+                      {example}
+                    </button>
+                  ))}
+                  <Link to="/huong-dan#tim-gen" className="ml-1 font-semibold text-primary hover:underline">{t("gd.guide_link")}</Link>
+                </div>
               )}
 
               {/* Analyze Upload Form */}
@@ -636,10 +707,16 @@ export default function GeneLookup() {
               </motion.div>
             )}
 
+            {/* Private tissue expression */}
+            {mode === 'search' && expression && (token || expression.status === 'login') && (
+              <ExpressionPanel result={expression} />
+            )}
+
             {/* Empty Search Results */}
-            {!loading && !error && mode === 'search' && results.length === 0 && searchQuery && (
+            {!loading && !error && mode === 'search' && !expression && results.length === 0 && submittedQuery && (
                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-20 text-center py-10 text-gray-500 text-xl font-medium">
-                 {t("gene.no_result") || "Không tìm thấy kết quả cho"} "{searchQuery}".
+                 {t("gene.no_result") || "Không tìm thấy kết quả cho"} "{submittedQuery}".
+                 <p className="mt-2 text-base font-normal">{t("gd.no_result_tip")}</p>
                </motion.div>
             )}
 
@@ -652,28 +729,28 @@ export default function GeneLookup() {
                 <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6 border-b border-gray-200 pb-4">
                   <div>
                     <h3 className="text-2xl font-bold text-gray-900">
-                      {isExploreMode ? "Khám phá cơ sở dữ liệu 36.299 gen sắn" : (t("gene.result_title") || "Kết quả tra cứu")}
+                      {isExploreMode ? t("gd.explore_title", { total: TOTAL_GENES.toLocaleString() }) : (t("gene.result_title") || "Kết quả tra cứu")}
                     </h3>
                     <p className="text-sm md:text-base text-gray-600 mt-1">
-                      {totalCount > 0 ? `Tổng cộng ${totalCount.toLocaleString()} gen` : `${results.length} gen được hiển thị`}
-                      {isExploreMode && totalPages > 1 && ` (Trang ${page} / ${totalPages})`}
+                      {t("gd.total", { total: (totalCount || results.length).toLocaleString() })}
+                      {isExploreMode && totalPages > 1 && ` (${t("gd.page", { page, pages: totalPages })})`}
                     </p>
                   </div>
                   
                   {/* Chromosome Filter Dropdown */}
                   <div className="flex items-center gap-2.5 flex-wrap">
                     <span className="text-sm font-semibold text-gray-600 flex items-center gap-1.5">
-                      <FaFilter className="w-3.5 h-3.5 text-primary" /> Lọc theo nhiễm sắc thể:
+                      <FaFilter className="w-3.5 h-3.5 text-primary" /> {t("gd.filter_chr")}
                     </span>
                     <select
                       value={selectedChromosome}
                       onChange={(e) => onChromosomeChange(e.target.value)}
                       className="bg-white border border-gray-300 text-sm font-semibold text-gray-700 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer shadow-sm hover:border-primary/50 transition-colors"
                     >
-                      <option value="all">Tất cả NST (36.299 gen)</option>
+                      <option value="all">{t("gd.all_chr", { total: TOTAL_GENES.toLocaleString() })}</option>
                       {chromosomesList.map((chr) => (
                         <option key={chr.chromosome} value={chr.chromosome}>
-                          NST {chr.chromosome} ({chr.count.toLocaleString()} gen)
+                          {t("gd.chr_count", { chr: chr.chromosome, total: chr.count.toLocaleString() })}
                         </option>
                       ))}
                     </select>
@@ -698,7 +775,7 @@ export default function GeneLookup() {
                             </h4>
                             {gene.chromosome && (
                               <span className="inline-block mt-1.5 bg-green-50 text-primary-dark border border-green-200 text-xs md:text-sm font-semibold px-3 py-1 rounded-full">
-                                NST {gene.chromosome}
+                                {t("gd.chr_short", { chr: gene.chromosome })}
                               </span>
                             )}
                           </div>
@@ -709,7 +786,7 @@ export default function GeneLookup() {
                                 isInWorkspace(gene.uid) ? removeGene(gene.uid) : addGene(gene);
                               }}
                               className={`p-2.5 rounded-xl transition-all ${isInWorkspace(gene.uid) ? 'text-amber-500 bg-amber-50 hover:bg-amber-100' : 'text-gray-400 hover:text-amber-500 hover:bg-amber-50'}`}
-                              title={isInWorkspace(gene.uid) ? "Xóa khỏi Workspace" : "Thêm vào Workspace"}
+                              title={isInWorkspace(gene.uid) ? t("gd.ws_remove") : t("gd.ws_add")}
                             >
                               {isInWorkspace(gene.uid) ? <FaStar className="w-4 h-4" /> : <FaRegStar className="w-4 h-4" />}
                             </button>
@@ -719,7 +796,7 @@ export default function GeneLookup() {
                           </div>
                         </div>
                         <p className="text-gray-700 text-base font-normal mb-4 text-justify leading-relaxed">{gene.description}</p>
-                        {gene.summary && <p className="text-gray-500 text-sm line-clamp-3 text-justify leading-relaxed">{gene.summary}</p>}
+                        {gene.summary && <p className="text-gray-500 text-sm line-clamp-3 text-justify leading-relaxed">{t(`gd.note_${gene.uid}`, { defaultValue: gene.summary })}</p>}
                       </div>
                       
                       <div className="mt-6 pt-5 border-t border-gray-100 flex gap-4">
@@ -742,11 +819,11 @@ export default function GeneLookup() {
                       disabled={page <= 1 || loading}
                       className="px-5 py-3 rounded-2xl bg-white border border-gray-200 text-gray-700 font-semibold text-sm md:text-base hover:border-primary hover:text-primary transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-sm flex items-center gap-2"
                     >
-                      <FaChevronLeft className="w-3.5 h-3.5" /> Trang trước
+                      <FaChevronLeft className="w-3.5 h-3.5" /> {t("gd.prev")}
                     </button>
                     
                     <span className="text-sm md:text-base font-semibold text-gray-700 bg-white border border-gray-200 px-5 py-3 rounded-2xl shadow-sm">
-                      Trang {page} / {totalPages}
+                      {t("gd.page", { page, pages: totalPages })}
                     </span>
 
                     <button
@@ -754,7 +831,7 @@ export default function GeneLookup() {
                       disabled={page >= totalPages || loading}
                       className="px-5 py-3 rounded-2xl bg-white border border-gray-200 text-gray-700 font-semibold text-sm md:text-base hover:border-primary hover:text-primary transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-sm flex items-center gap-2"
                     >
-                      Trang sau <FaChevronRight className="w-3.5 h-3.5" />
+                      {t("gd.next")} <FaChevronRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 )}
@@ -769,7 +846,7 @@ export default function GeneLookup() {
               >
                 <div className="bg-gradient-to-r from-primary to-primary p-6 md:p-8 text-white flex items-center justify-between">
                   <div>
-                    <h3 className="text-2xl md:text-3xl font-bold mb-2">Báo cáo phân tích tệp dữ liệu</h3>
+                    <h3 className="text-2xl md:text-3xl font-bold mb-2">{t("gd.rep_title")}</h3>
                     <p className="text-white/90 flex items-center gap-2 text-sm md:text-base">
                       <FaCheckCircle /> {analysisResult.message}
                     </p>
@@ -780,11 +857,11 @@ export default function GeneLookup() {
                 <div className="p-6 md:p-8">
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-8">
                     <div className="bg-gray-50 p-5 rounded-2xl border border-gray-100 text-center">
-                      <p className="text-sm font-semibold text-gray-600 mb-1">Số dòng dữ liệu</p>
+                      <p className="text-sm font-semibold text-gray-600 mb-1">{t("gd.rep_rows")}</p>
                       <p className="text-2xl md:text-3xl font-bold text-gray-900">{analysisResult.total_rows}</p>
                     </div>
                     <div className="bg-gray-50 p-5 rounded-2xl border border-gray-100 text-center">
-                      <p className="text-sm font-semibold text-gray-600 mb-1">Số cột dữ liệu</p>
+                      <p className="text-sm font-semibold text-gray-600 mb-1">{t("gd.rep_cols")}</p>
                       <p className="text-2xl md:text-3xl font-bold text-gray-900">{analysisResult.columns.length}</p>
                     </div>
                     <div className="bg-primary/5 p-5 rounded-2xl border border-primary/20 text-center">
@@ -792,7 +869,7 @@ export default function GeneLookup() {
                       <p className="text-2xl md:text-3xl font-bold text-primary">{analysisResult.detected_count || 0}</p>
                     </div>
                     <div className="bg-gray-50 p-5 rounded-2xl border border-gray-100 text-center">
-                      <p className="text-sm font-semibold text-gray-600 mb-1">Dữ liệu thiếu</p>
+                      <p className="text-sm font-semibold text-gray-600 mb-1">{t("gd.rep_missing")}</p>
                       <p className="text-2xl md:text-3xl font-bold text-red-500">{analysisResult.missing_values}</p>
                     </div>
                   </div>
@@ -818,7 +895,7 @@ export default function GeneLookup() {
                     </div>
                   )}
                   
-                  <h4 className="font-bold text-gray-800 mb-4 text-xl">Dữ liệu tệp tải lên (5 dòng đầu)</h4>
+                  <h4 className="font-bold text-gray-800 mb-4 text-xl">{t("gd.rep_preview")}</h4>
                   <div className="overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
                     <table className="w-full text-left border-collapse">
                       <thead>

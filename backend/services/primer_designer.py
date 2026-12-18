@@ -1,7 +1,11 @@
 import re
+from bisect import bisect_left, bisect_right
 from Bio.Seq import Seq
 from Bio.SeqUtils import gc_fraction
 from Bio.SeqUtils import MeltingTemp as mt
+
+MAX_WINDOWS = 200
+PRIMERS_PER_WINDOW = 4
 
 def has_hairpin(primer_seq: str, min_stem: int = 4, min_loop: int = 3) -> bool:
     """
@@ -76,96 +80,93 @@ def design_primers(
     sequence = sequence.upper()
     sequence = re.sub(r'[^ATCG]', '', sequence)
     
-    candidates = []
-    
-    # Find all valid forward primers
-    fw_candidates = []
-    for i in range(len(sequence) - product_min_size):
-        for l in range(primer_min_size, primer_max_size + 1):
-            if i + l > len(sequence):
-                break
-            fw = sequence[i:i+l]
-            gc = calculate_gc(fw)
-            
-            if primer_min_gc <= gc <= primer_max_gc:
-                tm = calculate_tm(fw)
-                if primer_min_tm <= tm <= primer_max_tm:
-                    if check_gc_clamp(fw):
-                        hairpin = has_hairpin(fw)
-                        self_dimer = has_dimer(fw, fw)
-                        
-                        fw_candidates.append({
-                            'seq': fw,
-                            'pos': i,
-                            'len': l,
-                            'gc': gc,
-                            'tm': tm,
-                            'hairpin': hairpin,
-                            'self_dimer': self_dimer
-                        })
-                        
-    # For each forward primer, find compatible reverse primers
-    for fw in fw_candidates:
-        min_rv_start = fw['pos'] + product_min_size
-        max_rv_start = min(fw['pos'] + product_max_size, len(sequence))
-        
-        for j in range(min_rv_start, max_rv_start):
-            for l in range(primer_min_size, primer_max_size + 1):
-                if j - l < fw['pos'] + fw['len']: # Overlap check
+    if len(sequence) < product_min_size:
+        return []
+
+    def own_penalty(primer: dict) -> float:
+        penalty = abs(primer['tm'] - primer_opt_tm) + abs(primer['len'] - primer_opt_size)
+        if primer['hairpin']:
+            penalty += 20
+        if primer['self_dimer']:
+            penalty += 30
+        return penalty
+
+    def best_primers(strand: str) -> list:
+        """Best few primers in every window, so the whole template is covered."""
+        windows = {}
+        window_size = max(25, len(strand) // MAX_WINDOWS)
+        for start in range(len(strand) - primer_min_size + 1):
+            for length in range(primer_min_size, primer_max_size + 1):
+                if start + length > len(strand):
+                    break
+                seq = strand[start:start + length]
+                gc = calculate_gc(seq)
+                if not primer_min_gc <= gc <= primer_max_gc or not check_gc_clamp(seq):
                     continue
-                    
-                rv_raw = sequence[j-l:j]
-                rv = str(Seq(rv_raw).reverse_complement())
-                
-                gc = calculate_gc(rv)
-                if primer_min_gc <= gc <= primer_max_gc:
-                    tm = calculate_tm(rv)
-                    if primer_min_tm <= tm <= primer_max_tm:
-                        if check_gc_clamp(rv):
-                            tm_diff = abs(fw['tm'] - tm)
-                            if tm_diff <= max_tm_diff:
-                                hairpin = has_hairpin(rv)
-                                self_dimer = has_dimer(rv, rv)
-                                cross_dimer = has_dimer(fw['seq'], rv)
-                                
-                                # Scoring system
-                                penalty = 0.0
-                                penalty += abs(fw['tm'] - primer_opt_tm)
-                                penalty += abs(tm - primer_opt_tm)
-                                penalty += abs(fw['len'] - primer_opt_size)
-                                penalty += abs(l - primer_opt_size)
-                                penalty += tm_diff * 2
-                                
-                                # Heavy penalties for structural issues
-                                if fw['hairpin']: penalty += 20
-                                if hairpin: penalty += 20
-                                if fw['self_dimer']: penalty += 30
-                                if self_dimer: penalty += 30
-                                if cross_dimer: penalty += 50
-                                
-                                candidates.append({
-                                    'forward': fw['seq'],
-                                    'fw_tm': fw['tm'],
-                                    'fw_gc': fw['gc'],
-                                    'fw_pos': fw['pos'],
-                                    'fw_hairpin': fw['hairpin'],
-                                    'fw_dimer': fw['self_dimer'],
-                                    'reverse': rv,
-                                    'rv_tm': tm,
-                                    'rv_gc': gc,
-                                    'rv_pos': j,
-                                    'rv_hairpin': hairpin,
-                                    'rv_dimer': self_dimer,
-                                    'cross_dimer': cross_dimer,
-                                    'product_size': j - fw['pos'],
-                                    'penalty': penalty
-                                })
-                                
-        if len(candidates) > 5000:
-            break # Prevent OOM or huge loops, we sort anyway
-            
-    # Sort by penalty
+                tm = calculate_tm(seq)
+                if not primer_min_tm <= tm <= primer_max_tm:
+                    continue
+                windows.setdefault(start // window_size, []).append(
+                    {'seq': seq, 'pos': start, 'len': length, 'gc': gc, 'tm': tm}
+                )
+        kept = []
+        for found in windows.values():
+            # Structure checks are slow: run them on the best of each window only.
+            found.sort(key=lambda x: abs(x['tm'] - primer_opt_tm) + abs(x['len'] - primer_opt_size))
+            for primer in found[:PRIMERS_PER_WINDOW * 3]:
+                primer['hairpin'] = has_hairpin(primer['seq'])
+                primer['self_dimer'] = has_dimer(primer['seq'], primer['seq'])
+                primer['penalty'] = own_penalty(primer)
+            kept += sorted(found[:PRIMERS_PER_WINDOW * 3], key=lambda x: x['penalty'])[:PRIMERS_PER_WINDOW]
+        return kept
+
+    forwards = best_primers(sequence)
+    reverses = best_primers(str(Seq(sequence).reverse_complement()))
+    for rv in reverses:
+        rv['end'] = len(sequence) - rv['pos']
+    reverses.sort(key=lambda x: x['end'])
+    ends = [rv['end'] for rv in reverses]
+
+    pairs = []
+    for fw in forwards:
+        first = bisect_left(ends, fw['pos'] + product_min_size)
+        last = bisect_right(ends, fw['pos'] + product_max_size)
+        for rv in reverses[first:last]:
+            tm_diff = abs(fw['tm'] - rv['tm'])
+            if tm_diff <= max_tm_diff and rv['end'] - rv['len'] >= fw['pos'] + fw['len']:
+                pairs.append((fw['penalty'] + rv['penalty'] + tm_diff * 2, fw, rv))
+    pairs.sort(key=lambda x: x[0])
+
+    candidates = []
+    for penalty, fw, rv in pairs[:2000]:
+        cross_dimer = has_dimer(fw['seq'], rv['seq'])
+        candidates.append({
+            'forward': fw['seq'],
+            'fw_tm': fw['tm'],
+            'fw_gc': fw['gc'],
+            'fw_pos': fw['pos'],
+            'fw_hairpin': fw['hairpin'],
+            'fw_dimer': fw['self_dimer'],
+            'reverse': rv['seq'],
+            'rv_tm': rv['tm'],
+            'rv_gc': rv['gc'],
+            'rv_pos': rv['end'],
+            'rv_hairpin': rv['hairpin'],
+            'rv_dimer': rv['self_dimer'],
+            'cross_dimer': cross_dimer,
+            'product_size': rv['end'] - fw['pos'],
+            'penalty': penalty + (50 if cross_dimer else 0)
+        })
     candidates.sort(key=lambda x: x['penalty'])
-    
-    # Return top 20
-    return candidates[:20]
+
+    # Skip pairs that are only a small shift of a better one.
+    chosen = []
+    for pair in candidates:
+        if all(
+            abs(pair['fw_pos'] - other['fw_pos']) > 10 or abs(pair['rv_pos'] - other['rv_pos']) > 10
+            for other in chosen
+        ):
+            chosen.append(pair)
+            if len(chosen) == 20:
+                break
+    return chosen

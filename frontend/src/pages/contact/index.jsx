@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaFacebookF, FaLinkedinIn, FaYoutube, FaCheckCircle, FaSpinner } from 'react-icons/fa';
+import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaCheckCircle, FaSpinner } from 'react-icons/fa';
 import { useTranslation } from "react-i18next";
 import PageHeader from '../../components/common/PageHeader';
 
@@ -16,30 +16,34 @@ const ContactInfo = ({ icon, title, content }) => (
   </div>
 );
 
-const SocialButton = ({ icon, href }) => (
-  <a
-    href={href}
-    target="_blank"
-    rel="noreferrer"
-    className="w-12 h-12 bg-white text-gray-600 rounded-full flex items-center justify-center text-xl shadow-md hover:bg-primary hover:text-white transition-all duration-300 hover:-translate-y-1"
-  >
-    {icon}
-  </a>
-);
-
 export default function Contact() {
   const { t } = useTranslation();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleSubmit = (e) => {
+  const [error, setError] = useState('');
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    const values = Object.fromEntries(new FormData(e.currentTarget));
+    setError('');
     setIsSubmitting(true);
-    // Simulate network request
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(values),
+      });
+      if (!response.ok) {
+        setError(t(response.status === 429 ? 'contact.err_limit' : response.status === 422 ? 'contact.err_invalid' : 'contact.err_send'));
+        return;
+      }
       setIsSubmitted(true);
-    }, 1500);
+    } catch {
+      setError(t('contact.err_send'));
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -51,7 +55,7 @@ export default function Contact() {
         title={t("contact.title_1")}
         accent={t("contact.title_2")}
         description={t("contact.desc")}
-        image="/images/intro.png"
+        image="/images/intro.webp"
       />
 
       {/* Main Content */}
@@ -86,14 +90,6 @@ export default function Contact() {
                 />
               </div>
 
-              <div>
-                <h4 className="text-gray-900 font-bold mb-4 uppercase tracking-wider text-sm">{t("contact.social_label")}</h4>
-                <div className="flex gap-4">
-                  <SocialButton icon={<FaFacebookF />} href="#" />
-                  <SocialButton icon={<FaLinkedinIn />} href="#" />
-                  <SocialButton icon={<FaYoutube />} href="#" />
-                </div>
-              </div>
             </div>
           </motion.div>
 
@@ -128,20 +124,20 @@ export default function Contact() {
                       initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
                       className="text-3xl font-black text-gray-900 mb-4"
                     >
-                      {t("contact.success_title") || "Gửi Thành Công!"}
+                      {t("contact.success_title")}
                     </motion.h3>
                     <motion.p 
                       initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
                       className="text-gray-500 text-lg mb-8 max-w-md"
                     >
-                      {t("contact.success_desc") || "Cảm ơn bạn đã liên hệ. Chúng tôi đã nhận được tin nhắn và sẽ phản hồi qua email của bạn trong thời gian sớm nhất."}
+                      {t("contact.success_desc")}
                     </motion.p>
                     <motion.button 
                       initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}
                       onClick={() => setIsSubmitted(false)}
                       className="px-5 md:px-8 py-3.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-xl transition-colors"
                     >
-                      {t("contact.success_back") || "Gửi thêm tin nhắn"}
+                      {t("contact.success_back")}
                     </motion.button>
                   </motion.div>
                 ) : (
@@ -160,6 +156,9 @@ export default function Contact() {
                           type="text" 
                           required
                           disabled={isSubmitting}
+                          name="name"
+                          aria-label={t("contact.f_name")}
+                          maxLength={120}
                           placeholder={t("contact.f_name_ph")} 
                           className="w-full px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none disabled:opacity-50"
                         />
@@ -170,6 +169,9 @@ export default function Contact() {
                           type="email" 
                           required
                           disabled={isSubmitting}
+                          name="email"
+                          aria-label={t("contact.f_email")}
+                          maxLength={200}
                           placeholder={t("contact.f_email_ph")} 
                           className="w-full px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none disabled:opacity-50"
                         />
@@ -182,7 +184,10 @@ export default function Contact() {
                         type="text" 
                         required
                         disabled={isSubmitting}
-                        placeholder={t("contact.f_subject_ph")} 
+                        name="subject"
+                          aria-label={t("contact.f_subject")}
+                          maxLength={200}
+                          placeholder={t("contact.f_subject_ph")} 
                         className="w-full px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none disabled:opacity-50"
                       />
                     </div>
@@ -193,10 +198,15 @@ export default function Contact() {
                         rows="5"
                         required
                         disabled={isSubmitting}
-                        placeholder={t("contact.f_msg_ph")} 
+                        name="message"
+                          aria-label={t("contact.f_msg")}
+                          maxLength={5000}
+                          placeholder={t("contact.f_msg_ph")} 
                         className="w-full px-5 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none resize-none custom-scrollbar disabled:opacity-50"
                       ></textarea>
                     </div>
+
+                    {error && <p role="alert" className="text-red-600 font-semibold text-sm">{error}</p>}
 
                     <button 
                       type="submit"
@@ -205,7 +215,7 @@ export default function Contact() {
                     >
                       {isSubmitting ? (
                         <>
-                          <FaSpinner className="animate-spin w-5 h-5" /> Đang xử lý...
+                          <FaSpinner className="animate-spin w-5 h-5" /> {t("contact.sending")}
                         </>
                       ) : (
                         t("contact.btn_submit")

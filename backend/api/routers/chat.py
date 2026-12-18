@@ -5,19 +5,25 @@ import re
 from typing import Literal
 
 import httpx
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, HTTPException, Request, status
 from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types
 from pydantic import BaseModel, Field
 
+from core.rate_limit import RateLimit, client_ip
 from services import chat_cache
 from services import gene_cache
 router = APIRouter(prefix="/api/chat", tags=["Chat"])
 logger = logging.getLogger(__name__)
 
-GEMINI_MODELS = ("gemini-2.5-flash", "gemini-2.0-flash", "gemini-3.6-flash")
+# Tried in order: the second one is faster and answers when the first is slow or busy.
+GEMINI_MODELS = ("gemini-3.6-flash", "gemini-3.5-flash-lite")
+GEMINI_TIMEOUT_MS = 40_000
 MAX_HISTORY_MESSAGES = 12
+# Each answer spends the project's Gemini quota.
+_answers_per_minute = RateLimit(limit=10, seconds=60, name="chat_minute")
+_answers_per_day = RateLimit(limit=100, seconds=24 * 3600, name="chat_day")
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
 IMAGE_DATA_URL_PATTERN = re.compile(
     r"^data:(image/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+={0,2})$"
@@ -26,6 +32,7 @@ IMAGE_DATA_URL_PATTERN = re.compile(
 
 class CacheSearchRequest(BaseModel):
     query: str = Field(min_length=1, max_length=8000)
+    language: str = Field(default="vi", max_length=10)
 
 
 class ChatHistoryMessage(BaseModel):
@@ -88,6 +95,10 @@ def _system_instruction(language: str) -> str:
         "You are Cassava Hub's expert assistant for cassava (Manihot esculenta). "
         "Give accurate, practical, well-structured Markdown answers. State uncertainty "
         "when evidence is limited and recommend expert confirmation for high-stakes advice. "
+        "Cassava witches' broom disease in Southeast Asia is now linked to the fungus Ceratobasidium "
+        "theobromae, not a phytoplasma. Never recommend Benomyl, carbendazim, paraquat or 2,4-D, which are "
+        "not permitted in Vietnam, and tell users to check that a pesticide is registered for cassava. "
+        "Never call raw or unprocessed cassava safe to eat. "
         f"Respond in {response_language}."
     )
 
@@ -98,7 +109,7 @@ def _offline_knowledge_fallback(message: str, language: str, has_image: bool = F
     query = (message or "").strip()
 
     if query:
-        cached = chat_cache.search_qa(query, threshold=65)
+        cached = chat_cache.search_qa(query, language)
         if cached:
             return cached["answer"]
 
@@ -155,26 +166,26 @@ def _offline_knowledge_fallback(message: str, language: str, has_image: bool = F
             "Tôi có thể hỗ trợ bạn tra cứu các chủ đề trọng tâm về cây sắn (*Manihot esculenta*):\n\n"
             "- **Giống sắn chủ lực:** `KM94`, `KM140`, `KM419`, `HLS11`, `BK`, và các giống kháng bệnh khảm lá `HN1`, `HN3`, `HN5`.\n"
             "- **Sâu bệnh hại & Phòng trừ (IPM):** Bệnh khảm lá sắn (CMD - gen kháng `MeCMD2`), bệnh chổi rồng, cháy lá vi khuẩn, thán thư và thối củ.\n"
-            "- **Tin sinh học & Hệ gen:** Nhập tên gen hoặc mã Locus (ví dụ: `MeGBSS1`, `Manes.01G000100`, `110609238`) để tra cứu thông tin từ 36.299+ gen sắn.\n\n"
+            "- **Tin sinh học & Hệ gen:** Nhập tên gen hoặc mã Locus (ví dụ: `MeGBSS1`, `LOC110609003`, `110609238`) để tra cứu thông tin từ 36.299 gen sắn.\n\n"
             "*Hãy đặt câu hỏi cụ thể về giống sắn, triệu chứng bệnh, hoặc mã gen bạn đang quan tâm!*"
         )
     return (
         "### Cassava Hub Knowledge Assistant (Local Knowledge Mode)\n\n"
         "I can assist you with *Manihot esculenta* varieties (`KM94`, `KM140`, `KM419`, `HN1`, `HN3`, `HN5`, `HLS11`), "
-        "disease management (CMD, Witches' Broom, Bacterial Blight, Root Rot), and genomics lookup across 36,299+ indexed cassava genes."
+        "disease management (CMD, Witches' Broom, Bacterial Blight, Root Rot), and genomics lookup across 36,299 indexed cassava genes."
     )
 
 
 @router.post("/search")
 def search_chat_cache(req: CacheSearchRequest):
-    result = chat_cache.search_qa(req.query)
+    result = chat_cache.search_qa(req.query, req.language)
     if result:
         return {"found": True, "data": result}
     return {"found": False}
 
 
 @router.post("/generate")
-def generate_chat_response(req: GenerateChatRequest):
+def generate_chat_response(req: GenerateChatRequest, request: Request):
     if not req.message.strip() and not req.image:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
@@ -187,6 +198,11 @@ def generate_chat_response(req: GenerateChatRequest):
     if not api_key or api_key.startswith("replace-with-"):
         answer = _offline_knowledge_fallback(req.message, req.language, bool(req.image))
         return {"answer": answer, "source": "local_knowledge"}
+
+    visitor = client_ip(request)
+    _answers_per_minute.check(visitor)
+    _answers_per_day.use(visitor)
+    _answers_per_minute.add(visitor)
 
     contents = [
         types.Content(
@@ -203,7 +219,7 @@ def generate_chat_response(req: GenerateChatRequest):
         current_parts.append(_image_part(req.image))
     contents.append(types.Content(role="user", parts=current_parts))
 
-    client = genai.Client(api_key=api_key)
+    client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=GEMINI_TIMEOUT_MS))
     answer = ""
     for model_name in GEMINI_MODELS:
         try:
@@ -226,7 +242,8 @@ def generate_chat_response(req: GenerateChatRequest):
         answer = _offline_knowledge_fallback(req.message, req.language, bool(req.image))
         return {"answer": answer, "source": "local_knowledge"}
 
-    if not req.image and req.message.strip():
-        chat_cache.save_qa(req.message.strip(), answer)
+    # A follow-up question only makes sense within its own conversation.
+    if not req.image and not req.history and req.message.strip():
+        chat_cache.save_qa(req.message.strip(), answer, req.language)
 
     return {"answer": answer, "source": "gemini"}

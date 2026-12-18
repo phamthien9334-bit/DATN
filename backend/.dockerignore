@@ -1,0 +1,7 @@
+# Databases are mounted at runtime. Private expression data must never be baked into an image.
+*.db*
+data/
+.env
+.venv/
+__pycache__/
+tests/

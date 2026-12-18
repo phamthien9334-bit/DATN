@@ -5,7 +5,21 @@ import {
   FaSearch, FaCogs, FaCheckCircle, FaExclamationTriangle, 
   FaCopy, FaShieldAlt, FaFlask, FaCheck, FaTimes, FaArrowRight 
 } from 'react-icons/fa';
+import TermHelp from '../common/TermHelp';
 import ColoredSequence, { NucleotideLegend, ColoredSequenceInput } from '../common/ColoredSequence';
+import { CMD2_FRAGMENT, GBSS1_FRAGMENT, SAMPLE_PRIMER_PAIRS } from '../../data/sampleSequences';
+
+// Same limit as the server: longer templates take too long to scan.
+const MAX_TEMPLATE_LENGTH = 20000;
+
+const VERDICT_KEYS = {
+  HIGH: 'primer_ui.verdict_high',
+  MODERATE: 'primer_ui.verdict_mod',
+  LOW: 'primer_ui.verdict_low',
+};
+
+const verdictKey = (rating) => VERDICT_KEYS[rating] || 'primer_ui.verdict_unknown';
+
 
 export default function PrimerTool({ initialSequence = '', targetGene = null, onSendToBlast: _onSendToBlast }) {
   const { t } = useTranslation();
@@ -48,37 +62,9 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
   const [modalError, setModalError] = useState('');
   const [modalPair, setModalPair] = useState(null);
 
-  // Preset Primer Samples for 1-Click Testing
-  const samplePrimerPairs = [
-    {
-      label: "MeGBSS1 (Chr 4)",
-      fwd: "ATGGCAGCGACAGAGGTGGCTAAT",
-      rev: "TCAGGATGCAGCTGCAGCAGCAAC",
-      gene: "MeGBSS1"
-    },
-    {
-      label: "MeCMD2 (Chr 12)",
-      fwd: "ATGGAGATCGTGGCTCGTCTTGTC",
-      rev: "GACAAGAGTCTCAAAGTCCTTCTG",
-      gene: "MeCMD2"
-    },
-    {
-      label: "LOC110615873 (Chr 1)",
-      fwd: "ATGCAGATGCAGGGCCAGGA",
-      rev: "GTCATGCTGTTACAACCCCAAGGG",
-      gene: "LOC110615873"
-    }
-  ];
-
   const sampleTemplates = [
-    {
-      label: "MeGBSS1",
-      seq: "ATGGCAGCGACAGAGGTGGCTAATGGAGCAGCAGGAGCAGCATCTCCAGCGGCTGTGGCAACTGCAGCAGCAGCTGCTGGAGGAACAGTTAGATCAGCTGCAGCTGCAGCAGCAACAGCAGCAGCAGGAGCAGCAG"
-    },
-    {
-      label: "MeCMD2",
-      seq: "ATGGAGATCGTGGCTCGTCTTGTCGATCTCTTCTTCAAGACTCTCCCTGATCAGACTGAGCTCTTCCGCAAGCTCTTCCGCAGGGTTCTCGAGGATCAGCTTCAGAAGGACTTTGAGACTCTTGTCG"
-    }
+    { label: "MeGBSS1", seq: GBSS1_FRAGMENT },
+    { label: "MeCMD2 / MePOLD1", seq: CMD2_FRAGMENT },
   ];
 
   useEffect(() => {
@@ -116,7 +102,11 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
   const runDesign = async () => {
     const cleanSeq = sequence.toUpperCase().replace(/[^ATCG]/g, '');
     if (!cleanSeq || cleanSeq.length < params.productMinSize) {
-      setError(`Vui lòng nhập trình tự có độ dài ít nhất bằng Product Min Size (${params.productMinSize} bp).`);
+      setError(t("gd.pr_short", { len: params.productMinSize }));
+      return;
+    }
+    if (cleanSeq.length > MAX_TEMPLATE_LENGTH) {
+      setError(t("gd.pr_too_long", { max: MAX_TEMPLATE_LENGTH.toLocaleString() }));
       return;
     }
     setError('');
@@ -133,11 +123,23 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
         }),
       });
 
-      if (!response.ok) throw new Error(`Lỗi máy chủ: ${response.status}`);
+      if (response.status === 413) {
+        setError(t("gd.pr_too_long", { max: MAX_TEMPLATE_LENGTH.toLocaleString() }));
+        return;
+      }
+      if (response.status === 422) {
+        setError(t("gd.pr_bad_params"));
+        return;
+      }
+      if (response.status === 429) {
+        setError(t("gd.pr_too_many"));
+        return;
+      }
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
       const matches = Array.isArray(data) ? data : data.matches || [];
       if (matches.length === 0) {
-        setError('Không tìm thấy cặp mồi nào tối ưu với các thông số này. Hãy thử nới lỏng thông số Tm hoặc GC.');
+        setError(t("gd.pr_none"));
       } else {
         setResults(matches);
         // Pre-fill tab 2 with best match
@@ -145,7 +147,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
         setSpecReverse(matches[0].reverse);
       }
     } catch {
-      setError('Có lỗi xảy ra khi kết nối tới máy chủ (Backend). Vui lòng thử lại sau.');
+      setError(t("gd.pr_error"));
     } finally {
       setLoading(false);
     }
@@ -156,7 +158,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
     const cleanR = (rev || specReverse).toUpperCase().replace(/[^ATCG]/g, '');
 
     if (cleanF.length < 15 || cleanR.length < 15) {
-      setSpecError('Cả mồi Forward và Reverse phải có độ dài ít nhất 15 bp.');
+      setSpecError(t("gd.pr_len"));
       return;
     }
 
@@ -177,11 +179,15 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
         })
       });
 
-      if (!response.ok) throw new Error('Lỗi máy chủ kiểm tra tính đặc hiệu');
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
+      if (data.status === 'error') {
+        setSpecError(data.message);
+        return;
+      }
       setSpecResult(data);
     } catch {
-      setSpecError('Không thể thực hiện kiểm tra tính đặc hiệu mồi. Vui lòng kiểm tra lại kết nối Backend.');
+      setSpecError(t("gd.pr_spec"));
     } finally {
       setSpecLoading(false);
     }
@@ -207,11 +213,15 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
         })
       });
 
-      if (!response.ok) throw new Error('Lỗi máy chủ kiểm tra tính đặc hiệu');
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
+      if (data.status === 'error') {
+        setModalError(data.message);
+        return;
+      }
       setModalResult(data);
     } catch {
-      setModalError('Không thể thực hiện kiểm tra tính đặc hiệu mồi.');
+      setModalError(t("gd.pr_spec"));
     } finally {
       setModalLoading(false);
     }
@@ -386,6 +396,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
                     </div>
                   </div>
                 </div>
+                <TermHelp terms={["product", "tm", "gc", "specificity"]} />
               </div>
             </div>
           </div>
@@ -555,7 +566,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
             {/* Quick 1-Click Samples */}
             <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-green-100">
               <span className="text-xs font-semibold text-primary-dark">{t("blast_ui.sample_label")}</span>
-              {samplePrimerPairs.map((sample, idx) => (
+              {SAMPLE_PRIMER_PAIRS.map((sample, idx) => (
                 <button
                   key={idx}
                   type="button"
@@ -656,7 +667,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
               <div className={`p-5 md:p-6 rounded-3xl border ${
                 specResult.specificity_rating === 'HIGH' 
                   ? 'bg-green-50 border-green-200 text-primary-dark' 
-                  : specResult.specificity_rating === 'MODERATE'
+                  : specResult.specificity_rating !== 'LOW'
                   ? 'bg-amber-50 border-amber-200 text-amber-950'
                   : 'bg-red-50 border-red-200 text-red-950'
               }`}>
@@ -668,7 +679,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
                   </div>
                   <div>
                     <h4 className="font-bold text-lg">
-                      {specResult.specificity_rating === 'HIGH' ? t("primer_ui.verdict_high") : specResult.specificity_rating === 'MODERATE' ? t("primer_ui.verdict_mod") : t("primer_ui.verdict_low")}
+                      {t(verdictKey(specResult.specificity_rating))}
                     </h4>
                     <p className="text-xs md:text-sm font-normal text-gray-700 mt-1 leading-relaxed">{specResult.summary_verdict}</p>
                   </div>
@@ -720,6 +731,8 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
                             <td className="py-3.5 px-6 text-center">
                               {amp.is_target ? (
                                 <span className="bg-green-100 text-primary-dark px-3 py-1 rounded-full font-semibold text-xs">{t("primer_ui.tag_target")}</span>
+                              ) : amp.amplification_risk === 'High' ? (
+                                <span className="bg-red-100 text-red-700 px-3 py-1 rounded-full font-semibold text-xs">{t("primer_ui.tag_high_risk")}</span>
                               ) : (
                                 <span className="bg-gray-100 text-gray-600 px-3 py-1 rounded-full font-semibold text-xs">{t("primer_ui.tag_low_risk")}</span>
                               )}
@@ -741,7 +754,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
       <AnimatePresence>
         {modalOpen && modalPair && (
           <div 
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/25"
+            className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/25"
             onClick={() => setModalOpen(false)}
           >
             <motion.div 
@@ -762,7 +775,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
                     <h4 className="text-sm font-bold text-gray-900 leading-tight">
                       {t("primer_ui.modal_title", { idx: (modalPair.idx || 0) + 1 })}
                     </h4>
-                    <span className="text-[11px] text-gray-500 font-medium">Đối chiếu 36.299 gen sắn</span>
+                    <span className="text-[11px] text-gray-500 font-medium">{t("primer_ui.spec_db_val")}</span>
                   </div>
                 </div>
                 <button 
@@ -789,7 +802,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
                     onClick={() => openQuickCheck(modalPair, modalPair.idx)} 
                     className="font-bold underline ml-2 hover:text-red-900"
                   >
-                    Thử lại
+                    {t("gd.retry")}
                   </button>
                 </div>
               ) : modalResult ? (
@@ -807,7 +820,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
                     </span>
                     <div className="min-w-0">
                       <span className="font-bold text-xs block mb-0.5">
-                        {modalResult.specificity_rating === 'HIGH' ? t("primer_ui.verdict_high") : t("primer_ui.verdict_mod")}
+                        {t(verdictKey(modalResult.specificity_rating))}
                       </span>
                       <p className="text-gray-700 text-[11px] leading-relaxed">
                         {modalResult.summary_verdict}
@@ -846,7 +859,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
                         ))
                       ) : (
                         <p className="text-xs text-gray-500 italic text-center py-2">
-                          Không tìm thấy sản phẩm PCR phụ nào.
+                          {t("primer_ui.no_amplicons", { size: 2000 })}
                         </p>
                       )}
                     </div>

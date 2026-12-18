@@ -40,11 +40,14 @@ export const YEAR_DOMAIN = [1970, 2025];
 // The English data has no image field; images are keyed by the shared id.
 // They are generic illustrations, not photos of each variety.
 const imageById = Object.fromEntries(viVarieties.map((v) => [v.id, v.image]));
-export const imageOf = (variety) => variety.image || imageById[variety.id] || "/images/var_farm.png";
+export const imageOf = (variety) => variety.image || imageById[variety.id] || "/images/var_farm.webp";
 
 // Lower-case, strip Vietnamese diacritics, so "giong san" matches "giống sắn".
 export const normalize = (text) =>
   String(text).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+
+// "HN5", "HN 5" and "hn-5" are the same name.
+export const compact = (text) => normalize(text).replace(/[\s-]+/g, "");
 
 // Does a variety's [lo, hi] range overlap the selected [min, max]?
 export const overlaps = ({ lo, hi }, [min, max]) => hi >= min && lo <= max;
@@ -60,7 +63,7 @@ export function parseYear(value) {
   return match ? Number(match[1]) : null;
 }
 
-export const formatRange = ({ lo, hi }) => (lo === hi ? `${lo}` : `${lo}–${hi}`);
+export const formatRange = ({ lo, hi }) => (lo === hi ? `${lo}` : `${lo}-${hi}`);
 
 // "Intro paragraph\n\n• Label: text\n• Label: text" -> { intro, sections }
 export function parseCharacteristics(text) {

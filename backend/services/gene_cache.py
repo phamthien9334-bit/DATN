@@ -5,9 +5,13 @@ import logging
 import time
 import re
 
+from services import sequence_store
+
 logger = logging.getLogger(__name__)
 
-DB_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gene_cache.db')
+DB_PATH = os.getenv('GENE_DB_PATH', '').strip() or os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gene_cache.db'
+)
 
 # High-Performance In-Memory RAM Caches (<1ms response)
 _MEM_SEARCH_CACHE = {}
@@ -32,6 +36,51 @@ if REDIS_URL:
 
 # Raised when a cached JSON payload is malformed or not the expected shape.
 _CACHE_DECODE_ERRORS = (ValueError, TypeError, AttributeError)
+
+# Names used in the literature that the NCBI records do not carry.
+GENE_ALIASES = {
+    "megbss1": "110609003",
+    "gbss1": "110609003",
+    "mecmd2": "110628780",
+    "cmd2": "110628780",
+    "mepold1": "110628780",
+}
+ALIAS_NOTES = {
+    "110609003": "Còn gọi là MeGBSS1: enzyme tổng hợp amylose trong tinh bột củ sắn.",
+    "110628780": (
+        "Còn gọi là MePOLD1. Đây là gen ứng viên của locus kháng bệnh khảm lá CMD2 "
+        "(Lim và cs., 2022, Nature Communications)."
+    ),
+}
+_VIETNAMESE = re.compile("[\u00c0-\u1ef9]")
+
+
+def original_description(text: str) -> str:
+    """Return the English name from a 'half-translated name (original name)' description."""
+    text = (text or "").strip()
+    if not text.endswith(")"):
+        return text
+    depth = 0
+    for position in range(len(text) - 1, -1, -1):
+        depth += {")": 1, "(": -1}.get(text[position], 0)
+        if depth == 0:
+            if _VIETNAMESE.search(text[:position]):
+                return text[position + 1:-1].strip()
+            break
+    return text
+
+
+def present_gene(gene: dict) -> dict:
+    """Bring a stored record into the shape the API promises."""
+    uid = str(gene.get("uid", ""))
+    gene.setdefault("ncbi_url", f"https://www.ncbi.nlm.nih.gov/gene/{uid}")
+    if isinstance(gene.get("organism"), str):
+        gene["organism"] = {"scientificname": gene["organism"], "taxid": 3983}
+    gene["description"] = original_description(gene.get("description"))
+    if uid in ALIAS_NOTES:
+        gene["summary"] = gene.get("summary") or ALIAS_NOTES[uid]
+    return gene
+
 
 def init_db():
     conn = sqlite3.connect(DB_PATH)
@@ -111,67 +160,9 @@ def init_db():
     cursor.execute('CREATE INDEX IF NOT EXISTS idx_gene_summary_chromosome ON gene_summary_cache (chromosome)')
     cursor.execute('CREATE INDEX IF NOT EXISTS idx_gene_summary_locus ON gene_summary_cache (locus_tag)')
 
-    # Ensure curated Cassava reference genes used in UI samples (MeGBSS1, MeCMD2) are present
-    curated_genes = [
-        {
-            "uid": "MeGBSS1",
-            "name": "MeGBSS1",
-            "locus_tag": "Manes.04G000100",
-            "chromosome": "4",
-            "description": "Granule-bound starch synthase 1, chloroplastic/amyloplastic (GBSS1) - Gen tổng hợp tinh bột amylose chủ lực ở củ sắn",
-            "gene_type": "protein-coding",
-            "organism": {"scientificname": "Manihot esculenta", "commonname": "cassava", "taxid": 3983},
-            "genomicinfo": [{"chraccver": "NC_035164.1", "chrloc": "4", "chrstart": 12450100, "chrstop": 12450260}],
-            "ncbi_url": "https://www.ncbi.nlm.nih.gov/gene/110609003",
-            "seq": "ATGGCAGCGACAGAGGTGGCTAATGGAGCAGCAGGAGCAGCATCTCCAGCGGCTGTGGCAACTGCAGCAGCAGCTGCTGGAGGAACAGTTAGATCAGCTGCAGCTGCAGCAGCAACAGCAGCAGCAGGAGCAGCAGGTTGCTGCTGCAGCTGCATCCTGA",
-        },
-        {
-            "uid": "MeCMD2",
-            "name": "MeCMD2",
-            "locus_tag": "Manes.12G000100",
-            "chromosome": "12",
-            "description": "Cassava mosaic disease resistance protein CMD2 (MeCMD2) - Gen kháng bệnh khảm lá sắn chủ lực trên nhiễm sắc thể 12",
-            "gene_type": "protein-coding",
-            "organism": {"scientificname": "Manihot esculenta", "commonname": "cassava", "taxid": 3983},
-            "genomicinfo": [{"chraccver": "NC_035172.1", "chrloc": "12", "chrstart": 8320100, "chrstop": 8320227}],
-            "ncbi_url": "https://www.ncbi.nlm.nih.gov/gene/110615873",
-            "seq": "ATGGAGATCGTGGCTCGTCTTGTCGATCTCTTCTTCAAGACTCTCCCTGATCAGACTGAGCTCTTCCGCAAGCTCTTCCGCAGGGTTCTCGAGGATCAGCTTCAGAAGGACTTTGAGACTCTTGTCG",
-        },
-    ]
-    for item in curated_genes:
-        seq_str = item["seq"]
-        summary_obj = {k: v for k, v in item.items() if k != "seq"}
-        cursor.execute(
-            '''
-            INSERT OR REPLACE INTO gene_summary_cache (uid, name, description, chromosome, locus_tag, data_json, timestamp)
-            VALUES (?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
-            ''',
-            (
-                item["uid"],
-                item["name"],
-                item["description"],
-                item["chromosome"],
-                item["locus_tag"],
-                json.dumps(summary_obj),
-            ),
-        )
-        fasta_obj = {
-            "fasta": f">{item['name']} | Manihot esculenta | Chr {item['chromosome']} | {item['locus_tag']}\n{seq_str}",
-            "gene_name": item["name"],
-            "organism": "Manihot esculenta",
-            "chromosome": item["chromosome"],
-            "accession": item["genomicinfo"][0]["chraccver"],
-            "chr_start": item["genomicinfo"][0]["chrstart"],
-            "chr_stop": item["genomicinfo"][0]["chrstop"],
-            "sequence_length": len(seq_str),
-        }
-        cursor.execute(
-            '''
-            INSERT OR REPLACE INTO gene_fasta_cache (uid, fasta_text, timestamp)
-            VALUES (?, ?, CURRENT_TIMESTAMP)
-            ''',
-            (item["uid"], json.dumps(fasta_obj)),
-        )
+    # Earlier versions stored two placeholder genes and generated sequences; drop them.
+    cursor.execute("DELETE FROM gene_summary_cache WHERE uid IN ('MeGBSS1', 'MeCMD2')")
+    cursor.execute("DELETE FROM gene_fasta_cache WHERE uid IN ('MeGBSS1', 'MeCMD2') OR fasta_text LIKE '%| ID:%'")
 
     conn.commit()
     conn.close()
@@ -246,9 +237,7 @@ def get_gene_summary(uid: str):
     conn.close()
     if row:
         try:
-            res = json.loads(row[0])
-            if "ncbi_url" not in res:
-                res["ncbi_url"] = f"https://www.ncbi.nlm.nih.gov/gene/{res.get('uid', uid)}"
+            res = present_gene(json.loads(row[0]))
             _MEM_SUMMARY_CACHE[uid] = res
             return res
         except _CACHE_DECODE_ERRORS as error:
@@ -270,8 +259,11 @@ def resolve_gene_id(gene_id: str):
     if direct:
         return direct
     
+    if clean_id.lower() in GENE_ALIASES:
+        return get_gene_summary(GENE_ALIASES[clean_id.lower()])
+
     # 2. Extract numeric ID if prefixed with LOC or similar (e.g. LOC110616119 -> 110616119)
-    loc_match = re.search(r'LOC(\d+)', clean_id, re.IGNORECASE)
+    loc_match = re.fullmatch(r'LOC(\d+)', clean_id, re.IGNORECASE)
     if loc_match:
         num_id = loc_match.group(1)
         res = get_gene_summary(num_id)
@@ -289,22 +281,11 @@ def resolve_gene_id(gene_id: str):
     ''', (clean_id, clean_id))
     row = cursor.fetchone()
 
-    # 4. If not found, try partial match on name or locus_tag
-    if not row:
-        cursor.execute('''
-            SELECT data_json FROM gene_summary_cache 
-            WHERE name LIKE ? OR locus_tag LIKE ? OR uid LIKE ?
-            LIMIT 1
-        ''', (f"%{clean_id}%", f"%{clean_id}%", f"%{clean_id}%"))
-        row = cursor.fetchone()
-
     conn.close()
 
     if row:
         try:
-            res = json.loads(row[0])
-            if "ncbi_url" not in res:
-                res["ncbi_url"] = f"https://www.ncbi.nlm.nih.gov/gene/{res.get('uid', '')}"
+            res = present_gene(json.loads(row[0]))
             # Cache resolved result for fast future lookup
             _MEM_SUMMARY_CACHE[clean_id] = res
             return res
@@ -346,9 +327,7 @@ def get_all_genes_paginated(page: int = 1, limit: int = 50, search: str = "", ch
     genes = []
     for r in rows:
         try:
-            g = json.loads(r[0])
-            if "ncbi_url" not in g:
-                g["ncbi_url"] = f"https://www.ncbi.nlm.nih.gov/gene/{g.get('uid', '')}"
+            g = present_gene(json.loads(r[0]))
             genes.append(g)
         except _CACHE_DECODE_ERRORS as error:
             logger.warning("Skipping corrupt cache entry: %s", error)
@@ -388,6 +367,9 @@ def search_local_genes(query: str, field: str = "all", limit: int = 50):
         return []
     
     clean_query = query.strip()
+    if field in ("all", "id", "name") and clean_query.lower() in GENE_ALIASES:
+        gene = get_gene_summary(GENE_ALIASES[clean_query.lower()])
+        return [gene] if gene else []
     loc_match = re.search(r'^LOC(\d+)$', clean_query, re.IGNORECASE)
     loc_num = loc_match.group(1) if loc_match else None
 
@@ -460,9 +442,7 @@ def search_local_genes(query: str, field: str = "all", limit: int = 50):
     results = []
     for row in rows:
         try:
-            g = json.loads(row[0])
-            if "ncbi_url" not in g:
-                g["ncbi_url"] = f"https://www.ncbi.nlm.nih.gov/gene/{g.get('uid', '')}"
+            g = present_gene(json.loads(row[0]))
             results.append(g)
         except _CACHE_DECODE_ERRORS as error:
             logger.warning("Skipping corrupt cache entry: %s", error)
@@ -537,13 +517,11 @@ def get_stats():
     total_searches = cursor.fetchone()[0]
     cursor.execute('SELECT COUNT(*) FROM gene_summary_cache')
     total_genes = cursor.fetchone()[0]
-    cursor.execute('SELECT COUNT(*) FROM gene_fasta_cache')
-    total_fastas = cursor.fetchone()[0]
     conn.close()
     return {
         "total_searches_cached": total_searches,
         "total_genes_indexed": total_genes,
-        "total_fastas_downloaded": total_fastas
+        "total_fastas_downloaded": sequence_store.count()
     }
 
 def get_all_cached_genes():

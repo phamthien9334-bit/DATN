@@ -16,11 +16,11 @@ export default function GeneBrowserTab({ gene, analysisData, analysisLoading }) 
   const chrStop = info ? (info.chrstop || 0) : (analysisData?.chr_stop || 0);
   const start = Math.min(chrStart, chrStop);
   const stop = Math.max(chrStart, chrStop);
-  const geneLength = stop - start;
-  const chrLength = Math.max(stop * 1.5, 1000000);
-  const posPercent = ((start / chrLength) * 100).toFixed(2);
-  const widthPercent = Math.max(((geneLength / chrLength) * 100), 0.5).toFixed(2);
-  const strand = chrStart > chrStop ? 'Minus (-)' : 'Plus (+)';
+  const geneLength = stop - start + 1;
+  const chrLength = analysisData?.chromosome_length || null;
+  const posPercent = chrLength ? ((start / chrLength) * 100).toFixed(2) : 0;
+  const widthPercent = chrLength ? Math.max(((geneLength / chrLength) * 100), 0.5).toFixed(2) : 0;
+  const strand = (analysisData?.strand ? analysisData.strand === '-' : chrStart > chrStop) ? 'Minus (-)' : 'Plus (+)';
 
   return (
     <motion.div 
@@ -39,7 +39,7 @@ export default function GeneBrowserTab({ gene, analysisData, analysisLoading }) 
         {analysisLoading ? (
           <div className="flex flex-col items-center justify-center py-20 text-gray-400">
             <FaSpinner className="animate-spin text-3xl text-primary mb-3" />
-            <p className="text-base text-gray-600 font-medium">Đang tải dữ liệu vị trí trên hệ gen...</p>
+            <p className="text-base text-gray-600 font-medium">{t("gd.gb_loading")}</p>
           </div>
         ) : hasGenomicInfo && analysisData?.sequence ? (
           <div className="space-y-6">
@@ -55,10 +55,11 @@ export default function GeneBrowserTab({ gene, analysisData, analysisLoading }) 
                 </div>
               </div>
 
-              {/* Chromosome Visual Scale */}
+              {/* Chromosome Visual Scale, only when the real length is known */}
+              {chrLength && (
               <div className="mb-6">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm font-bold text-gray-800">Nhiễm sắc thể {chrLoc}</span>
+                  <span className="text-sm font-bold text-gray-800">{t("gd.chr", { chr: chrLoc })}</span>
                   <span className="text-xs font-semibold text-gray-500 font-mono">{chrAcc}</span>
                 </div>
                 <div className="relative w-full h-8 bg-gray-100 rounded-full overflow-hidden border border-gray-200 shadow-inner">
@@ -87,12 +88,13 @@ export default function GeneBrowserTab({ gene, analysisData, analysisLoading }) 
                   <span className="text-xs text-gray-500 font-mono">{chrLength.toLocaleString()} bp</span>
                 </div>
               </div>
+              )}
 
               {/* Detailed coordinates */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
                 <div className="bg-white rounded-2xl p-4 border border-gray-100 shadow-xs">
                   <p className="text-xs font-semibold text-gray-500 mb-1">{t("gene.genome_chr") || "Nhiễm sắc thể"}</p>
-                  <p className="text-base md:text-lg font-bold text-gray-900">NST {chrLoc}</p>
+                  <p className="text-base md:text-lg font-bold text-gray-900">{t("gd.chr_short", { chr: chrLoc })}</p>
                 </div>
                 <div className="bg-white rounded-2xl p-4 border border-gray-100 shadow-xs">
                   <p className="text-xs font-semibold text-gray-500 mb-1">{t("gene.genome_start") || "Vị trí bắt đầu"}</p>
@@ -126,13 +128,13 @@ export default function GeneBrowserTab({ gene, analysisData, analysisLoading }) 
                 <div className="w-8 h-8 bg-primary-light/10 rounded-lg flex items-center justify-center">
                   <FaMapMarkerAlt className="text-primary" />
                 </div>
-                <h4 className="font-bold text-gray-900 text-base">Trình xem tương tác Genome (IGV.js)</h4>
+                <h4 className="font-bold text-gray-900 text-base">{t("gd.gb_igv")}</h4>
               </div>
               
               <Suspense fallback={
                 <div className="bg-gray-50 rounded-2xl p-8 border border-gray-100 flex flex-col items-center justify-center text-center my-4">
                   <FaSpinner className="animate-spin text-3xl text-primary mb-3" />
-                  <p className="font-bold text-gray-700">Đang khởi tạo trình xem genome tương tác (IGV.js)...</p>
+                  <p className="font-bold text-gray-700">{t("gd.gb_igv_loading")}</p>
                 </div>
               }>
                 <IgvBrowser 

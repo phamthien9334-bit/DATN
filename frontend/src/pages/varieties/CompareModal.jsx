@@ -14,7 +14,7 @@ import {
   regionOf,
 } from "./varietyUtils";
 
-// Side-by-side comparison of 2–3 varieties. Characteristic sections are
+// Side-by-side comparison of 2-3 varieties. Characteristic sections are
 // lined up by their label (Hình thái, Nông học, Kháng bệnh, ...).
 export default function CompareModal({ varieties, onClose, onRemove }) {
   const { t } = useTranslation();
@@ -123,7 +123,7 @@ export default function CompareModal({ varieties, onClose, onRemove }) {
                   <th scope="row" className={rowHead}>{label}</th>
                   {parsed.map(({ sections }, i) => (
                     <td key={varieties[i].id} className={`${cell} leading-relaxed`}>
-                      {sections.find((s) => s.label === label)?.text || <span className="text-gray-300">—</span>}
+                      {sections.find((s) => s.label === label)?.text || <span className="text-gray-300">-</span>}
                     </td>
                   ))}
                 </tr>

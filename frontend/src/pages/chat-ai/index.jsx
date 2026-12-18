@@ -21,8 +21,8 @@ import AnimatedPage from '../../components/common/AnimatedPage';
 import { useAuth } from '../../providers/AuthProvider';
 import ChatHeader from './ChatHeader';
 import ChatSidebar from './ChatSidebar';
+import { loadSessions, saveSessions, shrinkImage } from './chatStorage';
 
-const SESSIONS_KEY = 'cassava_chat_sessions';
 const TITLE_LENGTH = 40;
 
 // Helper for generating unique IDs
@@ -61,14 +61,7 @@ export default function ChatAI() {
   const [searchParams] = useSearchParams();
 
   // Sessions state from LocalStorage
-  const [sessions, setSessions] = useState(() => {
-    try {
-      const saved = localStorage.getItem(SESSIONS_KEY);
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
+  const [sessions, setSessions] = useState(loadSessions);
 
   const [currentSessionId, setCurrentSessionId] = useState(null);
   const [messages, setMessages] = useState([
@@ -102,7 +95,7 @@ export default function ChatAI() {
   const deleteSession = (sessionId) => {
     const newSessions = sessions.filter(s => s.id !== sessionId);
     setSessions(newSessions);
-    localStorage.setItem(SESSIONS_KEY, JSON.stringify(newSessions));
+    saveSessions(newSessions);
     if (currentSessionId === sessionId) {
       startNewChat();
     }
@@ -141,7 +134,7 @@ export default function ChatAI() {
             messages
           });
         }
-        localStorage.setItem(SESSIONS_KEY, JSON.stringify(newSessions));
+        saveSessions(newSessions);
         return newSessions;
       });
     }
@@ -183,17 +176,19 @@ export default function ChatAI() {
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       };
 
-      // 1. Try hitting the Global Cache Backend first (only if no image attached)
-      if (!userImage) {
+      // 1. Try the shared answer cache first. It only holds answers to opening
+      // questions without an image, so a follow-up always goes to the model.
+      const isOpeningQuestion = !messages.slice(1).some((m) => m.role === 'user');
+      if (!userImage && isOpeningQuestion) {
         try {
           const cacheRes = await fetch("/api/chat/search", {
             method: "POST",
             headers,
-            body: JSON.stringify({ query: userMessage })
+            body: JSON.stringify({ query: userMessage, language: i18n.language }),
           });
           if (cacheRes.ok) {
             const cacheData = await cacheRes.json();
-            if (cacheData.found && cacheData.data.score > 85) {
+            if (cacheData.found) {
               finalResponse = cacheData.data.answer;
             }
           }
@@ -228,7 +223,9 @@ export default function ChatAI() {
           }),
         });
         if (!response.ok) {
-          throw new Error('AI request failed');
+          const failure = new Error('AI request failed');
+          failure.status = response.status;
+          throw failure;
         }
         const responseData = await response.json();
         if (!responseData.answer) {
@@ -238,8 +235,9 @@ export default function ChatAI() {
       }
 
       setMessages(prev => [...prev, { role: 'model', content: finalResponse }]);
-    } catch {
-      setMessages(prev => [...prev, { role: 'error', content: t('chat_ai.connection_error') }]);
+    } catch (error) {
+      const key = error.status === 429 ? 'chat_ai.too_many' : 'chat_ai.connection_error';
+      setMessages(prev => [...prev, { role: 'error', content: t(key) }]);
     } finally {
       setIsLoading(false);
     }
@@ -252,10 +250,12 @@ export default function ChatAI() {
     }
   };
 
-  const readImage = (file) => {
-    const reader = new FileReader();
-    reader.onloadend = () => setSelectedImage(reader.result);
-    reader.readAsDataURL(file);
+  const readImage = async (file) => {
+    try {
+      setSelectedImage(await shrinkImage(file));
+    } catch {
+      setMessages(prev => [...prev, { role: 'error', content: t('chat_ai.bad_image') }]);
+    }
   };
 
   const handleImageUpload = (e) => {

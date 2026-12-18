@@ -1,289 +1,254 @@
-"""
-blast_service.py - High-Performance Nucleotide BLAST (blastn) & Primer-BLAST Engine for Cassava (Manihot esculenta)
-Provides standard Karlin-Altschul E-values, Percent Identity, Query Coverage,
-Pairwise Alignment visualization, and In-Silico PCR Primer Specificity checking.
+"""Nucleotide search and in-silico PCR against real cassava coding sequences.
+
+Both tools scan every coding sequence in services.sequence_store. The search
+finds ungapped local alignments (match +2, mismatch -3), so an insertion or
+deletion splits a match. Introns and intergenic regions are not in the store,
+and results say so.
 """
 
-import sqlite3
-import json
-import logging
 import math
 import re
-from typing import List, Dict, Any, Optional
-import os
+from typing import Any, Dict, Optional
 
-logger = logging.getLogger(__name__)
+import numpy as np
 
-DB_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gene_cache.db')
+from services import gene_cache, sequence_store
 
-# Karlin-Altschul parameters for standard blastn (match = +1, mismatch = -3)
-LAMBDA = 1.374
-K_PARAM = 0.711
-LOG2 = math.log(2)
+MATCH, MISMATCH = 2, -3
+# Karlin-Altschul parameters of the ungapped +2/-3 scoring system.
+LAMBDA, K_PARAM = 0.634, 0.408
 
-# Approximate total database nucleotide length (36,299 genes * ~1,100 bp avg)
-TOTAL_DB_SIZE = 40_000_000
+MAX_QUERY_LENGTH = 20_000
+MAX_CANDIDATES = 400
+MAX_BINDING_SITES = 5_000
+SCOPE = "coding_sequences"
 
-def _clean_seq(seq: str) -> str:
-    """Sanitize nucleotide sequence."""
-    if not seq:
-        return ""
-    return re.sub(r'[^ATCGN]', '', seq.upper().replace(' ', '').replace('\n', '').replace('\r', ''))
+NO_DATA = {
+    "status": "error",
+    "code": "no_sequence_data",
+    "message": "Máy chủ chưa có dữ liệu trình tự gen sắn. Quản trị viên cần chạy scripts/import_cds.py.",
+}
 
-def _rev_comp(seq: str) -> str:
-    """Reverse complement of DNA."""
-    trans = str.maketrans('ATCGNatcgn', 'TAGCNtagcn')
-    return seq.translate(trans)[::-1]
 
-def _align_pair(query: str, subject: str, word_size: int = 7) -> Optional[Dict[str, Any]]:
-    """
-    Fast seed-and-extend local alignment.
-    Calculates exact matches, mismatches, bit-score, E-value, and visual alignment string.
-    """
-    q_len = len(query)
-    s_len = len(subject)
-    if q_len < word_size or s_len < word_size:
-        return None
+def _clean_seq(sequence: str) -> str:
+    lines = [line for line in (sequence or "").splitlines() if not line.startswith(">")]
+    return re.sub(r"[^ATCGN]", "", "".join(lines).upper().replace("U", "T"))
 
-    # Find matching seed positions
-    best_hit = None
-    best_score = -1
 
-    # Check seeds every step
-    step = 1 if q_len <= 30 else 3
-    for i in range(0, q_len - word_size + 1, step):
-        seed = query[i:i + word_size]
-        pos = subject.find(seed)
-        while pos != -1:
-            # Extend left
-            q_l = i
-            s_l = pos
-            while q_l > 0 and s_l > 0 and query[q_l - 1] == subject[s_l - 1]:
-                q_l -= 1
-                s_l -= 1
+def _rev_comp(sequence: str) -> str:
+    return sequence.translate(str.maketrans("ATCGN", "TAGCN"))[::-1]
 
-            # Extend right
-            q_r = i + word_size
-            s_r = pos + word_size
-            mismatch_budget = 3
-            while q_r < q_len and s_r < s_len:
-                if query[q_r] == subject[s_r]:
-                    q_r += 1
-                    s_r += 1
-                else:
-                    mismatch_budget -= 1
-                    if mismatch_budget <= 0:
-                        break
-                    q_r += 1
-                    s_r += 1
 
-            al_q = query[q_l:q_r]
-            al_s = subject[s_l:s_r]
-            min_l = min(len(al_q), len(al_s))
-            matches = sum(1 for k in range(min_l) if al_q[k] == al_s[k])
-            mismatches = min_l - matches
-            raw_score = (matches * 1) - (mismatches * 2)
-
-            if raw_score > best_score:
-                best_score = raw_score
-                best_hit = {
-                    "q_start": q_l + 1,
-                    "q_end": q_r,
-                    "s_start": s_l + 1,
-                    "s_end": s_r,
-                    "aligned_q": al_q,
-                    "aligned_s": al_s,
-                    "matches": matches,
-                    "mismatches": mismatches,
-                    "length": min_l,
-                    "raw_score": raw_score
-                }
-
-            pos = subject.find(seed, pos + 1)
-
-    if not best_hit or best_hit["matches"] < word_size:
-        return None
-
-    # Generate visual alignment midline
-    q_str = best_hit["aligned_q"]
-    s_str = best_hit["aligned_s"]
-    midline = "".join(["|" if q_str[k] == s_str[k] else " " for k in range(min(len(q_str), len(s_str)))])
-
-    # Statistics
-    ident_percent = round((best_hit["matches"] / best_hit["length"]) * 100, 2)
-    query_cover = round((best_hit["length"] / q_len) * 100, 2)
-    
-    # Standard Bit-score formula: (lambda * S - ln(K)) / ln(2)
-    bit_score = max(1.0, (LAMBDA * best_hit["raw_score"] - math.log(K_PARAM)) / LOG2)
-    
-    # Karlin-Altschul E-value formula: E = m * n * 2^(-bit_score)
-    e_val = q_len * TOTAL_DB_SIZE * (2.0 ** (-bit_score))
-    
-    if e_val < 1e-180:
-        e_val_str = "0.0"
-    elif e_val < 0.001:
-        e_val_str = f"{e_val:.2e}"
-    else:
-        e_val_str = f"{e_val:.2f}"
-
+def _gene_info(gene: Dict[str, Any]) -> Dict[str, Any]:
+    record = gene_cache.get_gene_summary(gene["uid"]) or {}
     return {
-        "score": best_hit["raw_score"],
-        "bit_score": round(bit_score, 1),
-        "e_value": e_val_str,
-        "e_value_raw": e_val,
-        "identity_percent": ident_percent,
-        "query_cover": query_cover,
-        "alignment_length": best_hit["length"],
-        "matches": best_hit["matches"],
-        "mismatches": best_hit["mismatches"],
-        "query_start": best_hit["q_start"],
-        "query_end": best_hit["q_end"],
-        "subject_start": best_hit["s_start"],
-        "subject_end": best_hit["s_end"],
-        "query_seq": q_str,
-        "midline": midline,
-        "subject_seq": s_str
+        "uid": gene["uid"],
+        "gene_name": gene["symbol"],
+        "description": record.get("description") or gene["protein"],
+        "chromosome": gene["chromosome"],
+        "locus_tag": record.get("locus_tag") or gene["symbol"],
+        "ncbi_url": f"https://www.ncbi.nlm.nih.gov/gene/{gene['uid']}",
     }
+
+
+def _words(codes: np.ndarray, size: int):
+    """Integer code of the word starting at each position, and which are unambiguous."""
+    count = len(codes) - size + 1
+    # Build long words from pairs of shorter ones instead of one base at a time.
+    blocks = {1: codes & 3}
+    length = 1
+    while length * 2 <= size:
+        half = blocks[length]
+        dtype = np.uint8 if length * 2 <= 4 else np.uint16 if length * 2 <= 8 else np.uint32
+        blocks[length * 2] = (half[:-length].astype(dtype) << (2 * length)) | half[length:]
+        length *= 2
+    words = np.zeros(count, dtype=np.uint16 if size <= 8 else np.uint32)
+    offset = 0
+    for length in sorted(blocks, reverse=True):
+        if offset + length <= size:
+            words <<= 2 * length
+            words |= blocks[length][offset:offset + count]
+            offset += length
+
+    valid = np.ones(count, dtype=bool)
+    ambiguous = np.flatnonzero(codes > 3)
+    for offset in range(size):
+        starts = ambiguous - offset
+        valid[starts[(starts >= 0) & (starts < count)]] = False
+    return words, valid
+
+
+def _candidates(index, database, query_codes: np.ndarray, size: int):
+    """Yield (gene, diagonal) pairs with the most shared words."""
+    words, valid = database
+    query_words, query_valid = _words(query_codes, size)
+    query_positions = np.flatnonzero(query_valid)
+    if not len(query_positions):
+        return []
+
+    order = query_positions[np.argsort(query_words[query_positions], kind="stable")]
+    sorted_words = query_words[order]
+    present = np.zeros(4 ** size, dtype=bool)
+    present[sorted_words] = True
+    hits = np.flatnonzero(present[words] & valid)
+    if not len(hits):
+        return []
+
+    first = np.searchsorted(sorted_words, words[hits], side="left")
+    repeats = np.searchsorted(sorted_words, words[hits], side="right") - first
+    subject = np.repeat(hits, repeats)
+    within = np.arange(len(subject)) - np.repeat(np.cumsum(repeats) - repeats, repeats)
+    query = order[np.repeat(first, repeats) + within]
+
+    genes = index.gene_at(subject)
+    diagonals = subject - index.starts[genes] - query
+    width = int(index.lengths.max()) + MAX_QUERY_LENGTH + 1
+    keys, counts = np.unique(genes * (2 * width) + diagonals + width, return_counts=True)
+    best = np.argsort(-counts, kind="stable")[:MAX_CANDIDATES]
+    return [(int(k // (2 * width)), int(k % (2 * width)) - width) for k in keys[best]]
+
+
+def _best_segment(query: np.ndarray, subject: np.ndarray, diagonal: int):
+    """Highest-scoring ungapped segment on one diagonal: (score, query start, length)."""
+    start = max(0, -diagonal)
+    stop = min(len(query), len(subject) - diagonal)
+    q, s = query[start:stop], subject[start + diagonal:stop + diagonal]
+    scores = np.where((q == s) & (q < 4), MATCH, MISMATCH)
+    total = np.concatenate(([0], np.cumsum(scores)))
+    gain = total - np.minimum.accumulate(total)
+    end = int(gain.argmax())
+    begin = int(total[:end + 1].argmin())
+    return int(gain[end]), start + begin, end - begin
+
 
 def run_nucleotide_blast(
     query_sequence: str,
     chromosome_filter: Optional[str] = None,
     max_hits: int = 50,
     e_value_cutoff: float = 10.0,
-    word_size: int = 7
+    word_size: int = 11,
 ) -> Dict[str, Any]:
-    """
-    Run Nucleotide BLAST (blastn) against all 36,299 Cassava genes in local SQLite DB.
-    Utilizes SQL index-accelerated k-mer seed filtering for millisecond response times.
-    """
-    clean_q = _clean_seq(query_sequence)
-    if len(clean_q) < word_size:
+    query = _clean_seq(query_sequence)
+    if len(query) < 15:
+        return {"status": "error", "message": "Trình tự cần có ít nhất 15 nucleotide.", "hits": []}
+    if len(query) > MAX_QUERY_LENGTH:
         return {
             "status": "error",
-            "message": f"Query sequence must be at least {word_size} bp long.",
-            "hits": []
+            "message": f"Trình tự dài quá {MAX_QUERY_LENGTH:,} nucleotide. Hãy tách thành các đoạn ngắn hơn.".replace(",", "."),
+            "hits": [],
         }
+    index = sequence_store.get_index()
+    if index is None:
+        return {**NO_DATA, "hits": []}
 
-    clean_q_rc = _rev_comp(clean_q)
+    # Short words on a long query match almost every gene by chance.
+    size = max(7, min(word_size, 12))
+    if len(query) > 60:
+        size = max(size, 11)
+    chromosome = (chromosome_filter or "").strip().lower()
+    chromosome = "" if chromosome in ("all", "tất cả", "none") else chromosome
 
-    # Extract 3-4 representative seeds from query and its reverse complement
-    seeds = set()
-    seed_len = max(6, word_size)
-    for i in range(0, len(clean_q) - seed_len + 1, max(1, (len(clean_q) - seed_len) // 4)):
-        seeds.add(clean_q[i:i + seed_len])
-        seeds.add(clean_q_rc[i:i + seed_len])
-
-    conn = sqlite3.connect(DB_PATH)
-    cursor = conn.cursor()
-
-    # Build SQL seed filter for instant DB lookup
-    seed_clauses = " OR ".join(["f.fasta_text LIKE ?" for _ in seeds])
-    params = [f"%{s}%" for s in seeds]
-
-    where_sql = f"WHERE ({seed_clauses})" if seed_clauses else ""
-    if chromosome_filter and chromosome_filter.lower() not in ("all", "tất cả", "", "none"):
-        where_sql += (" AND " if where_sql else "WHERE ") + "s.chromosome = ?"
-        params.append(chromosome_filter)
-
-    exact_probe = clean_q[:min(24, len(clean_q))]
-    query_sql = f"""
-        SELECT f.uid, f.fasta_text, s.name, s.description, s.chromosome, s.locus_tag
-        FROM gene_fasta_cache f
-        JOIN gene_summary_cache s ON f.uid = s.uid
-        {where_sql}
-        ORDER BY CASE WHEN f.fasta_text LIKE ? THEN 0 ELSE 1 END
-        LIMIT 500
-    """
-    cursor.execute(query_sql, params + [f"%{exact_probe}%"])
-    rows = cursor.fetchall()
-    
-    # Fallback to general sample if no seed matches
-    if not rows and chromosome_filter:
-        cursor.execute("""
-            SELECT f.uid, f.fasta_text, s.name, s.description, s.chromosome, s.locus_tag
-            FROM gene_fasta_cache f
-            JOIN gene_summary_cache s ON f.uid = s.uid
-            WHERE s.chromosome = ?
-            LIMIT 200
-        """, (chromosome_filter,))
-        rows = cursor.fetchall()
-
-    conn.close()
+    database = _words(index.codes, size)
+    best = {}
+    for strand, text in (("Plus/Plus (+/+)", query), ("Plus/Minus (+/-)", _rev_comp(query))):
+        codes = sequence_store.encode(text)
+        for gene_number, diagonal in _candidates(index, database, codes, size):
+            begin = index.starts[gene_number]
+            subject = index.codes[begin:begin + index.lengths[gene_number]]
+            score, q_start, length = _best_segment(codes, subject, diagonal)
+            if score > best.get(gene_number, (0,))[0]:
+                best[gene_number] = (score, strand, text, q_start, diagonal, length)
 
     hits = []
-
-    for uid, fasta_str, name, desc, chrom, locus in rows:
-        try:
-            fasta_obj = json.loads(fasta_str) if fasta_str.startswith("{") else {"fasta": fasta_str}
-            fasta_raw = fasta_obj.get("fasta", "")
-            lines = fasta_raw.strip().split("\n")
-            subject_seq = "".join(lines[1:]).replace(" ", "").upper() if len(lines) > 1 else fasta_raw.upper()
-            subject_seq = _clean_seq(subject_seq)
-        except (ValueError, TypeError, AttributeError) as error:
-            logger.debug("Skipping gene %s with unreadable FASTA cache: %s", uid, error)
+    for gene_number, (score, strand, text, q_start, diagonal, length) in best.items():
+        gene = index.genes[gene_number]
+        if chromosome and gene["chromosome"].lower() != chromosome:
             continue
-
-        if not subject_seq:
+        bit_score = (LAMBDA * score - math.log(K_PARAM)) / math.log(2)
+        e_value = len(query) * index.total_bases * 2.0 ** -bit_score
+        if e_value > e_value_cutoff:
             continue
+        s_start = q_start + diagonal
+        offset = int(index.starts[gene_number]) + s_start
+        query_part = text[q_start:q_start + length]
+        subject_part = index.text[offset:offset + length]
+        midline = "".join("|" if a == b else " " for a, b in zip(query_part, subject_part))
+        matches = midline.count("|")
+        minus = strand.startswith("Plus/Minus")
+        hits.append({
+            **_gene_info(gene),
+            "strand": strand,
+            "score": score,
+            "bit_score": round(bit_score, 1),
+            "e_value": "0.0" if e_value < 1e-180 else f"{e_value:.2e}" if e_value < 0.001 else f"{e_value:.2f}",
+            "e_value_raw": e_value,
+            "identity_percent": round(100 * matches / length, 2),
+            "query_cover": round(100 * length / len(query), 2),
+            "alignment_length": length,
+            "matches": matches,
+            "mismatches": length - matches,
+            # Positions always refer to the sequence as the user typed it.
+            "query_start": len(query) - q_start if minus else q_start + 1,
+            "query_end": len(query) - q_start - length + 1 if minus else q_start + length,
+            "subject_start": s_start + 1,
+            "subject_end": s_start + length,
+            "query_seq": query_part,
+            "midline": midline,
+            "subject_seq": subject_part,
+            "subject_total_length": int(index.lengths[gene_number]),
+        })
 
-        # Forward strand alignment
-        align_plus = _align_pair(clean_q, subject_seq, word_size=word_size)
-        # Reverse strand alignment
-        align_minus = _align_pair(clean_q_rc, subject_seq, word_size=word_size)
-
-        best_align = None
-        strand = "Plus/Plus (+/+)"
-        if align_plus and align_minus:
-            if align_plus["bit_score"] >= align_minus["bit_score"]:
-                best_align = align_plus
-                strand = "Plus/Plus (+/+)"
-            else:
-                best_align = align_minus
-                strand = "Plus/Minus (+/-)"
-        elif align_plus:
-            best_align = align_plus
-            strand = "Plus/Plus (+/+)"
-        elif align_minus:
-            best_align = align_minus
-            strand = "Plus/Minus (+/-)"
-
-        if best_align and best_align["e_value_raw"] <= e_value_cutoff:
-            hits.append({
-                "uid": uid,
-                "gene_name": name or uid,
-                "description": desc or "Cassava gene record",
-                "chromosome": chrom or "Unplaced",
-                "locus_tag": locus or name or uid,
-                "strand": strand,
-                "score": best_align["score"],
-                "bit_score": best_align["bit_score"],
-                "e_value": best_align["e_value"],
-                "e_value_raw": best_align["e_value_raw"],
-                "identity_percent": best_align["identity_percent"],
-                "query_cover": best_align["query_cover"],
-                "alignment_length": best_align["alignment_length"],
-                "matches": best_align["matches"],
-                "mismatches": best_align["mismatches"],
-                "query_start": best_align["query_start"],
-                "query_end": best_align["query_end"],
-                "subject_start": best_align["subject_start"],
-                "subject_end": best_align["subject_end"],
-                "query_seq": best_align["query_seq"],
-                "midline": best_align["midline"],
-                "subject_seq": best_align["subject_seq"],
-                "subject_total_length": len(subject_seq),
-                "ncbi_url": f"https://www.ncbi.nlm.nih.gov/gene/{uid}"
-            })
-
-    hits.sort(key=lambda x: (-x["bit_score"], x["e_value_raw"]))
-
+    hits.sort(key=lambda hit: -hit["bit_score"])
     return {
         "status": "success",
-        "query_length": len(clean_q),
-        "total_searched": len(rows),
+        "scope": SCOPE,
+        "source": sequence_store.SOURCE_LABEL,
+        "query_length": len(query),
+        "total_searched": sum(1 for g in index.genes if not chromosome or g["chromosome"].lower() == chromosome),
         "hits_count": len(hits),
-        "hits": hits[:max_hits]
+        "hits": hits[:max_hits],
     }
+
+
+def _binding_sites(index, words_by_size, primer: str, max_mismatch: int, three_prime_first: bool):
+    """Positions where the primer matches, as {gene: [(start, mismatches, 3'-end mismatches)]}."""
+    codes = sequence_store.encode(primer)
+    # With at most N mismatches, one of N+1 separate pieces must match exactly.
+    pieces = max_mismatch + 1
+    size = min(len(codes) // pieces, 8)
+    if size not in words_by_size:
+        words_by_size[size] = _words(index.codes, size)
+    words, valid = words_by_size[size]
+    primer_words, _ = _words(codes, size)
+    last_start = len(index.codes) - len(codes)
+    found = []
+    for piece in range(pieces):
+        offset = piece * size
+        starts = np.flatnonzero((words == primer_words[offset]) & valid) - offset
+        found.append(starts[(starts >= 0) & (starts <= last_start)])
+    positions = np.unique(np.concatenate(found))
+
+    mismatches = np.zeros(len(positions), dtype=np.uint8)
+    blocked = np.zeros(len(positions), dtype=bool)
+    for offset, code in enumerate(codes):
+        part = index.codes[positions + offset]
+        mismatches += part != code
+        blocked |= part == 4
+    keep = (mismatches <= max_mismatch) & ~blocked
+    positions, mismatches = positions[keep], mismatches[keep]
+    truncated = len(positions) > MAX_BINDING_SITES
+    best = np.argsort(mismatches, kind="stable")[:MAX_BINDING_SITES]
+    positions, mismatches = positions[best], mismatches[best]
+    end = range(5) if three_prime_first else range(len(codes) - 5, len(codes))
+
+    sites = {}
+    for position, count, gene_number in zip(positions, mismatches, index.gene_at(positions)):
+        end_mismatches = sum(int(index.codes[position + k] != codes[k]) for k in end)
+        sites.setdefault(int(gene_number), []).append(
+            (int(position - index.starts[gene_number]), int(count), end_mismatches)
+        )
+    return sites, truncated
+
 
 def check_primer_pair_specificity(
     forward_primer: str,
@@ -291,175 +256,110 @@ def check_primer_pair_specificity(
     target_gene_id: Optional[str] = None,
     min_amplicon_size: int = 50,
     max_amplicon_size: int = 3000,
-    max_primer_mismatch: int = 3
+    max_primer_mismatch: int = 3,
 ) -> Dict[str, Any]:
-    """
-    In-silico PCR & Primer-BLAST specificity checker against the entire 36,299 Cassava genome.
-    Evaluates On-target and Off-target amplicons, with 3'-end mismatch checking.
-    """
-    f_seq = _clean_seq(forward_primer)
-    r_seq = _clean_seq(reverse_primer)
-    
-    if len(f_seq) < 15 or len(r_seq) < 15:
+    """Find every product the pair could amplify from the stored coding sequences."""
+    forward, reverse = _clean_seq(forward_primer), _clean_seq(reverse_primer)
+    if not (15 <= len(forward) <= 60 and 15 <= len(reverse) <= 60):
         return {
             "status": "error",
-            "message": "Cả hai đoạn mồi Forward và Reverse phải có độ dài ít nhất 15 bp.",
-            "amplicons": []
+            "message": "Mỗi mồi Forward và Reverse phải dài từ 15 đến 60 bp.",
+            "amplicons": [],
         }
+    index = sequence_store.get_index()
+    if index is None:
+        return {**NO_DATA, "amplicons": []}
 
-    r_seq_rc = _rev_comp(r_seq)
+    target_record = gene_cache.resolve_gene_id(target_gene_id) if target_gene_id else None
+    target_uid = str(target_record["uid"]) if target_record else ""
+    target_in_data = any(gene["uid"] == target_uid for gene in index.genes)
 
-    # Multi-kmer seed extraction from both forward and reverse primers
-    seeds = set()
-    for seq_part in (f_seq, r_seq_rc):
-        seed_len = 6
-        for i in range(0, len(seq_part) - seed_len + 1, 2):
-            seeds.add(seq_part[i:i + seed_len])
-
-    conn = sqlite3.connect(DB_PATH)
-    cursor = conn.cursor()
-
-    seed_clauses = " OR ".join(["f.fasta_text LIKE ?" for _ in seeds])
-    params = [f"%{s}%" for s in seeds]
-
-    order_sql = "ORDER BY CASE WHEN f.fasta_text LIKE ? AND f.fasta_text LIKE ? THEN 0 ELSE 1 END"
-    order_params = [f"%{f_seq[-10:]}%", f"%{r_seq_rc[:10]}%"]
-
-    if target_gene_id:
-        target_str = str(target_gene_id).strip()
-        seed_clauses += " OR f.uid = ? OR s.name = ? OR s.locus_tag = ?"
-        params.extend([target_str, target_str, target_str])
-        order_sql = (
-            "ORDER BY CASE "
-            "WHEN f.uid = ? OR s.name = ? OR s.locus_tag = ? THEN 0 "
-            "WHEN f.fasta_text LIKE ? AND f.fasta_text LIKE ? THEN 1 "
-            "ELSE 2 END"
-        )
-        order_params = [target_str, target_str, target_str, f"%{f_seq[-10:]}%", f"%{r_seq_rc[:10]}%"]
-
-    cursor.execute(f"""
-        SELECT f.uid, f.fasta_text, s.name, s.description, s.chromosome, s.locus_tag
-        FROM gene_fasta_cache f
-        JOIN gene_summary_cache s ON f.uid = s.uid
-        WHERE {seed_clauses}
-        {order_sql}
-        LIMIT 1000
-    """, params + order_params)
-    rows = cursor.fetchall()
-    conn.close()
-
-    def find_primer_binding_sites(primer: str, subject: str, is_reverse_primer: bool = False):
-        """
-        Find binding sites for a primer against subject sequence.
-        For Reverse Primer (matching as reverse complement), the 3' end is at the start (first 5 bases) of the RC strand.
-        For Forward Primer, the 3' end is at the end (last 5 bases).
-        """
-        p_len = len(primer)
-        s_len = len(subject)
-        sites = []
-        for i in range(s_len - p_len + 1):
-            sub_kmer = subject[i:i + p_len]
-            mismatches = sum(1 for k in range(p_len) if primer[k] != sub_kmer[k])
-            if mismatches <= max_primer_mismatch:
-                if is_reverse_primer:
-                    end3_mismatches = sum(1 for k in range(min(5, p_len)) if primer[k] != sub_kmer[k])
-                else:
-                    end3_mismatches = sum(1 for k in range(max(0, p_len - 5), p_len) if primer[k] != sub_kmer[k])
-                
-                sites.append({
-                    "start": i + 1,
-                    "end": i + p_len,
-                    "mismatches": mismatches,
-                    "end3_mismatches": end3_mismatches,
-                    "bound_seq": sub_kmer
-                })
-        return sites
+    limit = max(0, min(max_primer_mismatch, 5))
+    primers = {"F": forward, "R": reverse}
+    left, right, words_by_size, truncated = {}, {}, {}, False
+    for name, primer in primers.items():
+        left[name], cut_left = _binding_sites(index, words_by_size, primer, limit, False)
+        right[name], cut_right = _binding_sites(index, words_by_size, _rev_comp(primer), limit, True)
+        truncated |= cut_left or cut_right
 
     amplicons = []
+    # Either primer can prime either strand, also against itself.
+    for left_name, right_name in (("F", "R"), ("R", "F"), ("F", "F"), ("R", "R")):
+        for gene_number, left_sites in left[left_name].items():
+            for start, left_mis, left_end in left_sites:
+                for r_start, right_mis, right_end in right[right_name].get(gene_number, ()):
+                    stop = r_start + len(primers[right_name])
+                    if r_start < start or not min_amplicon_size <= stop - start <= max_amplicon_size:
+                        continue
+                    gene = index.genes[gene_number]
+                    amplicons.append({
+                        **_gene_info(gene),
+                        "amplicon_size": stop - start,
+                        "is_target": gene["uid"] == target_uid,
+                        "primers": f"{left_name}/{right_name}",
+                        "fw_start": start + 1,
+                        "fw_end": start + len(primers[left_name]),
+                        "fw_mismatches": left_mis,
+                        "fw_end3_mismatches": left_end,
+                        "rv_start": r_start + 1,
+                        "rv_end": stop,
+                        "rv_mismatches": right_mis,
+                        "rv_end3_mismatches": right_end,
+                        "amplification_risk": "High" if left_end == right_end == 0 else "Low",
+                    })
 
-    for uid, fasta_str, name, desc, chrom, locus in rows:
-        try:
-            fasta_obj = json.loads(fasta_str) if fasta_str.startswith("{") else {"fasta": fasta_str}
-            fasta_raw = fasta_obj.get("fasta", "")
-            lines = fasta_raw.strip().split("\n")
-            subject_seq = "".join(lines[1:]).replace(" ", "").upper() if len(lines) > 1 else fasta_raw.upper()
-            subject_seq = _clean_seq(subject_seq)
-        except (ValueError, TypeError, AttributeError) as error:
-            logger.debug("Skipping gene %s with unreadable FASTA cache: %s", uid, error)
-            continue
+    amplicons.sort(key=lambda a: (
+        not a["is_target"], a["amplification_risk"] != "High", a["fw_mismatches"] + a["rv_mismatches"],
+    ))
+    on_target = [a for a in amplicons if a["is_target"]]
+    others = [a for a in amplicons if not a["is_target"]]
+    likely_others = [a for a in others if a["amplification_risk"] == "High"]
+    total = f"{len(index.genes):,}".replace(",", ".")
+    scope_note = f" Phạm vi quét: {total} trình tự mã hóa (CDS), chưa gồm intron và vùng liên gen."
 
-        if not subject_seq:
-            continue
-
-        f_sites_plus = find_primer_binding_sites(f_seq, subject_seq, is_reverse_primer=False)
-        r_sites_plus = find_primer_binding_sites(r_seq_rc, subject_seq, is_reverse_primer=True)
-
-        for fs in f_sites_plus:
-            for rs in r_sites_plus:
-                if rs["end"] >= fs["start"]:
-                    amp_size = rs["end"] - fs["start"] + 1
-                    if min_amplicon_size <= amp_size <= max_amplicon_size:
-                        is_target = bool(target_gene_id and (str(target_gene_id).strip() in (str(uid), str(name), str(locus))))
-                        risk_level = "High" if (fs["end3_mismatches"] == 0 and rs["end3_mismatches"] == 0) else "Low"
-
-                        amplicons.append({
-                            "uid": uid,
-                            "gene_name": name or uid,
-                            "chromosome": chrom or "Unplaced",
-                            "locus_tag": locus or name or uid,
-                            "description": desc or "",
-                            "amplicon_size": amp_size,
-                            "is_target": is_target,
-                            "fw_start": fs["start"],
-                            "fw_end": fs["end"],
-                            "fw_mismatches": fs["mismatches"],
-                            "fw_end3_mismatches": fs["end3_mismatches"],
-                            "rv_start": rs["start"],
-                            "rv_end": rs["end"],
-                            "rv_mismatches": rs["mismatches"],
-                            "rv_end3_mismatches": rs["end3_mismatches"],
-                            "amplification_risk": risk_level
-                        })
-
-    if amplicons:
-        # Sort amplicons: targets first, then lowest mismatches
-        amplicons.sort(key=lambda a: (
-            0 if a["is_target"] else 1,
-            a["fw_mismatches"] + a["rv_mismatches"],
-            a["fw_end3_mismatches"] + a["rv_end3_mismatches"]
-        ))
-        if not any(a["is_target"] for a in amplicons):
-            # Mark the best matching amplicon as on-target
-            amplicons[0]["is_target"] = True
-
-    on_targets = [a for a in amplicons if a["is_target"]]
-    off_targets = [a for a in amplicons if not a["is_target"]]
-
-    if len(on_targets) >= 1 and len(off_targets) == 0:
-        specificity_rating = "HIGH"
-        best = on_targets[0]
-        summary_verdict = f"Độ đặc hiệu cao (High Specificity): Cặp mồi chỉ nhân bản 1 sản phẩm duy nhất ({best['amplicon_size']} bp) trên {best['gene_name']} (Chr {best['chromosome']}), không phát hiện sản phẩm phụ ngoài ý muốn (off-target)."
-    elif len(off_targets) > 0:
-        high_risk_off = [o for o in off_targets if o["amplification_risk"] == "High"]
-        if high_risk_off:
-            specificity_rating = "LOW"
-            summary_verdict = f"Cảnh báo bám chéo (Low Specificity / Off-Target Alert): Phát hiện {len(high_risk_off)} vị trí trong hệ gen Sắn có nguy cơ tạo băng PCR phụ ngoài ý muốn do đầu 3' bám khớp hoàn toàn."
+    if target_gene_id and not target_in_data:
+        rating = "UNSPECIFIED"
+        verdict = f"Không có trình tự CDS của gen đích \"{target_gene_id}\" nên chưa kết luận được độ đặc hiệu. Tìm thấy {len(amplicons)} sản phẩm ở các gen khác."
+    elif not amplicons:
+        rating = "UNSPECIFIED"
+        verdict = "Không tìm thấy sản phẩm PCR nào trong giới hạn kích thước đã chọn. Mồi có thể nằm trên intron, vùng không mã hóa hoặc vắt qua ranh giới exon."
+    elif not target_gene_id:
+        likely = [a for a in amplicons if a["amplification_risk"] == "High"]
+        if len(likely) == 1:
+            rating = "HIGH" if len(amplicons) == 1 else "MODERATE"
+            verdict = f"Có 1 sản phẩm khớp tốt đầu 3': {likely[0]['amplicon_size']} bp trên {likely[0]['gene_name']} (NST {likely[0]['chromosome']}), và {len(amplicons) - 1} sản phẩm yếu hơn. Bạn chưa chọn gen đích, hãy tự kiểm tra đây có phải gen cần nhân không."
         else:
-            specificity_rating = "MODERATE"
-            summary_verdict = f"Độ đặc hiệu trung bình (Moderate Specificity): Có {len(off_targets)} vị trí tương đồng phụ nhưng đều có sai khác (mismatch) ở đầu 3', ít khả năng bị kéo dài bởi Taq Polymerase."
+            rating = "LOW" if likely else "MODERATE"
+            verdict = f"Tìm thấy {len(amplicons)} sản phẩm, trong đó {len(likely)} sản phẩm khớp tốt đầu 3'. Hãy chọn gen đích để phân biệt sản phẩm đúng và sản phẩm phụ."
+    elif likely_others or not on_target:
+        rating = "LOW"
+        verdict = (
+            f"Có {len(likely_others)} sản phẩm phụ khớp hoàn toàn đầu 3', nguy cơ tạo băng PCR ngoài ý muốn."
+            if on_target else f"Mồi không nhân được gen đích {target_gene_id} mà khớp với {len(others)} vị trí ở gen khác."
+        )
+    elif others or len(on_target) > 1:
+        rating = "MODERATE"
+        verdict = f"Nhân được gen đích ({len(on_target)} sản phẩm), kèm {len(others)} vị trí phụ có sai khác ở đầu 3', ít khả năng được khuếch đại."
     else:
-        specificity_rating = "UNSPECIFIED"
-        summary_verdict = "Không phát hiện vị trí bám tạo sản phẩm khuếch đại trong giới hạn kích thước đã chọn trên hệ gen Sắn."
+        rating = "HIGH"
+        verdict = f"Chỉ có 1 sản phẩm {on_target[0]['amplicon_size']} bp trên gen đích {on_target[0]['gene_name']} (NST {on_target[0]['chromosome']}), không thấy sản phẩm phụ."
+
+    if truncated:
+        rating = "LOW"
+        verdict += " Mồi khớp với quá nhiều vị trí nên danh sách có thể chưa đầy đủ."
 
     return {
         "status": "success",
-        "forward_primer": f_seq,
-        "reverse_primer": r_seq,
+        "scope": SCOPE,
+        "source": sequence_store.SOURCE_LABEL,
+        "total_searched": len(index.genes),
+        "forward_primer": forward,
+        "reverse_primer": reverse,
         "target_gene_id": target_gene_id,
-        "specificity_rating": specificity_rating,
-        "summary_verdict": summary_verdict,
+        "specificity_rating": rating,
+        "summary_verdict": verdict + scope_note,
         "total_amplicons": len(amplicons),
-        "on_target_count": len(on_targets),
-        "off_target_count": len(off_targets),
-        "amplicons": amplicons[:50]
+        "on_target_count": len(on_target),
+        "off_target_count": len(others),
+        "amplicons": amplicons[:50],
     }

@@ -12,8 +12,8 @@ export default function About() {
       <section className="relative w-full h-[60vh] min-h-[500px] flex items-center justify-center pt-20 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img 
-            src="/images/about_hero_bg.png" 
-            alt="Cánh đồng sắn" 
+            src="/images/about_hero_bg.webp" 
+            alt={t("gd.alt_field")} 
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-slate-900/70"></div>
@@ -73,8 +73,8 @@ export default function About() {
           >
             <div className="absolute inset-0 bg-[#2A9D8F]/10 rounded-3xl transform translate-x-4 translate-y-4 group-hover:translate-x-6 group-hover:translate-y-6 transition-transform duration-500"></div>
             <img 
-              src="/images/about_history.png" 
-              alt="Giống cây sắn" 
+              src="/images/about_history.webp" 
+              alt={t("gd.alt_plant")} 
               className="relative z-10 rounded-3xl shadow-2xl object-cover h-full min-h-[500px] w-full group-hover:scale-[1.02] transition-transform duration-500"
             />
           </motion.div>
@@ -100,8 +100,8 @@ export default function About() {
           >
             <div className="absolute inset-0 bg-primary/10 rounded-3xl transform -translate-x-4 translate-y-4 group-hover:-translate-x-6 group-hover:translate-y-6 transition-transform duration-500"></div>
             <img 
-              src="/images/about_biology.png" 
-              alt="Sinh học và bộ gen cây sắn" 
+              src="/images/about_biology.webp" 
+              alt={t("gd.alt_bio")} 
               className="relative z-10 rounded-3xl shadow-2xl object-cover h-full min-h-[500px] w-full group-hover:scale-[1.02] transition-transform duration-500"
             />
           </motion.div>
@@ -166,8 +166,8 @@ export default function About() {
           >
             <div className="absolute inset-0 bg-primary/10 rounded-3xl transform translate-x-4 translate-y-4 group-hover:translate-x-6 group-hover:translate-y-6 transition-transform duration-500"></div>
             <img 
-              src="/images/about_disease.png" 
-              alt="Bệnh hại cây sắn" 
+              src="/images/about_disease.webp" 
+              alt={t("gd.alt_dis")} 
               className="relative z-10 rounded-3xl shadow-2xl object-cover h-full min-h-[500px] w-full group-hover:scale-[1.02] transition-transform duration-500"
             />
           </motion.div>
@@ -189,8 +189,8 @@ export default function About() {
           >
             <div className="absolute inset-0 bg-primary/10 rounded-3xl transform -translate-x-4 translate-y-4 group-hover:-translate-x-6 group-hover:translate-y-6 transition-transform duration-500"></div>
             <img 
-              src="/images/about_harvest.png" 
-              alt="Thu hoạch sắn" 
+              src="/images/about_harvest.webp" 
+              alt={t("gd.alt_harvest")} 
               className="relative z-10 rounded-3xl shadow-2xl object-cover h-full min-h-[500px] w-full group-hover:scale-[1.02] transition-transform duration-500"
             />
           </motion.div>

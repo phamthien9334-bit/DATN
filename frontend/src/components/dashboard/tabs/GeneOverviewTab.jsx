@@ -42,7 +42,7 @@ export default function GeneOverviewTab({
                 <FaInfoCircle className="text-gray-400"/> ID: <strong className="text-gray-800">{gene.uid}</strong>
               </span>
               <span className="flex items-center gap-1.5 bg-gray-50 px-3 py-1 rounded-lg border border-gray-100">
-                <FaDna className="text-gray-400"/> Sinh vật: <span className="text-gray-800 italic">{gene.organism ? gene.organism.scientificname : "Manihot esculenta"}</span>
+                <FaDna className="text-gray-400"/> {t("gd.organism")} <span className="text-gray-800 italic">{gene.organism?.scientificname || "Manihot esculenta"}</span>
               </span>
               <span className="flex items-center gap-1.5 bg-gray-50 px-3 py-1 rounded-lg border border-gray-100">
                 <FaDatabase className="text-gray-400"/> {t("gene.source") || "Nguồn"}: <span className="text-gray-800 font-semibold">{gene.ncbi_url && gene.ncbi_url.includes('uniprot') ? 'UniProt' : 'NCBI'}</span>
@@ -50,7 +50,7 @@ export default function GeneOverviewTab({
             </div>
             
             <p className="text-base md:text-lg text-gray-700 font-normal leading-relaxed max-w-4xl">
-              {gene.description || "Không có mô tả chi tiết cho bản ghi gen này."}
+              {gene.description || t("gd.no_desc")}
             </p>
           </div>
           
@@ -83,17 +83,17 @@ export default function GeneOverviewTab({
         {/* Key Metrics Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
           <div className="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-5 border border-gray-100 shadow-xs">
-            <p className="text-xs uppercase font-bold tracking-wider text-gray-500 mb-1">Mã truy cập (Accession ID)</p>
+            <p className="text-xs uppercase font-bold tracking-wider text-gray-500 mb-1">{t("gd.accession")}</p>
             <p className="text-xl md:text-2xl font-black text-gray-900 break-words font-mono">{gene.uid}</p>
           </div>
           <div className="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-5 border border-gray-100 shadow-xs">
             <p className="text-xs uppercase font-bold tracking-wider text-gray-500 mb-1">{t("gene.lbl_org") || "Loài sắn"}</p>
-            <p className="text-xl md:text-2xl font-bold text-gray-900 italic">{gene.organism ? gene.organism.scientificname : "Manihot esculenta"}</p>
+            <p className="text-xl md:text-2xl font-bold text-gray-900 italic">{gene.organism?.scientificname || "Manihot esculenta"}</p>
           </div>
           <div className="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-5 border border-gray-100 shadow-xs">
             <p className="text-xs uppercase font-bold tracking-wider text-gray-500 mb-1">{t("gene.lbl_chr") || "Nhiễm sắc thể"}</p>
             <p className="text-xl md:text-2xl font-bold text-primary">
-              {gene.chromosome ? `Nhiễm sắc thể ${gene.chromosome}` : t("gene.val_updating") || "Đang cập nhật"}
+              {gene.chromosome ? t("gd.chr", { chr: gene.chromosome }) : t("gene.val_updating") || "Đang cập nhật"}
             </p>
           </div>
           <div className="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-5 border border-gray-100 shadow-xs">
@@ -114,14 +114,14 @@ export default function GeneOverviewTab({
             <p className="text-sm font-bold text-primary mb-2 flex items-center gap-2">
               <FaInfoCircle /> {t("gene.lbl_summary") || "Tóm tắt chức năng sinh học"}
             </p>
-            <p className="text-gray-800 text-base leading-relaxed text-justify">{gene.summary}</p>
+            <p className="text-gray-800 text-base leading-relaxed text-justify">{t(`gd.note_${gene.uid}`, { defaultValue: gene.summary })}</p>
           </div>
         )}
 
         {/* Quick Shortcut Buttons to Other Tabs */}
         {onNavigateTab && (
           <div className="mt-8 pt-6 border-t border-gray-100">
-            <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-4">Các tác vụ phân tích nhanh</h3>
+            <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-4">{t("gd.quick")}</h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <button 
                 onClick={() => onNavigateTab('sequence')}
@@ -131,8 +131,8 @@ export default function GeneOverviewTab({
                   <FaDna />
                 </div>
                 <div>
-                  <p className="font-bold text-gray-900 text-sm group-hover:text-primary transition-colors">Xem trình tự FASTA</p>
-                  <p className="text-xs text-gray-500">Phân tích chuỗi nucleotide và dịch mã</p>
+                  <p className="font-bold text-gray-900 text-sm group-hover:text-primary transition-colors">{t("gd.q_fasta")}</p>
+                  <p className="text-xs text-gray-500">{t("gd.q_fasta_desc")}</p>
                 </div>
               </button>
 
@@ -144,8 +144,8 @@ export default function GeneOverviewTab({
                   <FaMapMarkerAlt />
                 </div>
                 <div>
-                  <p className="font-bold text-gray-900 text-sm group-hover:text-primary-dark transition-colors">Mở Trình duyệt Gen</p>
-                  <p className="text-xs text-gray-500">Bản đồ NST và trực quan hóa IGV</p>
+                  <p className="font-bold text-gray-900 text-sm group-hover:text-primary-dark transition-colors">{t("gd.q_browser")}</p>
+                  <p className="text-xs text-gray-500">{t("gd.q_browser_desc")}</p>
                 </div>
               </button>
 
@@ -158,7 +158,7 @@ export default function GeneOverviewTab({
                 </div>
                 <div>
                   <p className="font-bold text-gray-900 text-sm group-hover:text-primary-dark transition-colors">Nucleotide BLAST</p>
-                  <p className="text-xs text-gray-500">Đối sánh đồng vị trí trên hệ gen sắn</p>
+                  <p className="text-xs text-gray-500">{t("gd.q_blast_desc")}</p>
                 </div>
               </button>
             </div>

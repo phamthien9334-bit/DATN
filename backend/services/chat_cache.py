@@ -1,57 +1,94 @@
-import sqlite3
 import os
-from pydantic import BaseModel
-from thefuzz import fuzz
+import re
+import sqlite3
+import unicodedata
+from contextlib import closing
 
-DB_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'qa_cache.db')
+from pydantic import BaseModel
+
+DB_PATH = os.getenv('QA_DB_PATH', '').strip() or os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'qa_cache.db'
+)
+
+# Saved answers are reused for this long, then asked again, so a wrong or
+# outdated answer does not stay forever.
+MAX_AGE_DAYS = int(os.getenv("QA_CACHE_MAX_AGE_DAYS", "30"))
+
+_VIETNAMESE_LETTERS = re.compile(
+    r"[ăâđêôơưàáạảãằắặẳẵầấậẩẫèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]",
+    re.IGNORECASE,
+)
+
+
+def language_of(language: str) -> str:
+    return "vi" if (language or "").lower().startswith("vi") else "en"
+
+
+def _guess_language(answer: str) -> str:
+    return "vi" if _VIETNAMESE_LETTERS.search(answer or "") else "en"
+
 
 def init_db():
-    conn = sqlite3.connect(DB_PATH)
-    cursor = conn.cursor()
-    cursor.execute('''
-        CREATE TABLE IF NOT EXISTS qa_cache (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            question TEXT NOT NULL,
-            answer TEXT NOT NULL,
-            timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
-        )
-    ''')
-    conn.commit()
-    conn.close()
+    with closing(sqlite3.connect(DB_PATH)) as conn, conn:
+        conn.execute('''
+            CREATE TABLE IF NOT EXISTS qa_cache (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                question TEXT NOT NULL,
+                answer TEXT NOT NULL,
+                timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
+            )
+        ''')
+        columns = {row[1] for row in conn.execute("PRAGMA table_info(qa_cache)")}
+        if "language" not in columns:
+            # Answers saved before the cache knew languages: tell them apart by
+            # their Vietnamese letters.
+            conn.execute("ALTER TABLE qa_cache ADD COLUMN language TEXT")
+            rows = conn.execute("SELECT id, answer FROM qa_cache").fetchall()
+            conn.executemany(
+                "UPDATE qa_cache SET language = ? WHERE id = ?",
+                [(_guess_language(answer), row_id) for row_id, answer in rows],
+            )
 
 class QAPair(BaseModel):
     question: str
     answer: str
 
-def save_qa(question: str, answer: str):
-    conn = sqlite3.connect(DB_PATH)
-    cursor = conn.cursor()
-    # Basic deduplication
-    cursor.execute('SELECT id FROM qa_cache WHERE question = ?', (question,))
-    if not cursor.fetchone():
-        cursor.execute('INSERT INTO qa_cache (question, answer) VALUES (?, ?)', (question, answer))
-        conn.commit()
-    conn.close()
+def save_qa(question: str, answer: str, language: str = "vi"):
+    language = language_of(language)
+    with closing(sqlite3.connect(DB_PATH)) as conn, conn:
+        # One answer per question and language: a newer answer replaces an expired one.
+        conn.execute(
+            "DELETE FROM qa_cache WHERE question = ? AND language = ?",
+            (question, language),
+        )
+        conn.execute(
+            "INSERT INTO qa_cache (question, answer, language) VALUES (?, ?, ?)",
+            (question, answer, language),
+        )
 
-def search_qa(query: str, threshold: int = 85):
-    conn = sqlite3.connect(DB_PATH)
-    cursor = conn.cursor()
-    cursor.execute('SELECT question, answer FROM qa_cache')
-    rows = cursor.fetchall()
-    conn.close()
+def _normalize(question: str) -> str:
+    """Ignore case, spacing and punctuation; keep every word and number."""
+    return " ".join(re.findall(r"\w+", unicodedata.normalize("NFC", question).casefold()))
 
-    best_match = None
-    highest_score = 0
 
-    for row in rows:
-        db_question, db_answer = row
-        score = fuzz.ratio(query.lower(), db_question.lower())
-        if score > highest_score:
-            highest_score = score
-            best_match = {"question": db_question, "answer": db_answer, "score": score}
+def search_qa(query: str, language: str = "vi"):
+    """Return the saved answer to the same question in the same language, or None.
 
-    if highest_score >= threshold:
-        return best_match
+    Similar wording is not enough: "giống HN1" and "giống HN3" differ by one
+    character but need different answers.
+    """
+    wanted = _normalize(query)
+    if not wanted:
+        return None
+    with closing(sqlite3.connect(DB_PATH)) as conn:
+        rows = conn.execute(
+            "SELECT question, answer FROM qa_cache WHERE language = ? "
+            "AND timestamp >= datetime('now', ?) ORDER BY id DESC",
+            (language_of(language), f"-{MAX_AGE_DAYS} days"),
+        ).fetchall()
+    for question, answer in rows:
+        if _normalize(question) == wanted:
+            return {"question": question, "answer": answer, "score": 100}
     return None
 
 init_db()

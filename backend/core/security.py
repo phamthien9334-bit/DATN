@@ -82,7 +82,19 @@ def generate_otp():
     """Tạo mã OTP 6 số ngẫu nhiên"""
     return f"{secrets.randbelow(900000) + 100000:06d}"
 
-def send_otp_email(to_email: str, otp_code: str) -> bool:
+_EMAIL_TEXT = {
+    "register": (
+        "Xác nhận đăng ký tài khoản Cassava Hub",
+        "Mã OTP xác nhận đăng ký tài khoản của bạn là: {code}",
+    ),
+    "reset": (
+        "Đặt lại mật khẩu Cassava Hub",
+        "Mã OTP để đặt lại mật khẩu của bạn là: {code}",
+    ),
+}
+
+
+def send_otp_email(to_email: str, otp_code: str, purpose: str = "register") -> bool:
     """
     Gửi OTP qua email và trả về True nếu gửi thành công.
 
@@ -95,6 +107,9 @@ def send_otp_email(to_email: str, otp_code: str) -> bool:
     smtp_pass = os.getenv("SMTP_PASSWORD")
 
     if not (smtp_host and smtp_user and smtp_pass):
+        if os.getenv("ENV", "development").strip().lower() == "production":
+            logger.error("SMTP is not configured; no verification email can be sent.")
+            return False
         logger.warning(
             "SMTP is not configured; mock email mode is active. OTP for %s: %s",
             to_email,
@@ -106,12 +121,13 @@ def send_otp_email(to_email: str, otp_code: str) -> bool:
         msg = MIMEMultipart()
         msg['From'] = smtp_user
         msg['To'] = to_email
-        msg['Subject'] = "Xác nhận đăng ký tài khoản Cassava Hub"
+        subject, code_line = _EMAIL_TEXT.get(purpose, _EMAIL_TEXT["register"])
+        msg['Subject'] = subject
 
         body = f"""
         Xin chào,
         
-        Mã OTP xác nhận đăng ký tài khoản của bạn là: {otp_code}
+        {code_line.format(code=otp_code)}
         Mã này có hiệu lực trong vòng 10 phút.
         
         Nếu bạn không yêu cầu mã này, vui lòng bỏ qua email.
@@ -121,7 +137,7 @@ def send_otp_email(to_email: str, otp_code: str) -> bool:
         """
         msg.attach(MIMEText(body, 'plain'))
 
-        server = smtplib.SMTP(smtp_host, int(smtp_port))
+        server = smtplib.SMTP(smtp_host, int(smtp_port), timeout=15)
         server.starttls()
         server.login(smtp_user, smtp_pass)
         text = msg.as_string()

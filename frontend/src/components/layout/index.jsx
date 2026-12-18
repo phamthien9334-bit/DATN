@@ -2,9 +2,12 @@ import { useState, useRef, useEffect } from "react";
 import { Outlet, Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "framer-motion";
-import { RiLeafFill, RiMailFill, RiPhoneFill, RiFacebookCircleFill, RiTwitterXFill, RiLinkedinFill, RiYoutubeFill, RiArrowDownSLine, RiMenu3Fill, RiCloseFill } from "react-icons/ri";
+import { RiMailFill, RiPhoneFill, RiArrowDownSLine, RiMenu3Fill } from "react-icons/ri";
 import { useAuth } from "../../providers/AuthProvider";
 import { partners } from "../../data/partners";
+import logoCompact from "../../assets/brand/logo-compact.svg";
+import logoMark from "../../assets/brand/logo-mark.svg";
+import logoFullDark from "../../assets/brand/logo-full-dark.svg";
 
 export default function Layout() {
   const location = useLocation();
@@ -48,34 +51,38 @@ export default function Layout() {
     { label: t("nav.diseases"), path: "/benh-cay" },
     { label: t("nav.gene_lookup"), path: "/tra-cuu-gen" },
     { label: t("nav.ai_assistant"), path: "/tro-chuyen-ai" },
+    { label: t("nav.news"), path: "/tin-moi" },
     { label: t("nav.contact"), path: "/lien-he" },
   ];
 
   return (
     <div className="min-h-screen relative font-sans flex flex-col global-bg">
       {/* Header */}
-      <header className="absolute left-0 right-0 z-50 flex justify-center px-4 top-6">
+      <header className="fixed left-0 right-0 z-50 flex justify-center px-4 top-6">
         <div className="flex items-center justify-between w-full max-w-[1920px] bg-white/95 backdrop-blur-md rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.08)] px-5 md:px-8 py-3 border border-white/20">
-          <Link to="/" className="text-xl md:text-2xl font-black text-primary tracking-wider flex items-center gap-2">
-            <RiLeafFill className="w-6 h-6 md:w-7 md:h-7" />
-            <span className="hidden sm:inline">CASSAVA HUB</span>
+          <Link to="/" className="flex items-center shrink-0">
+            <picture>
+              <source media="(min-width: 640px)" srcSet={logoCompact} />
+              <img src={logoMark} alt="Cassava Hub" className="h-10 w-auto" />
+            </picture>
           </Link>
           
           {/* Mobile Menu Button */}
           <button 
-            className="md:hidden p-2 text-gray-600 hover:text-primary transition-colors"
+            aria-label="Toggle menu"
+            className="xl:hidden p-2 text-gray-600 hover:text-primary transition-colors"
             onClick={() => setIsMobileMenuOpen(true)}
           >
             <RiMenu3Fill className="w-6 h-6" />
           </button>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-1">
+          <nav className="hidden xl:flex items-center space-x-1 ml-4 whitespace-nowrap">
             {navItems.map((item) => (
               <Link
                 key={item.path}
                 to={item.path}
-                className={`px-5 py-2.5 rounded-full font-semibold transition-all duration-300 ${
+                className={`px-2.5 2xl:px-5 py-2.5 rounded-full text-sm 2xl:text-base font-semibold transition-all duration-300 ${
                   location.pathname === item.path
                     ? "bg-primary text-white shadow-md shadow-primary/30"
                     : "text-gray-600 hover:bg-green-50 hover:text-primary"
@@ -86,12 +93,12 @@ export default function Layout() {
             ))}
             
             {/* Auth Buttons */}
-            <div className="flex items-center ml-4 pl-4 border-l border-gray-200">
+            <div className="flex items-center ml-2 pl-2 2xl:ml-4 2xl:pl-4 border-l border-gray-200">
               {user ? (
                 <div className="flex items-center gap-3">
                   <div className="flex flex-col text-right">
                     <span className="text-sm font-bold text-gray-800">{user.email.split('@')[0]}</span>
-                    <span className="text-xs text-primary font-semibold uppercase">{user.role}</span>
+                    <span className="text-xs text-gray-500">{user.email}</span>
                   </div>
                   <button 
                     onClick={logout}
@@ -156,17 +163,6 @@ export default function Layout() {
                 )}
               </AnimatePresence>
             </div>
-
-            {/* Mobile Menu Button */}
-            <div className="flex items-center lg:hidden ml-1">
-              <button
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="p-2.5 rounded-2xl text-gray-600 hover:text-primary hover:bg-gray-100 transition-colors"
-                aria-label="Toggle menu"
-              >
-                {isMobileMenuOpen ? <RiCloseFill className="w-6 h-6" /> : <RiMenu3Fill className="w-6 h-6" />}
-              </button>
-            </div>
           </nav>
         </div>
       </header>
@@ -181,7 +177,7 @@ export default function Layout() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="fixed inset-0 bg-black/40 backdrop-blur-sm z-30 lg:hidden"
+              className="fixed inset-0 bg-black/40 backdrop-blur-sm z-30 xl:hidden"
             />
             {/* Drawer */}
             <motion.div
@@ -189,7 +185,7 @@ export default function Layout() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.25 }}
-              className="fixed top-20 left-4 right-4 bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-gray-100 p-6 z-40 lg:hidden overflow-hidden max-h-[calc(100vh-100px)] overflow-y-auto"
+              className="fixed top-24 left-4 right-4 bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-gray-100 p-6 z-40 xl:hidden overflow-hidden max-h-[calc(100vh-112px)] overflow-y-auto"
             >
               <div className="flex flex-col gap-2">
                 {navItems.map((item) => {
@@ -222,7 +218,7 @@ export default function Layout() {
                       </div>
                       <div className="flex flex-col">
                         <span className="font-bold text-gray-900 text-sm">{user.email.split('@')[0]}</span>
-                        <span className="text-xs text-primary font-semibold uppercase">{user.role}</span>
+                        <span className="text-xs text-gray-500">{user.email}</span>
                       </div>
                     </div>
                     <button 
@@ -253,6 +249,22 @@ export default function Layout() {
                     </Link>
                   </div>
                 )}
+                <div className="grid grid-cols-2 gap-3">
+                  {languages.map((lang) => (
+                    <button
+                      key={lang.code}
+                      onClick={() => changeLanguage(lang.code)}
+                      className={`flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-bold border transition-colors ${
+                        currentLang.code === lang.code
+                          ? "border-primary bg-primary/10 text-primary"
+                          : "border-gray-200 text-gray-700 hover:bg-gray-50"
+                      }`}
+                    >
+                      <img src={lang.flag} alt="" className="w-5 h-5 rounded-full object-cover" />
+                      {lang.label}
+                    </button>
+                  ))}
+                </div>
               </div>
             </motion.div>
           </>
@@ -270,29 +282,22 @@ export default function Layout() {
           
           {/* Col 1: Brand & Desc */}
           <div className="col-span-1 md:col-span-12 lg:col-span-4">
-            <Link to="/" className="text-3xl font-black text-white tracking-wider flex items-center gap-2 mb-6">
-              <RiLeafFill className="w-8 h-8 text-primary" />
-              CASSAVA HUB
+            <Link to="/" className="inline-block mb-6">
+              <img src={logoFullDark} alt="Cassava Hub" className="w-full max-w-sm h-auto" />
             </Link>
-            <p className="text-slate-400 mb-8 max-w-md leading-relaxed text-lg text-justify">
+            <p className="text-slate-400 max-w-md leading-relaxed text-lg text-justify">
               {t("footer.desc")}
             </p>
-            <div className="flex gap-4">
-              <a href="#" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-white transition-all"><RiFacebookCircleFill className="w-5 h-5"/></a>
-              <a href="#" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-white transition-all"><RiTwitterXFill className="w-5 h-5"/></a>
-              <a href="#" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-white transition-all"><RiLinkedinFill className="w-5 h-5"/></a>
-              <a href="#" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-white transition-all"><RiYoutubeFill className="w-5 h-5"/></a>
-            </div>
           </div>
 
           {/* Col 2: Khám Phá */}
           <div className="col-span-1 md:col-span-4 lg:col-span-2 lg:ml-8">
             <h4 className="text-white font-bold mb-6 text-xl">{t("footer.explore")}</h4>
             <ul className="space-y-4">
-              <li><Link to="/giong-cay" className="hover:text-primary transition-colors flex items-center gap-2 text-lg">{t("footer.varieties")}</Link></li>
-              <li><Link to="/benh-cay" className="hover:text-primary transition-colors flex items-center gap-2 text-lg">{t("footer.diseases_manual")}</Link></li>
-              <li><Link to="/tra-cuu-gen" className="hover:text-primary transition-colors flex items-center gap-2 text-lg">{t("footer.gene_db")}</Link></li>
-              <li><Link to="/" className="hover:text-primary transition-colors flex items-center gap-2 text-lg">{t("footer.image_recognition")}</Link></li>
+              <li><Link to="/giong-cay" className="hover:text-white transition-colors flex items-center gap-2 text-lg">{t("nav.varieties")}</Link></li>
+              <li><Link to="/benh-cay" className="hover:text-white transition-colors flex items-center gap-2 text-lg">{t("nav.diseases")}</Link></li>
+              <li><Link to="/tra-cuu-gen" className="hover:text-white transition-colors flex items-center gap-2 text-lg">{t("nav.gene_lookup")}</Link></li>
+              <li><Link to="/tro-chuyen-ai" className="hover:text-white transition-colors flex items-center gap-2 text-lg">{t("nav.ai_assistant")}</Link></li>
             </ul>
           </div>
 
@@ -300,28 +305,24 @@ export default function Layout() {
           <div className="col-span-1 md:col-span-4 lg:col-span-2">
             <h4 className="text-white font-bold mb-6 text-xl">{t("footer.about_us")}</h4>
             <ul className="space-y-4">
-              <li><Link to="/gioi-thieu" className="hover:text-primary transition-colors flex items-center gap-2 text-lg">{t("footer.project_intro")}</Link></li>
-              <li><Link to="/lien-he" className="hover:text-primary transition-colors flex items-center gap-2 text-lg">{t("footer.contact_collab")}</Link></li>
-              <li><Link to="/chinh-sach-bao-mat" className="hover:text-primary transition-colors flex items-center gap-2 text-lg">{t("footer.privacy_policy")}</Link></li>
-              <li><Link to="/dieu-khoan-su-dung" className="hover:text-primary transition-colors flex items-center gap-2 text-lg">{t("footer.terms_of_use")}</Link></li>
+              <li><Link to="/gioi-thieu" className="hover:text-white transition-colors flex items-center gap-2 text-lg">{t("nav.about")}</Link></li>
+              <li><Link to="/huong-dan" className="hover:text-white transition-colors flex items-center gap-2 text-lg">{t("guide.title")}</Link></li>
+              <li><Link to="/lien-he" className="hover:text-white transition-colors flex items-center gap-2 text-lg">{t("nav.contact")}</Link></li>
+              <li><Link to="/chinh-sach-bao-mat" className="hover:text-white transition-colors flex items-center gap-2 text-lg">{t("footer.privacy_policy")}</Link></li>
+              <li><Link to="/dieu-khoan-su-dung" className="hover:text-white transition-colors flex items-center gap-2 text-lg">{t("footer.terms_of_use")}</Link></li>
             </ul>
           </div>
 
-          {/* Col 4: Newsletter & Contact */}
+          {/* Col 4: Contact */}
           <div className="col-span-1 md:col-span-4 lg:col-span-4">
-            <h4 className="text-white font-bold mb-6 text-xl">{t("footer.newsletter")}</h4>
-            <p className="text-slate-400 mb-4 text-lg">{t("footer.newsletter_desc")}</p>
-            <form className="flex mb-8" onSubmit={(e) => e.preventDefault()}>
-              <input type="email" placeholder={t("footer.email_placeholder")} className="bg-slate-800 text-white px-5 py-3.5 rounded-l-lg focus:outline-none focus:ring-1 focus:ring-primary w-full text-lg" />
-              <button type="submit" className="bg-primary hover:bg-primary-dark px-6 py-3.5 rounded-r-lg font-bold transition-colors text-white text-lg">{t("footer.send")}</button>
-            </form>
+            <h4 className="text-white font-bold mb-6 text-xl">{t("nav.contact")}</h4>
             <ul className="space-y-3">
               <li className="flex items-start gap-3">
-                <RiMailFill className="w-6 h-6 text-primary shrink-0 mt-0.5" />
+                <RiMailFill className="w-6 h-6 text-green-400 shrink-0 mt-0.5" />
                 <span className="text-lg">contact@cassavahub.vn</span>
               </li>
               <li className="flex items-center gap-3">
-                <RiPhoneFill className="w-6 h-6 text-primary shrink-0" />
+                <RiPhoneFill className="w-6 h-6 text-green-400 shrink-0" />
                 <span className="text-lg">+84 076 316 618</span>
               </li>
             </ul>
@@ -361,7 +362,7 @@ export default function Layout() {
           <div className="flex gap-8 text-lg">
             <Link to="/chinh-sach-bao-mat" className="hover:text-white transition-colors">{t("footer.privacy_policy")}</Link>
             <Link to="/dieu-khoan-su-dung" className="hover:text-white transition-colors">{t("footer.terms_of_use")}</Link>
-            <Link to="/cai-dat-cookie" className="hover:text-white transition-colors">Cookie Settings</Link>
+            <Link to="/cai-dat-cookie" className="hover:text-white transition-colors">{t("cookie.title")}</Link>
           </div>
         </div>
       </footer>

@@ -15,19 +15,22 @@ logging.basicConfig(
 from core.security import load_env_files
 load_env_files()
 
-from api.routers import genes, chat, workspace, auth
-from db.database import Base, engine
+from api.routers import genes, chat, workspace, auth, contact, expression, news
+from db.database import create_tables
+from services import news_service
+from services.demo_account import ensure_demo_account
 from anyio import CapacityLimiter
 from anyio.lowlevel import RunVar
 
-# Create SQLite tables if they don't exist
-Base.metadata.create_all(bind=engine)
+create_tables()
+ensure_demo_account()
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     # Tăng giới hạn Threadpool mặc định từ 40 lên 200/Worker để xử lý I/O đồng bộ (NCBI/Requests)
     RunVar("_default_thread_limiter").set(CapacityLimiter(200))
+    news_service.warm_up()
     yield
 
 
@@ -89,6 +92,9 @@ app.include_router(auth.router)
 app.include_router(genes.router)
 app.include_router(chat.router)
 app.include_router(workspace.router)
+app.include_router(expression.router)
+app.include_router(contact.router)
+app.include_router(news.router)
 
 @app.get("/")
 def read_root():

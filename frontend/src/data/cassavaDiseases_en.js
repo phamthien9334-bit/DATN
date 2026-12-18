@@ -24,13 +24,14 @@ export const cassavaDiseases = [
   {
     "id": 3,
     "name": "Witches' Broom",
-    "scientificName": "Phytoplasma disease",
-    "category": "Bacteria (Phytoplasma)",
-    "pathogen": "Candidatus Phytoplasma aurantifolia",
+    "scientificName": "Cassava Witches' Broom Disease (CWBD)",
+    "category": "Fungus",
+    "pathogen": "Studies published in 2023 and 2024 in Southeast Asia link the disease to the fungus Ceratobasidium theobromae. It was long attributed to a phytoplasma, but sequencing of diseased plants in the 2023 study found none. How the fungus causes the disease is still being studied.",
     "symptoms": "The stem produces many axillary shoots, these shoots are short, leaves are tiny and tightly packed together forming a witches' broom shape. Internodes are extremely short. The plant is weakened, roots cannot enlarge or completely fail to form.",
-    "epidemiology": "Transmitted by vector insects (Leafhoppers) and through propagation by cuttings. The disease spreads locally according to wind direction and ecological zones.",
-    "management": "Uproot and destroy all diseased plant debris. Do not use 2,4-D herbicides because 2,4-D toxicity symptoms are easily confused with witches' broom. Select disease-free cuttings, rotate with legumes.",
-    "image": ""
+    "epidemiology": "Spreads through cuttings taken from infected plants and has been shown to pass through grafting. How it spreads naturally in the field is still being studied.",
+    "management": "Uproot and destroy diseased plants and their debris. Take cuttings only from healthy fields of known origin. Do not move cuttings out of affected areas. Distinguish it from hormone herbicide injury, which looks similar.",
+    "image": "",
+    "sources": [{"title": "Leiva et al., 2023, Scientific Reports", "url": "https://www.nature.com/articles/s41598-023-49735-5"}, {"title": "CGIAR, isolation and genome analysis of Ceratobasidium theobromae, 2024", "url": "https://alliancebioversityciat.org/publications-data/isolation-genome-analysis-and-tissue-localization-ceratobasidium-theobromae-new"}]
   },
   {
     "id": 4,
@@ -135,7 +136,7 @@ export const cassavaDiseases = [
     "id": 13,
     "name": "Red Spider Mite",
     "scientificName": "Tetranychus urticae / Mononychellus tanajoa",
-    "category": "Sucking Insects",
+    "category": "Mites",
     "pathogen": "Cassava Red Mite",
     "symptoms": "Red mites (tiny <1mm) suck sap from the underside of leaves. Initially, leaves show speckled yellow dots, then the entire leaf turns dull yellow, bronzed, dries up, and falls off. The plant is left bare with only the stem.",
     "epidemiology": "Multiplies terribly during fierce droughts. The life cycle is very short (10-15 days), so they develop pesticide resistance very quickly.",
@@ -183,8 +184,9 @@ export const cassavaDiseases = [
     "pathogen": "Saprophytic and parasitic fungi",
     "symptoms": "Cassava cuttings planted in the soil are attacked by fungi, turning black, rotting, and failing to sprout. Or in mature plants, dead roots allow fungi to spread up the stem base, turning it black with a foul odor.",
     "epidemiology": "Cuttings severely scratched or damaged during transport. Overly wet, poorly aerated soil.",
-    "management": "Disinfect cutting knives. Soak cuttings in 2% limewater or fungicide (Benomyl) before planting. Let the sap dry for 1-2 days in the shade before planting.",
-    "image": ""
+    "management": "Disinfect cutting knives. Soak cuttings in 2% limewater before planting. Do not use Benomyl, which was removed from the list of permitted pesticides in Vietnam in 2017. Let the sap dry for 1-2 days in the shade before planting.",
+    "image": "",
+    "sources": [{"title": "03/QĐ-BNN-BVTV, 03/01/2017", "url": "https://caselaw.vn/van-ban-phap-luat/137726-quyet-dinh-so-03-qd-bnn-bvtv-ngay-03-01-2017-cua-bo-truong-bo-nong-nghiep-va-phat-trien-nong-thon-ve-loai-bo-thuoc-bao-ve-thuc-vat-chua-hoat-chat-carbendazim-benomyl-va-thiophanate-methyl-ra-khoi-danh-muc-thuoc-bao-ve-thuc-vat-duoc-phep-su-dung-tai-viet-nam"}]
   },
   {
     "id": 18,

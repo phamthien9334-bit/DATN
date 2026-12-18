@@ -52,6 +52,7 @@
 }
 
 @theme {
+  --font-sans: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --color-primary: var(--color-primary);
   --color-primary-dark: var(--color-primary-dark);
   --color-primary-light: var(--color-primary-light);
@@ -69,7 +70,7 @@ body {
   padding: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: var(--font-sans);
   overflow-x: hidden;
 }
 
@@ -207,4 +208,22 @@ h1, h2, h3, h4, h5, h6 {
 }
 .dual-range:focus-visible::-moz-range-thumb {
   box-shadow: 0 0 0 4px rgba(44, 76, 59, 0.3);
+}
+
+/* Scrolling headlines on the home page. They run even when the system asks for less
+   motion, so the ticker has its own pause button. */
+.news-ticker-track {
+  animation: news-ticker 60s linear infinite;
+}
+
+.news-ticker:hover .news-ticker-track,
+.news-ticker:focus-within .news-ticker-track,
+.news-ticker.is-paused .news-ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes news-ticker {
+  to {
+    transform: translateX(-50%);
+  }
 }

@@ -1,5 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 
+const RETRY_DELAY = 5000;
+
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
@@ -13,33 +15,39 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
   }, []);
 
-  const fetchUser = useCallback(async (currentToken) => {
-    try {
-      const response = await fetch('/api/auth/me', {
-        headers: {
-          'Authorization': `Bearer ${currentToken}`
-        }
-      });
-      if (response.ok) {
-        const userData = await response.json();
-        setUser(userData);
-      } else {
-        logout();
-      }
-    } catch {
-      logout();
-    } finally {
-      setLoading(false);
-    }
-  }, [logout]);
-
   useEffect(() => {
-    if (token) {
-      fetchUser(token);
-    } else {
+    if (!token) {
       setLoading(false);
+      return undefined;
     }
-  }, [token, fetchUser]);
+
+    let cancelled = false;
+    let retryTimer;
+    const fetchUser = async () => {
+      let response = null;
+      try {
+        response = await fetch('/api/auth/me', { headers: { Authorization: `Bearer ${token}` } });
+      } catch {
+        // Server unreachable: handled below like any other temporary failure.
+      }
+      if (cancelled) return;
+      if (response?.ok) {
+        setUser(await response.json());
+      } else if (response?.status === 401) {
+        logout();
+      } else {
+        // Keep the session and ask again; only an invalid token signs the user out.
+        retryTimer = setTimeout(fetchUser, RETRY_DELAY);
+      }
+      if (!cancelled) setLoading(false);
+    };
+    fetchUser();
+
+    return () => {
+      cancelled = true;
+      clearTimeout(retryTimer);
+    };
+  }, [token, logout]);
 
   const login = (newToken) => {
     localStorage.setItem('access_token', newToken);

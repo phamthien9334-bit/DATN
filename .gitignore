@@ -33,6 +33,7 @@ frontend/.vite/
 # Database (keep schema and scripts, ignore runtime local dumps if needed)
 *.sqlite3-journal
 *.db
+*.db-*
 *.sqlite3
 
 # Logs
@@ -59,3 +60,6 @@ desktop.ini
 .idea/
 *.sublime-project
 *.sublime-workspace
+
+# Saved copy of the research news feed
+research_news.json*

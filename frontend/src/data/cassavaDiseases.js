@@ -24,13 +24,14 @@ export const cassavaDiseases = [
   {
     id: 3,
     name: "Chổi rồng (Witches' Broom)",
-    scientificName: "Phytoplasma disease",
-    category: "Vi khuẩn (Phytoplasma)",
-    pathogen: "Candidatus Phytoplasma aurantifolia",
+    scientificName: "Cassava Witches' Broom Disease (CWBD)",
+    category: "Nấm",
+    pathogen: "Các nghiên cứu công bố năm 2023 và 2024 tại Đông Nam Á cho thấy bệnh liên quan đến nấm Ceratobasidium theobromae. Trước đây bệnh được cho là do phytoplasma, nhưng giải trình tự cây bệnh trong nghiên cứu năm 2023 không phát hiện phytoplasma. Cơ chế gây bệnh vẫn đang được nghiên cứu thêm.",
     symptoms: "Thân cây đâm ra rất nhiều chồi nách, các chồi này ngắn, lá nhỏ xíu và xếp xít nhau tạo thành hình dáng như cái chổi rồng. Lóng thân cực ngắn. Cây suy yếu, củ không phình to được hoặc rễ hoàn toàn không tạo củ.",
-    epidemiology: "Lây qua côn trùng môi giới là rầy lá (Leafhoppers) và qua việc nhân giống bằng hom. Bệnh lan rộng cục bộ theo hướng gió và vùng sinh thái.",
-    management: "Nhổ bỏ và tiêu hủy toàn bộ tàn dư cây bệnh. Không sử dụng thuốc trừ cỏ nhóm 2,4-D vì đôi khi triệu chứng nhiễm độc 2,4-D rất dễ nhầm lẫn với chổi rồng. Chọn hom sạch bệnh, luân canh với các cây họ đậu.",
-    image: ""
+    epidemiology: "Bệnh lây qua hom giống lấy từ cây nhiễm bệnh và đã được chứng minh truyền qua ghép. Đường lây tự nhiên ngoài đồng ruộng vẫn đang được nghiên cứu.",
+    management: "Nhổ bỏ và tiêu hủy cây bệnh cùng tàn dư. Chỉ lấy hom từ ruộng khỏe, có nguồn gốc rõ ràng. Không vận chuyển hom từ vùng có bệnh. Cần phân biệt với triệu chứng ngộ độc thuốc trừ cỏ nhóm hormone vì hai hiện tượng dễ nhầm lẫn.",
+    image: "",
+    sources: [{"title": "Leiva et al., 2023, Scientific Reports", "url": "https://www.nature.com/articles/s41598-023-49735-5"}, {"title": "CGIAR, isolation and genome analysis of Ceratobasidium theobromae, 2024", "url": "https://alliancebioversityciat.org/publications-data/isolation-genome-analysis-and-tissue-localization-ceratobasidium-theobromae-new"}]
   },
   {
     id: 4,
@@ -135,7 +136,7 @@ export const cassavaDiseases = [
     id: 13,
     name: "Nhện đỏ (Red spider mite)",
     scientificName: "Tetranychus urticae / Mononychellus tanajoa",
-    category: "Côn trùng chích hút",
+    category: "Nhện hại",
     pathogen: "Nhện đỏ sắn",
     symptoms: "Nhện đỏ (kích thước li ti <1mm) chích hút mặt dưới lá. Ban đầu lá xuất hiện các chấm vàng lấm tấm, sau đó lan ra làm toàn bộ lá chuyển sang vàng sạm, gỉ đồng, khô héo rụng lả tả. Cây trơ trụi chỉ còn thân.",
     epidemiology: "Sinh sôi nảy nở cực kỳ khủng khiếp vào mùa khô hạn khốc liệt. Vòng đời rất ngắn (10-15 ngày) nên kháng thuốc BVTV rất nhanh.",
@@ -183,8 +184,9 @@ export const cassavaDiseases = [
     pathogen: "Nấm hoại sinh và ký sinh",
     symptoms: "Hom sắn sau khi cắm xuống đất bị nấm tấn công, thân hom chuyển đen, mục nát không thể nảy mầm (thối hom). Hoặc ở cây trưởng thành, rễ chết khô làm nấm lan lên gốc thân, thối đen bốc mùi hôi.",
     epidemiology: "Hom bị xước sát, tổn thương nhiều trong quá trình vận chuyển. Đất quá ướt, bí khí.",
-    management: "Sát khuẩn dao chặt. Ngâm hom qua dung dịch nước vôi trong 2% hoặc thuốc trừ nấm (Benomyl) trước khi trồng. Để khô mủ 1-2 ngày trong bóng râm mới đem cắm.",
-    image: ""
+    management: "Sát khuẩn dao chặt. Ngâm hom qua dung dịch nước vôi trong 2% trước khi trồng. Không dùng Benomyl vì hoạt chất này đã bị loại khỏi danh mục thuốc được phép sử dụng tại Việt Nam từ năm 2017. Để khô mủ 1-2 ngày trong bóng râm mới đem cắm.",
+    image: "",
+    sources: [{"title": "03/QĐ-BNN-BVTV, 03/01/2017", "url": "https://caselaw.vn/van-ban-phap-luat/137726-quyet-dinh-so-03-qd-bnn-bvtv-ngay-03-01-2017-cua-bo-truong-bo-nong-nghiep-va-phat-trien-nong-thon-ve-loai-bo-thuoc-bao-ve-thuc-vat-chua-hoat-chat-carbendazim-benomyl-va-thiophanate-methyl-ra-khoi-danh-muc-thuoc-bao-ve-thuc-vat-duoc-phep-su-dung-tai-viet-nam"}]
   },
   {
     id: 18,

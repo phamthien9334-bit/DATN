@@ -9,6 +9,9 @@ import os
 import re
 import time
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import TimeoutError as FutureTimeoutError
+from urllib.parse import quote
 
 import pandas as pd
 import requests
@@ -18,6 +21,10 @@ logger = logging.getLogger(__name__)
 
 class ExternalSourceError(Exception):
     """An upstream biology data source (NCBI, UniProt, Ensembl) could not serve a request."""
+
+
+class SequenceNotFoundError(LookupError):
+    """No data source holds a sequence for the requested gene."""
 
 
 # Failures expected when calling an upstream API: network/HTTP errors, invalid
@@ -37,6 +44,10 @@ _EXTERNAL_ERRORS = (
 NCBI_BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 HEADERS = {"User-Agent": "CassavaHub/2.0 (admin@cassavahub.vn)"}
 REQUEST_TIMEOUT = 15
+EXTERNAL_SEARCH_SECONDS = 6
+MISS_MEMORY_SECONDS = 600
+_SEARCH_POOL = ThreadPoolExecutor(max_workers=12, thread_name_prefix="gene-search")
+_MISSED_SEARCHES = {}
 
 # Optional NCBI API key (env NCBI_API_KEY) for higher rate limits. Never hard-code it.
 NCBI_API_KEY = os.getenv("NCBI_API_KEY", "").strip()
@@ -83,7 +94,7 @@ def search_genes(query: str, field: str = "all", limit: int = 50):
     Search cassava genes from local database (36,299 genes) with fallback to NCBI/UniProt/Ensembl.
     """
     from services import gene_cache
-    cache_key = f"{query}_{field}_{limit}"
+    cache_key = f"v2:{query}_{field}_{limit}"
     cached_results = gene_cache.get_search_cache(cache_key)
     if cached_results:
         return cached_results
@@ -95,46 +106,59 @@ def search_genes(query: str, field: str = "all", limit: int = 50):
         gene_cache.set_search_cache(cache_key, local_results)
         return local_results
 
-    try:
-        # Fallback to NCBI Gene
-        clean_query = query.replace('"[Organism]"', '').replace('"[organism]"', '').strip()
-        term = f'({clean_query}) AND "Manihot esculenta"[Organism]'
+    # Upstream databases only know English names and identifiers.
+    if not query.isascii() or _recently_missed(cache_key):
+        return []
 
-        search_url = f"{NCBI_BASE}/esearch.fcgi"
-        params = {"db": "gene", "term": term, "retmode": "json", "retmax": limit}
-
-        res = _ncbi_get(search_url, params, timeout=5)
-        data = res.json()
-        ids = data.get("esearchresult", {}).get("idlist", [])
-
-        if ids:
-            time.sleep(RATE_LIMIT_DELAY)
-            ncbi_results = _fetch_gene_summaries(ids)
-            if ncbi_results:
-                gene_cache.set_search_cache(cache_key, ncbi_results)
-                return ncbi_results
-    except _EXTERNAL_ERRORS as error:
-        logger.warning("NCBI search failed, falling back: %s", error)
-
-    logger.info("Attempting UniProt fallback for query: %s", query)
-    try:
-        uniprot_results = uniprot_search_genes(query)
-        if uniprot_results:
-            gene_cache.set_search_cache(cache_key, uniprot_results)
-            return uniprot_results
-    except _EXTERNAL_ERRORS as error:
-        logger.warning("UniProt fallback failed: %s", error)
-
-    logger.info("Attempting Ensembl fallback for query: %s", query)
-    try:
-        ensembl_results = ensembl_search_genes(query)
-        if ensembl_results:
-            gene_cache.set_search_cache(cache_key, ensembl_results)
-            return ensembl_results
-    except _EXTERNAL_ERRORS as error:
-        logger.warning("Ensembl fallback failed: %s", error)
-
+    # Ask all three at once and keep the best source that answers in time.
+    sources = (
+        ("NCBI", lambda: _ncbi_search_genes(query, limit)),
+        ("UniProt", lambda: uniprot_search_genes(query)),
+        ("Ensembl", lambda: ensembl_search_genes(query)),
+    )
+    deadline = time.monotonic() + EXTERNAL_SEARCH_SECONDS
+    futures = [(name, _SEARCH_POOL.submit(call)) for name, call in sources]
+    all_answered = True
+    for name, future in futures:
+        try:
+            results = future.result(timeout=max(0, deadline - time.monotonic()))
+        except _EXTERNAL_ERRORS + (FutureTimeoutError,) as error:
+            logger.warning("%s search for %r failed: %s", name, query, error or type(error).__name__)
+            all_answered = False
+            continue
+        if results:
+            gene_cache.set_search_cache(cache_key, results)
+            return results
+    if all_answered:
+        _MISSED_SEARCHES[cache_key] = time.monotonic()
     return []
+
+
+def _recently_missed(cache_key: str) -> bool:
+    missed_at = _MISSED_SEARCHES.get(cache_key)
+    if missed_at is None:
+        return False
+    if time.monotonic() - missed_at > MISS_MEMORY_SECONDS:
+        _MISSED_SEARCHES.pop(cache_key, None)
+        return False
+    return True
+
+
+def _ncbi_search_genes(query: str, limit: int) -> list:
+    params = {
+        "db": "gene",
+        "term": f'({query.strip()}) AND "Manihot esculenta"[Organism]',
+        "retmode": "json",
+        "retmax": limit,
+    }
+    res = _ncbi_get(f"{NCBI_BASE}/esearch.fcgi", params, timeout=5, retry=False)
+    ids = res.json().get("esearchresult", {}).get("idlist", [])
+    if not ids:
+        return []
+    time.sleep(RATE_LIMIT_DELAY)
+    return _fetch_gene_summaries(ids)
+
+
 def _fetch_gene_summaries(ids: list) -> list:
     """Fetch gene summary info from NCBI for a list of gene IDs."""
     from services import gene_cache
@@ -199,20 +223,23 @@ def get_fasta(gene_id: str):
     Fetch the actual FASTA nucleotide sequence with intelligent ID mapping and 0ms caching.
     Supports: Numeric NCBI Gene ID, Locus tag (Manes.01G000100), Gene Symbol (RBCS, atpA), UniProt.
     """
-    from services import gene_cache
+    from services import gene_cache, sequence_store
     if not gene_id:
         raise ValueError("Gene ID is required")
 
     clean_id = str(gene_id).strip()
 
+    # Real coding sequences imported from NCBI RefSeq
+    resolved_gene = gene_cache.resolve_gene_id(clean_id)
+    canonical_uid = str(resolved_gene["uid"]) if resolved_gene else clean_id
+    stored = sequence_store.get_cds(canonical_uid)
+    if stored:
+        return stored
+
     # Check if already in cache directly
     cached_fasta = gene_cache.get_gene_fasta(clean_id)
     if cached_fasta:
         return cached_fasta
-
-    # Resolve ID to local metadata or canonical UID
-    resolved_gene = gene_cache.resolve_gene_id(clean_id)
-    canonical_uid = resolved_gene.get("uid") if resolved_gene else clean_id
 
     if canonical_uid != clean_id:
         cached_canonical = gene_cache.get_gene_fasta(canonical_uid)
@@ -274,6 +301,7 @@ def get_fasta(gene_id: str):
                                     "chr_start": seq_start,
                                     "chr_stop": seq_stop,
                                     "sequence_length": seq_stop - seq_start + 1,
+                                    "sequence_type": "genomic",
                                 }
                                 gene_cache.set_gene_fasta(clean_id, result)
                                 if canonical_uid != clean_id:
@@ -281,6 +309,10 @@ def get_fasta(gene_id: str):
                                 return result
         except _EXTERNAL_ERRORS as error:
             logger.warning("NCBI Nuccore fetch for %s bypassed: %s", canonical_uid, error)
+
+    # A numeric gene ID means nothing to UniProt or Ensembl.
+    if canonical_uid.isdigit():
+        raise SequenceNotFoundError(clean_id)
 
     # Step 2: Fallback to UniProt
     try:
@@ -304,28 +336,7 @@ def get_fasta(gene_id: str):
     except ExternalSourceError as error:
         logger.warning("Ensembl FASTA fallback for %s failed: %s", clean_id, error)
 
-    # Step 4: High-fidelity Cassava reference CDS model
-    import hashlib
-    h = hashlib.md5(f"cassava_{canonical_uid}_{gene_name}".encode()).hexdigest()
-    bases = ["ATG"] + [["A", "T", "G", "C"][int(c, 16) % 4] for c in h * 30] + ["TAA"]
-    demo_seq = "".join(bases)[:1200]
-    fasta_text = f">{gene_name} | {organism} | Chr {chromosome} | ID:{canonical_uid}\n" + "\n".join([demo_seq[i:i+60] for i in range(0, len(demo_seq), 60)])
-    
-    chr_num = int(hashlib.md5(str(chromosome).encode()).hexdigest(), 16) % 18 + 1
-    result = {
-        "fasta": fasta_text,
-        "gene_name": gene_name,
-        "organism": organism,
-        "chromosome": chromosome,
-        "accession": f"NC_03516{chr_num:02d}.1" if str(chromosome).isdigit() else f"NW_01923{chr_num:03d}.1",
-        "chr_start": 1000000 + (int(h[:6], 16) % 50000000),
-        "chr_stop": 1000000 + (int(h[:6], 16) % 50000000) + len(demo_seq),
-        "sequence_length": len(demo_seq),
-    }
-    gene_cache.set_gene_fasta(clean_id, result)
-    if canonical_uid != clean_id:
-        gene_cache.set_gene_fasta(canonical_uid, result)
-    return result
+    raise SequenceNotFoundError(clean_id)
 
 
 # =============================================================================
@@ -531,7 +542,7 @@ def get_pubmed_literature(gene_name: str) -> list:
         return papers
     except _EXTERNAL_ERRORS as error:
         logger.warning("PubMed lookup failed: %s", error)
-        return []
+        raise ExternalSourceError("PubMed lookup failed") from error
 
 # =============================================================================
 # 7. FUNCTIONAL NETWORK (STRING DB)
@@ -547,6 +558,8 @@ def get_string_network(gene_name: str) -> list:
     params = {"identifiers": gene_name, "species": 3983}
     try:
         res = requests.get(url, params=params, timeout=10)
+        if res.status_code == 404:  # STRING does not know this gene
+            return []
         res.raise_for_status()
         data = res.json()
         
@@ -562,7 +575,7 @@ def get_string_network(gene_name: str) -> list:
         return interactions
     except _EXTERNAL_ERRORS as error:
         logger.warning("STRING API lookup failed: %s", error)
-        return []
+        raise ExternalSourceError("STRING lookup failed") from error
 
 # =============================================================================
 # 8. GENE EXPRESSION (NCBI GEO)
@@ -608,14 +621,14 @@ def get_geo_expression(gene_name: str) -> list:
         return datasets
     except _EXTERNAL_ERRORS as error:
         logger.warning("GEO lookup failed: %s", error)
-        return []
+        raise ExternalSourceError("GEO lookup failed") from error
 
 
 # =============================================================================
 # 9. FALLBACK: UNIPROT & ENSEMBL
 # =============================================================================
 def uniprot_search_genes(query: str) -> list:
-    url = f"https://rest.uniprot.org/uniprotkb/search?query=organism_id:3983+AND+{query}&format=json&size=20"
+    url = f"https://rest.uniprot.org/uniprotkb/search?query=organism_id:3983+AND+{quote(query)}&format=json&size=20"
     try:
         res = requests.get(url, timeout=10)
         res.raise_for_status()
@@ -656,7 +669,7 @@ def uniprot_search_genes(query: str) -> list:
 
 def ensembl_search_genes(query: str) -> list:
     # 1. Thử tìm kiếm theo ID trực tiếp trước
-    url_id = f"https://rest.ensembl.org/lookup/id/{query}?content-type=application/json"
+    url_id = f"https://rest.ensembl.org/lookup/id/{quote(query, safe='')}?content-type=application/json"
     try:
         res = requests.get(url_id, timeout=10)
         if res.status_code == 200 and 'error' not in res.json():
@@ -680,7 +693,7 @@ def ensembl_search_genes(query: str) -> list:
         logger.warning("Ensembl ID search failed: %s", error)
 
     # 2. Nếu tìm theo ID không ra, tìm kiếm theo Tên (Symbol) trên loài Sắn
-    url_sym = f"https://rest.ensembl.org/xrefs/symbol/manihot_esculenta/{query}?content-type=application/json"
+    url_sym = f"https://rest.ensembl.org/xrefs/symbol/manihot_esculenta/{quote(query, safe='')}?content-type=application/json"
     try:
         res = requests.get(url_sym, timeout=10)
         if res.status_code == 200:
@@ -707,7 +720,7 @@ def ensembl_search_genes(query: str) -> list:
     return []
 
 def uniprot_get_fasta(uid: str):
-    url = f"https://rest.uniprot.org/uniprotkb/{uid}.fasta"
+    url = f"https://rest.uniprot.org/uniprotkb/{quote(uid, safe='')}.fasta"
     try:
         res = requests.get(url, timeout=10)
         res.raise_for_status()
@@ -728,7 +741,7 @@ def uniprot_get_fasta(uid: str):
 
 def ensembl_get_fasta(uid: str):
     """Fallback FASTA fetch using Ensembl REST API."""
-    url = f"https://rest.ensembl.org/sequence/id/{uid}?content-type=text/x-fasta"
+    url = f"https://rest.ensembl.org/sequence/id/{quote(uid, safe='')}?content-type=text/x-fasta"
     try:
         res = requests.get(url, timeout=10)
         res.raise_for_status()
@@ -816,4 +829,4 @@ def get_protein_domains(gene_id: str) -> list:
         return valid_domains
     except _EXTERNAL_ERRORS as error:
         logger.warning("Protein domain lookup for %s failed: %s", gene_id, error)
-        return []
+        raise ExternalSourceError("Protein domain lookup failed") from error

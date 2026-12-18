@@ -1,4 +1,5 @@
 import React, { useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 
 export const NUCLEOTIDE_COLORS = {
   A: '#10b981', // Green for Adenine
@@ -9,9 +10,11 @@ export const NUCLEOTIDE_COLORS = {
   N: '#9ca3af'
 };
 
-export const NucleotideLegend = ({ className = "" }) => (
+export const NucleotideLegend = ({ className = "" }) => {
+  const { t } = useTranslation();
+  return (
   <div className={`flex flex-wrap items-center gap-2.5 text-xs font-bold bg-white/90 border border-gray-200 px-4 py-2 rounded-xl shadow-sm my-3 ${className}`}>
-    <span className="text-gray-500 uppercase tracking-wider mr-1">Màu Nucleotide:</span>
+    <span className="text-gray-500 uppercase tracking-wider mr-1">{t("gd.legend")}</span>
     <span className="flex items-center gap-1.5 text-[#10b981] bg-[#10b981]/10 px-2.5 py-1 rounded-md border border-[#10b981]/20">
       <span className="w-2.5 h-2.5 rounded-full bg-[#10b981]"></span> A (Adenine)
     </span>
@@ -25,9 +28,11 @@ export const NucleotideLegend = ({ className = "" }) => (
       <span className="w-2.5 h-2.5 rounded-full bg-[#f59e0b]"></span> G (Guanine)
     </span>
   </div>
-);
+  );
+};
 
 export default function ColoredSequence({ sequence, maxLen = 10000, className = "" }) {
+  const { t } = useTranslation();
   if (!sequence) return null;
   const seqStr = String(sequence);
   const seqToRender = seqStr.slice(0, maxLen);
@@ -68,7 +73,7 @@ export default function ColoredSequence({ sequence, maxLen = 10000, className = 
       })}
       {seqStr.length > maxLen && (
         <span className="text-gray-400 font-normal italic block mt-2">
-          ... (đã ẩn {seqStr.length - maxLen} bp tiếp theo)
+          {t("gd.hidden", { total: seqStr.length - maxLen })}
         </span>
       )}
     </span>
@@ -78,7 +83,7 @@ export default function ColoredSequence({ sequence, maxLen = 10000, className = 
 export function ColoredSequenceInput({
   value = '',
   onChange,
-  placeholder = 'Nhập trình tự DNA...',
+  placeholder = '',
   className = '',
   rows = 6,
   minHeight = '180px'

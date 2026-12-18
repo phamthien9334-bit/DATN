@@ -64,17 +64,17 @@ export default function GeneBioinfoTab({ analysisData }) {
         {!analysisData ? (
           <div className="bg-amber-50 border border-amber-200 rounded-3xl p-8 md:p-12 text-center flex flex-col items-center justify-center my-4">
             <FaExclamationTriangle className="text-amber-500 text-3xl mb-3" />
-            <h3 className="text-lg font-bold text-gray-800 mb-1">Thiếu dữ liệu trình tự</h3>
+            <h3 className="text-lg font-bold text-gray-800 mb-1">{t("gd.bio_noseq")}</h3>
             <p className="text-gray-600 text-sm max-w-md">
-              Cần có dữ liệu trình tự DNA/RNA để thực hiện phân tích codon và vị trí enzyme cắt giới hạn. Vui lòng mở tab "Phân tích trình tự".
+              {t("gd.bio_noseq_desc")}
             </p>
           </div>
         ) : analysisData.type !== 'DNA' ? (
           <div className="bg-amber-50 border border-amber-200 rounded-3xl p-8 md:p-12 text-center flex flex-col items-center justify-center my-4">
             <FaExclamationTriangle className="text-amber-500 text-3xl mb-3" />
-            <h3 className="text-lg font-bold text-gray-800 mb-1">Chỉ áp dụng cho trình tự Nucleotide (DNA/RNA)</h3>
+            <h3 className="text-lg font-bold text-gray-800 mb-1">{t("gd.bio_nuc")}</h3>
             <p className="text-gray-600 text-sm max-w-md">
-              Phân tích Codon Usage và vị trí cắt Enzyme chỉ áp dụng cho chuỗi nucleic acid, không áp dụng trực tiếp cho chuỗi peptide/protein.
+              {t("gd.bio_nuc_desc")}
             </p>
           </div>
         ) : (
@@ -83,10 +83,10 @@ export default function GeneBioinfoTab({ analysisData }) {
             <div className="bg-white rounded-3xl p-6 border border-gray-100 shadow-xs">
               <div className="flex items-center gap-3 mb-4">
                 <FaChartBar className="text-primary text-xl" />
-                <h3 className="font-bold text-gray-900 text-lg">Phân bố tần suất bộ ba mã hóa (Codon Usage Bias)</h3>
+                <h3 className="font-bold text-gray-900 text-lg">{t("gd.bio_codon")}</h3>
               </div>
               <p className="text-gray-600 text-sm mb-4 leading-relaxed">
-                Tần suất xuất hiện của các triplet mã hóa nucleotide trong gen, hữu ích cho thiết kế biểu hiện gen tái tổ hợp trên cây sắn.
+                {t("gd.bio_codon_desc")}
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 max-h-[420px] overflow-y-auto custom-scrollbar pr-2">
                 {calculateCodonUsage(analysisData.sequence).map(([codon, count]) => (
@@ -95,7 +95,7 @@ export default function GeneBioinfoTab({ analysisData }) {
                       <ColoredSequence sequence={codon} />
                     </span>
                     <span className="text-sm font-bold text-primary mt-1">{count}</span>
-                    <span className="text-xs text-gray-500 mt-0.5">lần xuất hiện</span>
+                    <span className="text-xs text-gray-500 mt-0.5">{t("gd.bio_times")}</span>
                   </div>
                 ))}
               </div>
@@ -105,14 +105,14 @@ export default function GeneBioinfoTab({ analysisData }) {
             <div className="bg-white rounded-3xl p-6 border border-gray-100 shadow-xs">
               <div className="flex items-center gap-3 mb-4">
                 <FaCut className="text-primary text-xl" />
-                <h3 className="font-bold text-gray-900 text-lg">Bản đồ vị trí cắt Enzyme giới hạn (Restriction Sites)</h3>
+                <h3 className="font-bold text-gray-900 text-lg">{t("gd.bio_cut")}</h3>
               </div>
               <p className="text-gray-600 text-sm mb-4 leading-relaxed">
-                Phát hiện các điểm nhận biết của enzyme giới hạn thông dụng (EcoRI, BamHI, HindIII, TaqI, NotI, XhoI) phục vụ nhân dòng và kỹ thuật di truyền.
+                {t("gd.bio_cut_desc")}
               </p>
               {(() => {
                 const sites = findRestrictionSites(analysisData.sequence);
-                if (sites.length === 0) return <p className="text-gray-500 text-sm italic">Không phát hiện vị trí nhận biết của các enzyme giới hạn khảo sát trong trình tự gen này.</p>;
+                if (sites.length === 0) return <p className="text-gray-500 text-sm italic">{t("gd.bio_cut_none")}</p>;
                 return (
                   <div className="space-y-3">
                     {sites.map(site => (
@@ -124,7 +124,7 @@ export default function GeneBioinfoTab({ analysisData }) {
                           <div>
                             <span className="font-bold text-gray-900 text-base block">{site.name}</span>
                             <span className="text-sm font-mono text-gray-600 font-semibold">
-                              Điểm cắt: <ColoredSequence sequence={site.site} />
+                              {t("gd.bio_site")} <ColoredSequence sequence={site.site} />
                             </span>
                           </div>
                         </div>
@@ -135,7 +135,7 @@ export default function GeneBioinfoTab({ analysisData }) {
                             </span>
                           ))}
                           {site.positions.length > 10 && (
-                            <span className="text-gray-500 text-xs self-center px-1">+{site.positions.length - 10} vị trí khác</span>
+                            <span className="text-gray-500 text-xs self-center px-1">{t("gd.bio_more", { total: site.positions.length - 10 })}</span>
                           )}
                         </div>
                       </div>
