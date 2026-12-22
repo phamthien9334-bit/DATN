@@ -63,3 +63,6 @@ desktop.ini
 
 # Saved copy of the research news feed
 research_news.json*
+
+# Library PDFs fetched by scripts/download_drive_documents.py
+backend/documents/

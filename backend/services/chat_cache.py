@@ -25,7 +25,12 @@ def language_of(language: str) -> str:
 
 
 def _guess_language(answer: str) -> str:
-    return "vi" if _VIETNAMESE_LETTERS.search(answer or "") else "en"
+    # An English answer can still quote Vietnamese words such as "Sắn", so a few
+    # Vietnamese letters are not enough: they must make up a real share of the text.
+    answer = answer or ""
+    letters = sum(ch.isalpha() for ch in answer)
+    vietnamese = len(_VIETNAMESE_LETTERS.findall(answer))
+    return "vi" if letters and vietnamese / letters > 0.03 else "en"
 
 
 def init_db():

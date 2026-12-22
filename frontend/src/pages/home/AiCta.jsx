@@ -37,7 +37,7 @@ export default function AiCta() {
       <div className="relative overflow-hidden rounded-[2.5rem] border border-green-100 bg-gradient-to-br from-green-50 via-white to-green-50/70 px-6 py-14 md:px-12 md:py-20 shadow-xl shadow-green-900/5">
         <Helix className="hidden md:block absolute -left-6 top-6 w-40 h-80 text-primary/10 -rotate-12" />
         <img
-          src="/images/var_km94.webp"
+          src="/images/home/cta-root.webp"
           alt=""
           aria-hidden="true"
           className="hidden lg:block absolute right-0 top-0 h-full w-[30%] object-cover opacity-70 pointer-events-none select-none"

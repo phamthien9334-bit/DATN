@@ -3,14 +3,23 @@ import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { 
   FaDna, FaSearch, FaCogs, FaCheckCircle, FaExclamationTriangle, 
-  FaCopy, FaFilter, FaLayerGroup 
+  FaCopy, FaFilter, FaLayerGroup, FaDownload 
 } from 'react-icons/fa';
+import { downloadCsv } from '../common/downloadCsv';
 import TermHelp from '../common/TermHelp';
 import { ColoredSequenceInput, NucleotideLegend } from '../common/ColoredSequence';
 import { CMD2_FRAGMENT, GBSS1_FRAGMENT, GBSS1_PRIMER } from "../../data/sampleSequences";
 
 export default function BlastTool({ initialSequence = '', onSelectGene, onSendToPrimer }) {
   const { t } = useTranslation();
+
+  const exportHits = () => {
+    downloadCsv(
+      'cassava_blast_hits.csv',
+      ['ncbi_gene_id', 'gene', 'chromosome', 'identity_percent', 'query_cover', 'e_value', 'bit_score', 'query_start', 'query_end', 'subject_start', 'subject_end', 'strand'],
+      blastResult.hits.map((h) => [h.uid, h.gene_name, h.chromosome, h.identity_percent, h.query_cover, h.e_value, h.bit_score, h.query_start, h.query_end, h.subject_start, h.subject_end, h.strand]),
+    );
+  };
 
   // Query state
   const [querySequence, setQuerySequence] = useState(initialSequence || '');
@@ -283,6 +292,9 @@ export default function BlastTool({ initialSequence = '', onSelectGene, onSendTo
             </div>
 
             <div className="flex gap-2.5 text-xs">
+              <button onClick={exportHits} className="bg-white text-primary-dark px-3 py-1.5 rounded-xl border border-green-200 font-semibold flex items-center gap-2 hover:bg-green-50">
+                <FaDownload /> {t("blast_ui.export_csv")}
+              </button>
               <div className="bg-green-50 text-primary-dark px-3 py-1.5 rounded-xl border border-green-100 text-center font-semibold">
                 <span className="text-[10px] text-gray-500 block">{t("blast_ui.kpi_ident")}</span>
                 <span className="text-base font-bold text-primary">{blastResult.hits[0].identity_percent}%</span>

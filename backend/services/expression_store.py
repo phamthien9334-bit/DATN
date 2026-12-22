@@ -1,9 +1,8 @@
 """
-expression_store.py - Private per-tissue gene expression data.
+expression_store.py - Per-tissue gene expression data.
 
-Kept in its own SQLite file (never in gene_cache.db) so the confidential values
-can be stored, backed up and excluded from builds separately. Access is granted
-per account with scripts/expression_access.py.
+Kept in its own SQLite file (never in gene_cache.db) so the dataset can be
+stored, backed up and replaced separately.
 """
 
 import json
@@ -45,7 +44,6 @@ def _connect() -> sqlite3.Connection:
     conn = sqlite3.connect(db_path())
     conn.execute("CREATE TABLE IF NOT EXISTS expression (gene_key TEXT PRIMARY KEY, gene TEXT NOT NULL, values_json TEXT NOT NULL)")
     conn.execute("CREATE TABLE IF NOT EXISTS expression_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
-    conn.execute("CREATE TABLE IF NOT EXISTS expression_access (user_id TEXT PRIMARY KEY, email TEXT NOT NULL)")
     return conn
 
 
@@ -78,22 +76,3 @@ def get_expression(gene_id: str):
         ],
     }
 
-
-def has_access(user_id: str) -> bool:
-    with closing(_connect()) as conn:
-        return conn.execute("SELECT 1 FROM expression_access WHERE user_id = ?", (user_id,)).fetchone() is not None
-
-
-def grant_access(user_id: str, email: str) -> None:
-    with closing(_connect()) as conn, conn:
-        conn.execute("INSERT OR REPLACE INTO expression_access VALUES (?, ?)", (user_id, email))
-
-
-def revoke_access(email: str) -> bool:
-    with closing(_connect()) as conn, conn:
-        return conn.execute("DELETE FROM expression_access WHERE email = ? COLLATE NOCASE", (email,)).rowcount > 0
-
-
-def list_access() -> list:
-    with closing(_connect()) as conn:
-        return [row[0] for row in conn.execute("SELECT email FROM expression_access ORDER BY email")]

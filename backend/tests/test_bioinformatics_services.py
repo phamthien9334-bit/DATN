@@ -59,18 +59,20 @@ def test_primer_design_service_and_endpoint(client):
 
 
 def test_blast_and_primer_specificity_endpoints(client):
-    blast = client.post("/api/genes/blast", json={"sequence": GBSS1_SEQ[:100], "max_hits": 5})
+    # A real fragment of LOC110609003 (MeGBSS1) keeps the test valid for the installed data.
+    real = client.get("/api/genes/110609003/fasta").json()["fasta"].split("\n", 1)[1].replace("\n", "")
+    blast = client.post("/api/genes/blast", json={"sequence": real[200:320], "max_hits": 5})
     assert blast.status_code == 200
     hits = blast.json()["hits"]
     assert len(hits) >= 1
-    assert hits[0]["gene_name"] == "MeGBSS1"
+    assert "LOC110609003" in [hit["gene_name"] for hit in hits]
 
     spec = client.post(
         "/api/genes/primer-specificity",
         json={
-            "forwardPrimer": "ATGGCAGCGACAGAGGTGGCTAAT",
-            "reversePrimer": "TCAGGATGCAGCTGCAGCAGCAAC",
-            "targetGeneId": "MeGBSS1",
+            "forwardPrimer": real[100:122],
+            "reversePrimer": real[600:622].translate(str.maketrans("ACGT", "TGCA"))[::-1],
+            "targetGeneId": "110609003",
         },
     )
     assert spec.status_code == 200

@@ -43,23 +43,6 @@ class GeneDomainsCache(Base):
     data_json = Column(Text, nullable=False)
     timestamp = Column(DateTime, server_default=func.now())
 
-class User(Base):
-    __tablename__ = "users"
-    id = Column(String, primary_key=True, index=True) # UUID string
-    email = Column(String, unique=True, index=True, nullable=False)
-    hashed_password = Column(String, nullable=False)
-    is_verified = Column(String, default="false") # SQLite bool alternative
-    role = Column(String, default="trial") # "trial" or "premium"
-    created_at = Column(DateTime, server_default=func.now())
-    trial_expires_at = Column(DateTime, nullable=True)
-    trial_searches_left = Column(String, default="10") # e.g. 10 free searches
-
-class EmailVerification(Base):
-    __tablename__ = "email_verifications"
-    email = Column(String, primary_key=True, index=True)
-    otp_code = Column(String, nullable=False)
-    expires_at = Column(DateTime, nullable=False)
-
 class ContactMessage(Base):
     __tablename__ = "contact_messages"
     id = Column(Integer, primary_key=True, autoincrement=True)

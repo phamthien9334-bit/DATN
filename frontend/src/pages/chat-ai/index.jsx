@@ -18,7 +18,6 @@ import {
 } from 'react-icons/lu';
 import ReactMarkdown from 'react-markdown';
 import AnimatedPage from '../../components/common/AnimatedPage';
-import { useAuth } from '../../providers/AuthProvider';
 import ChatHeader from './ChatHeader';
 import ChatSidebar from './ChatSidebar';
 import { loadSessions, saveSessions, shrinkImage } from './chatStorage';
@@ -57,7 +56,6 @@ function WelcomeCard() {
 
 export default function ChatAI() {
   const { t, i18n } = useTranslation();
-  const { token } = useAuth();
   const [searchParams] = useSearchParams();
 
   // Sessions state from LocalStorage
@@ -171,10 +169,8 @@ export default function ChatAI() {
 
     try {
       let finalResponse = null;
-      const headers = {
-        'Content-Type': 'application/json',
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      };
+      let finalSources = [];
+      const headers = { 'Content-Type': 'application/json' };
 
       // 1. Try the shared answer cache first. It only holds answers to opening
       // questions without an image, so a follow-up always goes to the model.
@@ -232,9 +228,10 @@ export default function ChatAI() {
           throw new Error('AI response was empty');
         }
         finalResponse = responseData.answer;
+        finalSources = responseData.sources || [];
       }
 
-      setMessages(prev => [...prev, { role: 'model', content: finalResponse }]);
+      setMessages(prev => [...prev, { role: 'model', content: finalResponse, sources: finalSources }]);
     } catch (error) {
       const key = error.status === 429 ? 'chat_ai.too_many' : 'chat_ai.connection_error';
       setMessages(prev => [...prev, { role: 'error', content: t(key) }]);
@@ -305,7 +302,7 @@ export default function ChatAI() {
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="relative flex h-[80vh] min-h-[560px] max-h-[920px] overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-xl shadow-gray-200/60"
+          className="relative flex h-[calc(100svh-13rem)] min-h-[520px] overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-xl shadow-gray-200/60"
         >
           {/* Sidebar (desktop) */}
           <aside className="hidden md:block w-80 shrink-0 border-r border-gray-100" aria-label={t('chat_ai.history')}>
@@ -410,6 +407,26 @@ export default function ChatAI() {
                             </div>
                           )
                         )}
+                        {msg.sources?.length > 0 && (
+                          <div className="mt-4 border-t border-gray-100 pt-3">
+                            <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-gray-500">{t('chat_ai.sources')}</p>
+                            <ol className="space-y-1 text-sm">
+                              {msg.sources.map((source) => (
+                                <li key={`${source.file_id}-${source.page}`} className="flex gap-2">
+                                  <span className="shrink-0 font-semibold text-gray-500">[{source.n}]</span>
+                                  <a
+                                    href={`/api/documents/${source.file_id}#page=${source.page}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="font-semibold text-primary hover:underline"
+                                  >
+                                    {source.title}{source.year ? `, ${source.year}` : ''}, {t('chat_ai.page', { page: source.page })}
+                                  </a>
+                                </li>
+                              ))}
+                            </ol>
+                          </div>
+                        )}
                       </div>
                     </div>
                   </motion.div>
@@ -493,9 +510,6 @@ export default function ChatAI() {
                   </button>
                 </div>
               </div>
-              <p className="mt-3 text-center text-xs italic text-gray-500 hidden md:block">
-                {t('chat_ai.warning')}
-              </p>
             </div>
           </div>
         </motion.div>

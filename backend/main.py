@@ -15,15 +15,13 @@ logging.basicConfig(
 from core.security import load_env_files
 load_env_files()
 
-from api.routers import genes, chat, workspace, auth, contact, expression, news
+from api.routers import genes, chat, workspace, contact, expression, news, documents
 from db.database import create_tables
 from services import news_service
-from services.demo_account import ensure_demo_account
 from anyio import CapacityLimiter
 from anyio.lowlevel import RunVar
 
 create_tables()
-ensure_demo_account()
 
 
 @asynccontextmanager
@@ -34,7 +32,7 @@ async def lifespan(_app: FastAPI):
     yield
 
 
-app = FastAPI(title="Cassava Hub AI API - Refactored", lifespan=lifespan)
+app = FastAPI(title="Cassava Hub API", lifespan=lifespan)
 
 ENVIRONMENT = os.getenv("ENV", "development").strip().lower()
 
@@ -88,13 +86,13 @@ app.add_middleware(
 )
 
 # Include Routers
-app.include_router(auth.router)
 app.include_router(genes.router)
 app.include_router(chat.router)
 app.include_router(workspace.router)
 app.include_router(expression.router)
 app.include_router(contact.router)
 app.include_router(news.router)
+app.include_router(documents.router)
 
 @app.get("/")
 def read_root():

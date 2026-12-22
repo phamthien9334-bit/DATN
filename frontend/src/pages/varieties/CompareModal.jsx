@@ -3,11 +3,10 @@ import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { FaTimes } from "react-icons/fa";
-import RangeBar from "./RangeBar";
+import { LevelChip } from "./StatTile";
 import {
   REGION_STYLES,
-  STARCH_DOMAIN,
-  YIELD_DOMAIN,
+  formatRange,
   imageOf,
   parseCharacteristics,
   parseRange,
@@ -17,7 +16,7 @@ import {
 // Side-by-side comparison of 2-3 varieties. Characteristic sections are
 // lined up by their label (Hình thái, Nông học, Kháng bệnh, ...).
 export default function CompareModal({ varieties, onClose, onRemove }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const parsed = useMemo(() => varieties.map((v) => parseCharacteristics(v.characteristics)), [varieties]);
   const sectionLabels = useMemo(() => {
@@ -92,7 +91,8 @@ export default function CompareModal({ varieties, onClose, onRemove }) {
                 <th scope="row" className={rowHead}>{t("var_ui.lbl_starch")}</th>
                 {varieties.map((v) => (
                   <td key={v.id} className={cell}>
-                    <RangeBar label="" unit="%" range={parseRange(v.starch)} domain={STARCH_DOMAIN} barClass="bg-amber-500" />
+                    <span className="font-bold text-gray-900 tabular-nums">{formatRange(parseRange(v.starch), i18n.language)} %</span>
+                    <LevelChip variety={v} field="starch" className="ml-2" />
                   </td>
                 ))}
               </tr>
@@ -100,7 +100,8 @@ export default function CompareModal({ varieties, onClose, onRemove }) {
                 <th scope="row" className={rowHead}>{t("var_ui.lbl_yield")}</th>
                 {varieties.map((v) => (
                   <td key={v.id} className={cell}>
-                    <RangeBar label="" unit={t("var_ui.unit_yield")} range={parseRange(v.yield)} domain={YIELD_DOMAIN} barClass="bg-primary" />
+                    <span className="font-bold text-gray-900 tabular-nums">{formatRange(parseRange(v.yield), i18n.language)} {t("var_ui.unit_yield")}</span>
+                    <LevelChip variety={v} field="yield" className="ml-2" />
                   </td>
                 ))}
               </tr>

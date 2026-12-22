@@ -2,6 +2,7 @@
 // splitting the free-text characteristics into labelled sections.
 
 import { cassavaVarieties as viVarieties } from "../../data/cassavaVarieties";
+import { VARIETY_EVIDENCE } from "../../data/varietySources";
 
 export const SCIENTIFIC_NAME = "Manihot esculenta Crantz";
 export const PAGE_SIZE = 9;
@@ -11,8 +12,8 @@ export const REGIONS = ["vn", "th", "africa", "latam", "asia"];
 
 // Breeding/origin region per variety id (same ids in the vi and en data).
 const REGION_BY_ID = {
-  vn: [1, 2, 3, 4, 7, 8, 11, 12, 13, 14, 18, 19, 25, 26, 29, 30, 31, 32, 33],
-  th: [5, 6, 15, 16, 17, 28],
+  vn: [1, 2, 3, 4, 7, 8, 11, 12, 13, 14, 18, 19, 25, 26, 29, 30, 31, 32, 33, 51, 52, 53],
+  th: [5, 6, 15, 16, 17, 28, 54, 55, 56],
   africa: [9, 10, 22, 23, 24, 35],
   latam: [20, 21, 27, 34, 36, 48, 49, 50],
   asia: [37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47],
@@ -38,9 +39,15 @@ export const YIELD_DOMAIN = [10, 60];
 export const YEAR_DOMAIN = [1970, 2025];
 
 // The English data has no image field; images are keyed by the shared id.
-// They are generic illustrations, not photos of each variety.
+// Most are generic CIAT library photos of cassava, not of that variety. Varieties marked photo: true show a field
+// photo of that variety (CIAT descriptor photos, 2014).
 const imageById = Object.fromEntries(viVarieties.map((v) => [v.id, v.image]));
+const photoIds = new Set(viVarieties.filter((v) => v.photo).map((v) => v.id));
 export const imageOf = (variety) => variety.image || imageById[variety.id] || "/images/var_farm.webp";
+export const isPhoto = (variety) => photoIds.has(variety.id);
+
+// Varieties whose facts were checked against papers in the document library.
+export const hasEvidence = (variety) => Boolean(VARIETY_EVIDENCE[variety.id]);
 
 // Lower-case, strip Vietnamese diacritics, so "giong san" matches "giống sắn".
 export const normalize = (text) =>
@@ -63,7 +70,37 @@ export function parseYear(value) {
   return match ? Number(match[1]) : null;
 }
 
-export const formatRange = ({ lo, hi }) => (lo === hi ? `${lo}` : `${lo}-${hi}`);
+// Locale number formatting: "27,9" in Vietnamese, "27.9" in English, with a
+// hyphen between the ends of a range.
+export const formatNumber = (value, lang = "vi") =>
+  value.toLocaleString(lang === "en" ? "en-US" : "vi-VN", { maximumFractionDigits: 1 });
+
+export const formatRange = ({ lo, hi }, lang = "vi") =>
+  lo === hi ? formatNumber(lo, lang) : `${formatNumber(lo, lang)}-${formatNumber(hi, lang)}`;
+
+// Where a variety stands among all varieties on the page, by the midpoint of
+// its range: quartiles give low, average, good and high.
+export const LEVELS = ["low", "mid", "good", "high"];
+
+export const LEVEL_STYLES = {
+  low: "bg-gray-100 text-gray-600",
+  mid: "bg-sky-50 text-sky-700",
+  good: "bg-emerald-50 text-emerald-700",
+  high: "bg-primary text-white",
+};
+
+const sortedMids = (field) =>
+  viVarieties.map((v) => parseRange(v[field]).mid).filter(Number.isFinite).sort((a, b) => a - b);
+const MIDS = { starch: sortedMids("starch"), yield: sortedMids("yield") };
+
+export function standingOf(variety, field) {
+  const mids = MIDS[field];
+  const mid = parseRange(variety[field]).mid;
+  const below = mids.filter((m) => m < mid).length;
+  const rank = mids.filter((m) => m > mid).length + 1;
+  const level = LEVELS[Math.min(3, Math.floor((below / mids.length) * 4))];
+  return { level, rank, total: mids.length };
+}
 
 // "Intro paragraph\n\n• Label: text\n• Label: text" -> { intro, sections }
 export function parseCharacteristics(text) {

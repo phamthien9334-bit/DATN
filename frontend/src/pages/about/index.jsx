@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { FaLeaf, FaSeedling, FaGlobeAmericas, FaChartLine, FaDna, FaHandHoldingHeart, FaRobot, FaDatabase, FaBookOpen, FaUsers } from "react-icons/fa";
+import { FaLeaf, FaSeedling, FaGlobeAmericas, FaChartLine, FaDna, FaHandHoldingHeart, FaRobot, FaDatabase, FaBookOpen, FaFileAlt } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
 
 export default function About() {
@@ -189,7 +189,7 @@ export default function About() {
           >
             <div className="absolute inset-0 bg-primary/10 rounded-3xl transform -translate-x-4 translate-y-4 group-hover:-translate-x-6 group-hover:translate-y-6 transition-transform duration-500"></div>
             <img 
-              src="/images/about_harvest.webp" 
+              src="/images/var_farm.webp"
               alt={t("gd.alt_harvest")} 
               className="relative z-10 rounded-3xl shadow-2xl object-cover h-full min-h-[500px] w-full group-hover:scale-[1.02] transition-transform duration-500"
             />
@@ -303,7 +303,7 @@ export default function About() {
               { icon: <FaRobot />, title: t("about.grid1_title"), desc: t("about.grid1_desc") },
               { icon: <FaDatabase />, title: t("about.grid2_title"), desc: t("about.grid2_desc") },
               { icon: <FaBookOpen />, title: t("about.grid3_title"), desc: t("about.grid3_desc") },
-              { icon: <FaUsers />, title: t("about.grid4_title"), desc: t("about.grid4_desc") }
+              { icon: <FaFileAlt />, title: t("about.grid4_title"), desc: t("about.grid4_desc") }
             ].map((item, idx) => (
               <div key={idx} className="bg-white p-5 md:p-8 rounded-3xl shadow-xl shadow-gray-200/50 hover:-translate-y-2 transition-transform duration-300 border border-gray-100">
                 <div className="w-14 h-14 bg-primary/10 text-primary rounded-2xl flex items-center justify-center mb-6 text-2xl">

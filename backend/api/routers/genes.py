@@ -16,6 +16,8 @@ from services import advanced_seq_service
 from services import advanced_tools
 from services import primer_designer
 from services import blast_service
+from services import expression_store
+from services import annotation_store
 from core.rate_limit import RateLimit, client_ip
 logger = logging.getLogger(__name__)
 
@@ -55,6 +57,11 @@ class BlastRequest(BaseModel):
     max_hits: Optional[int] = Field(50, ge=1, le=500)
     e_value_cutoff: Optional[float] = 10.0
     word_size: Optional[int] = 11
+
+MAX_BATCH_IDS = 200
+
+class BatchLookupRequest(BaseModel):
+    queries: List[str] = Field(..., min_length=1, max_length=MAX_BATCH_IDS)
 
 class PrimerSpecificityRequest(BaseModel):
     forwardPrimer: str = Field(..., max_length=100)
@@ -172,6 +179,25 @@ def search_genes(
         logger.exception("Gene search for %r failed", q)
         raise HTTPException(status_code=503, detail="Tra cứu gen đang tạm gián đoạn, vui lòng thử lại.") from e
 
+@router.get("/suggest")
+def suggest_genes(q: str = Query(..., max_length=100), limit: int = Query(8, ge=1, le=20)):
+    """Type-ahead suggestions for the search box. Local data only, so it answers at once."""
+    try:
+        loci = annotation_store.suggest_loci(q, limit)
+        genes = [] if loci and len(loci) >= limit else gene_cache.suggest_genes(q, limit - len(loci))
+    except _DATA_SOURCE_ERRORS:
+        logger.exception("Suggestions for %r failed", q)
+        return {"suggestions": []}
+    suggestions = [
+        {"kind": "locus", "value": l["gene_id"], "label": l["gene_id"], "detail": l["description"] or "", "uid": l["ncbi_uid"]}
+        for l in loci
+    ] + [
+        {"kind": "gene", "value": g.get("name") or g["uid"], "label": g.get("name") or g["uid"],
+         "detail": g.get("description") or "", "uid": g["uid"], "chromosome": g.get("chromosome")}
+        for g in genes
+    ]
+    return {"suggestions": suggestions}
+
 @router.get("/all")
 def get_all_genes(
     page: int = Query(1, ge=1),
@@ -244,6 +270,39 @@ def blast_search(req: BlastRequest, request: Request):
         word_size=req.word_size or 11
     )
 
+@router.post("/batch-lookup")
+def batch_lookup(req: BatchLookupRequest, request: Request):
+    """Resolve many gene identifiers at once: NCBI Gene ID, symbol, locus tag or LOC ID."""
+    _limit_tools(request)
+    seen = set()
+    rows = []
+    for raw in req.queries:
+        query = raw.strip()[:200]
+        if not query or query.lower() in seen:
+            continue
+        seen.add(query.lower())
+        try:
+            gene = gene_cache.resolve_gene_id(query)
+            has_expression = expression_store.get_expression(query) is not None
+        except _DATA_SOURCE_ERRORS:
+            logger.exception("Batch lookup of %r failed", query)
+            raise HTTPException(status_code=503, detail="Tra cứu gen đang tạm gián đoạn, vui lòng thử lại.")
+        if gene is None:
+            rows.append({"query": query, "found": False, "has_expression": has_expression})
+            continue
+        rows.append({
+            "query": query,
+            "found": True,
+            "uid": gene.get("uid"),
+            "name": gene.get("name"),
+            "locus_tag": gene.get("locus_tag"),
+            "chromosome": gene.get("chromosome"),
+            "description": gene.get("description"),
+            "has_expression": has_expression,
+            "ncbi_url": f"https://www.ncbi.nlm.nih.gov/gene/{gene.get('uid', '')}",
+        })
+    return {"total": len(rows), "found": sum(1 for r in rows if r["found"]), "rows": rows}
+
 @router.post("/primer-specificity")
 def check_primer_specificity(req: PrimerSpecificityRequest, request: Request):
     _limit_tools(request)
@@ -283,6 +342,29 @@ def primer_design(req: PrimerDesignRequest, request: Request):
 
 
 # --- Parameterized Dynamic Endpoints ---
+
+@router.get("/{gene_id}/report")
+def get_gene_report(gene_id: str):
+    """Everything known about one gene in a single record: summary, annotation, expression."""
+    try:
+        summary = gene_cache.resolve_gene_id(gene_id)
+    except _DATA_SOURCE_ERRORS:
+        logger.exception("Resolving %r for the gene report failed", gene_id)
+        raise HTTPException(status_code=503, detail="Tra cứu gen đang tạm gián đoạn, vui lòng thử lại.")
+    key = annotation_store.find_key(gene_id, (summary or {}).get("uid", ""))
+    annotation = annotation_store.get_report(key) if key else None
+    if summary is None and annotation is None:
+        raise HTTPException(status_code=404, detail=f"Không tìm thấy thông tin gen cho '{gene_id}'")
+    if summary is None and annotation["ncbi_uid"]:
+        summary = gene_cache.resolve_gene_id(annotation["ncbi_uid"])
+    expression_id = annotation["gene_id"] if annotation else gene_id
+    return {
+        "query": gene_id,
+        "summary": summary,
+        "annotation": annotation,
+        "annotation_available": annotation_store.is_available(),
+        "expression": expression_store.get_expression(expression_id),
+    }
 
 @router.get("/{gene_id}/analyze")
 def analyze_gene_sequence(gene_id: str):
@@ -339,7 +421,7 @@ def get_gene_details(gene_id: str):
             res["ncbi_url"] = f"https://www.ncbi.nlm.nih.gov/gene/{res.get('uid', gene_id)}"
         return res
     if str(gene_id).isdigit():
-        summaries = ncbi_service._fetch_gene_summaries([gene_id])
+        summaries = _external(ncbi_service.fetch_gene_summaries, [gene_id])
         if summaries:
             return summaries[0]
     raise HTTPException(status_code=404, detail=f"Không tìm thấy thông tin gen cho '{gene_id}'")

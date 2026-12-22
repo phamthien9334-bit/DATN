@@ -164,52 +164,6 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 0 0 2px rgba(44, 76, 59, 0.2);
 }
 
-/* Two overlaid range inputs acting as one min/max slider (varieties filter). */
-.dual-range {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  margin: 0;
-  background: transparent;
-  pointer-events: none;
-  -webkit-appearance: none;
-  appearance: none;
-}
-.dual-range::-webkit-slider-runnable-track {
-  background: transparent;
-}
-.dual-range::-moz-range-track {
-  background: transparent;
-}
-.dual-range::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  pointer-events: auto;
-  width: 18px;
-  height: 18px;
-  border-radius: 9999px;
-  background: var(--color-primary);
-  border: 3px solid #fff;
-  box-shadow: 0 0 0 1px var(--color-primary), 0 1px 3px rgba(0, 0, 0, 0.25);
-  cursor: pointer;
-}
-.dual-range::-moz-range-thumb {
-  pointer-events: auto;
-  width: 14px;
-  height: 14px;
-  border-radius: 9999px;
-  background: var(--color-primary);
-  border: 3px solid #fff;
-  box-shadow: 0 0 0 1px var(--color-primary), 0 1px 3px rgba(0, 0, 0, 0.25);
-  cursor: pointer;
-}
-.dual-range:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0 4px rgba(44, 76, 59, 0.3);
-}
-.dual-range:focus-visible::-moz-range-thumb {
-  box-shadow: 0 0 0 4px rgba(44, 76, 59, 0.3);
-}
-
 /* Scrolling headlines on the home page. They run even when the system asks for less
    motion, so the ticker has its own pause button. */
 .news-ticker-track {

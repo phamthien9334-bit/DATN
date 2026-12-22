@@ -2,23 +2,21 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import {
   FaArrowRight,
+  FaBookOpen,
   FaBookmark,
-  FaFlask,
   FaMapMarkerAlt,
   FaRegBookmark,
   FaRegCalendarAlt,
-  FaSeedling,
   FaUniversity,
 } from "react-icons/fa";
+import StatTile from "./StatTile";
 import {
   COMPARE_MAX,
   SCIENTIFIC_NAME,
-  STARCH_DOMAIN,
-  YIELD_DOMAIN,
-  formatRange,
+  hasEvidence,
   imageOf,
+  isPhoto,
   parseCharacteristics,
-  parseRange,
   regionOf,
 } from "./varietyUtils";
 
@@ -30,32 +28,11 @@ const REGION_TEXT = {
   asia: "text-violet-600",
 };
 
-function MiniStat({ icon: Icon, label, value, range, domain, barClass }) {
-  const [min, max] = domain;
-  const pct = (v) => Math.min(100, Math.max(0, ((v - min) / (max - min)) * 100));
-  const left = pct(range.lo);
-  const width = Math.max(pct(range.hi) - left, 3);
-  return (
-    <div className="flex items-start gap-2.5 rounded-xl bg-gray-50 px-3 py-2.5 min-w-0">
-      <Icon className="mt-1 shrink-0 text-gray-500" aria-hidden="true" />
-      <div className="min-w-0 flex-1">
-        <div className="text-[11px] text-gray-500 leading-tight">{label}</div>
-        <div className="text-sm font-bold text-gray-900 tabular-nums whitespace-nowrap">{value}</div>
-        <div className="relative mt-1.5 h-1 rounded-full bg-gray-200" aria-hidden="true">
-          <div className={`absolute inset-y-0 rounded-full ${barClass}`} style={{ left: `${left}%`, width: `${width}%` }} />
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function VarietyCard({ variety, onOpen, compared, onToggleCompare, compareFull, saved, onToggleSave }) {
   const { t } = useTranslation();
   const { intro } = useMemo(() => parseCharacteristics(variety.characteristics), [variety]);
   const region = regionOf(variety);
   const year = variety.year === "N/A" ? t("var_ui.year_unknown") : variety.year;
-  const starch = parseRange(variety.starch);
-  const yieldRange = parseRange(variety.yield);
   const compareDisabled = compareFull && !compared;
 
   return (
@@ -67,7 +44,7 @@ export default function VarietyCard({ variety, onOpen, compared, onToggleCompare
         <div className="relative shrink-0">
           <img
             src={imageOf(variety)}
-            alt={t("var_ui.illustration_alt", { name: variety.name })}
+            alt={t(isPhoto(variety) ? "var_ui.photo_alt" : "var_ui.illustration_alt", { name: variety.name })}
             loading="lazy"
             className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl object-cover bg-gray-100"
           />
@@ -109,16 +86,20 @@ export default function VarietyCard({ variety, onOpen, compared, onToggleCompare
             <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-md bg-gray-50 px-2 py-0.5 font-medium text-gray-600 tabular-nums">
               <FaRegCalendarAlt aria-hidden="true" /> {year}
             </span>
+            {hasEvidence(variety) && (
+              <span title={t("var_ui.sourced_hint")}
+                className="inline-flex items-center gap-1 whitespace-nowrap rounded-md bg-green-50 px-2 py-0.5 font-medium text-primary">
+                <FaBookOpen aria-hidden="true" /> {t("var_ui.sourced")}
+              </span>
+            )}
           </div>
           {intro && <p className="mt-2 text-sm text-gray-600 leading-snug line-clamp-3">{intro}</p>}
         </div>
       </div>
 
       <div className="grid grid-cols-2 gap-2">
-        <MiniStat icon={FaFlask} label={t("var_ui.lbl_starch")} value={`${formatRange(starch)}%`}
-          range={starch} domain={STARCH_DOMAIN} barClass="bg-amber-500" />
-        <MiniStat icon={FaSeedling} label={t("var_ui.lbl_yield")} value={`${formatRange(yieldRange)} ${t("var_ui.unit_yield")}`}
-          range={yieldRange} domain={YIELD_DOMAIN} barClass="bg-primary" />
+        <StatTile variety={variety} field="starch" />
+        <StatTile variety={variety} field="yield" />
       </div>
 
       <div className="mt-auto flex items-end justify-between gap-3 pt-1">

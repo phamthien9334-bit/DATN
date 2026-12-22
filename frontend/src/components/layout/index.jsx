@@ -3,7 +3,6 @@ import { Outlet, Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "framer-motion";
 import { RiMailFill, RiPhoneFill, RiArrowDownSLine, RiMenu3Fill } from "react-icons/ri";
-import { useAuth } from "../../providers/AuthProvider";
 import { partners } from "../../data/partners";
 import logoCompact from "../../assets/brand/logo-compact.svg";
 import logoMark from "../../assets/brand/logo-mark.svg";
@@ -12,11 +11,12 @@ import logoFullDark from "../../assets/brand/logo-full-dark.svg";
 export default function Layout() {
   const location = useLocation();
   const { t, i18n } = useTranslation();
-  const { user, logout } = useAuth();
 
   const [isLangOpen, setIsLangOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isLibraryOpen, setIsLibraryOpen] = useState(false);
   const langRef = useRef(null);
+  const libraryRef = useRef(null);
 
   const languages = [
     { code: "vi", label: "Tiếng Việt", flag: "https://flagcdn.com/w40/vn.png" },
@@ -36,13 +36,24 @@ export default function Layout() {
       if (langRef.current && !langRef.current.contains(event.target)) {
         setIsLangOpen(false);
       }
+      if (libraryRef.current && !libraryRef.current.contains(event.target)) {
+        setIsLibraryOpen(false);
+      }
     };
+    const handleEscape = (event) => {
+      if (event.key === "Escape") setIsLibraryOpen(false);
+    };
+    document.addEventListener("keydown", handleEscape);
     document.addEventListener("mousedown", handleClickOutside);
     
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
     };
   }, []);
+
+  // Moving to another page closes the menu.
+  useEffect(() => setIsLibraryOpen(false), [location.pathname, location.hash]);
 
   const navItems = [
     { label: t("nav.home"), path: "/" },
@@ -51,9 +62,20 @@ export default function Layout() {
     { label: t("nav.diseases"), path: "/benh-cay" },
     { label: t("nav.gene_lookup"), path: "/tra-cuu-gen" },
     { label: t("nav.ai_assistant"), path: "/tro-chuyen-ai" },
-    { label: t("nav.news"), path: "/tin-moi" },
+    {
+      label: t("nav.library"),
+      children: [
+        { label: t("nav.news"), path: "/tin-moi" },
+        { label: t("nav.documents"), path: "/tai-lieu" },
+        { label: t("nav.genomics_docs"), path: "/tai-lieu", hash: "#he-gen" },
+        { label: t("nav.guide"), path: "/huong-dan" },
+      ],
+    },
     { label: t("nav.contact"), path: "/lien-he" },
   ];
+
+  const isChildActive = (child) =>
+    location.pathname === child.path && (child.hash ? location.hash === child.hash : location.hash !== "#he-gen");
 
   return (
     <div className="min-h-screen relative font-sans flex flex-col global-bg">
@@ -78,7 +100,57 @@ export default function Layout() {
 
           {/* Desktop Navigation */}
           <nav className="hidden xl:flex items-center space-x-1 ml-4 whitespace-nowrap">
-            {navItems.map((item) => (
+            {navItems.map((item) => item.children ? (
+              <div
+                key={item.label}
+                ref={libraryRef}
+                className="relative"
+                onMouseEnter={() => setIsLibraryOpen(true)}
+                onMouseLeave={() => setIsLibraryOpen(false)}
+              >
+                <button
+                  type="button"
+                  aria-haspopup="menu"
+                  aria-expanded={isLibraryOpen}
+                  onClick={() => setIsLibraryOpen((open) => !open)}
+                  className={`flex items-center gap-1 px-2.5 2xl:px-5 py-2.5 rounded-full text-sm 2xl:text-base font-semibold transition-all duration-300 ${
+                    item.children.some(isChildActive)
+                      ? "bg-primary text-white shadow-md shadow-primary/30"
+                      : "text-gray-600 hover:bg-green-50 hover:text-primary"
+                  }`}
+                >
+                  {item.label}
+                  <RiArrowDownSLine className={`w-5 h-5 transition-transform ${isLibraryOpen ? "rotate-180" : ""}`} />
+                </button>
+                <AnimatePresence>
+                  {isLibraryOpen && (
+                    <motion.div
+                      role="menu"
+                      initial={{ opacity: 0, y: -6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.15 }}
+                      className="absolute left-0 top-full pt-2 z-50"
+                    >
+                      <div className="w-60 overflow-hidden rounded-2xl border border-gray-100 bg-white py-2 shadow-xl">
+                        {item.children.map((child) => (
+                          <Link
+                            key={child.label}
+                            role="menuitem"
+                            to={{ pathname: child.path, hash: child.hash || "" }}
+                            className={`block px-5 py-2.5 text-sm 2xl:text-base font-semibold transition-colors ${
+                              isChildActive(child) ? "bg-primary/10 text-primary" : "text-gray-700 hover:bg-green-50 hover:text-primary"
+                            }`}
+                          >
+                            {child.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            ) : (
               <Link
                 key={item.path}
                 to={item.path}
@@ -92,41 +164,8 @@ export default function Layout() {
               </Link>
             ))}
             
-            {/* Auth Buttons */}
-            <div className="flex items-center ml-2 pl-2 2xl:ml-4 2xl:pl-4 border-l border-gray-200">
-              {user ? (
-                <div className="flex items-center gap-3">
-                  <div className="flex flex-col text-right">
-                    <span className="text-sm font-bold text-gray-800">{user.email.split('@')[0]}</span>
-                    <span className="text-xs text-gray-500">{user.email}</span>
-                  </div>
-                  <button 
-                    onClick={logout}
-                    className="px-4 py-2 rounded-full text-sm font-semibold text-red-600 hover:bg-red-50 border border-transparent hover:border-red-100 transition-all duration-300"
-                  >
-                    {t("auth.logout")}
-                  </button>
-                </div>
-              ) : (
-                <div className="flex items-center gap-2">
-                  <Link 
-                    to="/login"
-                    className="px-4 py-2 rounded-full text-sm font-semibold text-gray-700 hover:text-primary hover:bg-gray-50 transition-all duration-300"
-                  >
-                    {t("auth.login_title")}
-                  </Link>
-                  <Link 
-                    to="/register"
-                    className="px-4 py-2 rounded-full text-sm font-semibold bg-primary text-white hover:bg-green-600 shadow-md shadow-primary/20 transition-all duration-300"
-                  >
-                    {t("auth.register_title")}
-                  </Link>
-                </div>
-              )}
-            </div>
-            
             {/* Custom Language Switcher */}
-            <div className="relative ml-2" ref={langRef}>
+            <div className="relative ml-2 pl-2 2xl:ml-4 2xl:pl-4 border-l border-gray-200" ref={langRef}>
               <button
                 onClick={() => setIsLangOpen(!isLangOpen)}
                 className="flex items-center gap-2 px-3 py-2 rounded-full border border-gray-200 bg-white hover:bg-gray-50 hover:border-primary/50 transition-all duration-300 shadow-sm group"
@@ -189,6 +228,25 @@ export default function Layout() {
             >
               <div className="flex flex-col gap-2">
                 {navItems.map((item) => {
+                  if (item.children) {
+                    return (
+                      <div key={item.label} className="mt-2">
+                        <p className="px-4 pb-1 text-xs font-bold uppercase tracking-wide text-gray-400">{item.label}</p>
+                        {item.children.map((child) => (
+                          <Link
+                            key={child.label}
+                            to={{ pathname: child.path, hash: child.hash || "" }}
+                            onClick={() => setIsMobileMenuOpen(false)}
+                            className={`ml-2 px-4 py-2.5 rounded-2xl text-base font-bold transition-all flex items-center ${
+                              isChildActive(child) ? "bg-primary text-white shadow-md shadow-primary/20" : "text-gray-700 hover:bg-gray-50 hover:text-primary"
+                            }`}
+                          >
+                            {child.label}
+                          </Link>
+                        ))}
+                      </div>
+                    );
+                  }
                   const isActive = location.pathname === item.path;
                   return (
                     <Link
@@ -208,47 +266,8 @@ export default function Layout() {
                 })}
               </div>
 
-              {/* Mobile Auth & Lang */}
+              {/* Mobile language */}
               <div className="mt-6 pt-6 border-t border-gray-100 flex flex-col gap-4">
-                {user ? (
-                  <div className="flex flex-col gap-3">
-                    <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-2xl">
-                      <div className="w-10 h-10 rounded-full bg-primary/20 text-primary font-bold flex items-center justify-center">
-                        {user.email?.[0]?.toUpperCase() || "U"}
-                      </div>
-                      <div className="flex flex-col">
-                        <span className="font-bold text-gray-900 text-sm">{user.email.split('@')[0]}</span>
-                        <span className="text-xs text-gray-500">{user.email}</span>
-                      </div>
-                    </div>
-                    <button 
-                      onClick={() => {
-                        logout();
-                        setIsMobileMenuOpen(false);
-                      }}
-                      className="w-full py-3 rounded-xl text-sm font-bold text-red-600 bg-red-50 hover:bg-red-100 transition-colors"
-                    >
-                      {t("auth.logout")}
-                    </button>
-                  </div>
-                ) : (
-                  <div className="grid grid-cols-2 gap-3">
-                    <Link 
-                      to="/login"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="py-3 rounded-xl text-sm font-bold text-gray-700 bg-white border border-gray-200 text-center hover:text-primary transition-colors"
-                    >
-                      {t("auth.login_title")}
-                    </Link>
-                    <Link 
-                      to="/register"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="py-3 rounded-xl text-sm font-bold bg-primary text-white text-center hover:bg-primary-dark transition-colors shadow-md shadow-primary/20"
-                    >
-                      {t("auth.register_title")}
-                    </Link>
-                  </div>
-                )}
                 <div className="grid grid-cols-2 gap-3">
                   {languages.map((lang) => (
                     <button
@@ -298,6 +317,7 @@ export default function Layout() {
               <li><Link to="/benh-cay" className="hover:text-white transition-colors flex items-center gap-2 text-lg">{t("nav.diseases")}</Link></li>
               <li><Link to="/tra-cuu-gen" className="hover:text-white transition-colors flex items-center gap-2 text-lg">{t("nav.gene_lookup")}</Link></li>
               <li><Link to="/tro-chuyen-ai" className="hover:text-white transition-colors flex items-center gap-2 text-lg">{t("nav.ai_assistant")}</Link></li>
+              <li><Link to="/tai-lieu" className="hover:text-white transition-colors flex items-center gap-2 text-lg">{t("nav.documents")}</Link></li>
             </ul>
           </div>
 

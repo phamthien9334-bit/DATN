@@ -3,31 +3,85 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { FaArrowRightLong, FaArrowUpRightFromSquare, FaPause, FaPlay } from "react-icons/fa6";
 import useNews from "../../components/news/useNews";
+import { cassavaDiseases as viDiseases } from "../../data/cassavaDiseases";
+import { cassavaDiseases as enDiseases } from "../../data/cassavaDiseases_en";
 
 const SLIDE_SECONDS = 7;
 const FEATURED_COUNT = 5;
-// Articles come without pictures, so each topic has its own illustrations.
+// Articles come without pictures, so each one gets a real photo. Disease and
+// pest news shows the handbook photo of the problem named in the title, other
+// topics show field photos of real varieties.
 const TOPIC_IMAGES = {
-  disease: ["/images/cat-benh.webp", "/images/about_disease.webp"],
-  genetics: ["/images/cat-gen.webp", "/images/about_biology.webp"],
-  farming: ["/images/hero-bg.webp", "/images/about_harvest.webp", "/images/hero-bg-2.webp"],
+  genetics: [
+    { src: "/images/home/gen-1.webp", variety: "KM 98-5" },
+    { src: "/images/home/gen-2.webp", variety: "KM 140" },
+  ],
+  farming: [
+    { src: "/images/home/farm-1.webp", variety: "KM 140" },
+    { src: "/images/home/farm-2.webp", variety: "KM 98-5" },
+    { src: "/images/home/farm-3.webp", variety: "KM 94" },
+  ],
 };
-const GALLERY = ["km94", "red_petiole", "giant", "flower", "yellow", "farm", "flood", "red", "short"];
+
+// Disease page ids with a photo, matched against the English article title.
+const PEST_PHOTOS = [
+  [/whitefl|bemisia|aleyrod/i, 14],
+  [/mealybug|phenacoccus/i, 12],
+  [/mosaic|\bcmd\b|begomovir/i, 1],
+  [/brown streak|\bcbsd\b/i, 2],
+  [/witches|phytoplasma/i, 3],
+  [/bacterial blight|xanthomonas|\bcbb\b/i, 4],
+  [/brown leaf spot|cercospor/i, 5],
+  [/anthracnose|colletotrichum/i, 7],
+  [/root rot|phytophthora|fusarium/i, 8],
+  [/\bmites?\b|tetranychus|mononychellus/i, 13],
+  [/thrips/i, 15],
+  [/hornworm|erinnyis/i, 16],
+];
+const PEST_FALLBACK = [1, 2, 4, 7, 8];
+const pestImage = (id) => ({ src: `/images/diseases/disease-${String(id).padStart(2, "0")}.webp`, disease: id });
+
+const imageFor = (article, index) => {
+  if (article.topic === "disease") {
+    const match = PEST_PHOTOS.find(([pattern]) => pattern.test(article.title));
+    return pestImage(match ? match[1] : PEST_FALLBACK[index % PEST_FALLBACK.length]);
+  }
+  const images = TOPIC_IMAGES[article.topic];
+  return images[index % images.length];
+};
+
+// "Bọ phấn trắng (Whitefly)" -> "Bọ phấn trắng"
+const diseaseName = (id, language) => {
+  const list = language === "en" ? enDiseases : viDiseases;
+  return (list.find((d) => d.id === id)?.name ?? "").replace(/\s*\(.*\)\s*$/, "");
+};
+
+// Field photos of the varieties from the shared dataset.
+const GALLERY = [
+  { src: "/images/home/gallery-1.webp", variety: "KM 94" },
+  { src: "/images/home/gallery-2.webp", variety: "KM 98-5" },
+  { src: "/images/home/gallery-3.webp", variety: "KM 140" },
+  { src: "/images/home/gallery-4.webp", variety: "KM 140" },
+  { src: "/images/home/gallery-5.webp", variety: "KM 98-5" },
+  { src: "/images/home/gallery-6.webp", variety: "KM 98-5" },
+  { src: "/images/home/gallery-7.webp", variety: "KM 94" },
+  { src: "/images/home/gallery-8.webp", variety: "KM 94" },
+  { src: "/images/home/gallery-9.webp", variety: "KM 94" },
+];
 
 const formatDate = (value, language) =>
   new Date(`${value}T00:00:00`).toLocaleDateString(language === "en" ? "en-GB" : "vi-VN");
 
-// Newest articles on the topics growers care about most, each with an illustration.
+// Newest articles on the topics growers care about most, each with a picture.
 const pickFeatured = (articles) => {
   const used = {};
   return articles
-    .filter((article) => TOPIC_IMAGES[article.topic])
+    .filter((article) => article.topic === "disease" || TOPIC_IMAGES[article.topic])
     .slice(0, FEATURED_COUNT)
     .map((article) => {
-      const images = TOPIC_IMAGES[article.topic];
       const index = used[article.topic] ?? 0;
       used[article.topic] = index + 1;
-      return { ...article, image: images[index % images.length] };
+      return { ...article, image: imageFor(article, index) };
     });
 };
 
@@ -113,7 +167,15 @@ function Featured({ articles }) {
       className={`grid overflow-hidden rounded-xl bg-white shadow-md ${count ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,3fr)]" : ""}`}
     >
       <div className="relative h-[300px] overflow-hidden bg-gray-900 md:h-[420px]">
-        <img key={current?.image} src={current?.image ?? "/images/hero-bg.webp"} alt="" className="h-full w-full object-cover" />
+        {current?.image.disease ? (
+          // Handbook photos are small and often upright: show the whole photo over a blurred copy.
+          <div key={current.image.src} className="absolute inset-0">
+            <img src={current.image.src} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-xl" />
+            <img src={current.image.src} alt="" className="relative mx-auto h-full w-auto max-w-full object-contain" />
+          </div>
+        ) : (
+          <img key={current?.image.src} src={current?.image.src ?? "/images/home/farm-1.webp"} alt="" className="h-full w-full object-cover" />
+        )}
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/70 to-transparent px-5 pb-5 pt-20 text-white md:px-7 md:pb-6">
           {current ? (
             <>
@@ -132,7 +194,9 @@ function Featured({ articles }) {
             <p className="max-w-2xl text-lg font-semibold leading-relaxed md:text-xl">{t("home.hero_desc")}</p>
           )}
         </div>
-        {current && <span className="absolute right-3 top-3 rounded bg-black/60 px-2 py-1 text-xs text-white">{t("news.illustration")}</span>}
+        {current && <span className="absolute right-3 top-3 rounded bg-black/60 px-2 py-1 text-xs text-white">{current.image.disease
+          ? t("news.photo_pest", { name: diseaseName(current.image.disease, i18n.language) })
+          : t("news.photo_of", { variety: current.image.variety })}</span>}
       </div>
 
       {count > 0 && (
@@ -181,7 +245,7 @@ export default function NewsPortal({ search }) {
           <section aria-labelledby="intro-heading">
             <BlockTitle id="intro-heading" to="/gioi-thieu" linkLabel={t("home.btn_details")}>{t("home.intro_label")}</BlockTitle>
             <div className="mt-5 grid gap-6 md:grid-cols-[280px_minmax(0,1fr)]">
-              <img src="/images/intro.webp" alt={t("gd.alt_farmer")} className="h-56 w-full rounded-xl object-cover md:h-full md:max-h-80" />
+              <img src="/images/home/intro-field.webp" alt={t("news.intro_alt")} className="h-56 w-full rounded-xl object-cover md:h-full md:max-h-80" />
               <div>
                 <h3 className="text-xl font-bold leading-snug text-gray-900 md:text-2xl">{t("home.intro_heading")}</h3>
                 <p className="mt-3 leading-relaxed text-gray-700">{t("home.intro_p2")}</p>
@@ -212,8 +276,15 @@ export default function NewsPortal({ search }) {
           <section aria-labelledby="gallery-heading">
             <BlockTitle id="gallery-heading" to="/giong-cay" linkLabel={t("home.gallery_link")}>{t("home.gallery_title")}</BlockTitle>
             <div className="mt-4 grid grid-cols-3 gap-2">
-              {GALLERY.map((name) => (
-                <img key={name} src={`/images/var_${name}.webp`} alt="" loading="lazy" className="aspect-[4/3] w-full rounded-md object-cover" />
+              {GALLERY.map((photo) => (
+                <img
+                  key={photo.src}
+                  src={photo.src}
+                  alt={t("news.photo_of", { variety: photo.variety })}
+                  title={t("news.photo_of", { variety: photo.variety })}
+                  loading="lazy"
+                  className="aspect-[4/3] w-full rounded-md object-cover"
+                />
               ))}
             </div>
           </section>

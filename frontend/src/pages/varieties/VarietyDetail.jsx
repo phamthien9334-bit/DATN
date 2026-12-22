@@ -3,15 +3,13 @@ import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { FaChevronLeft, FaChevronRight, FaTimes } from "react-icons/fa";
-import RangeBar from "./RangeBar";
+import StatTile from "./StatTile";
 import {
   REGION_STYLES,
   SCIENTIFIC_NAME,
-  STARCH_DOMAIN,
-  YIELD_DOMAIN,
   imageOf,
+  isPhoto,
   parseCharacteristics,
-  parseRange,
   regionOf,
 } from "./varietyUtils";
 
@@ -22,18 +20,21 @@ export default function VarietyDetail({ variety, onClose, onPrev, onNext, positi
   const year = variety.year === "N/A" ? t("var_ui.year_unknown") : variety.year;
 
   useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, []);
+
+  useEffect(() => {
     const onKey = (event) => {
       if (event.key === "Escape") onClose();
       if (event.key === "ArrowLeft") onPrev();
       if (event.key === "ArrowRight") onNext();
     };
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", onKey);
-    };
+    return () => window.removeEventListener("keydown", onKey);
   }, [onClose, onPrev, onNext]);
 
   return createPortal(
@@ -81,9 +82,9 @@ export default function VarietyDetail({ variety, onClose, onPrev, onNext, positi
           </div>
           <div className="flex items-end gap-5">
             <figure className="hidden sm:block shrink-0">
-              <img src={imageOf(variety)} alt={t("var_ui.illustration_alt", { name: variety.name })}
+              <img src={imageOf(variety)} alt={t(isPhoto(variety) ? "var_ui.photo_alt" : "var_ui.illustration_alt", { name: variety.name })}
                 className="w-28 h-28 rounded-2xl object-cover ring-4 ring-white/20 bg-white/10" />
-              <figcaption className="mt-1 text-[10px] text-white/60 text-center">{t("var_ui.illustration")}</figcaption>
+              <figcaption className="mt-1 text-[10px] text-white/60 text-center">{t(isPhoto(variety) ? "var_ui.photo" : "var_ui.illustration")}</figcaption>
             </figure>
             <div className="min-w-0">
               <h2 id="variety-detail-title" className="text-3xl sm:text-4xl font-black leading-tight">{variety.name}</h2>
@@ -95,11 +96,9 @@ export default function VarietyDetail({ variety, onClose, onPrev, onNext, positi
 
         {/* Body */}
         <div className="overflow-y-auto px-6 sm:px-8 py-7 space-y-8">
-          <div className="grid sm:grid-cols-2 gap-6">
-            <RangeBar size="lg" label={t("var_ui.lbl_starch")} unit="%" range={parseRange(variety.starch)}
-              domain={STARCH_DOMAIN} barClass="bg-amber-500" />
-            <RangeBar size="lg" label={t("var_ui.lbl_yield")} unit={t("var_ui.unit_yield")} range={parseRange(variety.yield)}
-              domain={YIELD_DOMAIN} barClass="bg-primary-light" />
+          <div className="grid sm:grid-cols-2 gap-4">
+            <StatTile variety={variety} field="starch" size="lg" />
+            <StatTile variety={variety} field="yield" size="lg" />
           </div>
 
           <dl className="grid sm:grid-cols-3 gap-4 text-sm">

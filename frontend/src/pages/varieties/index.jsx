@@ -24,8 +24,10 @@ import {
   STARCH_DOMAIN,
   YEAR_DOMAIN,
   YIELD_DOMAIN,
+  formatNumber,
   formatRange,
   compact,
+  hasEvidence,
   normalize,
   overlaps,
   parseRange,
@@ -41,6 +43,7 @@ const defaultFilters = () => ({
   yield: [...YIELD_DOMAIN],
   year: [...YEAR_DOMAIN],
   savedOnly: false,
+  sourcedOnly: false,
 });
 
 const isFullRange = (value, domain) => value[0] === domain[0] && value[1] === domain[1];
@@ -70,6 +73,7 @@ export default function Varieties() {
   const resultsRef = useRef(null);
 
   const varieties = i18n.language === "en" ? enVarieties : viVarieties;
+  const sourcedCount = useMemo(() => varieties.filter(hasEvidence).length, [varieties]);
 
   useEffect(() => {
     localStorage.setItem(SAVED_KEY, JSON.stringify([...saved]));
@@ -95,6 +99,7 @@ export default function Varieties() {
         if (year === null || year < filters.year[0] || year > filters.year[1]) return false;
       }
       if (filters.savedOnly && !saved.has(v.id)) return false;
+      if (filters.sourcedOnly && !hasEvidence(v)) return false;
       return true;
     });
   }, [varieties, searchTerm, filters, saved]);
@@ -119,7 +124,8 @@ export default function Varieties() {
     (isFullRange(filters.starch, STARCH_DOMAIN) ? 0 : 1) +
     (isFullRange(filters.yield, YIELD_DOMAIN) ? 0 : 1) +
     (isFullRange(filters.year, YEAR_DOMAIN) ? 0 : 1) +
-    (filters.savedOnly ? 1 : 0);
+    (filters.savedOnly ? 1 : 0) +
+    (filters.sourcedOnly ? 1 : 0);
   const hasFilters = Boolean(searchTerm) || activeFilterCount > 0;
 
   const changeFilters = useCallback((updater) => { setFilters(updater); setPage(1); }, []);
@@ -159,8 +165,8 @@ export default function Varieties() {
   const statTiles = [
     { icon: FaDatabase, value: stats.total, label: t("var_ui.stat_varieties") },
     { icon: FaGlobeAsia, value: stats.regions, label: t("var_ui.stat_regions") },
-    { icon: FaFlask, value: `${stats.maxStarch}%`, label: t("var_ui.stat_max_starch") },
-    { icon: FaSeedling, value: `${stats.maxYield} ${t("var_ui.unit_yield")}`, label: t("var_ui.stat_max_yield") },
+    { icon: FaFlask, value: `${formatNumber(stats.maxStarch, i18n.language)} %`, label: t("var_ui.stat_max_starch") },
+    { icon: FaSeedling, value: `${formatNumber(stats.maxYield, i18n.language)} ${t("var_ui.unit_yield")}`, label: t("var_ui.stat_max_yield") },
   ];
 
   return (
@@ -174,7 +180,6 @@ export default function Varieties() {
         image="/images/about_biology.webp"
       >
         <StatTiles className="mt-8" items={statTiles} />
-        <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-gray-800">{t("var_ui.data_note")}</p>
       </PageHeader>
 
       {/* Filters + results */}
@@ -187,6 +192,7 @@ export default function Varieties() {
                 setFilters={changeFilters}
                 regionCounts={regionCounts}
                 savedCount={saved.size}
+                sourcedCount={sourcedCount}
                 onReset={resetFilters}
               />
             </aside>
@@ -294,9 +300,6 @@ export default function Varieties() {
             </div>
 
             <Pagination page={currentPage} pageCount={pageCount} onChange={goToPage} />
-            <p className="mt-8 text-xs text-gray-400">
-              {t("var_ui.scale_note", { starch: STARCH_DOMAIN.join("-"), yield: YIELD_DOMAIN.join("-") })} {t("var_ui.illustration_note")}
-            </p>
           </div>
         </div>
       </section>
@@ -362,7 +365,7 @@ export default function Varieties() {
 }
 
 function VarietyTable({ varieties, onOpen, compareIds, onToggleCompare }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const full = compareIds.length >= COMPARE_MAX;
   return (
     <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
@@ -403,8 +406,8 @@ function VarietyTable({ varieties, onOpen, compareIds, onToggleCompare }) {
                 <td className="px-5 py-3 text-right tabular-nums text-gray-700 whitespace-nowrap">
                   {variety.year === "N/A" ? t("var_ui.year_unknown") : variety.year}
                 </td>
-                <td className="px-5 py-3 text-right tabular-nums font-semibold text-gray-900 whitespace-nowrap">{formatRange(parseRange(variety.starch))}</td>
-                <td className="px-5 py-3 text-right tabular-nums font-semibold text-gray-900 whitespace-nowrap">{formatRange(parseRange(variety.yield))}</td>
+                <td className="px-5 py-3 text-right tabular-nums font-semibold text-gray-900 whitespace-nowrap">{formatRange(parseRange(variety.starch), i18n.language)}</td>
+                <td className="px-5 py-3 text-right tabular-nums font-semibold text-gray-900 whitespace-nowrap">{formatRange(parseRange(variety.yield), i18n.language)}</td>
                 <td className="px-5 py-3 text-gray-600 min-w-[240px]">{variety.creator}</td>
               </tr>
             );

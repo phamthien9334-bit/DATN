@@ -28,13 +28,13 @@ def test_genes_pagination_and_search(client):
     assert search.status_code == 200
     results = search.json()
     assert len(results) >= 1
-    assert results[0]["name"] == "MeGBSS1"
+    assert results[0]["uid"] == "110609003"  # MeGBSS1 is an alias of LOC110609003
 
 
 def test_gene_details_fasta_analyze_and_domains(client):
     detail = client.get("/api/genes/MeGBSS1")
     assert detail.status_code == 200
-    assert detail.json()["chromosome"] == "4"
+    assert detail.json()["chromosome"] == "2"
 
     missing = client.get("/api/genes/NON_EXISTENT_GENE_XYZ_999")
     assert missing.status_code == 404
@@ -51,8 +51,10 @@ def test_gene_details_fasta_analyze_and_domains(client):
     assert 0 < data["gc_content"] < 100
 
     domains = client.get("/api/genes/MeGBSS1/domains")
-    assert domains.status_code == 200
-    assert "domains" in domains.json()
+    # Domains come from NCBI live, so an upstream outage (502) is acceptable here.
+    assert domains.status_code in (200, 502)
+    if domains.status_code == 200:
+        assert "domains" in domains.json()
 
 
 def test_duplicate_gene_routes_removed(client):
@@ -94,3 +96,62 @@ def test_analyze_gene_file_upload(client):
         files={"file": ("notes.txt", io.BytesIO(b"hello"), "text/plain")},
     )
     assert bad.status_code == 400
+
+
+def test_batch_lookup_resolves_mixed_identifiers(client):
+    res = client.post("/api/genes/batch-lookup", json={"queries": ["MeGBSS1", "110609003", "NOT_A_GENE_XYZ", "megbss1", " "]})
+    assert res.status_code == 200
+    body = res.json()
+    # The duplicate and the blank entry are dropped.
+    assert body["total"] == 3
+    assert body["found"] == 2
+    by_query = {row["query"]: row for row in body["rows"]}
+    assert by_query["MeGBSS1"]["uid"] == by_query["110609003"]["uid"] == "110609003"
+    assert by_query["NOT_A_GENE_XYZ"]["found"] is False
+
+
+def test_batch_lookup_rejects_empty_and_oversized_lists(client):
+    assert client.post("/api/genes/batch-lookup", json={"queries": []}).status_code == 422
+    assert client.post("/api/genes/batch-lookup", json={"queries": ["a"] * 201}).status_code == 422
+
+
+def test_gene_report_combines_summary_annotation_and_structure(client):
+    from services import annotation_store
+    import pytest
+
+    if not annotation_store.is_available():
+        pytest.skip("annotation.db is not installed")
+
+    # An NCBI Gene ID and its Manes locus must open the same report.
+    by_ncbi = client.get("/api/genes/110609003/report")
+    assert by_ncbi.status_code == 200
+    annotation = by_ncbi.json()["annotation"]
+    assert annotation["gene_id"] == "Manes.02G001000"
+    assert annotation["chromosome"] == "2"
+    assert annotation["transcripts"] and annotation["transcripts"][0]["exons"]
+    assert annotation["start"] < annotation["end"]
+
+    by_locus = client.get("/api/genes/Manes.02G001000/report")
+    assert by_locus.status_code == 200
+    assert by_locus.json()["annotation"]["ncbi_uid"] == "110609003"
+
+    assert client.get("/api/genes/NOT_A_GENE_XYZ_999/report").status_code == 404
+
+
+def test_suggest_matches_names_ids_and_loci(client):
+    names = client.get("/api/genes/suggest?q=SWEET")
+    assert names.status_code == 200
+    found = names.json()["suggestions"]
+    assert found and all(item["kind"] == "gene" for item in found)
+
+    by_id = client.get("/api/genes/suggest?q=1106090").json()["suggestions"]
+    assert any(item["uid"] == "110609003" for item in by_id)
+
+    # One character is too little to suggest anything, and wildcards are plain text.
+    assert client.get("/api/genes/suggest?q=g").json()["suggestions"] == []
+    assert client.get("/api/genes/suggest?q=%25%25").json()["suggestions"] == []
+
+    from services import annotation_store
+    if annotation_store.is_available():
+        loci = client.get("/api/genes/suggest?q=Manes.02G0010").json()["suggestions"]
+        assert loci and loci[0]["kind"] == "locus" and loci[0]["value"].startswith("Manes.02G0010")

@@ -6,6 +6,7 @@ import {
   FaCopy, FaShieldAlt, FaFlask, FaCheck, FaTimes, FaArrowRight 
 } from 'react-icons/fa';
 import TermHelp from '../common/TermHelp';
+import { downloadCsv } from '../common/downloadCsv';
 import ColoredSequence, { NucleotideLegend, ColoredSequenceInput } from '../common/ColoredSequence';
 import { CMD2_FRAGMENT, GBSS1_FRAGMENT, SAMPLE_PRIMER_PAIRS } from '../../data/sampleSequences';
 
@@ -191,6 +192,14 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
     } finally {
       setSpecLoading(false);
     }
+  };
+
+  const exportPrimers = () => {
+    const rows = results.flatMap((p, i) => [
+      [`pair${i + 1}_F`, p.forward, p.forward.length, p.fw_tm, p.fw_gc, p.fw_pos + 1, p.product_size],
+      [`pair${i + 1}_R`, p.reverse, p.reverse.length, p.rv_tm, p.rv_gc, p.rv_pos, p.product_size],
+    ]);
+    downloadCsv('primers.csv', ['name', 'sequence_5to3', 'length_bp', 'tm_c', 'gc_percent', 'template_5prime_position', 'product_bp'], rows);
   };
 
   const openQuickCheck = async (pair, idx) => {
@@ -427,8 +436,17 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
                   {t("primer_ui.results_title")} ({results.length})
                 </h3>
               </div>
-              <NucleotideLegend />
-              
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <NucleotideLegend />
+                <button
+                  type="button"
+                  onClick={exportPrimers}
+                  className="px-4 py-2 rounded-full bg-green-50 text-primary-dark text-sm font-semibold border border-green-100 hover:bg-primary hover:text-white transition-colors"
+                >
+                  {t("primer_ui.export_csv")}
+                </button>
+              </div>
+
               <div className="space-y-5">
                 {results.map((p, idx) => (
                   <motion.div 

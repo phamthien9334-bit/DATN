@@ -7,7 +7,6 @@ import unittest
 from pathlib import Path
 
 _TMP = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
-os.environ["DATABASE_URL"] = f"sqlite:///{_TMP.name}/users.db"
 os.environ["EXPRESSION_DB_PATH"] = f"{_TMP.name}/expression.db"
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -15,9 +14,6 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from api.routers import expression
-from core.security import create_access_token
-from db.database import Base, SessionLocal, engine
-from db.models import User
 from scripts.import_expression import load_rows
 from services import expression_store
 
@@ -28,12 +24,6 @@ URL = "/api/expression/Manes.99G000001"
 class ExpressionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        Base.metadata.create_all(bind=engine)
-        with SessionLocal() as db:
-            for name in ("approved", "other"):
-                db.add(User(id=name, email=f"{name}@example.com", hashed_password="x", is_verified="true"))
-            db.commit()
-        expression_store.grant_access("approved", "approved@example.com")
         app = FastAPI()
         app.include_router(expression.router)
         cls.client = TestClient(app)
@@ -46,31 +36,20 @@ class ExpressionTests(unittest.TestCase):
         path.write_text(header + body, encoding="utf-8")
         return load_rows(str(path))
 
-    def get(self, url=URL, name=None):
-        headers = {"Authorization": f"Bearer {create_access_token({'sub': f'{name}@example.com'})}"} if name else {}
-        return self.client.get(url, headers=headers)
+    def get(self, url=URL):
+        return self.client.get(url)
 
-    def test_requires_login_and_grant(self):
-        self.assertEqual(self.get().status_code, 401)
-        self.assertEqual(self.get(name="other").status_code, 403)
-        # Unknown genes answer the same way, so gene presence does not leak.
-        self.assertEqual(self.get("/api/expression/nope", "other").status_code, 403)
+    def test_open_without_login(self):
+        self.assertEqual(self.get().status_code, 200)
 
     def test_returns_every_tissue_for_id_variants(self):
         for gene in ("Manes.99G000001", "manes_99g000001", "Manes.99G000001.1"):
-            res = self.get(f"/api/expression/{gene}", "approved")
+            res = self.get(f"/api/expression/{gene}")
             self.assertEqual(res.status_code, 200)
-            self.assertEqual(res.headers["cache-control"], "no-store")
             values = {item["tissue"]: item["value"] for item in res.json()["values"]}
             self.assertEqual(list(values), list(expression_store.TISSUES))
             self.assertEqual((values["FEC"], values["RAM"], values["storage root"]), (1, 8, None))
-        self.assertEqual(self.get("/api/expression/Manes.99G000002", "approved").status_code, 404)
-
-    def test_revoke(self):
-        expression_store.grant_access("other", "other@example.com")
-        self.assertEqual(self.get(name="other").status_code, 200)
-        self.assertTrue(expression_store.revoke_access("OTHER@example.com"))
-        self.assertEqual(self.get(name="other").status_code, 403)
+        self.assertEqual(self.get("/api/expression/Manes.99G000002").status_code, 404)
 
     def test_import_errors_do_not_print_data(self):
         row = "Manes.99G000003,1,2,3,4,5,6,7,8,9,10,11\n"

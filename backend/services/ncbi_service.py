@@ -159,6 +159,11 @@ def _ncbi_search_genes(query: str, limit: int) -> list:
     return _fetch_gene_summaries(ids)
 
 
+def fetch_gene_summaries(ids: list) -> list:
+    """Public entry point for fetching NCBI gene summaries by ID."""
+    return _fetch_gene_summaries(ids)
+
+
 def _fetch_gene_summaries(ids: list) -> list:
     """Fetch gene summary info from NCBI for a list of gene IDs."""
     from services import gene_cache

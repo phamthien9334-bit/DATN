@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field
 
 from core.rate_limit import RateLimit, client_ip
 from services import chat_cache
+from services import document_search
 from services import gene_cache
 router = APIRouter(prefix="/api/chat", tags=["Chat"])
 logger = logging.getLogger(__name__)
@@ -24,6 +25,9 @@ MAX_HISTORY_MESSAGES = 12
 # Each answer spends the project's Gemini quota.
 _answers_per_minute = RateLimit(limit=10, seconds=60, name="chat_minute")
 _answers_per_day = RateLimit(limit=100, seconds=24 * 3600, name="chat_day")
+# Passages the model may read per search, and searches it may run per answer.
+PASSAGES_PER_SEARCH = 5
+MAX_SEARCHES_PER_ANSWER = 3
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
 IMAGE_DATA_URL_PATTERN = re.compile(
     r"^data:(image/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+={0,2})$"
@@ -90,7 +94,9 @@ def _validate_history(history: list[ChatHistoryMessage]) -> None:
 
 
 def _system_instruction(language: str) -> str:
-    response_language = "Vietnamese" if language.lower().startswith("vi") else "English"
+    is_vi = language.lower().startswith("vi")
+    response_language = "Vietnamese" if is_vi else "English"
+    outside_heading = "Thông tin bổ sung ngoài thư viện" if is_vi else "Additional information from outside the library"
     return (
         "You are Cassava Hub's expert assistant for cassava (Manihot esculenta). "
         "Give accurate, practical, well-structured Markdown answers. State uncertainty "
@@ -99,6 +105,22 @@ def _system_instruction(language: str) -> str:
         "theobromae, not a phytoplasma. Never recommend Benomyl, carbendazim, paraquat or 2,4-D, which are "
         "not permitted in Vietnam, and tell users to check that a pesticide is registered for cassava. "
         "Never call raw or unprocessed cassava safe to eat. "
+        "The Cassava Hub document library is your primary source. It holds research papers, workshop "
+        "proceedings and handbooks on cassava, mostly in English. For any question about cassava growing, "
+        "varieties, pests, diseases, processing, economics or research, call search_documents before you "
+        "answer, with English keywords whatever language the user writes in. If the first search does not "
+        "cover the question, search again with other keywords before you conclude the library lacks it. "
+        "Build the answer from the passages you get and cite each one you use as [n], using the n given "
+        "with it. Do not cite a passage you did not use and do not invent a citation. "
+        "Use outside knowledge only for what the library does not contain. Put it in its own section at the "
+        f"end, headed exactly '{outside_heading}', never mix it "
+        "into the cited part, and give no citation numbers there. If the library has nothing relevant at "
+        "all, say so in one sentence and then give the answer under that same heading. If the library "
+        "covers the question fully, add no such section. In the outside section state only well-established "
+        "general knowledge. You cannot look anything up, so never give current prices, statistics, laws, "
+        "product registrations or dates you cannot be sure of. Say you cannot check them and name where the "
+        "reader can, for example a ministry, a trade association or customs data. Passages are the author's words from the year "
+        "shown, so mention the year when a figure or recommendation may be outdated. "
         f"Respond in {response_language}."
     )
 
@@ -176,6 +198,74 @@ def _offline_knowledge_fallback(message: str, language: str, has_image: bool = F
     )
 
 
+def _document_tool():
+    """A search tool for the model, and the passages it has returned so far."""
+    found = {}
+
+    def search_documents(query: str) -> dict:
+        """Search the Cassava Hub document library and return the best passages.
+
+        Args:
+            query: A few English keywords describing what to look for, for example
+                "cassava mosaic disease resistant varieties".
+
+        Returns:
+            Passages, each with a number n to cite, the document title, year and page.
+        """
+        passages = []
+        for hit in document_search.search(query, PASSAGES_PER_SEARCH):
+            key = (hit["file_id"], hit["page"], hit["text"][:40])
+            if key not in found:
+                found[key] = {**hit, "n": len(found) + 1}
+            passages.append({
+                "n": found[key]["n"], "title": hit["title"], "year": hit["year"],
+                "page": hit["page"], "text": hit["text"],
+            })
+        return {"passages": passages}
+
+    return search_documents, found
+
+
+def _cited_sources(answer: str, found: dict) -> list[dict]:
+    """The passages the answer cites as [n], one entry per document page."""
+    # The model writes [2] and also [1, 2, 10], so every number inside brackets counts.
+    cited = {int(n) for group in re.findall(r"\[(\d{1,3}(?:\s*,\s*\d{1,3})*)\]", answer) for n in re.findall(r"\d+", group)}
+    sources, seen = [], set()
+    for hit in sorted(found.values(), key=lambda h: h["n"]):
+        if hit["n"] in cited and (hit["file_id"], hit["page"]) not in seen:
+            seen.add((hit["file_id"], hit["page"]))
+            sources.append({"n": hit["n"], "file_id": hit["file_id"], "title": hit["title"],
+                            "year": hit["year"], "page": hit["page"]})
+    return sources
+
+
+def _excerpt_answer(hits: list[dict], language: str):
+    """Without the model, show the best passages themselves with their sources."""
+    is_vi = language.lower().startswith("vi")
+    lines = ["### Đoạn liên quan trong thư viện tài liệu\n" if is_vi else "### Related passages from the document library\n"]
+    sources = []
+    for n, hit in enumerate(hits, 1):
+        excerpt = hit["text"] if len(hit["text"]) <= 420 else hit["text"][:420].rsplit(" ", 1)[0] + "..."
+        lines.append(f"{n}. \"{excerpt}\" [{n}]")
+        sources.append({"n": n, "file_id": hit["file_id"], "title": hit["title"], "year": hit["year"], "page": hit["page"]})
+    lines.append(
+        "\n*Trợ lý AI trực tuyến chưa sẵn sàng nên đây là các đoạn gốc, chưa được tổng hợp.*" if is_vi
+        else "\n*The online assistant is not available, so these are the original passages, not a summary.*"
+    )
+    return "\n".join(lines), sources
+
+
+def _local_answer(message: str, language: str, has_image: bool):
+    """The answer without the model, with the library passages it rests on."""
+    query = (message or "").strip()
+    if query and not has_image and not chat_cache.search_qa(query, language) \
+            and not gene_cache.search_local_genes(query, limit=1):
+        hits = document_search.search(query, 4)
+        if hits:
+            return _excerpt_answer(hits, language)
+    return _offline_knowledge_fallback(message, language, has_image), []
+
+
 @router.post("/search")
 def search_chat_cache(req: CacheSearchRequest):
     result = chat_cache.search_qa(req.query, req.language)
@@ -196,8 +286,8 @@ def generate_chat_response(req: GenerateChatRequest, request: Request):
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
 
     if not api_key or api_key.startswith("replace-with-"):
-        answer = _offline_knowledge_fallback(req.message, req.language, bool(req.image))
-        return {"answer": answer, "source": "local_knowledge"}
+        answer, sources = _local_answer(req.message, req.language, bool(req.image))
+        return {"answer": answer, "source": "local_knowledge", "sources": sources}
 
     visitor = client_ip(request)
     _answers_per_minute.check(visitor)
@@ -220,6 +310,8 @@ def generate_chat_response(req: GenerateChatRequest, request: Request):
     contents.append(types.Content(role="user", parts=current_parts))
 
     client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=GEMINI_TIMEOUT_MS))
+    search_tool, found_passages = _document_tool()
+    tools = [search_tool] if document_search.is_available() else None
     answer = ""
     for model_name in GEMINI_MODELS:
         try:
@@ -229,6 +321,10 @@ def generate_chat_response(req: GenerateChatRequest, request: Request):
                 config=types.GenerateContentConfig(
                     system_instruction=_system_instruction(req.language),
                     max_output_tokens=8192,
+                    tools=tools,
+                    automatic_function_calling=types.AutomaticFunctionCallingConfig(
+                        maximum_remote_calls=MAX_SEARCHES_PER_ANSWER,
+                    ) if tools else None,
                 ),
             )
             answer = (response.text or "").strip()
@@ -239,11 +335,13 @@ def generate_chat_response(req: GenerateChatRequest, request: Request):
             logger.warning("Gemini model %s failed: %s: %s", model_name, type(error).__name__, error)
 
     if not answer:
-        answer = _offline_knowledge_fallback(req.message, req.language, bool(req.image))
-        return {"answer": answer, "source": "local_knowledge"}
+        answer, sources = _local_answer(req.message, req.language, bool(req.image))
+        return {"answer": answer, "source": "local_knowledge", "sources": sources}
 
-    # A follow-up question only makes sense within its own conversation.
-    if not req.image and not req.history and req.message.strip():
+    # A follow-up question only makes sense within its own conversation. An
+    # answer built from the library is not saved, because the saved copy would
+    # lose the sources it cites.
+    if not req.image and not req.history and req.message.strip() and not found_passages:
         chat_cache.save_qa(req.message.strip(), answer, req.language)
 
-    return {"answer": answer, "source": "gemini"}
+    return {"answer": answer, "source": "gemini", "sources": _cited_sources(answer, found_passages)}

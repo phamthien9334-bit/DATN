@@ -362,6 +362,37 @@ def get_chromosomes_list():
     conn.close()
     return [{"chromosome": str(r[0]), "count": r[1]} for r in rows if r[0]]
 
+def suggest_genes(query: str, limit: int = 8):
+    """Fast type-ahead matches: names, locus tags and IDs by prefix, then descriptions by substring."""
+    clean = (query or "").strip()
+    if len(clean) < 2:
+        return []
+    escaped = clean.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    prefix, contains = f"{escaped}%", f"%{escaped}%"
+    conn = sqlite3.connect(DB_PATH)
+    try:
+        rows = conn.execute('''
+            SELECT data_json FROM gene_summary_cache
+            WHERE name LIKE ? ESCAPE '\\' OR locus_tag LIKE ? ESCAPE '\\' OR uid LIKE ? ESCAPE '\\'
+               OR (? AND description LIKE ? ESCAPE '\\')
+            ORDER BY CASE
+                WHEN name = ? COLLATE NOCASE OR uid = ? THEN 1
+                WHEN name LIKE ? ESCAPE '\\' THEN 2
+                WHEN locus_tag LIKE ? ESCAPE '\\' OR uid LIKE ? ESCAPE '\\' THEN 3
+                ELSE 4 END, name
+            LIMIT ?
+        ''', (prefix, prefix, prefix, len(clean) >= 3, contains, clean, clean, prefix, prefix, prefix, limit)).fetchall()
+    finally:
+        conn.close()
+    genes = []
+    for row in rows:
+        try:
+            genes.append(present_gene(json.loads(row[0])))
+        except _CACHE_DECODE_ERRORS as error:
+            logger.warning("Skipping corrupt cache entry: %s", error)
+    return genes
+
+
 def search_local_genes(query: str, field: str = "all", limit: int = 50):
     if not query:
         return []

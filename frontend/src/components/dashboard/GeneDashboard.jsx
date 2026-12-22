@@ -1,21 +1,22 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { 
-  FaArrowLeft, FaInfoCircle, FaDna, FaMapMarkerAlt, 
-  FaFlask, FaMicroscope, FaTools, FaReact, FaStar, 
-  FaRegStar, FaExternalLinkAlt 
+  FaArrowLeft, FaDna, FaMapMarkerAlt, 
+  FaFlask, FaTools, FaReact, FaStar, 
+  FaRegStar, FaExternalLinkAlt, FaDatabase 
 } from 'react-icons/fa';
 import { useTranslation } from "react-i18next";
 
 // Modular Tab Components
-import GeneOverviewTab from './tabs/GeneOverviewTab';
+import GeneReportTab from './tabs/GeneReportTab';
 import GeneSequenceTab from './tabs/GeneSequenceTab';
 import GeneBrowserTab from './tabs/GeneBrowserTab';
-import GeneBlastTab from './tabs/GeneBlastTab';
-import GenePrimerTab from './tabs/GenePrimerTab';
 import GeneCustomAnalysisTab from './tabs/GeneCustomAnalysisTab';
 import GeneBioinfoTab from './tabs/GeneBioinfoTab';
 import GeneAlphaFoldTab from './tabs/GeneAlphaFoldTab';
+import GeneToolsTab from './tabs/GeneToolsTab';
+
+const TAB_IDS = ['report', 'sequence', 'tools', 'bioinformatics', 'experimental'];
 
 export default function GeneDashboard({ 
   gene, 
@@ -29,8 +30,14 @@ export default function GeneDashboard({
   // Tab State
   const tabNavRef = useRef(null);
   const [activeTab, setActiveTab] = useState(() => {
-    return sessionStorage.getItem('geneActiveTab') || 'overview';
+    const saved = sessionStorage.getItem('geneActiveTab');
+    // Tabs that were merged into others open the tab that now holds them.
+    const renamed = { blast: 'tools', primer: 'tools', dna_tool: 'bioinformatics' };
+    const id = renamed[saved] || saved;
+    return TAB_IDS.includes(id) ? id : 'report';
   });
+  const [tool, setTool] = useState('blast');
+  const [browserOpen, setBrowserOpen] = useState(false);
   
   useEffect(() => {
     sessionStorage.setItem('geneActiveTab', activeTab);
@@ -67,7 +74,8 @@ export default function GeneDashboard({
 
   // Reset when gene changes
   useEffect(() => {
-    setActiveTab('overview');
+    setActiveTab('report');
+    setBrowserOpen(false);
     setAnalysisData(null);
     setAnalysisError(null);
     setCustomSequence('');
@@ -79,8 +87,9 @@ export default function GeneDashboard({
 
   // 1. Fetch Advanced Sequence Analysis
   useEffect(() => {
-    const tabsRequiringData = ['sequence', 'dna_tool', 'genome_browser', 'blast', 'primer', 'bioinformatics'];
-    if (tabsRequiringData.includes(activeTab) && !analysisData && !analysisLoading && !analysisError && gene.uid) {
+    const tabsRequiringData = ['sequence', 'tools', 'bioinformatics'];
+    const needsData = tabsRequiringData.includes(activeTab) || (activeTab === 'report' && browserOpen);
+    if (needsData && !analysisData && !analysisLoading && !analysisError && gene.uid) {
       setAnalysisLoading(true);
       fetch(`/api/genes/${gene.uid}/analyze`)
         .then(res => {
@@ -96,7 +105,7 @@ export default function GeneDashboard({
           setAnalysisLoading(false);
         });
     }
-  }, [activeTab, analysisData, analysisLoading, analysisError, gene.uid]);
+  }, [activeTab, browserOpen, analysisData, analysisLoading, analysisError, gene.uid]);
 
   // 2. Fetch Functional Domains
   useEffect(() => {
@@ -120,7 +129,7 @@ export default function GeneDashboard({
 
   // 3. Auto-populate sequence for DNA Tool
   useEffect(() => {
-    if (activeTab === 'dna_tool' && analysisData?.sequence && !customSequence) {
+    if (activeTab === 'bioinformatics' && analysisData?.sequence && !customSequence) {
       setCustomSequence(analysisData.sequence);
     }
   }, [activeTab, analysisData, customSequence]);
@@ -156,46 +165,11 @@ export default function GeneDashboard({
 
   // Define All 8 Tabs exactly as requested
   const tabs = [
-    {
-      id: 'overview',
-      label: t("gene.tab_overview") || 'Tổng quan',
-      icon: <FaInfoCircle />
-    },
-    {
-      id: 'sequence',
-      label: t("gene.tab_seq") || 'Phân tích trình tự',
-      icon: <FaDna />
-    },
-    {
-      id: 'genome_browser',
-      label: t("gene.tab_genome") || 'Trình Duyệt Gen',
-      icon: <FaMapMarkerAlt />
-    },
-    {
-      id: 'blast',
-      label: 'Nucleotide BLAST',
-      icon: <FaDna />
-    },
-    {
-      id: 'primer',
-      label: t("gd.tab_primer"),
-      icon: <FaFlask />
-    },
-    {
-      id: 'dna_tool',
-      label: t("gene.tab_dna_tool") || 'Phân Tích Tùy Chỉnh',
-      icon: <FaMicroscope />
-    },
-    {
-      id: 'bioinformatics',
-      label: t("gene.tab_bioinfo") || 'Tin sinh học',
-      icon: <FaTools />
-    },
-    {
-      id: 'experimental',
-      label: t("gd.tab_3d"),
-      icon: <FaReact />
-    }
+    { id: 'report', label: t("gene_report.tab"), icon: <FaDatabase /> },
+    { id: 'sequence', label: t("gene.tab_seq") || 'Phân tích trình tự', icon: <FaDna /> },
+    { id: 'tools', label: t("gene.tab_tools"), icon: <FaFlask /> },
+    { id: 'bioinformatics', label: t("gene.tab_bioinfo") || 'Tin sinh học', icon: <FaTools /> },
+    { id: 'experimental', label: t("gd.tab_3d"), icon: <FaReact /> },
   ];
 
   return (
@@ -255,7 +229,7 @@ export default function GeneDashboard({
       >
         <nav 
           aria-label="Gene details tabs" 
-          className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-1.5 md:gap-2"
+          className="grid grid-cols-2 sm:grid-cols-5 gap-1.5 md:gap-2"
         >
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -289,15 +263,28 @@ export default function GeneDashboard({
       {/* Main Content Area - Expands full width underneath */}
       <main className="w-full min-w-0">
         <AnimatePresence mode="wait">
-          {activeTab === 'overview' && (
-            <GeneOverviewTab 
-              key="overview"
-              gene={gene}
-              isInWorkspace={isInWorkspace}
-              onAddToWorkspace={onAddToWorkspace}
-              onRemoveFromWorkspace={onRemoveFromWorkspace}
-              onNavigateTab={(tabId) => handleTabClick(tabId)}
-            />
+          {activeTab === 'report' && (
+            <div key="report" className="w-full">
+              <GeneReportTab gene={gene} />
+              <section className="mb-6" aria-labelledby="gene-browser-title">
+                <button
+                  type="button"
+                  onClick={() => setBrowserOpen((open) => !open)}
+                  aria-expanded={browserOpen}
+                  className="flex w-full items-center justify-between rounded-3xl border border-gray-200 bg-white px-6 py-4 text-left shadow-sm hover:border-primary/40"
+                >
+                  <span id="gene-browser-title" className="flex items-center gap-2 text-lg font-bold text-gray-900">
+                    <FaMapMarkerAlt className="text-primary" /> {t("gene.tab_genome")}
+                  </span>
+                  <span className="text-sm font-semibold text-primary">{browserOpen ? t("gene_report.browser_hide") : t("gene_report.browser_show")}</span>
+                </button>
+                {browserOpen && (
+                  <div className="mt-4">
+                    <GeneBrowserTab gene={gene} analysisData={analysisData} analysisLoading={analysisLoading} />
+                  </div>
+                )}
+              </section>
+            </div>
           )}
 
           {activeTab === 'sequence' && (
@@ -317,56 +304,32 @@ export default function GeneDashboard({
             />
           )}
 
-          {activeTab === 'genome_browser' && (
-            <GeneBrowserTab 
-              key="genome_browser"
+          {activeTab === 'tools' && (
+            <GeneToolsTab
+              key="tools"
+              tool={tool}
+              setTool={setTool}
               gene={gene}
-              analysisData={analysisData}
-              analysisLoading={analysisLoading}
-            />
-          )}
-
-          {activeTab === 'blast' && (
-            <GeneBlastTab 
-              key="blast"
               sequence={analysisData?.sequence || ''}
-              onSendToPrimer={(seq) => {
-                sessionStorage.setItem('genePrimerSeq', seq);
-                setActiveTab('primer');
-              }}
-            />
-          )}
-
-          {activeTab === 'primer' && (
-            <GenePrimerTab 
-              key="primer"
-              sequence={analysisData?.sequence || ''}
-              targetGene={gene}
-              onSendToBlast={() => setActiveTab('blast')}
-            />
-          )}
-
-          {activeTab === 'dna_tool' && (
-            <GeneCustomAnalysisTab 
-              key="dna_tool"
-              customSequence={customSequence}
-              setCustomSequence={setCustomSequence}
-              customResult={customResult}
-              setCustomResult={setCustomResult}
-              handleAnalyzeCustom={handleAnalyzeCustom}
-              customLoading={customLoading}
-              copiedRC={copiedRC}
-              setCopiedRC={setCopiedRC}
-              copiedRNA={copiedRNA}
-              setCopiedRNA={setCopiedRNA}
             />
           )}
 
           {activeTab === 'bioinformatics' && (
-            <GeneBioinfoTab 
-              key="bioinformatics"
-              analysisData={analysisData}
-            />
+            <div key="bioinformatics" className="w-full">
+              <GeneBioinfoTab analysisData={analysisData} />
+              <GeneCustomAnalysisTab
+                customSequence={customSequence}
+                setCustomSequence={setCustomSequence}
+                customResult={customResult}
+                setCustomResult={setCustomResult}
+                handleAnalyzeCustom={handleAnalyzeCustom}
+                customLoading={customLoading}
+                copiedRC={copiedRC}
+                setCopiedRC={setCopiedRC}
+                copiedRNA={copiedRNA}
+                setCopiedRNA={setCopiedRNA}
+              />
+            </div>
           )}
 
           {activeTab === 'experimental' && (

@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaSearch } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
@@ -129,10 +129,13 @@ export default function Diseases() {
                           : "bg-white/50 border-white/20 hover:bg-white hover:shadow-sm"
                       }`}
                     >
-                      <div className="flex justify-between items-start mb-2">
+                      <div className="flex justify-between items-start gap-3 mb-2">
                         <h3 className={`font-bold text-lg leading-tight ${isSelected ? "text-primary brightness-75" : "text-gray-900"}`}>
                           {disease.name}
                         </h3>
+                        {disease.image && (
+                          <img src={disease.image} alt="" loading="lazy" className="h-12 w-12 shrink-0 rounded-lg object-cover" />
+                        )}
                       </div>
                       <p className={`text-sm font-medium italic mb-2 ${isSelected ? "text-gray-700" : "text-gray-500"}`}>{disease.scientificName}</p>
                       <span className={`inline-block px-2.5 py-1 rounded-md text-xs font-bold ${
@@ -174,11 +177,21 @@ export default function Diseases() {
                 </div>
 
                 {selectedDisease.image && (
-                  <img
-                    src={selectedDisease.image}
-                    alt={selectedDisease.name}
-                    className="w-full aspect-[21/9] object-cover rounded-3xl mb-12 border border-gray-100"
-                  />
+                  <figure className="mb-12">
+                    <div className="flex items-center justify-center overflow-hidden rounded-3xl border border-gray-100 bg-gray-50">
+                      <img
+                        src={selectedDisease.image}
+                        alt={t("dis_ui.image_alt", { name: selectedDisease.name })}
+                        className="max-h-[440px] w-auto max-w-full object-contain"
+                      />
+                    </div>
+                    {selectedDisease.imageCredit && (
+                      <figcaption className="mt-3 text-sm text-gray-500">
+                        {t("dis_ui.image_credit")}: {selectedDisease.imageCredit}{" "}
+                        <Link to="/tai-lieu" className="font-semibold text-primary hover:underline">{t("dis_ui.image_library")}</Link>
+                      </figcaption>
+                    )}
+                  </figure>
                 )}
 
                 {/* Detailed Information Sections */}

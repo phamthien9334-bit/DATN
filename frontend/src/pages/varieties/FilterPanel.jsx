@@ -38,7 +38,7 @@ function Checkbox({ checked, onChange, label, count }) {
   );
 }
 
-export default function FilterPanel({ filters, setFilters, regionCounts, savedCount, onReset }) {
+export default function FilterPanel({ filters, setFilters, regionCounts, savedCount, sourcedCount, onReset }) {
   const { t } = useTranslation();
   const update = (key) => (value) => setFilters((f) => ({ ...f, [key]: value }));
 
@@ -75,7 +75,7 @@ export default function FilterPanel({ filters, setFilters, regionCounts, savedCo
       </Section>
 
       <Section title={t("var_ui.filter_starch")}>
-        <RangeFilter label={t("var_ui.filter_starch")} domain={STARCH_DOMAIN} step={0.5}
+        <RangeFilter label={t("var_ui.filter_starch")} domain={STARCH_DOMAIN}
           value={filters.starch} onChange={update("starch")} />
       </Section>
 
@@ -97,6 +97,16 @@ export default function FilterPanel({ filters, setFilters, regionCounts, savedCo
           label={t("var_ui.filter_saved")}
           count={savedCount}
         />
+      </Section>
+
+      <Section title={t("var_ui.filter_sourced_title")} defaultOpen={false}>
+        <Checkbox
+          checked={filters.sourcedOnly}
+          onChange={(e) => update("sourcedOnly")(e.target.checked)}
+          label={t("var_ui.filter_sourced")}
+          count={sourcedCount}
+        />
+        <p className="mt-3 text-xs text-gray-400">{t("var_ui.filter_sourced_note")}</p>
       </Section>
     </div>
   );

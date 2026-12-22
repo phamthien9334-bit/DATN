@@ -45,23 +45,14 @@ services:
       SEQUENCE_DB_PATH: /app/data/gene_sequences.db
       QA_DB_PATH: /app/data/qa_cache.db
       EXPRESSION_DB_PATH: /app/data/expression.db
+      ANNOTATION_DB_PATH: /app/data/annotation.db
       WORKERS: "5"
       DB_POOL_SIZE: "20"
       DB_MAX_OVERFLOW: "30"
       ALLOWED_ORIGINS: "${ALLOWED_ORIGINS:?Set ALLOWED_ORIGINS in .env}"
-      JWT_SECRET_KEY: "${JWT_SECRET_KEY:?Set JWT_SECRET_KEY in .env}"
       # Optional: without it the chatbot answers from the local knowledge base.
       GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
       NCBI_API_KEY: "${NCBI_API_KEY:-}"
-      SMTP_HOST: "${SMTP_HOST:-}"
-      SMTP_PORT: "${SMTP_PORT:-587}"
-      SMTP_USER: "${SMTP_USER:-}"
-      SMTP_PASSWORD: "${SMTP_PASSWORD:-}"
-      # Shared demo account on the login page: created only when both are set.
-      DEMO_ACCOUNT_ENABLED: "${DEMO_ACCOUNT_ENABLED:-true}"
-      DEMO_ACCOUNT_EMAIL: "${DEMO_ACCOUNT_EMAIL:-}"
-      DEMO_ACCOUNT_PASSWORD: "${DEMO_ACCOUNT_PASSWORD:-}"
-      DEMO_ACCOUNT_EXPRESSION_ACCESS: "${DEMO_ACCOUNT_EXPRESSION_ACCESS:-true}"
     depends_on:
       postgres:
         condition: service_healthy
@@ -69,6 +60,7 @@ services:
         condition: service_started
     volumes:
       - ./backend/data:/app/data
+      - ./backend/documents:/app/documents:ro
     expose:
       - "8000"
 

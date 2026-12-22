@@ -76,8 +76,8 @@
 - **Chẩn đoán qua Hình ảnh (Multimodal Vision):** Cho phép tải lên ảnh chụp lá, thân hoặc củ sắn (`JPEG`, `PNG`, `WebP` tối đa 5MB) để AI phân tích triệu chứng và gợi ý hướng xử lý.
 - **Bộ nhớ đệm Thông minh (`qa_cache.db`):** Lưu trữ và truy xuất nhanh các câu hỏi – trả lời phổ biến, giảm độ trễ và tiết kiệm tài nguyên API.
 
-### 🔐 6. Xác Thực Người Dùng & Đa Ngôn Ngữ
-- **Xác thực bảo mật (`/login`, `/register`):** Đăng ký tài khoản kèm xác thực mã **OTP qua Email (SMTP)**, mã hóa mật khẩu với `bcrypt` và cấp phát **JWT Bearer Token**.
+### 🌐 6. Truy Cập Mở & Đa Ngôn Ngữ
+- **Không cần tài khoản:** Mọi trang và công cụ, kể cả dữ liệu biểu hiện gen, đều dùng được ngay mà không phải đăng nhập.
 - **Đa ngôn ngữ (i18n):** Chuyển đổi mượt mà giữa **Tiếng Việt (`vi`)** và **Tiếng Anh (`en`)** trên toàn bộ giao diện.
 
 ---
@@ -95,7 +95,6 @@ flowchart TD
 
     subgraph Backend_Layer ["Backend API (FastAPI + Uvicorn / Gunicorn)"]
         Proxy -->|/api/*| API["FastAPI Router Gateway"]
-        API --> AuthRouter["/api/auth (JWT + OTP Email)"]
         API --> GenesRouter["/api/genes (Genomics + BLAST + Primer)"]
         API --> WorkspaceRouter["/api/sequence & /api/workspace"]
         API --> ChatRouter["/api/chat (Gemini Multimodal AI)"]
@@ -104,7 +103,6 @@ flowchart TD
     subgraph Data_Compute_Layer ["Data & Bioinformatics Engine"]
         GenesRouter --> BioEngine["Biopython + Primer Designer + Local BLAST"]
         BioEngine --> GeneCacheDB[("SQLite: gene_cache.db + gene_sequences.db\n36,299 Genes, 29,735 CDS")]
-        AuthRouter --> AppDB[("PostgreSQL / SQLite: gene_cache.db\nUsers & OTP Verification")]
         ChatRouter --> ChatCacheDB[("SQLite: qa_cache.db\nCached AI Q&A")]
         API -.->|Optional Cache| Redis[("Redis 7 Cache")]
         BioEngine -.->|Online Fallback| External["NCBI Entrez / UniProt / STRING-DB"]
@@ -127,17 +125,16 @@ Tra cứu gen, phân tích trình tự, thiết kế mồi và BLAST chạy trê
 ├── backend/                        # Dịch vụ Backend FastAPI (Python)
 │   ├── api/
 │   │   └── routers/
-│   │       ├── auth.py             # Đăng ký, xác thực OTP, đăng nhập JWT, thông tin user
 │   │       ├── chat.py             # API Trợ lý AI Gemini (văn bản + hình ảnh) & cache Q&A
 │   │       ├── contact.py          # Nhận tin nhắn từ trang Liên hệ (đọc bằng scripts/contact_messages.py)
-│   │       ├── expression.py       # Dữ liệu biểu hiện gen nội bộ, chỉ tài khoản được cấp quyền
+│   │       ├── expression.py       # Dữ liệu biểu hiện gen theo mô
 │   │       ├── genes.py            # API Tra cứu gen, phân tích chuỗi, BLAST, thiết kế mồi PCR
 │   │       └── workspace.py        # API Phân tích trình tự tùy chỉnh & tải FASTA hàng loạt
 │   ├── core/
-│   │   └── security.py             # Mã hóa bcrypt, khởi tạo JWT, sinh và gửi OTP qua SMTP
+│   │   └── security.py             # Đọc biến môi trường từ tệp .env
 │   ├── db/
 │   │   ├── database.py             # Kết nối SQLAlchemy (PostgreSQL / SQLite)
-│   │   └── models.py               # Mô hình bảng User, EmailVerification
+│   │   └── models.py               # Mô hình bảng bộ đệm gen và tin nhắn liên hệ
 │   ├── scripts/                    # Công cụ tiền xử lý dữ liệu & sinh dữ liệu ngoại tuyến
 │   ├── services/                   # Logic nghiệp vụ & tích hợp dữ liệu sinh học
 │   │   ├── advanced_seq_service.py # Phân tích hóa lý DNA/RNA/Protein, ORF, Codon, Enzyme
@@ -157,7 +154,6 @@ Tra cứu gen, phân tích trình tự, thiết kế mồi và BLAST chạy trê
 │   ├── src/
 │   │   ├── assets/                 # Hình ảnh và biểu tượng nội bộ
 │   │   ├── components/             # Các thành phần giao diện tái sử dụng (Layout, Navbar, Modal...)
-│   │   ├── providers/              # Trạng thái đăng nhập (AuthProvider)
 │   │   ├── data/                   # Dữ liệu chuẩn hóa về giống sắn và bệnh hại
 │   │   ├── locales/                # Từ điển đa ngôn ngữ Tiếng Việt (vi) & Tiếng Anh (en)
 │   │   ├── pages/                  # Các trang chức năng chính:
@@ -168,7 +164,6 @@ Tra cứu gen, phân tích trình tự, thiết kế mồi và BLAST chạy trê
 │   │   │   ├── varieties/          # Danh mục giống sắn
 │   │   │   ├── diseases/           # Bách khoa bệnh hại cây sắn
 │   │   │   ├── chat-ai/            # Trợ lý AI thông minh
-│   │   │   └── auth/               # Đăng nhập & Đăng ký tài khoản
 │   │   ├── App.jsx                 # Định tuyến ứng dụng (React Router v7)
 │   │   └── main.jsx                # Điểm gắn kết React DOM
 │   └── package.json                # Cấu hình dependencies và scripts cho Frontend
@@ -194,7 +189,6 @@ Tra cứu gen, phân tích trình tự, thiết kế mồi và BLAST chạy trê
 | **Tin sinh học** | Biopython (`Bio.Seq`, `ProtParam`), Pandas, NumPy | Tính toán trình tự nucleotide, đặc tính protein, xử lý bảng dữ liệu |
 | **Trí tuệ Nhân tạo** | Google GenAI SDK (`gemini-3.6-flash`) | Tư vấn nông nghiệp & nhận diện bệnh trên ảnh chụp |
 | **Cơ sở dữ liệu** | SQLite3 (Indexed Cache), PostgreSQL 16, Redis 7 | Lưu trữ hệ gen ngoại tuyến, quản lý người dùng và bộ nhớ đệm |
-| **Bảo mật** | PyJWT, Passlib (`bcrypt`), SMTP TLS | Xác thực JWT, băm mật khẩu an toàn và gửi mã OTP qua email |
 | **Hạ tầng** | Docker, Docker Compose, Nginx Alpine | Đóng gói dịch vụ và cân bằng tải môi trường Production |
 
 ---
@@ -241,7 +235,7 @@ python scripts/import_cds.py
 # Khởi chạy máy chủ FastAPI tại cổng 8000
 python -m uvicorn main:app --reload --port 8000
 ```
-> 💡 **Lưu ý:** Để sử dụng tính năng **Chat AI**, hãy thiết lập biến môi trường `GEMINI_API_KEY` trong tệp `.env` hoặc trên terminal trước khi chạy backend. Nếu chưa cấu hình đủ `SMTP_HOST`, `SMTP_USER` và `SMTP_PASSWORD`, mã OTP khi đăng ký tài khoản sẽ được ghi vào log của Backend để thuận tiện kiểm thử; khi đã cấu hình SMTP, mã OTP không được ghi ra log. Có thể đặt thêm `NCBI_API_KEY` (không bắt buộc) để tăng giới hạn truy vấn NCBI.
+> 💡 **Lưu ý:** Để sử dụng tính năng **Chat AI**, hãy thiết lập biến môi trường `GEMINI_API_KEY` trong tệp `.env` hoặc trên terminal trước khi chạy backend. Có thể đặt thêm `NCBI_API_KEY` (không bắt buộc) để tăng giới hạn truy vấn NCBI.
 
 #### Bước 3: Khởi chạy Frontend (Vite + React)
 Mở một terminal thứ hai và thực hiện:
@@ -277,12 +271,7 @@ npm run dev
    POSTGRES_USER=cassava_user
    POSTGRES_PASSWORD=mat-khau-postgres-manh
    ALLOWED_ORIGINS=http://localhost,https://ten-mien-cua-ban.vn
-   JWT_SECRET_KEY=chuoi-bi-mat-jwt-ngau-nhien
    GEMINI_API_KEY=khoa-api-google-gemini-cua-ban
-   SMTP_HOST=smtp.gmail.com
-   SMTP_PORT=587
-   SMTP_USER=email-cua-ban@gmail.com
-   SMTP_PASSWORD=mat-khau-ung-dung-smtp
    ```
 
 2. **Đóng gói bản dựng Frontend (Production Build):**
@@ -311,14 +300,10 @@ npm run dev
 
 ## 📡 Danh Sách API / API Reference
 
-### 1. Hệ thống & Xác thực (`System & Auth`)
+### 1. Hệ thống (`System`)
 | Phương thức | Endpoint | Mô tả |
 | :---: | :--- | :--- |
 | `GET` | `/api/status` | Kiểm tra trạng thái hoạt động của dịch vụ Backend |
-| `POST` | `/api/auth/register` | Đăng ký tài khoản mới và gửi mã xác nhận OTP qua email |
-| `POST` | `/api/auth/verify` | Xác thực tài khoản bằng mã OTP (hiệu lực 10 phút) |
-| `POST` | `/api/auth/login` | Đăng nhập và nhận `access_token` (JWT Bearer) |
-| `GET` | `/api/auth/me` | Lấy thông tin hồ sơ người dùng hiện tại (yêu cầu Bearer Token) |
 
 ### 2. Tra cứu Hệ Gen & Phân tích Sinh học (`Genes & Genomics`)
 | Phương thức | Endpoint | Mô tả |

@@ -40,7 +40,7 @@ export default function Home() {
       desc: t("home.cat_varieties_desc"),
       icon: <FaSeedling className="w-10 h-10 text-primary mb-4" />,
       link: "/giong-cay",
-      bgImage: "/images/cat-giong.webp"
+      bgImage: "/images/home/cat-varieties.webp"
     },
     {
       title: t("nav.diseases"),

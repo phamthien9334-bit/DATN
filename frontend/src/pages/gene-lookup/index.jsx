@@ -1,60 +1,27 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   FaSearch, FaDna, FaSpinner, FaExclamationCircle, FaUpload, FaFileCsv, 
-  FaCheckCircle, FaStar, FaRegStar, FaDownload, FaTrash, FaTimes, 
+  FaCheckCircle, FaStar, FaRegStar, 
   FaDatabase, FaChartBar, FaChevronLeft, FaChevronRight, FaFilter,
-  FaCompass, FaFlask
+  FaCompass, FaFlask, FaListUl
 } from 'react-icons/fa';
+import useWorkspace from './useWorkspace';
+import WorkspaceDrawer from './WorkspaceDrawer';
 import GeneDashboard from '../../components/dashboard/GeneDashboard';
 import BlastTool from '../../components/tools/BlastTool';
 import PrimerTool from '../../components/tools/PrimerTool';
+import BatchLookupTool from '../../components/tools/BatchLookupTool';
 import { useTranslation } from "react-i18next";
 import AnimatedPage from '../../components/common/AnimatedPage';
 import StatTiles from '../../components/common/StatTiles';
 import ExpressionPanel from '../../components/common/ExpressionPanel';
 import { isManesId, lookupExpression } from '../../components/common/expressionApi';
-import { useAuth } from '../../providers/AuthProvider';
 
 // Size of the local cassava gene database browsed by /api/genes/all (Manihot esculenta v8).
 const TOTAL_GENES = 36299;
 const EXAMPLE_SEARCHES = ['MeGBSS1', 'SWEET', 'starch synthase', '110616119'];
-
-// ========================
-// My Workspace (localStorage)
-// ========================
-function useWorkspace() {
-  const [workspace, setWorkspace] = useState(() => {
-    try {
-      const saved = localStorage.getItem('cassavaWorkspace');
-      return saved ? JSON.parse(saved) : [];
-    } catch { return []; }
-  });
-
-  useEffect(() => {
-    localStorage.setItem('cassavaWorkspace', JSON.stringify(workspace));
-  }, [workspace]);
-
-  const addGene = useCallback((gene) => {
-    setWorkspace(prev => {
-      if (prev.some(g => g.uid === gene.uid)) return prev;
-      return [...prev, { uid: gene.uid, name: gene.name, description: gene.description, organism: gene.organism, chromosome: gene.chromosome }];
-    });
-  }, []);
-
-  const removeGene = useCallback((uid) => {
-    setWorkspace(prev => prev.filter(g => g.uid !== uid));
-  }, []);
-
-  const isInWorkspace = useCallback((uid) => {
-    return workspace.some(g => g.uid === uid);
-  }, [workspace]);
-
-  const clearWorkspace = useCallback(() => setWorkspace([]), []);
-
-  return { workspace, addGene, removeGene, isInWorkspace, clearWorkspace };
-}
 
 export default function GeneLookup() {
   const { t } = useTranslation();
@@ -64,7 +31,6 @@ export default function GeneLookup() {
     const linked = searchParams.get("q");
     return Boolean(linked) && linked !== sessionStorage.getItem('geneLookupQuery');
   });
-  const { token } = useAuth();
   const [mode, setMode] = useState(() => (!isNewLink && sessionStorage.getItem('geneLookupMode')) || 'search');
   const [searchQuery, setSearchQuery] = useState(() => (isNewLink ? searchParams.get("q") : sessionStorage.getItem('geneLookupQuery')) || '');
   // What the results on screen belong to; searchQuery is only what is typed.
@@ -73,7 +39,7 @@ export default function GeneLookup() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  // Private tissue expression. Never written to sessionStorage; looked up again
+  // Tissue expression. Never written to sessionStorage; looked up again
   // after a reload for the restored query.
   const [expression, setExpression] = useState(null);
   const [restoredQuery] = useState(searchQuery);
@@ -81,9 +47,9 @@ export default function GeneLookup() {
   const latestSearch = useRef(0);
   useEffect(() => {
     let active = true;
-    lookupExpression(restoredQuery, token).then(result => { if (active && latestSearch.current === 0) setExpression(result); });
+    lookupExpression(restoredQuery).then(result => { if (active && latestSearch.current === 0) setExpression(result); });
     return () => { active = false; };
-  }, [restoredQuery, token]);
+  }, [restoredQuery]);
   
   // Search state
   const [results, setResults] = useState(() => {
@@ -139,7 +105,6 @@ export default function GeneLookup() {
   // Workspace
   const { workspace, addGene, removeGene, isInWorkspace, clearWorkspace } = useWorkspace();
   const [showWorkspace, setShowWorkspace] = useState(false);
-  const [bulkDownloading, setBulkDownloading] = useState(false);
 
   // Stats
   const [stats, setStats] = useState(null);
@@ -199,7 +164,7 @@ export default function GeneLookup() {
     try {
       // A match stops here: the public search would forward the ID to NCBI,
       // UniProt and Ensembl, which know nothing about this dataset.
-      const found = await lookupExpression(query, token);
+      const found = await lookupExpression(query);
       if (searchId !== latestSearch.current) return;
       setExpression(found);
       if (found?.status === 'ok') return;
@@ -223,12 +188,86 @@ export default function GeneLookup() {
     openedLink.current = linked;
     setMode('search');
     runSearch(linked, 'all');
-    // Only a new link may start a search, not a change of results or token.
+    // Only a new link may start a search, not a change of results.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
 
+  // Emptying the box also empties the page, so no stale results stay behind.
+  const clearSearch = () => {
+    latestSearch.current += 1;
+    leaveLink('');
+    setResults([]);
+    setTotalCount(0);
+    setSubmittedQuery('');
+    setExpression(null);
+    setSelectedGene(null);
+    setAnalysisResult(null);
+    setError(null);
+    setLoading(false);
+  };
+
+  // Type-ahead suggestions, fetched shortly after typing stops.
+  const [suggestions, setSuggestions] = useState([]);
+  const [suggestOpen, setSuggestOpen] = useState(false);
+  const [activeSuggestion, setActiveSuggestion] = useState(-1);
+  useEffect(() => {
+    const typed = searchQuery.trim();
+    if (typed.length < 2 || !suggestOpen) {
+      setSuggestions([]);
+      return undefined;
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(() => {
+      fetch(`/api/genes/suggest?q=${encodeURIComponent(typed)}&limit=8`, { signal: controller.signal })
+        .then((res) => (res.ok ? res.json() : { suggestions: [] }))
+        .then((data) => {
+          setSuggestions(data.suggestions || []);
+          setActiveSuggestion(-1);
+        })
+        .catch(() => {});
+    }, 180);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [searchQuery, suggestOpen]);
+
+  const pickSuggestion = (item) => {
+    setSuggestOpen(false);
+    setSuggestions([]);
+    setSearchQuery(item.value);
+    if (item.uid) {
+      latestSearch.current += 1;
+      setSubmittedQuery(item.value);
+      setResults([]);
+      setExpression(null);
+      setError(null);
+      setSelectedGene({ uid: item.uid, name: item.label, description: item.detail, chromosome: item.chromosome });
+    } else {
+      setSearchField('all');
+      runSearch(item.value, 'all');
+    }
+  };
+
+  const onSearchKeyDown = (e) => {
+    if (!suggestOpen || suggestions.length === 0) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setActiveSuggestion((i) => (i + 1) % suggestions.length);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActiveSuggestion((i) => (i <= 0 ? suggestions.length - 1 : i - 1));
+    } else if (e.key === 'Escape') {
+      setSuggestOpen(false);
+    } else if (e.key === 'Enter' && activeSuggestion >= 0) {
+      e.preventDefault();
+      pickSuggestion(suggestions[activeSuggestion]);
+    }
+  };
+
   const onSearchSubmit = (e) => {
     e.preventDefault();
+    setSuggestOpen(false);
     runSearch(searchQuery, searchField);
   };
 
@@ -309,36 +348,6 @@ export default function GeneLookup() {
     }
   };
 
-  // Bulk FASTA download
-  const onBulkDownload = async () => {
-    if (workspace.length === 0) return;
-    setBulkDownloading(true);
-    try {
-      const res = await fetch("/api/workspace/bulk-fasta", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ gene_ids: workspace.map(g => g.uid) })
-      });
-      const data = await res.json();
-      const allFasta = (data.results || [])
-        .filter(r => r.fasta)
-        .map(r => `>${r.gene_name} (ID: ${r.gene_id})\n${r.fasta.includes('>') ? r.fasta.split('\n').slice(1).join('\n') : r.fasta}`)
-        .join('\n\n');
-      
-      const blob = new Blob([allFasta], { type: 'text/plain' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `workspace_${workspace.length}_genes.fasta`;
-      a.click();
-      URL.revokeObjectURL(url);
-    } catch (err) {
-      alert(`${t("gd.fasta_error")}: ${err.message}`);
-    } finally {
-      setBulkDownloading(false);
-    }
-  };
-
   return (
     <AnimatedPage className="min-h-screen flex flex-col w-full relative overflow-x-clip bg-gradient-to-br from-green-50 to-white pb-20 border-b border-gray-100">
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
@@ -346,87 +355,14 @@ export default function GeneLookup() {
         <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-green-50/50 rounded-full blur-3xl translate-y-1/2 -translate-x-1/4"></div>
       </div>
 
-      {/* Workspace Sidebar Drawer */}
-      <AnimatePresence>
-        {showWorkspace && (
-          <>
-            <motion.div 
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/30 backdrop-blur-sm z-[60]"
-              onClick={() => setShowWorkspace(false)}
-            />
-            <motion.div
-              initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }}
-              transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="fixed right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl z-[60] flex flex-col"
-            >
-              <div className="p-6 bg-gradient-to-r from-primary to-primary-light text-white flex items-center justify-between">
-                <div>
-                  <h3 className="text-xl font-black">{t("gene.workspace_title") || "My Workspace"}</h3>
-                  <p className="text-white/80 text-sm">{workspace.length} {t("gene.workspace_genes") || "gen đã lưu"}</p>
-                </div>
-                <button onClick={() => setShowWorkspace(false)} className="p-2 hover:bg-white/20 rounded-xl transition-colors">
-                  <FaTimes className="w-5 h-5" />
-                </button>
-              </div>
-
-              <div className="flex-1 overflow-y-auto p-6 space-y-3">
-                {workspace.length === 0 ? (
-                  <div className="flex flex-col items-center justify-center h-full text-center py-20">
-                    <div className="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mb-6">
-                      <FaRegStar className="text-gray-300 text-3xl" />
-                    </div>
-                    <h4 className="text-lg font-bold text-gray-400 mb-2">{t("gene.workspace_empty") || "Chưa có gen nào"}</h4>
-                    <p className="text-gray-400 text-sm max-w-xs">{t("gene.workspace_empty_desc") || "Nhấn biểu tượng ngôi sao trên kết quả tìm kiếm hoặc trong bảng phân tích để lưu gen vào đây."}</p>
-                  </div>
-                ) : (
-                  workspace.map(gene => (
-                    <motion.div 
-                      key={gene.uid}
-                      layout
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.9 }}
-                      className="bg-gray-50 rounded-2xl p-4 border border-gray-100 flex items-start justify-between gap-3 hover:border-primary/30 transition-colors"
-                    >
-                      <div className="flex-1 min-w-0 cursor-pointer" onClick={() => { setSelectedGene(gene); setShowWorkspace(false); }}>
-                        <h5 className="font-bold text-gray-800 truncate hover:text-primary transition-colors">{gene.name}</h5>
-                        <p className="text-xs text-gray-500">ID: {gene.uid} {gene.chromosome && `• Chr ${gene.chromosome}`}</p>
-                        <p className="text-xs text-gray-400 truncate mt-1">{gene.description}</p>
-                      </div>
-                      <button 
-                        onClick={() => removeGene(gene.uid)}
-                        className="p-2 text-gray-300 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all shrink-0"
-                      >
-                        <FaTrash className="w-3.5 h-3.5" />
-                      </button>
-                    </motion.div>
-                  ))
-                )}
-              </div>
-
-              {workspace.length > 0 && (
-                <div className="p-6 border-t border-gray-100 space-y-3">
-                  <button 
-                    onClick={onBulkDownload}
-                    disabled={bulkDownloading}
-                    className="w-full bg-primary hover:bg-primary-dark text-white font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-lg shadow-primary/20 disabled:opacity-60"
-                  >
-                    {bulkDownloading ? <FaSpinner className="animate-spin" /> : <FaDownload />}
-                    {bulkDownloading ? (t("gene.workspace_downloading") || "Đang tải...") : (t("gene.workspace_download_all") || `Tải FASTA (${workspace.length} gen)`)}
-                  </button>
-                  <button 
-                    onClick={clearWorkspace}
-                    className="w-full bg-gray-100 hover:bg-red-50 text-gray-500 hover:text-red-500 font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition-colors"
-                  >
-                    <FaTrash className="w-3.5 h-3.5" /> {t("gene.workspace_clear") || "Xóa tất cả"}
-                  </button>
-                </div>
-              )}
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+      <WorkspaceDrawer
+        open={showWorkspace}
+        onClose={() => setShowWorkspace(false)}
+        workspace={workspace}
+        onSelect={setSelectedGene}
+        onRemove={removeGene}
+        onClear={clearWorkspace}
+      />
 
       <AnimatePresence mode="wait">
         {selectedGene ? (
@@ -499,6 +435,12 @@ export default function GeneLookup() {
                     <FaSearch className="w-4 h-4 shrink-0" /> {t("gene.tab_search") || "Tra cứu gen"}
                   </button>
                   <button
+                    onClick={() => { setMode('batch'); setIsExploreMode(false); setError(null); }}
+                    className={`lg:flex-auto lg:whitespace-nowrap py-3 px-3 xl:px-4 rounded-full font-semibold text-sm xl:text-base transition-all flex items-center justify-center gap-2 ${mode === 'batch' ? 'bg-primary text-white shadow-md' : 'text-gray-600 hover:text-primary'}`}
+                  >
+                    <FaListUl className="w-4 h-4 shrink-0" /> {t("gene.tab_batch")}
+                  </button>
+                  <button
                     onClick={() => { setMode('blast'); setIsExploreMode(false); setError(null); }}
                     className={`lg:flex-auto lg:whitespace-nowrap py-3 px-3 xl:px-4 rounded-full font-semibold text-sm xl:text-base transition-all flex items-center justify-center gap-2 ${mode === 'blast' ? 'bg-primary text-white shadow-md shadow-primary/30' : 'text-gray-600 hover:text-primary'}`}
                   >
@@ -550,8 +492,19 @@ export default function GeneLookup() {
                       value={searchQuery}
                       onChange={(e) => {
                         setSearchQuery(e.target.value);
+                        setSuggestOpen(true);
+                        if (!e.target.value.trim()) clearSearch();
                         if (isManesId(e.target.value)) setSearchField('all');
                       }}
+                      onFocus={() => setSuggestOpen(true)}
+                      onBlur={() => setSuggestOpen(false)}
+                      onKeyDown={onSearchKeyDown}
+                      role="combobox"
+                      aria-expanded={suggestOpen && suggestions.length > 0}
+                      aria-controls="gene-suggestions"
+                      aria-autocomplete="list"
+                      aria-activedescendant={activeSuggestion >= 0 ? `gene-suggestion-${activeSuggestion}` : undefined}
+                      autoComplete="off"
                       aria-describedby="gene-search-hint"
                       placeholder={t("gene.search_ph") || "Tìm gen sắn: RBCS, DREB, atpA, 110616119, Manes..."}
                       className="flex-1 bg-transparent border-none px-4 py-3.5 text-base md:text-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-0 min-w-0"
@@ -563,6 +516,32 @@ export default function GeneLookup() {
                     >
                       {loading ? <FaSpinner className="animate-spin w-5 h-5" /> : (t("gene.btn_search") || "Tìm kiếm")}
                     </button>
+                    {suggestOpen && suggestions.length > 0 && (
+                      <ul
+                        id="gene-suggestions"
+                        role="listbox"
+                        aria-label={t("gene.suggestions")}
+                        className="absolute left-0 right-0 top-full z-50 mt-2 max-h-96 overflow-y-auto rounded-3xl border border-gray-200 bg-white py-2 shadow-2xl"
+                      >
+                        {suggestions.map((item, index) => (
+                          <li
+                            key={`${item.kind}-${item.value}-${index}`}
+                            id={`gene-suggestion-${index}`}
+                            role="option"
+                            aria-selected={index === activeSuggestion}
+                            // Keeps focus in the input, so the click is not lost to the blur.
+                            onMouseDown={(e) => { e.preventDefault(); pickSuggestion(item); }}
+                            onMouseEnter={() => setActiveSuggestion(index)}
+                            className={`flex cursor-pointer items-baseline gap-3 px-6 py-2.5 ${index === activeSuggestion ? 'bg-green-50' : ''}`}
+                          >
+                            <span className="shrink-0 font-bold text-gray-900">{item.label}</span>
+                            {item.uid && item.uid !== item.label && <span className="shrink-0 text-xs text-gray-500">UID {item.uid}</span>}
+                            <span className="min-w-0 truncate text-sm text-gray-600">{item.detail}</span>
+                            {item.chromosome && <span className="ml-auto shrink-0 rounded-full bg-green-50 px-2 py-0.5 text-xs font-semibold text-primary">{t("gd.chr_short", { chr: item.chromosome })}</span>}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                   <p id="gene-search-hint" className="relative mt-4 px-6 text-center text-sm text-gray-600">{t("expression.search_hint")}</p>
                 </form>
@@ -624,6 +603,12 @@ export default function GeneLookup() {
                       {loading ? <FaSpinner className="animate-spin w-5 h-5" /> : t("gene.btn_analyze_now")}
                     </button>
                   )}
+                </div>
+              )}
+
+              {mode === 'batch' && (
+                <div className="w-full">
+                  <BatchLookupTool onSelectGene={(gene) => { setMode('search'); setSelectedGene(gene); }} />
                 </div>
               )}
 
@@ -707,8 +692,8 @@ export default function GeneLookup() {
               </motion.div>
             )}
 
-            {/* Private tissue expression */}
-            {mode === 'search' && expression && (token || expression.status === 'login') && (
+            {/* Tissue expression */}
+            {mode === 'search' && expression && (
               <ExpressionPanel result={expression} />
             )}
 
