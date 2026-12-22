@@ -330,11 +330,11 @@ export default function ChatAI() {
             {/* Mobile bar */}
             <div className="md:hidden flex items-center gap-2 px-4 py-3 border-b border-gray-100">
               <button type="button" onClick={() => setHistoryOpen(true)}
-                className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-primary hover:bg-green-50">
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold text-primary hover:bg-green-50">
                 <LuHistory className="w-4 h-4" aria-hidden="true" /> {t('chat_ai.history')}
               </button>
               <button type="button" onClick={startNewChat}
-                className="ml-auto inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-white">
+                className="ml-auto inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-white">
                 <LuPlus className="w-4 h-4" aria-hidden="true" /> {t('chat_ai.new_chat')}
               </button>
             </div>
@@ -342,15 +342,15 @@ export default function ChatAI() {
             {/* Messages Area */}
             <div ref={chatContainerRef} className="flex-1 overflow-y-auto px-4 md:px-8 py-6 space-y-6 scroll-smooth">
               {isEmptyChat && (
-                <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
+                <div className="flex gap-2 overflow-x-auto -mx-4 px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 md:gap-3 xl:grid-cols-4 [&>button]:shrink-0 md:[&>button]:shrink">
                   {TOPICS.map(({ key, icon: Icon }) => (
                     <button
                       key={key}
                       type="button"
                       onClick={() => applyTopic(key)}
-                      className="group flex items-center gap-3 md:gap-4 rounded-2xl border border-gray-200 bg-white px-4 py-4 text-left shadow-sm hover:border-primary/40 hover:shadow-md hover:-translate-y-0.5 transition-all"
+                      className="group flex items-center gap-2 md:gap-4 rounded-full md:rounded-2xl border border-gray-200 bg-white px-4 py-2.5 md:py-4 text-left whitespace-nowrap md:whitespace-normal shadow-sm hover:border-primary/40 hover:shadow-md hover:-translate-y-0.5 transition-all"
                     >
-                      <Icon className="w-7 h-7 md:w-8 md:h-8 shrink-0 text-primary" aria-hidden="true" />
+                      <Icon className="w-5 h-5 md:w-8 md:h-8 shrink-0 text-primary" aria-hidden="true" />
                       <span className="min-w-0">
                         <span className="block font-bold text-gray-900 group-hover:text-primary transition-colors">{t(`chat_ai.topics.${key}.title`)}</span>
                         <span className="hidden sm:block mt-0.5 text-xs text-gray-500 truncate">{t(`chat_ai.topics.${key}.desc`)}</span>

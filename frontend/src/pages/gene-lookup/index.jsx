@@ -394,7 +394,7 @@ export default function GeneLookup() {
             {/* Workspace FAB */}
             <button
               onClick={() => setShowWorkspace(true)}
-              className="fixed bottom-8 right-8 z-40 bg-primary hover:bg-primary-dark text-white w-14 h-14 md:w-16 md:h-16 rounded-full shadow-2xl shadow-primary/40 flex items-center justify-center transition-all hover:scale-105 active:scale-95"
+              className="fixed bottom-4 right-4 md:bottom-8 md:right-8 z-40 bg-primary hover:bg-primary-dark text-white w-12 h-12 md:w-16 md:h-16 rounded-full shadow-2xl shadow-primary/40 flex items-center justify-center transition-all hover:scale-105 active:scale-95"
               title={t("gene.workspace_title") || "Danh sách gen đã lưu"}
             >
               <FaStar className="w-5 h-5 md:w-6 md:h-6" />
@@ -427,7 +427,7 @@ export default function GeneLookup() {
 
               {/* Mode Toggle Tabs */}
               <div className="xl:sticky xl:top-28 xl:z-30 flex flex-col xl:flex-row gap-4 items-center justify-center w-full max-w-4xl xl:max-w-6xl mb-8">
-                <div className="grid grid-cols-2 lg:flex bg-white/95 backdrop-blur-md rounded-full p-1.5 shadow-md border border-gray-200/80 w-full gap-1">
+                <div className="flex overflow-x-auto lg:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden bg-white/95 backdrop-blur-md rounded-full p-1.5 shadow-md border border-gray-200/80 w-full gap-1 [&>button]:shrink-0 [&>button]:whitespace-nowrap">
                   <button
                     onClick={() => { setMode('search'); setIsExploreMode(false); setError(null); }}
                     className={`lg:flex-auto lg:whitespace-nowrap py-3 px-3 xl:px-4 rounded-full font-semibold text-sm xl:text-base transition-all flex items-center justify-center gap-2 ${mode === 'search' && !isExploreMode ? 'bg-primary text-white shadow-md' : 'text-gray-600 hover:text-primary'}`}
@@ -462,7 +462,7 @@ export default function GeneLookup() {
                 
                 <button
                   onClick={onExploreGenes}
-                  className={`shadow-md hover:shadow-lg px-6 py-3 rounded-full font-semibold text-sm md:text-base transition-all whitespace-nowrap border flex items-center gap-2 ${isExploreMode ? 'bg-primary text-white border-primary' : 'bg-white text-primary border-primary/30 hover:bg-green-50'}`}
+                  className={`shadow-md hover:shadow-lg px-6 py-3 rounded-full font-semibold text-sm md:text-base transition-all whitespace-nowrap border flex items-center justify-center gap-2 w-full sm:w-auto ${isExploreMode ? 'bg-primary text-white border-primary' : 'bg-white text-primary border-primary/30 hover:bg-green-50'}`}
                 >
                   <FaCompass className="w-4 h-4" /> {t("gene.explore_btn", { count: TOTAL_GENES.toLocaleString() })}
                 </button>
