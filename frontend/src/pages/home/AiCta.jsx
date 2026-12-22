@@ -46,7 +46,7 @@ export default function AiCta() {
 
         <div className="relative max-w-3xl mx-auto text-center">
           <FlaskEmblem />
-          <h2 className="mt-6 text-3xl md:text-5xl font-black text-gray-900 tracking-tight">
+          <h2 className="mt-6 text-2xl md:text-3xl font-black text-gray-900 tracking-tight">
             {t("home.cta_heading_1")} <span className="text-primary">{t("home.cta_heading_2")}</span>
           </h2>
           <p className="mt-4 text-lg md:text-xl text-gray-600">{t("home.cta_subheading")}</p>

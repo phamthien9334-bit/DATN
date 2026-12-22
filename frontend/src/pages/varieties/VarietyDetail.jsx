@@ -87,7 +87,7 @@ export default function VarietyDetail({ variety, onClose, onPrev, onNext, positi
               <figcaption className="mt-1 text-[10px] text-white/60 text-center">{t(isPhoto(variety) ? "var_ui.photo" : "var_ui.illustration")}</figcaption>
             </figure>
             <div className="min-w-0">
-              <h2 id="variety-detail-title" className="text-3xl sm:text-4xl font-black leading-tight">{variety.name}</h2>
+              <h2 id="variety-detail-title" className="text-3xl md:text-4xl font-black leading-tight">{variety.name}</h2>
               <p className="mt-1 font-serif italic text-white/80">{SCIENTIFIC_NAME}</p>
               <p className="mt-2 text-white/85">{variety.origin}</p>
             </div>

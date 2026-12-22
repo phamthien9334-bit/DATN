@@ -94,7 +94,7 @@ def search_genes(query: str, field: str = "all", limit: int = 50):
     Search cassava genes from local database (36,299 genes) with fallback to NCBI/UniProt/Ensembl.
     """
     from services import gene_cache
-    cache_key = f"v2:{query}_{field}_{limit}"
+    cache_key = f"v3:{query}_{field}_{limit}"
     cached_results = gene_cache.get_search_cache(cache_key)
     if cached_results:
         return cached_results
@@ -212,6 +212,7 @@ def _fetch_gene_summaries(ids: list) -> list:
             "chromosome": chromosome,
             "gene_type": gene_info.get("nomenclaturetype", gene_info.get("type", "")),
             "locus_tag": gene_info.get("maplocation", gene_info.get("name", "")),
+            "source": "NCBI",
             "ncbi_url": f"https://www.ncbi.nlm.nih.gov/gene/{uid}",
         }
         gene_cache.set_gene_summary(uid, gene_obj)
@@ -648,7 +649,7 @@ def uniprot_search_genes(query: str) -> list:
             gene_name = genes[0].get('geneName', {}).get('value', uid) if genes else uid
             sci_name = item.get('organism', {}).get('scientificName', 'Manihot esculenta')
             tax_id = item.get('organism', {}).get('taxonId', 3983)
-            summary = protein_name
+            summary = ''
             for c in item.get('comments', []):
                 if c.get('commentType') == 'FUNCTION':
                     texts = c.get('texts', [])
@@ -665,6 +666,7 @@ def uniprot_search_genes(query: str) -> list:
                 'chromosome': None,
                 'gene_type': 'protein_coding',
                 'locus_tag': gene_name,
+                'source': 'UniProt',
                 'ncbi_url': f'https://www.uniprot.org/uniprotkb/{uid}/entry'
             })
         return results
@@ -692,6 +694,7 @@ def ensembl_search_genes(query: str) -> list:
                 'chromosome': data.get('seq_region_name'),
                 'gene_type': data.get('biotype', ''),
                 'locus_tag': query,
+                'source': 'Ensembl',
                 'ncbi_url': f'https://plants.ensembl.org/Manihot_esculenta/Gene/Summary?g={data.get("id", query)}'
             }]
     except _EXTERNAL_ERRORS as error:
@@ -716,6 +719,7 @@ def ensembl_search_genes(query: str) -> list:
                     'chromosome': None,
                     'gene_type': item.get('biotype', ''),
                     'locus_tag': query,
+                    'source': 'Ensembl',
                     'ncbi_url': f'https://plants.ensembl.org/Manihot_esculenta/Gene/Summary?g={gid}'
                 })
             return results

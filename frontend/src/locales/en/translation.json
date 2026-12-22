@@ -840,6 +840,7 @@
     "all_chr": "All chromosomes ({{total}} genes)",
     "chr_count": "Chr {{chr}} ({{total}} genes)",
     "chr_short": "Chr {{chr}}",
+    "chr_unknown": "Chr unknown",
     "try": "Try:",
     "guide_link": "How to search",
     "no_result_tip": "Gene descriptions are in English. Try an English keyword, a gene symbol or a LOC ID.",

@@ -127,8 +127,8 @@ export default function Home() {
             <h2 className="text-primary font-bold text-lg uppercase tracking-wider">{t("home.cat_title")}</h2>
             <span className="w-8 h-1 bg-primary rounded-full"></span>
           </div>
-          <h3 className="text-3xl md:text-5xl font-black text-gray-900 mb-6">{t("home.cat_heading")}</h3>
-          <p className="text-gray-500 text-xl">{t("home.cat_subheading")}</p>
+          <h3 className="text-2xl md:text-3xl font-black text-gray-900 mb-6">{t("home.cat_heading")}</h3>
+          <p className="text-gray-500 text-base md:text-lg">{t("home.cat_subheading")}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
@@ -150,7 +150,7 @@ export default function Home() {
                   {cat.icon}
                 </div>
                 <h4 className="text-2xl font-bold text-gray-900 mb-4 pr-16">{cat.title}</h4>
-                <p className="text-gray-600 mb-8 flex-grow text-lg leading-relaxed text-justify">{cat.desc}</p>
+                <p className="text-gray-600 mb-8 flex-grow text-base leading-relaxed text-justify">{cat.desc}</p>
                 <Link 
                   to={cat.link}
                   className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white px-6 py-3 mt-4 rounded-full font-bold text-lg group/btn transition-all duration-300 shadow-md shadow-primary/20 hover:shadow-xl hover:-translate-y-1"
@@ -179,8 +179,8 @@ export default function Home() {
             <h2 className="text-primary font-bold text-lg uppercase tracking-wider">{t("home.partners_title")}</h2>
             <span className="w-8 h-1 bg-primary rounded-full"></span>
           </div>
-          <h3 id="partners-heading" className="text-3xl md:text-5xl font-black text-gray-900 mb-6">{t("home.partners_heading")}</h3>
-          <p className="text-gray-500 text-xl">{t("home.partners_subheading")}</p>
+          <h3 id="partners-heading" className="text-2xl md:text-3xl font-black text-gray-900 mb-6">{t("home.partners_heading")}</h3>
+          <p className="text-gray-500 text-base md:text-lg">{t("home.partners_subheading")}</p>
         </div>
 
         <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6">

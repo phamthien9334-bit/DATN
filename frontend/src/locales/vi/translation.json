@@ -838,6 +838,7 @@
     "all_chr": "Tất cả NST ({{total}} gen)",
     "chr_count": "NST {{chr}} ({{total}} gen)",
     "chr_short": "NST {{chr}}",
+    "chr_unknown": "Chưa rõ NST",
     "try": "Thử tìm:",
     "guide_link": "Xem hướng dẫn",
     "no_result_tip": "Mô tả gen trong cơ sở dữ liệu viết bằng tiếng Anh, nên bạn thử từ khóa tiếng Anh, ký hiệu gen hoặc mã LOC.",

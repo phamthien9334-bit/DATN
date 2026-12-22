@@ -168,10 +168,10 @@ export default function Diseases() {
                   <span className="inline-block px-3 py-1 bg-green-50 text-primary rounded-full text-xs font-bold uppercase tracking-wider mb-4 ring-1 ring-primary/20">
                     {t("dis_ui.lbl_cat")}: {selectedDisease.category}
                   </span>
-                  <h2 className="text-3xl lg:text-4xl font-black text-gray-900 mb-2 leading-tight">
+                  <h2 className="text-3xl md:text-4xl font-black text-gray-900 mb-2 leading-tight">
                     {selectedDisease.name}
                   </h2>
-                  <p className="text-xl text-gray-500 italic font-medium">
+                  <p className="text-base md:text-lg text-gray-500 italic font-medium">
                     {selectedDisease.scientificName}
                   </p>
                 </div>

@@ -110,7 +110,7 @@ export default function GeneSequenceTab({
                     <FaDna className="text-primary/70 opacity-40 text-xl" />
                   </div>
                   <div>
-                    <p className="text-4xl md:text-5xl font-extrabold text-gray-900">
+                    <p className="text-3xl md:text-4xl font-extrabold text-gray-900">
                       {analysisData.length?.toLocaleString() || 0} 
                       <span className="text-lg text-gray-500 font-semibold ml-1.5">{analysisData.type === 'DNA' ? 'bp' : 'aa'}</span>
                     </p>

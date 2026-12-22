@@ -23,6 +23,10 @@ logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/genes", tags=["Genes"])
 
+_UNIPROT_ACCESSION = re.compile(
+    r"^(?:[OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9](?:[A-Z][A-Z0-9]{2}[0-9]){1,2})$", re.IGNORECASE
+)
+
 # Errors that mean "the data source is unavailable", where list endpoints
 # degrade to an empty result instead of failing the page.
 _DATA_SOURCE_ERRORS = (sqlite3.Error, ncbi_service.ExternalSourceError)
@@ -353,6 +357,10 @@ def get_gene_report(gene_id: str):
         raise HTTPException(status_code=503, detail="Tra cứu gen đang tạm gián đoạn, vui lòng thử lại.")
     key = annotation_store.find_key(gene_id, (summary or {}).get("uid", ""))
     annotation = annotation_store.get_report(key) if key else None
+    if summary is None and annotation is None and _UNIPROT_ACCESSION.match(gene_id.strip()):
+        # Search falls back to UniProt for IDs the local data lacks, so the report must accept them too.
+        accession = gene_id.strip().upper()
+        summary = next((hit for hit in ncbi_service.uniprot_search_genes(accession) if hit.get("uid") == accession), None)
     if summary is None and annotation is None:
         raise HTTPException(status_code=404, detail=f"Không tìm thấy thông tin gen cho '{gene_id}'")
     if summary is None and annotation["ncbi_uid"]:

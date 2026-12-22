@@ -26,10 +26,10 @@ export default function About() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <h1 className="text-3xl lg:text-5xl md:text-7xl font-black text-white mb-6 leading-tight drop-shadow-2xl uppercase">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-6 leading-tight drop-shadow-2xl uppercase">
               {t("about.hero_title_1")} <span className="text-green-400">{t("about.hero_title_2")}</span> {t("about.hero_title_3")}
             </h1>
-            <p className="text-xl md:text-2xl text-white max-w-3xl mx-auto font-medium leading-relaxed drop-shadow-lg">
+            <p className="text-base md:text-lg text-white max-w-3xl mx-auto font-medium leading-relaxed drop-shadow-lg">
               {t("about.hero_desc")}
             </p>
           </motion.div>
@@ -55,10 +55,10 @@ export default function About() {
               <h2 className="text-primary font-bold text-lg uppercase tracking-wider">{t("about.sec1_label")}</h2>
               <span className="w-12 h-1 bg-primary rounded-full"></span>
             </div>
-            <h3 className="text-2xl lg:text-4xl md:text-5xl font-black text-gray-900 mb-8 leading-tight">
+            <h3 className="text-2xl md:text-3xl font-black text-gray-900 mb-8 leading-tight">
               {t("about.sec1_title")}
             </h3>
-            <div className="space-y-6 text-gray-600 text-xl leading-relaxed text-justify">
+            <div className="space-y-6 text-gray-600 text-base leading-relaxed text-justify">
               <p dangerouslySetInnerHTML={{ __html: t("about.sec1_p1") }}></p>
               <p dangerouslySetInnerHTML={{ __html: t("about.sec1_p2") }}></p>
             </div>
@@ -118,10 +118,10 @@ export default function About() {
               <h2 className="text-primary font-bold text-lg uppercase tracking-wider">{t("about.sec2_label")}</h2>
               <span className="w-12 h-1 bg-primary rounded-full"></span>
             </div>
-            <h3 className="text-2xl lg:text-4xl md:text-5xl font-black text-gray-900 mb-8 leading-tight">
+            <h3 className="text-2xl md:text-3xl font-black text-gray-900 mb-8 leading-tight">
               {t("about.sec2_title")}
             </h3>
-            <div className="space-y-6 text-gray-600 text-xl leading-relaxed text-justify">
+            <div className="space-y-6 text-gray-600 text-base leading-relaxed text-justify">
               <p dangerouslySetInnerHTML={{ __html: t("about.sec2_p1") }}></p>
               <p dangerouslySetInnerHTML={{ __html: t("about.sec2_p2") }}></p>
             </div>
@@ -148,10 +148,10 @@ export default function About() {
               <h2 className="text-primary font-bold text-lg uppercase tracking-wider">{t("about.sec3_label")}</h2>
               <span className="w-12 h-1 bg-primary rounded-full"></span>
             </div>
-            <h3 className="text-2xl lg:text-4xl md:text-5xl font-black text-gray-900 mb-8 leading-tight">
+            <h3 className="text-2xl md:text-3xl font-black text-gray-900 mb-8 leading-tight">
               {t("about.sec3_title")}
             </h3>
-            <div className="space-y-6 text-gray-600 text-xl leading-relaxed text-justify">
+            <div className="space-y-6 text-gray-600 text-base leading-relaxed text-justify">
               <p dangerouslySetInnerHTML={{ __html: t("about.sec3_p1") }}></p>
               <p dangerouslySetInnerHTML={{ __html: t("about.sec3_p2") }}></p>
             </div>
@@ -207,10 +207,10 @@ export default function About() {
               <h2 className="text-primary font-bold text-lg uppercase tracking-wider">{t("about.sec4_label")}</h2>
               <span className="w-12 h-1 bg-primary rounded-full"></span>
             </div>
-            <h3 className="text-2xl lg:text-4xl md:text-5xl font-black text-gray-900 mb-8 leading-tight">
+            <h3 className="text-2xl md:text-3xl font-black text-gray-900 mb-8 leading-tight">
               {t("about.sec4_title")}
             </h3>
-            <div className="space-y-6 text-gray-600 text-xl leading-relaxed text-justify">
+            <div className="space-y-6 text-gray-600 text-base leading-relaxed text-justify">
               <p dangerouslySetInnerHTML={{ __html: t("about.sec4_p1") }}></p>
               <p dangerouslySetInnerHTML={{ __html: t("about.sec4_p2") }}></p>
             </div>
@@ -223,8 +223,8 @@ export default function About() {
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5"></div>
         <div className="max-w-[1920px] mx-auto px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-20">
-            <h3 className="text-2xl lg:text-4xl md:text-5xl font-black text-white mb-6">{t("about.val_title")}</h3>
-            <p className="text-xl text-green-50 font-light text-justify">
+            <h3 className="text-2xl md:text-3xl font-black text-white mb-6">{t("about.val_title")}</h3>
+            <p className="text-base text-green-50 font-light text-justify">
               {t("about.val_desc")}
             </p>
           </div>
@@ -259,7 +259,7 @@ export default function About() {
                   {item.icon}
                 </div>
                 <h4 className="text-2xl font-bold text-white mb-4">{item.title}</h4>
-                <p className="text-gray-300 text-xl leading-relaxed text-justify">{item.desc}</p>
+                <p className="text-gray-300 text-base leading-relaxed text-justify">{item.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -285,8 +285,8 @@ export default function About() {
               <h2 className="text-primary font-bold text-lg uppercase tracking-wider">{t("about.mission_label")}</h2>
               <span className="w-12 h-1 bg-primary rounded-full"></span>
             </div>
-            <h2 className="text-3xl lg:text-5xl md:text-6xl font-black text-gray-900 mb-8 leading-tight">{t("about.mission_title")}</h2>
-            <div className="space-y-6 text-gray-600 text-xl leading-relaxed text-justify">
+            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-8 leading-tight">{t("about.mission_title")}</h2>
+            <div className="space-y-6 text-gray-600 text-base leading-relaxed text-justify">
               <p dangerouslySetInnerHTML={{ __html: t("about.mission_p1") }}></p>
               <p dangerouslySetInnerHTML={{ __html: t("about.mission_p2") }}></p>
             </div>
@@ -310,7 +310,7 @@ export default function About() {
                   {item.icon}
                 </div>
                 <h4 className="text-xl font-bold text-gray-900 mb-3">{item.title}</h4>
-                <p className="text-gray-600 text-lg text-justify">{item.desc}</p>
+                <p className="text-gray-600 text-base text-justify">{item.desc}</p>
               </div>
             ))}
           </motion.div>

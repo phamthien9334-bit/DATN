@@ -266,7 +266,7 @@ export default function Varieties() {
             <div className="mt-5">
               {visible.length === 0 ? (
                 <div className="text-center py-24 rounded-2xl border border-dashed border-gray-200 bg-white">
-                  <p className="text-xl text-gray-500 font-medium">{t("var_ui.no_result")}</p>
+                  <p className="text-base md:text-lg text-gray-500 font-medium">{t("var_ui.no_result")}</p>
                   {hasFilters && (
                     <button type="button" onClick={resetFilters} className="mt-4 rounded-full bg-primary text-white px-5 py-2.5 font-semibold hover:bg-primary-dark transition-colors">
                       {t("var_ui.clear_filters")}

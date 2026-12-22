@@ -45,7 +45,7 @@ export default function PageHeader({
           >
             {eyebrow && <p className="text-sm font-bold uppercase tracking-wider text-primary-light">{eyebrow}</p>}
             <div className={`border-l-4 border-primary pl-5 ${eyebrow ? "mt-4" : ""}`}>
-              <h1 className="text-4xl md:text-5xl font-black text-gray-900 leading-tight">
+              <h1 className="text-3xl md:text-4xl font-black text-gray-900 leading-tight">
                 {title}
                 {accent && <> <span className="text-primary">{accent}</span></>}
               </h1>

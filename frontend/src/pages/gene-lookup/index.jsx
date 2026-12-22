@@ -407,7 +407,7 @@ export default function GeneLookup() {
 
             {/* Header */}
             <div className={`transition-all duration-500 ease-in-out flex flex-col items-center w-full ${mode !== 'search' || results.length > 0 || analysisResult || loading || error ? 'mt-0' : 'mt-2 md:mt-6'}`}>
-              <h1 className="text-4xl md:text-5xl font-black text-gray-900 mb-3 text-center leading-tight relative z-10">
+              <h1 className="text-3xl md:text-4xl font-black text-gray-900 mb-3 text-center leading-tight relative z-10">
                 {t("gene.title_1") || "Tra cứu"} <span className="text-primary">{t("gene.title_2") || "gen sắn"}</span>
               </h1>
               <p className="text-base md:text-lg text-gray-600 mb-6 text-center max-w-2xl leading-relaxed">
@@ -426,8 +426,8 @@ export default function GeneLookup() {
               )}
 
               {/* Mode Toggle Tabs */}
-              <div className="xl:sticky xl:top-28 xl:z-30 flex flex-col xl:flex-row gap-4 items-center justify-center w-full max-w-4xl xl:max-w-6xl mb-8">
-                <div className="flex overflow-x-auto lg:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden bg-white/95 backdrop-blur-md rounded-full p-1.5 shadow-md border border-gray-200/80 w-full gap-1 [&>button]:shrink-0 [&>button]:whitespace-nowrap">
+              <div className="xl:sticky xl:top-28 xl:z-30 flex flex-col 2xl:flex-row gap-4 items-center justify-center w-full max-w-4xl 2xl:max-w-7xl mb-8">
+                <div className="flex min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden bg-white/95 backdrop-blur-md rounded-full p-1.5 shadow-md border border-gray-200/80 w-full gap-1 [&>button]:shrink-0 [&>button]:whitespace-nowrap">
                   <button
                     onClick={() => { setMode('search'); setIsExploreMode(false); setError(null); }}
                     className={`lg:flex-auto lg:whitespace-nowrap py-3 px-3 xl:px-4 rounded-full font-semibold text-sm xl:text-base transition-all flex items-center justify-center gap-2 ${mode === 'search' && !isExploreMode ? 'bg-primary text-white shadow-md' : 'text-gray-600 hover:text-primary'}`}
@@ -758,11 +758,14 @@ export default function GeneLookup() {
                             <h4 className="text-2xl font-bold text-gray-900 group-hover:text-primary transition-colors leading-tight">
                               {gene.name}
                             </h4>
-                            {gene.chromosome && (
-                              <span className="inline-block mt-1.5 bg-green-50 text-primary-dark border border-green-200 text-xs md:text-sm font-semibold px-3 py-1 rounded-full">
-                                {t("gd.chr_short", { chr: gene.chromosome })}
+                            <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                              <span className={`inline-block border text-xs md:text-sm font-semibold px-3 py-1 rounded-full ${gene.chromosome ? 'bg-green-50 text-primary-dark border-green-200' : 'bg-gray-50 text-gray-500 border-gray-200'}`}>
+                                {gene.chromosome ? t("gd.chr_short", { chr: gene.chromosome }) : t("gd.chr_unknown")}
                               </span>
-                            )}
+                              <span className="inline-block bg-white text-gray-500 border border-gray-200 text-xs md:text-sm font-medium px-3 py-1 rounded-full">
+                                {gene.source || "NCBI"}
+                              </span>
+                            </div>
                           </div>
                           <div className="flex items-center gap-2.5 shrink-0">
                             <button
@@ -781,7 +784,7 @@ export default function GeneLookup() {
                           </div>
                         </div>
                         <p className="text-gray-700 text-base font-normal mb-4 text-justify leading-relaxed">{gene.description}</p>
-                        {gene.summary && <p className="text-gray-500 text-sm line-clamp-3 text-justify leading-relaxed">{t(`gd.note_${gene.uid}`, { defaultValue: gene.summary })}</p>}
+                        {gene.summary && gene.summary.trim().toLowerCase() !== (gene.description || "").trim().toLowerCase() && <p className="text-gray-500 text-sm line-clamp-3 text-justify leading-relaxed">{t(`gd.note_${gene.uid}`, { defaultValue: gene.summary })}</p>}
                       </div>
                       
                       <div className="mt-6 pt-5 border-t border-gray-100 flex gap-4">
