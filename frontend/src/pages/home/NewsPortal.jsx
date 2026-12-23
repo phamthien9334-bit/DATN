@@ -6,7 +6,7 @@ import useNews from "../../components/news/useNews";
 import { cassavaDiseases as viDiseases } from "../../data/cassavaDiseases";
 import { cassavaDiseases as enDiseases } from "../../data/cassavaDiseases_en";
 
-const SLIDE_SECONDS = 7;
+const SLIDE_SECONDS = 4;
 const FEATURED_COUNT = 5;
 // Articles come without pictures, so each one gets a real photo. Disease and
 // pest news shows the handbook photo of the problem named in the title, other

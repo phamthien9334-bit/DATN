@@ -80,7 +80,7 @@ export default function Home() {
       <motion.section 
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: false, margin: "-50px" }}
+        viewport={{ once: true, margin: "-50px" }}
         transition={{ duration: 0.6 }}
         className="relative z-20 max-w-[1600px] mx-auto px-6 lg:px-8 mt-16"
       >
@@ -110,7 +110,7 @@ export default function Home() {
         <motion.div 
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
-          viewport={{ once: false, margin: "-100px" }}
+          viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8 }}
           className="px-6 lg:px-8"
         >
@@ -130,7 +130,7 @@ export default function Home() {
               key={index} 
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, margin: "-50px" }}
+              viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: index * 0.15 }}
               className="group premium-card premium-hover rounded-lg overflow-hidden flex flex-col"
             >
@@ -139,7 +139,7 @@ export default function Home() {
                 <img src={cat.bgImage} alt={cat.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               </div>
               <div className="p-5 md:p-6 flex flex-col flex-grow bg-white">
-                                <h4 className="text-2xl font-bold text-gray-900 mb-4">{cat.title}</h4>
+                <h4 className="text-2xl font-bold text-gray-900 mb-4">{cat.title}</h4>
                 <p className="text-gray-600 mb-8 flex-grow text-base leading-relaxed text-justify">{cat.desc}</p>
                 <Link 
                   to={cat.link}
