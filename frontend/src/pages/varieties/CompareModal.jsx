@@ -4,10 +4,10 @@ import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { FaTimes } from "react-icons/fa";
 import { LevelChip } from "./StatTile";
+import VarietyImage from "./VarietyImage";
 import {
   REGION_STYLES,
   formatRange,
-  imageOf,
   parseCharacteristics,
   parseRange,
   regionOf,
@@ -67,7 +67,7 @@ export default function CompareModal({ varieties, onClose, onRemove }) {
                 {varieties.map((v) => (
                   <th key={v.id} scope="col" className="sticky top-0 z-10 bg-white px-5 py-4 text-left align-top border-b border-gray-100 min-w-[16rem]">
                     <div className="flex items-start gap-3">
-                      <img src={imageOf(v)} alt="" className="w-14 h-14 rounded-xl object-cover bg-gray-100" />
+                      <VarietyImage variety={v} textClass="text-xs" className="w-14 h-14 shrink-0 rounded-xl" />
                       <div className="min-w-0 flex-1">
                         <div className="text-lg font-black text-gray-900">{v.name}</div>
                         <span className={`mt-1 inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ${REGION_STYLES[regionOf(v)]}`}>
@@ -77,7 +77,7 @@ export default function CompareModal({ varieties, onClose, onRemove }) {
                       {varieties.length > 2 && (
                         <button type="button" onClick={() => onRemove(v.id)} aria-label={`${t("var_ui.compare_remove")}: ${v.name}`}
                           title={t("var_ui.compare_remove")}
-                          className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-gray-400 hover:bg-gray-100 hover:text-gray-700">
+                          className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-100 hover:text-gray-700">
                           <FaTimes className="text-xs" />
                         </button>
                       )}

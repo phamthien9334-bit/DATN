@@ -44,7 +44,7 @@ export default function ChatSidebar({ sessions, currentSessionId, onSelect, onNe
 
       <div className="flex-1 overflow-y-auto px-3 pb-4 space-y-1.5">
         {sessions.length === 0 ? (
-          <p className="px-3 py-6 text-center text-sm text-gray-400">{t("chat_ai.history_empty")}</p>
+          <p className="px-3 py-6 text-center text-sm text-gray-500">{t("chat_ai.history_empty")}</p>
         ) : (
           sessions.map((session) => {
             const active = currentSessionId === session.id;

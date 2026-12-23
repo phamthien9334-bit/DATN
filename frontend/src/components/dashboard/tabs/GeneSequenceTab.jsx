@@ -32,7 +32,7 @@ export default function GeneSequenceTab({
       transition={{ duration: 0.22, ease: "easeOut" }}
       className="w-full"
     >
-      <div className="bg-white/95 backdrop-blur-xl border border-gray-100 rounded-3xl p-6 md:p-8 shadow-sm mb-6">
+      <div className="bg-white border border-gray-100 rounded-3xl p-6 md:p-8 shadow-sm mb-6">
         {/* Header and Download Button */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 gap-4">
           <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 flex items-center gap-3">
@@ -68,7 +68,7 @@ export default function GeneSequenceTab({
 
         {/* Loading State */}
         {analysisLoading && (
-          <div className="flex flex-col items-center justify-center py-20 text-gray-400">
+          <div className="flex flex-col items-center justify-center py-20 text-gray-500">
             <div className="relative flex justify-center items-center mb-6">
               <div className="w-16 h-16 border-4 border-gray-100 border-t-primary rounded-full animate-spin"></div>
               <FaDna className="absolute text-primary w-5 h-5 animate-pulse" />
@@ -104,7 +104,7 @@ export default function GeneSequenceTab({
             <div className="flex flex-col xl:flex-row gap-6">
               {/* Left Column: Length & GC Content / pI */}
               <div className="w-full xl:w-1/3 flex flex-col gap-6">
-                <div className="bg-gradient-to-br from-gray-50 to-white rounded-3xl p-6 border border-gray-100 shadow-xs flex flex-col justify-between h-48 relative overflow-hidden">
+                <div className="bg-gray-50 rounded-3xl p-6 border border-gray-100 shadow-xs flex flex-col justify-between h-48 relative overflow-hidden">
                   <div className="flex justify-between items-start">
                     <h3 className="font-bold text-gray-900 text-lg">{t("gene.seq_length") || t("gd.length")}</h3>
                     <FaDna className="text-primary/70 opacity-40 text-xl" />
@@ -121,7 +121,7 @@ export default function GeneSequenceTab({
                 </div>
 
                 {analysisData.type === 'DNA' ? (
-                  <div className="bg-gradient-to-br from-gray-50 to-white rounded-3xl p-6 border border-gray-100 shadow-xs flex flex-col justify-center items-center h-56 relative">
+                  <div className="bg-gray-50 rounded-3xl p-6 border border-gray-100 shadow-xs flex flex-col justify-center items-center h-56 relative">
                     <h3 className="font-bold text-gray-900 text-base md:text-lg absolute top-6 left-6">{t("gd.gc_content")}</h3>
                     <div className="relative w-28 h-28 mt-4">
                       <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
@@ -143,7 +143,7 @@ export default function GeneSequenceTab({
                 ) : (() => {
                   const pStats = analysisData.translated_protein_stats || analysisData;
                   return (
-                    <div className="bg-gradient-to-br from-gray-50 to-white rounded-3xl p-6 border border-gray-100 shadow-xs flex flex-col justify-center items-center h-56 relative">
+                    <div className="bg-gray-50 rounded-3xl p-6 border border-gray-100 shadow-xs flex flex-col justify-center items-center h-56 relative">
                       <h3 className="font-bold text-gray-900 text-base md:text-lg absolute top-6 left-6">{t("gene.seq_pi") || "Điểm đẳng điện (pI)"}</h3>
                       <div className="relative w-28 h-28 mt-4">
                         <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
@@ -173,7 +173,7 @@ export default function GeneSequenceTab({
                     <h3 className="font-bold text-gray-900 text-lg">
                       {analysisData.type === 'DNA' ? t("gd.comp_nuc") : t("gd.comp_aa")}
                     </h3>
-                    <FaChartBar className="text-gray-400 text-xl" />
+                    <FaChartBar className="text-gray-500 text-xl" />
                   </div>
                   
                   <div className="space-y-4 mb-6">
@@ -272,7 +272,7 @@ export default function GeneSequenceTab({
                 <NucleotideLegend />
                 <div className="bg-gray-50 rounded-2xl p-5 border border-gray-100 mt-3">
                   <div className={`custom-scrollbar font-mono text-sm text-gray-700 leading-relaxed tracking-wider select-all ${wrapFasta ? 'break-all whitespace-pre-wrap' : 'whitespace-pre overflow-x-auto pb-4'}`}>
-                    <span className="text-gray-400 block mb-2 select-all font-semibold">{analysisData.header}</span>
+                    <span className="text-gray-500 block mb-2 select-all font-semibold">{analysisData.header}</span>
                     <ColoredSequence sequence={analysisData.sequence} />
                   </div>
                 </div>
@@ -317,7 +317,7 @@ export default function GeneSequenceTab({
                 ) : domainsData && domainsData.length > 0 ? (
                   <div className="flex-1 overflow-y-auto max-h-[300px] pr-2 space-y-3 custom-scrollbar">
                     {domainsData.map((dom, idx) => (
-                      <div key={idx} className="bg-gradient-to-r from-gray-50 to-white rounded-2xl p-4 border border-gray-100 hover:border-primary/30 transition-colors shadow-xs group">
+                      <div key={idx} className="bg-gray-50 rounded-2xl p-4 border border-gray-100 hover:border-primary/30 transition-colors shadow-xs group">
                         <div className="flex justify-between items-start mb-1.5">
                           <div className="font-bold text-gray-800 text-base group-hover:text-primary transition-colors">{dom.name}</div>
                           <div className="text-xs font-semibold bg-primary/10 text-primary px-2.5 py-1 rounded-md shrink-0 ml-3">

@@ -26,7 +26,7 @@ export default function GlobalLoader() {
           transition={{ delay: 0.1 }}
         >
           <motion.div 
-            className="h-full bg-gradient-to-r from-primary to-primary-light"
+            className="h-full bg-primary"
             initial={{ width: "0%" }}
             animate={{ width: "100%" }}
             transition={{ duration: 0.6, ease: "easeInOut" }}

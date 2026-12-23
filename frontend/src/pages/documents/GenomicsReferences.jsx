@@ -7,7 +7,7 @@ export default function GenomicsReferences() {
   const lang = i18n.language?.startsWith("vi") ? "vi" : "en";
 
   return (
-    <section id="he-gen" aria-labelledby="genomics-refs-title" className="max-w-7xl mx-auto px-6 lg:px-8 mt-16 scroll-mt-32">
+    <section id="he-gen" aria-labelledby="genomics-refs-title" className="max-w-[1600px] mx-auto px-6 lg:px-8 mt-16 scroll-mt-32">
       <h2 id="genomics-refs-title" className="flex items-center gap-2 text-2xl font-bold text-gray-900">
         <FaDna className="text-primary" aria-hidden="true" /> {t("genomics_refs.title")}
       </h2>

@@ -175,7 +175,7 @@ export default function GeneDashboard({
   return (
     <div className="w-full max-w-[1600px] mx-auto pt-1 pb-12 flex flex-col gap-4">
       {/* Top Header Bar: Back Button & Gene Quick Summary */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/80 backdrop-blur-md px-5 py-3.5 rounded-2xl md:rounded-3xl border border-gray-100 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white px-5 py-3.5 rounded-2xl md:rounded-3xl border border-gray-100 shadow-xs">
         <div className="flex items-center gap-3">
           <button 
             onClick={onBack}
@@ -225,7 +225,7 @@ export default function GeneDashboard({
       {/* Horizontal Tab Navigation Bar - Balanced & Evenly Distributed Across Full Width */}
       <div 
         ref={tabNavRef}
-        className="sm:sticky sm:top-28 z-40 w-full bg-white/95 backdrop-blur-md rounded-2xl md:rounded-3xl p-2 border border-gray-200/80 shadow-md transition-shadow scroll-mt-28"
+        className="sm:sticky sm:top-28 z-40 w-full bg-white rounded-2xl md:rounded-3xl p-2 border border-gray-200/80 shadow-md transition-shadow scroll-mt-28"
       >
         <nav 
           aria-label="Gene details tabs" 

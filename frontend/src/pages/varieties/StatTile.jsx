@@ -10,7 +10,7 @@ export function LevelChip({ variety, field, className = "" }) {
   const { level, rank, total } = standingOf(variety, field);
   return (
     <span title={t("var_ui.rank", { rank, total })}
-      className={`inline-flex items-center whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-semibold ${LEVEL_STYLES[level]} ${className}`}>
+      className={`inline-flex items-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold ${LEVEL_STYLES[level]} ${className}`}>
       {t(`var_ui.level_${level}`)}
     </span>
   );
@@ -29,8 +29,8 @@ export default function StatTile({ variety, field, size = "sm" }) {
   return (
     <div className={`rounded-xl bg-gray-50 min-w-0 ${large ? "p-4 sm:p-5" : "px-3 py-2.5"}`}>
       <div className="flex items-center justify-between gap-2">
-        <span className={`flex items-center gap-1.5 font-medium text-gray-500 ${large ? "text-sm" : "text-[11px]"}`}>
-          <Icon className="shrink-0 text-gray-400" aria-hidden="true" /> {t(field === "starch" ? "var_ui.lbl_starch" : "var_ui.lbl_yield")}
+        <span className={`flex items-center gap-1.5 font-medium text-gray-500 ${large ? "text-sm" : "text-xs"}`}>
+          <Icon className="shrink-0 text-gray-500" aria-hidden="true" /> {t(field === "starch" ? "var_ui.lbl_starch" : "var_ui.lbl_yield")}
         </span>
         <LevelChip variety={variety} field={field} />
       </div>

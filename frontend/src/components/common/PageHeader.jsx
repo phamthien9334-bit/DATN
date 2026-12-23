@@ -25,7 +25,7 @@ export default function PageHeader({
   width = "max-w-[1600px]",
 }) {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-green-50/70 to-white border-b border-gray-100 pt-32 pb-10">
+    <section className="relative overflow-hidden bg-white border-b border-gray-300 pt-28 pb-8">
       {image && (
         <img
           src={image}

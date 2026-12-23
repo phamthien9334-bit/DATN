@@ -54,7 +54,7 @@ export default function WorkspaceDrawer({ open, onClose, workspace, onSelect, on
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
               className="fixed right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl z-[60] flex flex-col"
             >
-              <div className="p-6 bg-gradient-to-r from-primary to-primary-light text-white flex items-center justify-between">
+              <div className="p-6 bg-primary text-white flex items-center justify-between">
                 <div>
                   <h3 className="text-xl font-black">{t("gene.workspace_title") || "My Workspace"}</h3>
                   <p className="text-white/80 text-sm">{workspace.length} {t("gene.workspace_genes") || "gen đã lưu"}</p>
@@ -70,8 +70,8 @@ export default function WorkspaceDrawer({ open, onClose, workspace, onSelect, on
                     <div className="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mb-6">
                       <FaRegStar className="text-gray-300 text-3xl" />
                     </div>
-                    <h4 className="text-lg font-bold text-gray-400 mb-2">{t("gene.workspace_empty") || "Chưa có gen nào"}</h4>
-                    <p className="text-gray-400 text-sm max-w-xs">{t("gene.workspace_empty_desc") || "Nhấn biểu tượng ngôi sao trên kết quả tìm kiếm hoặc trong bảng phân tích để lưu gen vào đây."}</p>
+                    <h4 className="text-lg font-bold text-gray-500 mb-2">{t("gene.workspace_empty") || "Chưa có gen nào"}</h4>
+                    <p className="text-gray-500 text-sm max-w-xs">{t("gene.workspace_empty_desc") || "Nhấn biểu tượng ngôi sao trên kết quả tìm kiếm hoặc trong bảng phân tích để lưu gen vào đây."}</p>
                   </div>
                 ) : (
                   workspace.map(gene => (
@@ -86,7 +86,7 @@ export default function WorkspaceDrawer({ open, onClose, workspace, onSelect, on
                       <div className="flex-1 min-w-0 cursor-pointer" onClick={() => { onSelect(gene); onClose(); }}>
                         <h5 className="font-bold text-gray-800 truncate hover:text-primary transition-colors">{gene.name}</h5>
                         <p className="text-xs text-gray-500">ID: {gene.uid} {gene.chromosome && `• Chr ${gene.chromosome}`}</p>
-                        <p className="text-xs text-gray-400 truncate mt-1">{gene.description}</p>
+                        <p className="text-xs text-gray-500 truncate mt-1">{gene.description}</p>
                       </div>
                       <button 
                         onClick={() => onRemove(gene.uid)}

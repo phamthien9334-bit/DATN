@@ -333,14 +333,15 @@ export default function GeneReportTab({ gene }) {
         </Section>
       )}
 
-      <Section
-        id="gene-cite"
-        title={t('gene_report.cite_title')}
-        hint={t('gene_report.cite_hint')}
-        action={<button onClick={copyCitation} className="px-4 py-2 rounded-full bg-gray-50 text-gray-700 text-sm font-semibold border border-gray-200 flex items-center gap-2"><FaCopy /> {citationCopied ? t('gene_report.copied') : t('gene_report.copy')}</button>}
-      >
-        <p className="rounded-2xl bg-gray-50 p-4 text-sm leading-relaxed text-gray-800">{citation}</p>
-      </Section>
+      <details id="gene-cite" className={`${card} scroll-mt-32 group`}>
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
+          <span className="text-lg font-bold text-gray-900">{t('gene_report.cite_title')}</span>
+          <span className="text-sm font-semibold text-primary group-open:hidden">{t('gene_report.cite_show')}</span>
+        </summary>
+        <p className="mt-1 text-sm text-gray-500 max-w-3xl">{t('gene_report.cite_hint')}</p>
+        <p className="mt-3 rounded-md bg-gray-50 p-4 text-sm leading-relaxed text-gray-800">{citation}</p>
+        <button onClick={copyCitation} className="mt-3 px-4 py-2 rounded-md bg-white text-gray-700 text-sm font-semibold border border-gray-300 flex items-center gap-2"><FaCopy /> {citationCopied ? t('gene_report.copied') : t('gene_report.copy')}</button>
+      </details>
 
       {annotation && (
         <p className="text-xs text-gray-500 leading-relaxed">

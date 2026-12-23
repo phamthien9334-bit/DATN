@@ -27,7 +27,7 @@ export default function Pagination({ page, pageCount, onChange }) {
       </button>
       {pageItems(page, pageCount).map((item) =>
         typeof item === "string" ? (
-          <span key={item} className="w-8 text-center text-gray-400" aria-hidden="true">…</span>
+          <span key={item} className="w-8 text-center text-gray-500" aria-hidden="true">…</span>
         ) : (
           <button
             key={item}

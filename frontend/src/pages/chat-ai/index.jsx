@@ -37,7 +37,7 @@ const TOPICS = [
 
 function BotAvatar() {
   return (
-    <div className="w-11 h-11 md:w-12 md:h-12 rounded-full bg-primary flex items-center justify-center text-white shadow-md shadow-primary/30 ring-4 ring-green-50">
+    <div className="w-11 h-11 md:w-12 md:h-12 rounded-full bg-primary flex items-center justify-center text-white">
       <LuFlaskConical className="w-5 h-5 md:w-6 md:h-6" aria-hidden="true" />
     </div>
   );
@@ -298,7 +298,7 @@ export default function ChatAI() {
     <AnimatedPage className="min-h-screen pb-10">
       <ChatHeader />
 
-      <div className="-mt-6 px-4 lg:px-8 max-w-[1600px] mx-auto w-full">
+      <div className="mt-6 px-4 lg:px-8 max-w-[1600px] mx-auto w-full">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -326,7 +326,7 @@ export default function ChatAI() {
           </AnimatePresence>
 
           {/* Chat Area */}
-          <div className="flex-1 min-w-0 flex flex-col bg-gradient-to-b from-white to-gray-50/60">
+          <div className="flex-1 min-w-0 flex flex-col bg-white">
             {/* Mobile bar */}
             <div className="md:hidden flex items-center gap-2 px-4 py-3 border-b border-gray-100">
               <button type="button" onClick={() => setHistoryOpen(true)}
@@ -348,7 +348,7 @@ export default function ChatAI() {
                       key={key}
                       type="button"
                       onClick={() => applyTopic(key)}
-                      className="group flex items-center gap-2 md:gap-4 rounded-full md:rounded-2xl border border-gray-200 bg-white px-4 py-2.5 md:py-4 text-left whitespace-nowrap md:whitespace-normal shadow-sm hover:border-primary/40 hover:shadow-md hover:-translate-y-0.5 transition-all"
+                      className="group flex items-center gap-2 md:gap-4 rounded-md border border-gray-300 bg-white px-4 py-2.5 md:py-4 text-left whitespace-nowrap md:whitespace-normal shadow-sm hover:border-primary/40 hover:shadow-md hover:-translate-y-0.5 transition-all"
                     >
                       <Icon className="w-5 h-5 md:w-8 md:h-8 shrink-0 text-primary" aria-hidden="true" />
                       <span className="min-w-0">
@@ -478,7 +478,7 @@ export default function ChatAI() {
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="w-11 h-11 shrink-0 flex items-center justify-center rounded-full text-gray-600 hover:text-primary hover:bg-gray-50 transition-colors"
+                    className="w-11 h-11 shrink-0 flex items-center justify-center rounded-md text-gray-600 hover:text-primary hover:bg-gray-50 transition-colors"
                     title={t('chat_ai.upload_image')}
                     aria-label={t('chat_ai.upload_image')}
                   >
@@ -504,7 +504,7 @@ export default function ChatAI() {
                     disabled={isLoading || (!input.trim() && !selectedImage)}
                     aria-label={t('chat_ai.send')}
                     title={t('chat_ai.send')}
-                    className="w-11 h-11 md:w-12 md:h-12 shrink-0 flex items-center justify-center rounded-full bg-primary text-white shadow-md shadow-primary/30 hover:bg-primary-dark disabled:bg-gray-300 disabled:shadow-none disabled:cursor-not-allowed transition-colors"
+                    className="w-11 h-11 md:w-12 md:h-12 shrink-0 flex items-center justify-center rounded-md bg-primary text-white hover:bg-primary-dark disabled:bg-gray-300 disabled:shadow-none disabled:cursor-not-allowed transition-colors"
                   >
                     <LuSend className="w-5 h-5 -translate-x-px translate-y-px" />
                   </button>

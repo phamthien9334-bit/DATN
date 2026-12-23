@@ -3,7 +3,7 @@ import { FaDna } from 'react-icons/fa';
 
 export default function PageSkeletonLoader() {
   return (
-    <div className="min-h-screen w-full flex flex-col items-center justify-center bg-gradient-to-br from-green-50/50 via-white to-green-50/30 pt-20 pb-20 px-6">
+    <div className="min-h-screen w-full flex flex-col items-center justify-center bg-white pt-20 pb-20 px-6">
       <div className="relative flex items-center justify-center mb-8">
         <div className="w-20 h-20 border-4 border-primary/20 border-t-primary rounded-full animate-spin"></div>
         <FaDna className="absolute text-primary text-2xl animate-pulse" />

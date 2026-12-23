@@ -43,7 +43,37 @@ export const YEAR_DOMAIN = [1970, 2025];
 // photo of that variety (CIAT descriptor photos, 2014).
 const imageById = Object.fromEntries(viVarieties.map((v) => [v.id, v.image]));
 const photoIds = new Set(viVarieties.filter((v) => v.photo).map((v) => v.id));
-export const imageOf = (variety) => variety.image || imageById[variety.id] || "/images/var_farm.webp";
+// Varieties without their own photo get an illustrative cassava LEAF photo (healthy leaves and
+// shoots only, no people, roots or diseased leaves). Photos are dealt out evenly in name-hash
+// order so each one is used about the same number of times, and the crop depends on the id so a
+// repeated photo still looks different.
+export const ILLUSTRATION_CREDITS = [
+  { file: "leaf-1", author: "Navaneethpp", license: "CC BY-SA 4.0" },
+  { file: "leaf-2", author: "Mosesumoh", license: "CC BY-SA 4.0" },
+  { file: "leaf-3", author: "Angelogwologeorge", license: "CC0" },
+  { file: "leaf-4", author: "Manojkumar Subramani", license: "CC BY-SA 4.0" },
+  { file: "leaf-5", author: "Jozef", license: "CC BY-SA 4.0" },
+  { file: "leaf-6", author: "Slashme", license: "CC BY-SA 4.0" },
+];
+const ILLUSTRATIONS = [
+  ...ILLUSTRATION_CREDITS.map((c) => `/images/varieties/${c.file}.webp`),
+  ...["home/gallery-6", "home/gallery-2", "home/farm-2", "home/gallery-4", "home/farm-3",
+    "home/gallery-8", "home/intro-field", "diseases/disease-06", "diseases/disease-01"].map((name) => `/images/${name}.webp`),
+];
+const CROPS = ["50% 50%", "15% 25%", "85% 75%", "25% 85%", "80% 20%", "50% 10%", "50% 90%"];
+const nameHash = (text) => [...String(text)].reduce((sum, ch) => (sum * 31 + ch.charCodeAt(0)) >>> 0, 7);
+const illustrationRank = Object.fromEntries(
+  viVarieties
+    .filter((v) => !photoIds.has(v.id))
+    .sort((a, b) => nameHash(a.name) - nameHash(b.name))
+    .map((v, rank) => [v.id, rank]),
+);
+export const illustrationCrop = (variety) => ({
+  objectPosition: CROPS[(nameHash(variety.id) >> 3) % CROPS.length],
+});
+export const imageOf = (variety) =>
+  (isPhoto(variety) && (variety.image || imageById[variety.id])) ||
+  ILLUSTRATIONS[(illustrationRank[variety.id] ?? nameHash(variety.name)) % ILLUSTRATIONS.length];
 export const isPhoto = (variety) => photoIds.has(variety.id);
 
 // Varieties whose facts were checked against papers in the document library.

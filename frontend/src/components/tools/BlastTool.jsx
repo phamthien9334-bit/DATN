@@ -104,7 +104,7 @@ export default function BlastTool({ initialSequence = '', onSelectGene, onSendTo
   return (
     <div className="w-full space-y-8">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-primary-dark via-primary to-primary-light p-6 md:p-8 rounded-3xl text-white shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+      <div className="bg-primary p-6 md:p-8 rounded-3xl text-white shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div className="flex items-center gap-5">
           <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-2xl backdrop-blur-md border border-white/20 shrink-0">
             <FaDna />
@@ -183,7 +183,7 @@ export default function BlastTool({ initialSequence = '', onSelectGene, onSendTo
             type="button"
             onClick={handleRunBlast}
             disabled={loading || !querySequence}
-            className="w-full bg-primary hover:bg-primary-dark disabled:bg-gray-200 disabled:text-gray-400 text-white font-semibold py-3.5 rounded-2xl transition-all duration-300 shadow-sm flex items-center justify-center gap-2.5 text-base"
+            className="w-full bg-primary hover:bg-primary-dark disabled:bg-gray-200 disabled:text-gray-500 text-white font-semibold py-3.5 rounded-2xl transition-all duration-300 shadow-sm flex items-center justify-center gap-2.5 text-base"
           >
             {loading ? (
               <FaCogs className="animate-spin text-lg" />
@@ -296,15 +296,15 @@ export default function BlastTool({ initialSequence = '', onSelectGene, onSendTo
                 <FaDownload /> {t("blast_ui.export_csv")}
               </button>
               <div className="bg-green-50 text-primary-dark px-3 py-1.5 rounded-xl border border-green-100 text-center font-semibold">
-                <span className="text-[10px] text-gray-500 block">{t("blast_ui.kpi_ident")}</span>
+                <span className="text-xs text-gray-500 block">{t("blast_ui.kpi_ident")}</span>
                 <span className="text-base font-bold text-primary">{blastResult.hits[0].identity_percent}%</span>
               </div>
               <div className="bg-amber-50 text-amber-800 px-3 py-1.5 rounded-xl border border-amber-100 text-center font-semibold">
-                <span className="text-[10px] text-gray-500 block">{t("blast_ui.kpi_evalue")}</span>
+                <span className="text-xs text-gray-500 block">{t("blast_ui.kpi_evalue")}</span>
                 <span className="text-base font-bold text-primary font-mono">{blastResult.hits[0].e_value}</span>
               </div>
               <div className="bg-gray-50 text-gray-800 px-3 py-1.5 rounded-xl border border-gray-100 text-center font-semibold">
-                <span className="text-[10px] text-gray-500 block">{t("blast_ui.kpi_score")}</span>
+                <span className="text-xs text-gray-500 block">{t("blast_ui.kpi_score")}</span>
                 <span className="text-base font-bold text-gray-800">{blastResult.hits[0].bit_score}</span>
               </div>
             </div>
@@ -393,7 +393,7 @@ export default function BlastTool({ initialSequence = '', onSelectGene, onSendTo
                                         onClick={() => onSelectGene({ uid: hit.uid, name: hit.gene_name, description: hit.description, chromosome: hit.chromosome })}
                                         className="px-3 py-1.5 bg-primary text-white font-semibold rounded-xl text-xs flex items-center gap-1.5 shadow-sm"
                                       >
-                                        <FaSearch className="text-[10px]" /> {t("gene.btn_open")}
+                                        <FaSearch className="text-xs" /> {t("gene.btn_open")}
                                       </button>
                                     )}
                                     {onSendToPrimer && (
@@ -431,11 +431,11 @@ export default function BlastTool({ initialSequence = '', onSelectGene, onSendTo
                                   <div className="bg-gray-900 text-gray-100 p-4 rounded-xl font-mono text-xs overflow-x-auto shadow-inner space-y-1.5">
                                     <div className="flex items-center gap-3">
                                       <span className="text-primary-light font-bold w-12 shrink-0">Query</span>
-                                      <span className="text-gray-400 text-[10px] w-8 text-right shrink-0">{hit.query_start}</span>
+                                      <span className="text-gray-500 text-xs w-8 text-right shrink-0">{hit.query_start}</span>
                                       <span className="text-white tracking-widest break-all">
                                         {hit.query_seq}
                                       </span>
-                                      <span className="text-gray-400 text-[10px] w-8 shrink-0">{hit.query_end}</span>
+                                      <span className="text-gray-500 text-xs w-8 shrink-0">{hit.query_end}</span>
                                     </div>
 
                                     <div className="flex items-center gap-3">
@@ -449,11 +449,11 @@ export default function BlastTool({ initialSequence = '', onSelectGene, onSendTo
 
                                     <div className="flex items-center gap-3">
                                       <span className="text-blue-400 font-bold w-12 shrink-0">Sbjct</span>
-                                      <span className="text-gray-400 text-[10px] w-8 text-right shrink-0">{hit.subject_start}</span>
+                                      <span className="text-gray-500 text-xs w-8 text-right shrink-0">{hit.subject_start}</span>
                                       <span className="text-white tracking-widest break-all">
                                         {hit.subject_seq}
                                       </span>
-                                      <span className="text-gray-400 text-[10px] w-8 shrink-0">{hit.subject_end}</span>
+                                      <span className="text-gray-500 text-xs w-8 shrink-0">{hit.subject_end}</span>
                                     </div>
                                   </div>
                                 </div>

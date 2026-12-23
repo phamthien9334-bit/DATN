@@ -10,6 +10,7 @@ import AnimatedPage from "../../components/common/AnimatedPage";
 import PageHeader from "../../components/common/PageHeader";
 import StatTiles from "../../components/common/StatTiles";
 import CompareModal from "./CompareModal";
+import { ILLUSTRATION_CREDITS } from "./varietyUtils";
 import FilterPanel from "./FilterPanel";
 import Pagination from "./Pagination";
 import VarietyCard from "./VarietyCard";
@@ -203,18 +204,18 @@ export default function Varieties() {
             <div className="flex flex-col sm:flex-row gap-3">
               <form role="search" onSubmit={(e) => e.preventDefault()}
                 className="flex-1 flex items-center gap-2 rounded-xl border border-gray-200 bg-white p-1.5 pl-4 shadow-sm focus-within:ring-4 focus-within:ring-primary/15 focus-within:border-primary transition">
-                <FaSearch className="shrink-0 text-gray-400" aria-hidden="true" />
+                <FaSearch className="shrink-0 text-gray-500" aria-hidden="true" />
                 <input
                   type="search"
                   value={searchTerm}
                   onChange={(e) => { setSearchTerm(e.target.value); setPage(1); }}
                   placeholder={t("var_ui.search_ph")}
                   aria-label={t("var_ui.search_ph")}
-                  className="min-w-0 flex-1 bg-transparent py-1.5 text-gray-800 placeholder:text-gray-400 focus:outline-none"
+                  className="min-w-0 flex-1 bg-transparent py-1.5 text-gray-800 placeholder:text-gray-500 focus:outline-none"
                 />
                 {searchTerm && (
                   <button type="button" onClick={() => setSearchTerm("")} aria-label={t("var_ui.clear_search")}
-                    className="shrink-0 w-8 h-8 rounded-full text-gray-400 hover:text-gray-700 hover:bg-gray-100 flex items-center justify-center">
+                    className="shrink-0 w-8 h-8 rounded-full text-gray-500 hover:text-gray-700 hover:bg-gray-100 flex items-center justify-center">
                     <FaTimes className="text-sm" />
                   </button>
                 )}
@@ -300,6 +301,11 @@ export default function Varieties() {
             </div>
 
             <Pagination page={currentPage} pageCount={pageCount} onChange={goToPage} />
+            <p className="mt-6 text-center text-xs text-gray-500">
+              {t("var_ui.photo_credits", {
+                authors: ILLUSTRATION_CREDITS.map((c) => `${c.author} ${c.license}`).join(", "),
+              })}
+            </p>
           </div>
         </div>
       </section>
@@ -318,7 +324,7 @@ export default function Varieties() {
                   {v.name}
                   <button type="button" onClick={() => removeFromCompare(v.id)} aria-label={`${t("var_ui.compare_remove")}: ${v.name}`}
                     className="w-5 h-5 rounded-full flex items-center justify-center hover:bg-white/20">
-                    <FaTimes className="text-[10px]" />
+                    <FaTimes className="text-xs" />
                   </button>
                 </span>
               ))}

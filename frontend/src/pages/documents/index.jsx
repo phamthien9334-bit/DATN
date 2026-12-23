@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { FaSearch, FaStar, FaTimes } from "react-icons/fa";
+import { FaSearch, FaTimes } from "react-icons/fa";
 import { RiFilter3Line } from "react-icons/ri";
 import AnimatedPage from "../../components/common/AnimatedPage";
 import PageHeader from "../../components/common/PageHeader";
@@ -29,7 +29,7 @@ function FeaturedStrip({ publications, onSelect, lang, t }) {
   return (
     <section aria-labelledby="featured-title" className="mb-8">
       <h2 id="featured-title" className="flex items-center gap-2 text-lg font-bold text-gray-900">
-        <FaStar className="text-amber-500" aria-hidden="true" /> {t("docs.featured")}
+        {t("docs.featured")}
       </h2>
       <p className="mt-1 mb-4 text-sm text-gray-500">{t("docs.featured_desc")}</p>
       <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -38,7 +38,7 @@ function FeaturedStrip({ publications, onSelect, lang, t }) {
             <button
               type="button"
               onClick={() => onSelect(pub)}
-              className="group flex h-full w-full flex-col items-start gap-1.5 rounded-2xl border border-amber-200 bg-amber-50/40 p-4 text-left hover:border-amber-400 hover:bg-amber-50 transition-colors"
+              className="group flex h-full w-full flex-col items-start gap-1.5 rounded-md border border-gray-300 bg-white p-4 text-left hover:border-gray-500 transition-colors"
             >
               <TypeBadge pub={pub} />
               <span className="font-bold leading-snug text-gray-900 group-hover:text-primary">{pubTitle(pub, lang)}</span>
@@ -166,7 +166,7 @@ export default function Documents() {
     <AnimatedPage className="pb-20">
       <PageHeader eyebrow={t("docs.eyebrow")} title={t("docs.title")} description={t("docs.desc")} />
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 mt-10">
+      <div className="max-w-[1600px] mx-auto px-6 lg:px-8 mt-10">
         <div className={`grid gap-6 ${filtersOpen ? "lg:grid-cols-[280px_minmax(0,1fr)]" : ""}`}>
           {filtersOpen && (
             <aside className="lg:sticky lg:top-28 lg:self-start lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto custom-scrollbar" aria-label={t("docs.filters")}>
@@ -178,7 +178,7 @@ export default function Documents() {
             <div className="flex flex-col sm:flex-row gap-3">
               <form role="search" onSubmit={(e) => e.preventDefault()} className="relative flex-1">
                 <label htmlFor="docs-search" className="sr-only">{t("docs.search_label")}</label>
-                <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" aria-hidden="true" />
+                <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" aria-hidden="true" />
                 <input
                   id="docs-search"
                   type="search"
@@ -200,7 +200,7 @@ export default function Documents() {
                 <RiFilter3Line className="text-lg" aria-hidden="true" />
                 {filtersOpen ? t("docs.hide_filters") : t("docs.show_filters")}
                 {activeCount(filters) > 0 && (
-                  <span className="rounded-full bg-primary px-2 py-0.5 text-xs text-white">{activeCount(filters)}</span>
+                  <span className="rounded bg-primary px-2 py-0.5 text-xs text-white">{activeCount(filters)}</span>
                 )}
               </button>
             </div>
@@ -233,7 +233,7 @@ export default function Documents() {
                     <button
                       type="button"
                       onClick={chip.remove}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-green-50 px-3 py-1 text-sm font-semibold text-primary hover:bg-green-100"
+                      className="inline-flex items-center gap-1.5 rounded bg-gray-100 px-3 py-1 text-sm font-semibold text-primary hover:bg-gray-200"
                       aria-label={t("docs.remove_filter", { name: chip.label })}
                     >
                       {chip.label} <FaTimes className="w-3 h-3" aria-hidden="true" />
@@ -254,6 +254,17 @@ export default function Documents() {
               <FeaturedStrip publications={featured} onSelect={setSelected} lang={lang} t={t} />
             )}
 
+            {view === "publications" && matched.length > 0 && (
+              <nav aria-label={t("docs.jump_to")} className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                <span className="text-gray-600">{t("docs.jump_to")}</span>
+                {TYPES.filter((type) => shownPublications.some((pub) => pub.type === type)).map((type) => (
+                  <a key={type} href={`#type-${type}`} className="font-semibold text-primary hover:underline">
+                    {t(`docs.types.${type}`)} ({shownPublications.filter((pub) => pub.type === type).length})
+                  </a>
+                ))}
+              </nav>
+            )}
+
             {matched.length === 0 ? (
               <div className="py-16 text-center">
                 <p className="text-gray-500">{t("docs.no_result")}</p>
@@ -265,16 +276,19 @@ export default function Documents() {
                   const group = shownPublications.filter((pub) => pub.type === type);
                   if (!group.length) return null;
                   return (
-                    <section key={type} aria-labelledby={`type-${type}`} className="mb-8">
+                    <section key={type} aria-labelledby={`type-${type}`} className="mb-8 scroll-mt-28">
                       <h2 id={`type-${type}`} className="mb-3 flex items-baseline gap-2 text-lg font-bold text-gray-900">
                         {t(`docs.types.${type}`)}
-                        <span className="text-sm font-semibold text-gray-400">{group.length}</span>
+                        <span className="text-sm font-semibold text-gray-500">{group.length}</span>
                       </h2>
-                      <ul className={`grid grid-cols-1 md:grid-cols-2 gap-4 ${filtersOpen ? "2xl:grid-cols-3" : "xl:grid-cols-3"}`}>
+                      <ul className={type === "article"
+                        ? "divide-y divide-gray-200 rounded-md border border-gray-300 bg-white"
+                        : `grid grid-cols-1 md:grid-cols-2 gap-4 ${filtersOpen ? "2xl:grid-cols-3" : "xl:grid-cols-3"}`}>
                         {group.map((pub) => (
                           <PublicationCard
                             key={pub.id}
                             pub={pub}
+                            compact={type === "article"}
                             matches={filtering ? matchedByPub.get(pub.id) : null}
                             onSelect={setSelected}
                             onOpenUnit={openUnit}
@@ -297,7 +311,7 @@ export default function Documents() {
                     <button
                       type="button"
                       onClick={() => setLimit((n) => n + PAGE_SIZE)}
-                      className="rounded-full border border-gray-200 bg-white px-6 py-2.5 text-sm font-semibold text-gray-700 hover:border-primary/40 hover:text-primary"
+                      className="rounded-md border border-gray-300 bg-white px-6 py-2.5 text-sm font-semibold text-gray-700 hover:border-primary/40 hover:text-primary"
                     >
                       {t("docs.more", { shown: Math.min(limit, shownUnits.length), total: shownUnits.length })}
                     </button>

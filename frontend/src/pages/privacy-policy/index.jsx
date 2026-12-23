@@ -56,7 +56,7 @@ export default function PrivacyPolicy() {
         {/* Sidebar / Table of Contents */}
         <aside className="w-full lg:w-1/4 hidden lg:block shrink-0">
           <div className="sticky top-28 bg-white rounded-3xl p-5 md:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100">
-            <h3 className="text-sm font-bold text-gray-400 uppercase tracking-widest mb-6">{t("privacy.toc")}</h3>
+            <h3 className="text-sm font-bold text-gray-500 uppercase tracking-widest mb-6">{t("privacy.toc")}</h3>
             <ul className="space-y-4">
               {sections.map((section) => (
                 <li key={section.id}>

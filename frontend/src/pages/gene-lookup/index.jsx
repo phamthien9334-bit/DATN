@@ -14,6 +14,7 @@ import BlastTool from '../../components/tools/BlastTool';
 import PrimerTool from '../../components/tools/PrimerTool';
 import BatchLookupTool from '../../components/tools/BatchLookupTool';
 import { useTranslation } from "react-i18next";
+import PageHeader from "../../components/common/PageHeader";
 import AnimatedPage from '../../components/common/AnimatedPage';
 import StatTiles from '../../components/common/StatTiles';
 import ExpressionPanel from '../../components/common/ExpressionPanel';
@@ -24,7 +25,7 @@ const TOTAL_GENES = 36299;
 const EXAMPLE_SEARCHES = ['MeGBSS1', 'SWEET', 'starch synthase', '110616119'];
 
 export default function GeneLookup() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   // A link such as ?q=RBCS beats whatever was searched earlier in this tab.
   const [isNewLink] = useState(() => {
@@ -349,11 +350,7 @@ export default function GeneLookup() {
   };
 
   return (
-    <AnimatedPage className="min-h-screen flex flex-col w-full relative overflow-x-clip bg-gradient-to-br from-green-50 to-white pb-20 border-b border-gray-100">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
-        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-green-50/50 rounded-full blur-3xl translate-y-1/2 -translate-x-1/4"></div>
-      </div>
+    <AnimatedPage className="min-h-screen flex flex-col w-full relative overflow-x-clip pb-20 border-b border-gray-100">
 
       <WorkspaceDrawer
         open={showWorkspace}
@@ -363,6 +360,10 @@ export default function GeneLookup() {
         onRemove={removeGene}
         onClear={clearWorkspace}
       />
+
+      {!selectedGene && (
+        <PageHeader title={t("gene.title_1")} accent={t("gene.title_2")} description={t("gene.desc")} />
+      )}
 
       <AnimatePresence mode="wait">
         {selectedGene ? (
@@ -389,12 +390,12 @@ export default function GeneLookup() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="flex-1 flex flex-col pt-28 md:pt-32 pb-20 px-4 sm:px-6 lg:px-8 xl:px-12 max-w-[1600px] mx-auto w-full"
+            className="flex-1 flex flex-col pt-8 pb-20 px-4 sm:px-6 lg:px-8 xl:px-12 max-w-[1600px] mx-auto w-full"
           >
             {/* Workspace FAB */}
             <button
               onClick={() => setShowWorkspace(true)}
-              className="fixed bottom-4 right-4 md:bottom-8 md:right-8 z-40 bg-primary hover:bg-primary-dark text-white w-12 h-12 md:w-16 md:h-16 rounded-full shadow-2xl shadow-primary/40 flex items-center justify-center transition-all hover:scale-105 active:scale-95"
+              className="fixed bottom-4 right-4 md:bottom-8 md:right-8 z-40 bg-primary hover:bg-primary-dark text-white w-12 h-12 md:w-16 md:h-16 rounded-full flex items-center justify-center transition-all hover:scale-105 active:scale-95"
               title={t("gene.workspace_title") || "Danh sách gen đã lưu"}
             >
               <FaStar className="w-5 h-5 md:w-6 md:h-6" />
@@ -406,55 +407,48 @@ export default function GeneLookup() {
             </button>
 
             {/* Header */}
-            <div className={`transition-all duration-500 ease-in-out flex flex-col items-center w-full ${mode !== 'search' || results.length > 0 || analysisResult || loading || error ? 'mt-0' : 'mt-2 md:mt-6'}`}>
-              <h1 className="text-3xl md:text-4xl font-black text-gray-900 mb-3 text-center leading-tight relative z-10">
-                {t("gene.title_1") || "Tra cứu"} <span className="text-primary">{t("gene.title_2") || "gen sắn"}</span>
-              </h1>
-              <p className="text-base md:text-lg text-gray-600 mb-6 text-center max-w-2xl leading-relaxed">
-                {t("gene.desc")}
-              </p>
-
+            <div className={`transition-all duration-500 ease-in-out flex flex-col items-center w-full `}>
               {/* Dashboard Statistics Panel (Only on main search mode) */}
               {stats && mode === 'search' && !isExploreMode && results.length === 0 && (
                 <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="w-full max-w-4xl mb-8 z-10">
                   <StatTiles items={[
-                    { icon: FaDatabase, value: TOTAL_GENES.toLocaleString(), label: t("gene.stats_total") },
+                    { icon: FaDatabase, value: TOTAL_GENES.toLocaleString(i18n.language), label: t("gene.stats_total") },
                     { icon: FaSearch, value: stats.total_searches_cached || 0, label: t("gene.stats_searches") },
-                    { icon: FaDna, value: stats.total_fastas_downloaded || 0, label: t("gene.stats_fastas") },
+                    { icon: FaDna, value: (stats.total_fastas_downloaded || 0).toLocaleString(i18n.language), label: t("gene.stats_fastas") },
                   ]} />
                 </motion.div>
               )}
 
               {/* Mode Toggle Tabs */}
               <div className="xl:sticky xl:top-28 xl:z-30 flex flex-col 2xl:flex-row gap-4 items-center justify-center w-full max-w-4xl 2xl:max-w-7xl mb-8">
-                <div className="flex min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden bg-white/95 backdrop-blur-md rounded-full p-1.5 shadow-md border border-gray-200/80 w-full gap-1 [&>button]:shrink-0 [&>button]:whitespace-nowrap">
+                <div className="flex min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden bg-white rounded-lg p-1 border border-gray-300 w-full gap-1 [&>button]:shrink-0 [&>button]:whitespace-nowrap">
                   <button
                     onClick={() => { setMode('search'); setIsExploreMode(false); setError(null); }}
-                    className={`lg:flex-auto lg:whitespace-nowrap py-3 px-3 xl:px-4 rounded-full font-semibold text-sm xl:text-base transition-all flex items-center justify-center gap-2 ${mode === 'search' && !isExploreMode ? 'bg-primary text-white shadow-md' : 'text-gray-600 hover:text-primary'}`}
+                    className={`lg:flex-auto lg:whitespace-nowrap py-3 px-3 xl:px-4 rounded-md font-semibold text-sm xl:text-base transition-all flex items-center justify-center gap-2 ${mode === 'search' && !isExploreMode ? 'bg-primary text-white' : 'text-gray-600 hover:text-primary'}`}
                   >
                     <FaSearch className="w-4 h-4 shrink-0" /> {t("gene.tab_search") || "Tra cứu gen"}
                   </button>
                   <button
                     onClick={() => { setMode('batch'); setIsExploreMode(false); setError(null); }}
-                    className={`lg:flex-auto lg:whitespace-nowrap py-3 px-3 xl:px-4 rounded-full font-semibold text-sm xl:text-base transition-all flex items-center justify-center gap-2 ${mode === 'batch' ? 'bg-primary text-white shadow-md' : 'text-gray-600 hover:text-primary'}`}
+                    className={`lg:flex-auto lg:whitespace-nowrap py-3 px-3 xl:px-4 rounded-md font-semibold text-sm xl:text-base transition-all flex items-center justify-center gap-2 ${mode === 'batch' ? 'bg-primary text-white' : 'text-gray-600 hover:text-primary'}`}
                   >
                     <FaListUl className="w-4 h-4 shrink-0" /> {t("gene.tab_batch")}
                   </button>
                   <button
                     onClick={() => { setMode('blast'); setIsExploreMode(false); setError(null); }}
-                    className={`lg:flex-auto lg:whitespace-nowrap py-3 px-3 xl:px-4 rounded-full font-semibold text-sm xl:text-base transition-all flex items-center justify-center gap-2 ${mode === 'blast' ? 'bg-primary text-white shadow-md shadow-primary/30' : 'text-gray-600 hover:text-primary'}`}
+                    className={`lg:flex-auto lg:whitespace-nowrap py-3 px-3 xl:px-4 rounded-md font-semibold text-sm xl:text-base transition-all flex items-center justify-center gap-2 ${mode === 'blast' ? 'bg-primary text-white' : 'text-gray-600 hover:text-primary'}`}
                   >
                     <FaDna className="w-4 h-4 shrink-0" /> {t("gene.tab_blast")}
                   </button>
                   <button
                     onClick={() => { setMode('primer'); setIsExploreMode(false); setError(null); }}
-                    className={`lg:flex-auto lg:whitespace-nowrap py-3 px-3 xl:px-4 rounded-full font-semibold text-sm xl:text-base transition-all flex items-center justify-center gap-2 ${mode === 'primer' ? 'bg-primary text-white shadow-md shadow-primary/30' : 'text-gray-600 hover:text-primary'}`}
+                    className={`lg:flex-auto lg:whitespace-nowrap py-3 px-3 xl:px-4 rounded-md font-semibold text-sm xl:text-base transition-all flex items-center justify-center gap-2 ${mode === 'primer' ? 'bg-primary text-white' : 'text-gray-600 hover:text-primary'}`}
                   >
                     <FaFlask className="w-4 h-4 shrink-0" /> {t("gene.tab_primer")}
                   </button>
                   <button
                     onClick={() => { setMode('analyze'); setIsExploreMode(false); setError(null); }}
-                    className={`lg:flex-auto lg:whitespace-nowrap py-3 px-3 xl:px-4 rounded-full font-semibold text-sm xl:text-base transition-all flex items-center justify-center gap-2 ${mode === 'analyze' ? 'bg-primary text-white shadow-md' : 'text-gray-600 hover:text-primary'}`}
+                    className={`lg:flex-auto lg:whitespace-nowrap py-3 px-3 xl:px-4 rounded-md font-semibold text-sm xl:text-base transition-all flex items-center justify-center gap-2 ${mode === 'analyze' ? 'bg-primary text-white' : 'text-gray-600 hover:text-primary'}`}
                   >
                     <FaChartBar className="w-4 h-4 shrink-0" /> {t("gene.tab_analyze") || "Phân tích CSV"}
                   </button>
@@ -462,19 +456,18 @@ export default function GeneLookup() {
                 
                 <button
                   onClick={onExploreGenes}
-                  className={`shadow-md hover:shadow-lg px-6 py-3 rounded-full font-semibold text-sm md:text-base transition-all whitespace-nowrap border flex items-center justify-center gap-2 w-full sm:w-auto ${isExploreMode ? 'bg-primary text-white border-primary' : 'bg-white text-primary border-primary/30 hover:bg-green-50'}`}
+                  className={`shadow-md hover:shadow-lg px-6 py-3 rounded-md font-semibold text-sm md:text-base transition-all whitespace-nowrap border flex items-center justify-center gap-2 w-full sm:w-auto ${isExploreMode ? 'bg-primary text-white border-primary' : 'bg-white text-primary border-primary/30 hover:bg-green-50'}`}
                 >
-                  <FaCompass className="w-4 h-4" /> {t("gene.explore_btn", { count: TOTAL_GENES.toLocaleString() })}
+                  <FaCompass className="w-4 h-4" /> {t("gene.explore_btn", { count: TOTAL_GENES.toLocaleString(i18n.language) })}
                 </button>
               </div>
 
               {/* Search Form */}
               {mode === 'search' && !isExploreMode && (
                 <form onSubmit={onSearchSubmit} className="w-full max-w-4xl relative group">
-                  <div className="absolute inset-0 bg-primary/20 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                  <div className="relative flex flex-wrap sm:flex-nowrap items-center bg-white border-2 border-gray-100 rounded-3xl sm:rounded-full p-2 shadow-2xl shadow-gray-200/50 hover:border-primary/30 focus-within:border-primary transition-all duration-300">
+                  <div className="relative flex flex-wrap sm:flex-nowrap items-center bg-white border border-gray-300 rounded-lg p-2 hover:border-gray-500 focus-within:border-primary transition-all duration-300">
                     <div className="order-last sm:order-none w-full sm:w-auto mt-2 sm:mt-0 pt-2 pb-1 sm:py-0 pl-4 sm:pl-6 pr-2 text-gray-500 border-t sm:border-t-0 sm:border-r border-gray-100 flex items-center">
-                      <FaSearch className="w-5 h-5 mr-3 text-gray-400" />
+                      <FaSearch className="w-5 h-5 mr-3 text-gray-500" />
                       <select 
                         value={searchField}
                         onChange={(e) => setSearchField(e.target.value)}
@@ -512,7 +505,7 @@ export default function GeneLookup() {
                     <button 
                       type="submit"
                       disabled={loading}
-                      className="bg-primary hover:bg-primary-dark text-white px-6 md:px-8 py-3.5 rounded-full font-bold text-base md:text-lg transition-all flex items-center gap-2.5 disabled:opacity-70 disabled:cursor-not-allowed shadow-md"
+                      className="bg-primary hover:bg-primary-dark text-white px-6 md:px-8 py-3.5 rounded-md font-bold text-base md:text-lg transition-all flex items-center gap-2.5 disabled:opacity-70 disabled:cursor-not-allowed shadow-md"
                     >
                       {loading ? <FaSpinner className="animate-spin w-5 h-5" /> : (t("gene.btn_search") || "Tìm kiếm")}
                     </button>
@@ -554,7 +547,7 @@ export default function GeneLookup() {
                       key={example}
                       type="button"
                       onClick={() => { setSearchField('all'); runSearch(example, 'all'); }}
-                      className="px-3 py-1.5 rounded-full bg-white border border-gray-200 font-semibold text-gray-700 hover:border-primary hover:text-primary transition-colors"
+                      className="px-3 py-1.5 rounded-md bg-white border border-gray-300 font-semibold text-gray-700 hover:border-primary hover:text-primary transition-colors"
                     >
                       {example}
                     </button>
@@ -598,7 +591,7 @@ export default function GeneLookup() {
                     <button 
                       onClick={onAnalyzeSubmit}
                       disabled={loading}
-                      className="mt-8 bg-primary hover:bg-primary-dark text-white px-6 md:px-12 py-4 rounded-full font-bold text-lg transition-all flex items-center gap-3 disabled:opacity-70 shadow-lg"
+                      className="mt-8 bg-primary hover:bg-primary-dark text-white px-6 md:px-12 py-4 rounded-md font-bold text-lg transition-all flex items-center gap-3 disabled:opacity-70 shadow-lg"
                     >
                       {loading ? <FaSpinner className="animate-spin w-5 h-5" /> : t("gene.btn_analyze_now")}
                     </button>
@@ -714,7 +707,7 @@ export default function GeneLookup() {
                 <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6 border-b border-gray-200 pb-4">
                   <div>
                     <h3 className="text-2xl font-bold text-gray-900">
-                      {isExploreMode ? t("gd.explore_title", { total: TOTAL_GENES.toLocaleString() }) : (t("gene.result_title") || "Kết quả tra cứu")}
+                      {isExploreMode ? t("gd.explore_title", { total: TOTAL_GENES.toLocaleString(i18n.language) }) : (t("gene.result_title") || "Kết quả tra cứu")}
                     </h3>
                     <p className="text-sm md:text-base text-gray-600 mt-1">
                       {t("gd.total", { total: (totalCount || results.length).toLocaleString() })}
@@ -732,7 +725,7 @@ export default function GeneLookup() {
                       onChange={(e) => onChromosomeChange(e.target.value)}
                       className="bg-white border border-gray-300 text-sm font-semibold text-gray-700 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer shadow-sm hover:border-primary/50 transition-colors"
                     >
-                      <option value="all">{t("gd.all_chr", { total: TOTAL_GENES.toLocaleString() })}</option>
+                      <option value="all">{t("gd.all_chr", { total: TOTAL_GENES.toLocaleString(i18n.language) })}</option>
                       {chromosomesList.map((chr) => (
                         <option key={chr.chromosome} value={chr.chromosome}>
                           {t("gd.chr_count", { chr: chr.chromosome, total: chr.count.toLocaleString() })}
@@ -773,7 +766,7 @@ export default function GeneLookup() {
                                 e.stopPropagation();
                                 isInWorkspace(gene.uid) ? removeGene(gene.uid) : addGene(gene);
                               }}
-                              className={`p-2.5 rounded-xl transition-all ${isInWorkspace(gene.uid) ? 'text-amber-500 bg-amber-50 hover:bg-amber-100' : 'text-gray-400 hover:text-amber-500 hover:bg-amber-50'}`}
+                              className={`p-2.5 rounded-xl transition-all ${isInWorkspace(gene.uid) ? 'text-amber-500 bg-amber-50 hover:bg-amber-100' : 'text-gray-500 hover:text-amber-500 hover:bg-amber-50'}`}
                               title={isInWorkspace(gene.uid) ? t("gd.ws_remove") : t("gd.ws_add")}
                             >
                               {isInWorkspace(gene.uid) ? <FaStar className="w-4 h-4" /> : <FaRegStar className="w-4 h-4" />}
@@ -832,7 +825,7 @@ export default function GeneLookup() {
                 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}
                 className="mt-12 w-full max-w-4xl mx-auto bg-white rounded-3xl shadow-xl shadow-gray-200/50 overflow-hidden border border-gray-100"
               >
-                <div className="bg-gradient-to-r from-primary to-primary p-6 md:p-8 text-white flex items-center justify-between">
+                <div className="bg-primary p-6 md:p-8 text-white flex items-center justify-between">
                   <div>
                     <h3 className="text-2xl md:text-3xl font-bold mb-2">{t("gd.rep_title")}</h3>
                     <p className="text-white/90 flex items-center gap-2 text-sm md:text-base">

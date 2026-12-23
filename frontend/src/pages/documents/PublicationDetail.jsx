@@ -16,7 +16,7 @@ function PartRow({ part, onOpen, t }) {
         onClick={() => onOpen(part.id, main, part.title ? part.authors : "")}
         className="group flex min-w-0 flex-1 items-start gap-3 rounded-xl px-3 py-2.5 text-left hover:bg-green-50 transition-colors"
       >
-        <span className="mt-0.5 w-7 shrink-0 text-right text-sm font-semibold tabular-nums text-gray-400 group-hover:text-primary">
+        <span className="mt-0.5 w-7 shrink-0 text-right text-sm font-semibold tabular-nums text-gray-500 group-hover:text-primary">
           {part.n != null ? part.n : <FaFileAlt className="ml-auto mt-0.5 w-3.5 h-3.5" aria-hidden="true" />}
         </span>
         <span className="min-w-0 flex-1">
@@ -111,7 +111,7 @@ export default function PublicationDetail({ pub, matchIds, paused, onOpen, onClo
               <div className="flex flex-wrap items-center gap-2 mb-2">
                 <TypeBadge pub={pub} />
                 {pub.place?.en?.includes("Vietnam") && (
-                  <span className="rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-bold text-red-700">{t("docs.in_vietnam")}</span>
+                  <span className="rounded bg-gray-100 px-2.5 py-0.5 text-xs font-semibold text-primary">{t("docs.in_vietnam")}</span>
                 )}
               </div>
               <h2 id="publication-title" className="text-xl sm:text-2xl font-bold text-gray-900 break-words">{title}</h2>
@@ -159,7 +159,7 @@ export default function PublicationDetail({ pub, matchIds, paused, onOpen, onClo
               {parts.length > 8 && (
                 <div className="relative sm:ml-auto sm:w-64">
                   <label htmlFor="publication-search" className="sr-only">{t("docs.search_inside")}</label>
-                  <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400" aria-hidden="true" />
+                  <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-500" aria-hidden="true" />
                   <input
                     id="publication-search"
                     type="search"

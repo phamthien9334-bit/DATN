@@ -88,7 +88,7 @@ const pickFeatured = (articles) => {
 function BlockTitle({ id, children, to, linkLabel }) {
   return (
     <div className="flex items-end justify-between gap-4 border-b-2 border-primary">
-      <h2 id={id} className="rounded-t-lg bg-primary px-5 py-2.5 text-base font-bold uppercase text-white">{children}</h2>
+      <h2 id={id} className="bg-primary px-5 py-2.5 text-base font-semibold text-white">{children}</h2>
       {to && (
         <Link to={to} className="inline-flex items-center gap-2 pb-2 text-sm font-bold text-primary hover:text-primary-dark">
           {linkLabel} <FaArrowRightLong aria-hidden="true" />
@@ -123,7 +123,7 @@ function Ticker({ articles }) {
 
   return (
     <div className="flex h-12 min-w-0 items-center overflow-hidden rounded-lg border border-gray-200 bg-white">
-      <strong className="z-10 flex h-full shrink-0 items-center bg-[#B3402A] px-4 text-sm text-white">{t("news.ticker")}</strong>
+      <strong className="z-10 flex h-full shrink-0 items-center bg-primary px-4 text-sm text-white">{t("news.ticker")}</strong>
       <div className={`news-ticker min-w-0 flex-1 overflow-hidden pl-4 ${paused ? "is-paused" : ""}`}>
         <div className="news-ticker-track flex w-max whitespace-nowrap text-sm">
           {copy(false)}
@@ -231,7 +231,7 @@ export default function NewsPortal({ search }) {
 
   return (
     <div className="mx-auto max-w-[1600px] px-4 pt-28 lg:px-8">
-      <h1 className="mb-5 text-2xl font-black leading-tight text-gray-900 md:text-3xl">
+      <h1 className="mb-5 text-2xl leading-tight text-gray-900 md:text-3xl">
         {t("home.hero_title_1")} <span className="text-primary">{t("home.hero_title_2")}</span> & <span className="text-primary">{t("home.hero_title_3")}</span>
       </h1>
 
@@ -258,6 +258,7 @@ export default function NewsPortal({ search }) {
           {others.length > 0 && (
             <section aria-labelledby="other-news-heading">
               <BlockTitle id="other-news-heading" to="/tin-moi" linkLabel={t("news.view_all")}>{t("news.others")}</BlockTitle>
+              <p className="mt-3 text-xs text-gray-600">{t("news.original_note")}</p>
               <ul className="divide-y divide-dashed divide-gray-300">
                 {others.map((article) => (
                   <li key={article.id} className="py-3">

@@ -16,13 +16,13 @@ export default function GeneAlphaFoldTab({ gene }) {
       transition={{ duration: 0.22, ease: "easeOut" }}
       className="w-full"
     >
-      <div className="bg-white/95 backdrop-blur-xl border border-gray-100 rounded-3xl p-6 md:p-8 shadow-sm mb-6">
+      <div className="bg-white border border-gray-100 rounded-3xl p-6 md:p-8 shadow-sm mb-6">
         <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 flex items-center gap-3 mb-6">
           <FaReact className="text-primary" /> {t("gd.af_title")}
         </h2>
         
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-          <div className="lg:col-span-2 bg-gradient-to-br from-green-50 via-green-50/40 to-white rounded-3xl p-6 md:p-8 border border-green-100 shadow-xs flex flex-col justify-between">
+          <div className="lg:col-span-2 bg-gray-50 rounded-3xl p-6 md:p-8 border border-green-100 shadow-xs flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-12 h-12 bg-primary text-white rounded-2xl flex items-center justify-center text-xl shadow-sm">

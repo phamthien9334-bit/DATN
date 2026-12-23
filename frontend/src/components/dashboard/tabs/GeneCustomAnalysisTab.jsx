@@ -27,7 +27,7 @@ export default function GeneCustomAnalysisTab({
       transition={{ duration: 0.22, ease: "easeOut" }}
       className="w-full"
     >
-      <div className="bg-white/95 backdrop-blur-xl border border-gray-100 rounded-3xl p-6 md:p-8 shadow-sm mb-6">
+      <div className="bg-white border border-gray-100 rounded-3xl p-6 md:p-8 shadow-sm mb-6">
         <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 flex items-center gap-3 mb-6">
           <FaMicroscope className="text-primary" /> {t("gene.tab_dna_tool") || t("gd.cu_run")}
         </h2>
@@ -53,7 +53,7 @@ export default function GeneCustomAnalysisTab({
               <button
                 onClick={handleAnalyzeCustom}
                 disabled={!customSequence || customLoading}
-                className="w-full bg-primary hover:bg-primary-dark active:scale-[0.98] disabled:bg-gray-200 disabled:text-gray-400 disabled:scale-100 disabled:cursor-not-allowed text-white font-semibold py-3.5 rounded-2xl transition-all shadow-sm flex items-center justify-center gap-2 text-base"
+                className="w-full bg-primary hover:bg-primary-dark active:scale-[0.98] disabled:bg-gray-200 disabled:text-gray-500 disabled:scale-100 disabled:cursor-not-allowed text-white font-semibold py-3.5 rounded-2xl transition-all shadow-sm flex items-center justify-center gap-2 text-base"
               >
                 {customLoading ? <FaSpinner className="animate-spin" /> : <FaChartBar />}
                 {customLoading ? t("gd.cu_running") : t("gd.cu_run")}
@@ -65,7 +65,7 @@ export default function GeneCustomAnalysisTab({
           <div className="w-full lg:w-1/2 flex flex-col gap-6">
             {!customResult ? (
               <div className="bg-white rounded-3xl border border-dashed border-gray-200 p-12 flex flex-col items-center justify-center text-center h-full min-h-[360px]">
-                <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mb-4 text-gray-400 text-2xl shadow-xs">
+                <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mb-4 text-gray-500 text-2xl shadow-xs">
                   <FaChartBar />
                 </div>
                 <h3 className="text-lg font-bold text-gray-700 mb-1">{t("gd.cu_empty")}</h3>

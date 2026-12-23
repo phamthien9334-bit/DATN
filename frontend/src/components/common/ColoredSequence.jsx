@@ -68,11 +68,11 @@ export default function ColoredSequence({ sequence, maxLen = 10000, className = 
             {run.text}
           </span>
         ) : (
-          <span key={idx} className="text-gray-400">{run.text}</span>
+          <span key={idx} className="text-gray-500">{run.text}</span>
         );
       })}
       {seqStr.length > maxLen && (
-        <span className="text-gray-400 font-normal italic block mt-2">
+        <span className="text-gray-500 font-normal italic block mt-2">
           {t("gd.hidden", { total: seqStr.length - maxLen })}
         </span>
       )}
@@ -109,7 +109,7 @@ export function ColoredSequenceInput({
         {value ? (
           <ColoredSequence sequence={value} maxLen={10000} />
         ) : (
-          <span className="text-gray-400 font-sans">{placeholder}</span>
+          <span className="text-gray-500 font-sans">{placeholder}</span>
         )}
       </div>
 

@@ -4,10 +4,10 @@ import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { FaChevronLeft, FaChevronRight, FaTimes } from "react-icons/fa";
 import StatTile from "./StatTile";
+import VarietyImage from "./VarietyImage";
 import {
   REGION_STYLES,
   SCIENTIFIC_NAME,
-  imageOf,
   isPhoto,
   parseCharacteristics,
   regionOf,
@@ -58,7 +58,7 @@ export default function VarietyDetail({ variety, onClose, onPrev, onNext, positi
         className="relative w-full sm:max-w-3xl bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col max-h-[92vh]"
       >
         {/* Header */}
-        <div className="relative shrink-0 bg-gradient-to-br from-primary to-primary-light text-white px-6 sm:px-8 pt-6 pb-7 rounded-t-3xl sm:rounded-t-3xl">
+        <div className="relative shrink-0 bg-primary text-white px-6 sm:px-8 pt-6 pb-7 rounded-t-3xl sm:rounded-t-3xl">
           <div className="flex items-center justify-between gap-3 mb-5">
             <div className="flex min-w-0 flex-wrap items-center gap-2 text-xs font-semibold">
               <span className="whitespace-nowrap rounded-full bg-white/15 px-3 py-1">{t(`var_ui.region_${region}`)}</span>
@@ -82,9 +82,8 @@ export default function VarietyDetail({ variety, onClose, onPrev, onNext, positi
           </div>
           <div className="flex items-end gap-5">
             <figure className="hidden sm:block shrink-0">
-              <img src={imageOf(variety)} alt={t(isPhoto(variety) ? "var_ui.photo_alt" : "var_ui.illustration_alt", { name: variety.name })}
-                className="w-28 h-28 rounded-2xl object-cover ring-4 ring-white/20 bg-white/10" />
-              <figcaption className="mt-1 text-[10px] text-white/60 text-center">{t(isPhoto(variety) ? "var_ui.photo" : "var_ui.illustration")}</figcaption>
+              <VarietyImage variety={variety} textClass="text-xl" className="w-28 h-28 rounded-2xl ring-4 ring-white/20" />
+              {isPhoto(variety) && <figcaption className="mt-1 text-xs text-white/60 text-center">{t("var_ui.photo")}</figcaption>}
             </figure>
             <div className="min-w-0">
               <h2 id="variety-detail-title" className="text-3xl md:text-4xl font-black leading-tight">{variety.name}</h2>

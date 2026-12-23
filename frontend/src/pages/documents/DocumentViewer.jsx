@@ -70,7 +70,7 @@ export default function DocumentViewer({ doc, onClose }) {
           <div className="min-w-0 flex-1">
             <h2 id="document-viewer-title" className="font-bold text-gray-900 break-words">{doc.main}</h2>
             {doc.sub && <p className="text-sm text-gray-500 break-words">{doc.sub}</p>}
-            {doc.collection && <p className="text-xs text-gray-400 break-words">{doc.collection}</p>}
+            {doc.collection && <p className="text-xs text-gray-500 break-words">{doc.collection}</p>}
           </div>
           <div className="flex shrink-0 items-center gap-2">
             <a href={downloadHref} target="_blank" rel="noopener noreferrer" className={buttonClass} title={t("docs.download")}>

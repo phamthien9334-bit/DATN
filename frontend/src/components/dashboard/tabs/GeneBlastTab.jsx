@@ -12,7 +12,7 @@ export default function GeneBlastTab({ sequence, onSendToPrimer }) {
       transition={{ duration: 0.22, ease: "easeOut" }}
       className="w-full"
     >
-      <div className="bg-white/95 backdrop-blur-xl border border-gray-100 rounded-3xl p-6 md:p-8 shadow-sm mb-6">
+      <div className="bg-white border border-gray-100 rounded-3xl p-6 md:p-8 shadow-sm mb-6">
         <BlastTool 
           initialSequence={sequence || ''} 
           onSendToPrimer={onSendToPrimer}

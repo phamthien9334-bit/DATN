@@ -245,7 +245,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
 
   return (
     <div ref={toolTopRef} className="w-full space-y-8 scroll-mt-24">
-      <div className="bg-gradient-to-r from-primary-dark via-primary to-primary-light p-6 md:p-8 rounded-3xl text-white shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+      <div className="bg-primary p-6 md:p-8 rounded-3xl text-white shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div className="flex items-center gap-5">
           <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-2xl backdrop-blur-md border border-white/20 shrink-0">
             <FaFlask />
@@ -350,7 +350,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
                 type="button"
                 onClick={runDesign}
                 disabled={loading || !sequence}
-                className="w-full bg-primary hover:bg-primary-dark disabled:bg-gray-200 disabled:text-gray-400 text-white font-semibold py-3.5 rounded-2xl transition-all duration-300 shadow-sm flex items-center justify-center gap-2.5 text-base"
+                className="w-full bg-primary hover:bg-primary-dark disabled:bg-gray-200 disabled:text-gray-500 text-white font-semibold py-3.5 rounded-2xl transition-all duration-300 shadow-sm flex items-center justify-center gap-2.5 text-base"
               >
                 {loading ? (
                   <FaCogs className="animate-spin text-lg" />
@@ -373,7 +373,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
                     <label className="block text-gray-600 mb-1">{t("primer_ui.param_product_size")}</label>
                     <div className="flex gap-2 items-center">
                       <input type="number" name="productMinSize" value={params.productMinSize} onChange={handleParamChange} className="w-full p-2 bg-gray-50 border border-gray-200 rounded-xl text-center font-mono focus:border-primary outline-none" placeholder="Min" />
-                      <span className="text-gray-400">-</span>
+                      <span className="text-gray-500">-</span>
                       <input type="number" name="productMaxSize" value={params.productMaxSize} onChange={handleParamChange} className="w-full p-2 bg-gray-50 border border-gray-200 rounded-xl text-center font-mono focus:border-primary outline-none" placeholder="Max" />
                     </div>
                   </div>
@@ -400,7 +400,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
                     <label className="block text-gray-600 mb-1">{t("primer_ui.param_gc")}</label>
                     <div className="flex gap-2 items-center">
                       <input type="number" step="0.1" name="primerMinGC" value={params.primerMinGC} onChange={handleParamChange} className="w-full p-2 bg-gray-50 border border-gray-200 rounded-xl text-center font-mono focus:border-primary outline-none" placeholder="Min" />
-                      <span className="text-gray-400">-</span>
+                      <span className="text-gray-500">-</span>
                       <input type="number" step="0.1" name="primerMaxGC" value={params.primerMaxGC} onChange={handleParamChange} className="w-full p-2 bg-gray-50 border border-gray-200 rounded-xl text-center font-mono focus:border-primary outline-none" placeholder="Max" />
                     </div>
                   </div>
@@ -512,15 +512,15 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
                         </div>
                         <div className="grid grid-cols-3 gap-2 text-xs text-center font-semibold">
                           <div className="bg-white p-2 rounded-lg border border-gray-100">
-                            <span className="text-gray-500 block text-[11px]">{t("primer_ui.len_stat")}</span>
+                            <span className="text-gray-500 block text-xs">{t("primer_ui.len_stat")}</span>
                             <span className="text-gray-900 font-bold">{p.forward.length} bp</span>
                           </div>
                           <div className="bg-white p-2 rounded-lg border border-gray-100">
-                            <span className="text-gray-500 block text-[11px]">Tm</span>
+                            <span className="text-gray-500 block text-xs">Tm</span>
                             <span className="text-primary font-bold">{p.fw_tm.toFixed(1)}°C</span>
                           </div>
                           <div className="bg-white p-2 rounded-lg border border-gray-100">
-                            <span className="text-gray-500 block text-[11px]">GC</span>
+                            <span className="text-gray-500 block text-xs">GC</span>
                             <span className="text-gray-900 font-bold">{p.fw_gc.toFixed(1)}%</span>
                           </div>
                         </div>
@@ -544,15 +544,15 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
                         </div>
                         <div className="grid grid-cols-3 gap-2 text-xs text-center font-semibold">
                           <div className="bg-white p-2 rounded-lg border border-gray-100">
-                            <span className="text-gray-500 block text-[11px]">{t("primer_ui.len_stat")}</span>
+                            <span className="text-gray-500 block text-xs">{t("primer_ui.len_stat")}</span>
                             <span className="text-gray-900 font-bold">{p.reverse.length} bp</span>
                           </div>
                           <div className="bg-white p-2 rounded-lg border border-gray-100">
-                            <span className="text-gray-500 block text-[11px]">Tm</span>
+                            <span className="text-gray-500 block text-xs">Tm</span>
                             <span className="text-primary font-bold">{p.rv_tm.toFixed(1)}°C</span>
                           </div>
                           <div className="bg-white p-2 rounded-lg border border-gray-100">
-                            <span className="text-gray-500 block text-[11px]">GC</span>
+                            <span className="text-gray-500 block text-xs">GC</span>
                             <span className="text-gray-900 font-bold">{p.rv_gc.toFixed(1)}%</span>
                           </div>
                         </div>
@@ -591,7 +591,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
                   onClick={() => loadSamplePair(sample)}
                   className="text-xs font-semibold bg-white hover:bg-primary hover:text-white text-primary-dark px-3 py-1.5 rounded-xl border border-green-200 transition-all shadow-sm flex items-center gap-1.5"
                 >
-                  <FaFlask className="text-[10px]" /> {sample.label}
+                  <FaFlask className="text-xs" /> {sample.label}
                 </button>
               ))}
             </div>
@@ -711,7 +711,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
                 </div>
 
                 {specResult.amplicons.length === 0 ? (
-                  <div className="p-8 text-center text-gray-400 font-semibold text-sm">
+                  <div className="p-8 text-center text-gray-500 font-semibold text-sm">
                     {t("primer_ui.no_amplicons", { size: specMaxAmplicon })}
                   </div>
                 ) : (
@@ -793,13 +793,13 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
                     <h4 className="text-sm font-bold text-gray-900 leading-tight">
                       {t("primer_ui.modal_title", { idx: (modalPair.idx || 0) + 1 })}
                     </h4>
-                    <span className="text-[11px] text-gray-500 font-medium">{t("primer_ui.spec_db_val")}</span>
+                    <span className="text-xs text-gray-500 font-medium">{t("primer_ui.spec_db_val")}</span>
                   </div>
                 </div>
                 <button 
                   type="button"
                   onClick={() => setModalOpen(false)} 
-                  className="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors text-sm"
+                  className="p-1.5 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors text-sm"
                   title={t("primer_ui.modal_close")}
                 >
                   <FaTimes />
@@ -840,7 +840,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
                       <span className="font-bold text-xs block mb-0.5">
                         {t(verdictKey(modalResult.specificity_rating))}
                       </span>
-                      <p className="text-gray-700 text-[11px] leading-relaxed">
+                      <p className="text-gray-700 text-xs leading-relaxed">
                         {modalResult.summary_verdict}
                       </p>
                     </div>
@@ -848,7 +848,7 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
 
                   {/* Amplicons list */}
                   <div className="space-y-1.5">
-                    <div className="text-[11px] font-bold text-gray-700 uppercase tracking-wider">
+                    <div className="text-xs font-bold text-gray-700 uppercase tracking-wider">
                       {t("primer_ui.modal_detected")} ({modalResult.total_amplicons || 0})
                     </div>
                     <div className="max-h-48 overflow-y-auto space-y-1.5 pr-1">
@@ -862,11 +862,11 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
                               <div className="font-bold text-gray-900 truncate text-xs">
                                 {amp.gene_name || amp.locus_tag} (NST {amp.chromosome})
                               </div>
-                              <div className="text-[10px] text-gray-500">
+                              <div className="text-xs text-gray-500">
                                 {amp.locus_tag ? `Locus: ${amp.locus_tag} • ` : ''}Size: {amp.amplicon_size} bp
                               </div>
                             </div>
-                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold shrink-0 ${
+                            <span className={`px-2 py-0.5 rounded text-xs font-bold shrink-0 ${
                               amp.fw_end3_mismatches === 0 && amp.rv_end3_mismatches === 0 
                                 ? 'bg-amber-100 text-amber-800 border border-amber-200' 
                                 : 'bg-green-100 text-primary-dark border border-green-200'

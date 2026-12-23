@@ -15,7 +15,7 @@ function Section({ title, defaultOpen = true, children }) {
         className="w-full flex items-center justify-between gap-3 px-5 py-3.5 text-left font-semibold text-gray-900 hover:text-primary transition-colors"
       >
         {title}
-        <FaChevronDown className={`text-xs text-gray-400 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+        <FaChevronDown className={`text-xs text-gray-500 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
       </button>
       {open && <div className="px-5 pb-4">{children}</div>}
     </div>
@@ -33,7 +33,7 @@ function Checkbox({ checked, onChange, label, count }) {
         className="w-[18px] h-[18px] shrink-0 rounded border-gray-300 accent-primary cursor-pointer"
       />
       <span className="flex-1 text-sm text-gray-700 group-hover:text-gray-900">{label}</span>
-      {count !== undefined && <span className="text-sm text-gray-400 tabular-nums">{count}</span>}
+      {count !== undefined && <span className="text-sm text-gray-500 tabular-nums">{count}</span>}
     </label>
   );
 }

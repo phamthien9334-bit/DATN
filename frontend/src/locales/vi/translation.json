@@ -1,8 +1,7 @@
 {
   "partners": {
     "agi": "Viện Di truyền Nông nghiệp",
-    "fat": "Khoa Công nghệ Nông nghiệp",
-    "vinbigdata": "VinBigData"
+    "fat": "Khoa Công nghệ Nông nghiệp"
   },
   "nav": {
     "documents": "Tài liệu",
@@ -23,7 +22,7 @@
   },
   "footer": {
     "partners": "Đơn vị đồng hành",
-    "desc": "Cổng thông tin điện tử hàng đầu về giống sắn và bệnh cây, hỗ trợ người nông dân làm chủ mùa vụ và tối ưu năng suất. Nền tảng tra cứu hiện đại, chính xác theo chuẩn quốc tế.",
+    "desc": "Cơ sở dữ liệu về giống sắn, bệnh cây và gen sắn phục vụ nghiên cứu, chọn tạo giống và sản xuất. Dữ liệu gen lấy từ NCBI RefSeq, tài liệu chủ yếu từ CIAT và các nguồn đã công bố.",
     "explore": "Khám phá",
     "about_us": "Về chúng tôi",
     "privacy_policy": "Chính sách bảo mật",
@@ -100,9 +99,10 @@
     "stats_diseases": "Loại bệnh",
     "stats_genes": "Dữ liệu gen",
     "stats_ai": "Trình tự mã hóa",
+    "stats_note": "Gen và trình tự mã hóa lấy từ NCBI RefSeq. Giống sắn và bệnh cây do nhóm biên soạn từ các nguồn đã công bố.",
     "cat_title": "Danh mục",
     "cat_heading": "Khám phá cơ sở dữ liệu",
-    "cat_subheading": "Truy cập nhanh vào các phân hệ kiến thức chuyên ngành được cập nhật liên tục.",
+    "cat_subheading": "Ba phân hệ dữ liệu chính của cơ sở dữ liệu.",
     "cat_varieties_desc": "Khám phá danh mục các giống sắn chịu hạn, kháng bệnh và cho năng suất tinh bột cao nhất.",
     "cat_diseases_desc": "Nhận diện sớm và cách quản lý các loại bệnh phổ biến như khảm lá, chổi rồng.",
     "cat_genes_desc": "Truy cập cơ sở dữ liệu nội bộ đa loài để nghiên cứu chuyên sâu về các đoạn gen, NST.",
@@ -476,6 +476,7 @@
     "illustration_alt": "Ảnh minh hoạ cho giống {{name}}",
     "photo": "Ảnh chụp thực tế",
     "photo_alt": "Ảnh chụp giống {{name}}",
+    "photo_credits": "Giống chưa có ảnh riêng dùng ảnh lá sắn minh họa từ Wikimedia Commons của {{authors}}.",
     "sourced": "Có nguồn",
     "sourced_hint": "Thông tin đã đối chiếu với tài liệu trong thư viện",
     "filter_sourced_title": "Nguồn tài liệu",
@@ -501,7 +502,7 @@
     "lbl_cat": "Phân loại",
     "img_placeholder": "Hình ảnh đang được cập nhật",
     "sec_pathogen": "Tác nhân gây bệnh",
-    "sec_symptoms": "Triệu chứng (symptoms)",
+    "sec_symptoms": "Triệu chứng",
     "sec_epi": "Vòng đời & điều kiện phát sinh",
     "sec_mgm": "Biện pháp quản lý & phòng trừ",
     "pls_select": "Vui lòng chọn một bệnh ở danh sách bên trái để xem chi tiết.",
@@ -970,6 +971,7 @@
     }
   },
   "news": {
+    "original_note": "Tiêu đề bài báo giữ nguyên tiếng Anh theo bản gốc.",
     "ticker": "Nổi bật",
     "ticker_pause": "Tạm dừng chữ chạy",
     "ticker_play": "Tiếp tục chữ chạy",
@@ -1080,6 +1082,7 @@
     "results_pubs": "{{count}} ấn phẩm, {{files}} bài và chương",
     "results_units": "{{count}} bài và chương",
     "no_result": "Không tìm thấy tài liệu phù hợp.",
+    "jump_to": "Đi tới",
     "featured": "Nên đọc trước",
     "featured_desc": "Sổ tay tổng hợp, các hội thảo tổ chức tại Việt Nam và bộ tờ hướng dẫn kỹ thuật cho nông dân.",
     "single_file": "Đọc toàn văn",
@@ -1155,6 +1158,7 @@
   },
   "gene_report": {
     "cite_title": "Trích dẫn bản ghi này",
+    "cite_show": "Xem cách trích dẫn",
     "cite_hint": "Sao chép dòng này vào phần phương pháp hoặc sổ thí nghiệm để người khác tìm lại đúng bản ghi.",
     "cite_text": "Cassava Hub. Gen {{gene}}. Dữ liệu từ NCBI Gene, NCBI RefSeq GCF_001659605.2 và Ensembl Plants, hệ gen sắn Manihot esculenta v8. Truy cập ngày {{date}}. {{url}}",
     "tab": "Tổng quan",
@@ -1174,7 +1178,7 @@
     "length": "Chiều dài gen",
     "transcripts": "Số transcript",
     "no_annotation": "Gen này chưa có chú giải từ Ensembl Plants. Thông tin ở trên lấy từ NCBI.",
-    "no_database": "Cơ sở dữ liệu chú giải chưa được cài đặt. Hãy chạy script import_ensembl_annotation.py trong thư mục backend.",
+    "no_database": "Dữ liệu chú giải đang được cập nhật. Vui lòng quay lại sau.",
     "structure_title": "Cấu trúc gen",
     "structure_hint": "Mỗi hàng là một transcript. Khối đậm là vùng mã hoá protein, khối nhạt là vùng không dịch mã, đường nối là intron.",
     "legend_cds": "Vùng mã hoá",

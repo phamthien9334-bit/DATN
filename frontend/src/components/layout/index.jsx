@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import PageSkeletonLoader from "../common/PageSkeletonLoader";
 import { useState, useRef, useEffect } from "react";
 import { Outlet, Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -80,8 +82,8 @@ export default function Layout() {
   return (
     <div className="min-h-screen relative font-sans flex flex-col global-bg">
       {/* Header */}
-      <header className="fixed left-0 right-0 z-50 flex justify-center px-4 top-6">
-        <div className="flex items-center justify-between w-full max-w-[1920px] bg-white/95 backdrop-blur-md rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.08)] px-5 md:px-8 py-3 border border-white/20">
+      <header className="fixed left-0 right-0 top-0 z-50 border-b border-gray-300 bg-white">
+        <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between px-6 lg:px-8 py-2.5">
           <Link to="/" className="flex items-center shrink-0">
             <picture>
               <source media="(min-width: 640px)" srcSet={logoCompact} />
@@ -113,10 +115,10 @@ export default function Layout() {
                   aria-haspopup="menu"
                   aria-expanded={isLibraryOpen}
                   onClick={() => setIsLibraryOpen((open) => !open)}
-                  className={`flex items-center gap-1 px-2.5 2xl:px-5 py-2.5 rounded-full text-sm 2xl:text-base font-semibold transition-all duration-300 ${
+                  className={`flex items-center gap-1 px-2.5 2xl:px-5 py-2.5 border-b-2 text-sm 2xl:text-base font-semibold transition-colors ${
                     item.children.some(isChildActive)
-                      ? "bg-primary text-white shadow-md shadow-primary/30"
-                      : "text-gray-600 hover:bg-green-50 hover:text-primary"
+                      ? "border-primary text-primary"
+                      : "border-transparent text-gray-700 hover:text-primary"
                   }`}
                 >
                   {item.label}
@@ -154,10 +156,10 @@ export default function Layout() {
               <Link
                 key={item.path}
                 to={item.path}
-                className={`px-2.5 2xl:px-5 py-2.5 rounded-full text-sm 2xl:text-base font-semibold transition-all duration-300 ${
+                className={`px-2.5 2xl:px-5 py-2.5 border-b-2 text-sm 2xl:text-base font-semibold transition-colors ${
                   location.pathname === item.path
-                    ? "bg-primary text-white shadow-md shadow-primary/30"
-                    : "text-gray-600 hover:bg-green-50 hover:text-primary"
+                    ? "border-primary text-primary"
+                    : "border-transparent text-gray-700 hover:text-primary"
                 }`}
               >
                 {item.label}
@@ -168,7 +170,7 @@ export default function Layout() {
             <div className="relative ml-2 pl-2 2xl:ml-4 2xl:pl-4 border-l border-gray-200" ref={langRef}>
               <button
                 onClick={() => setIsLangOpen(!isLangOpen)}
-                className="flex items-center gap-2 px-3 py-2 rounded-full border border-gray-200 bg-white hover:bg-gray-50 hover:border-primary/50 transition-all duration-300 shadow-sm group"
+                className="flex items-center gap-2 px-3 py-2 rounded-md border border-gray-300 bg-white hover:border-gray-500 transition-colors group"
               >
                 <img src={currentLang.flag} alt={currentLang.label} className="w-5 h-5 rounded-full object-cover border border-gray-100 shadow-sm" />
                 <span className="text-sm font-bold text-gray-700 uppercase">{currentLang.code}</span>
@@ -224,14 +226,14 @@ export default function Layout() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.25 }}
-              className="fixed top-24 left-4 right-4 bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-gray-100 p-6 z-40 xl:hidden overflow-hidden max-h-[calc(100vh-112px)] overflow-y-auto"
+              className="fixed top-16 left-4 right-4 bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-gray-100 p-6 z-40 xl:hidden overflow-hidden max-h-[calc(100vh-80px)] overflow-y-auto"
             >
               <div className="flex flex-col gap-2">
                 {navItems.map((item) => {
                   if (item.children) {
                     return (
                       <div key={item.label} className="mt-2">
-                        <p className="px-4 pb-1 text-xs font-bold uppercase tracking-wide text-gray-400">{item.label}</p>
+                        <p className="px-4 pb-1 text-xs font-bold uppercase tracking-wide text-gray-500">{item.label}</p>
                         {item.children.map((child) => (
                           <Link
                             key={child.label}
@@ -292,12 +294,14 @@ export default function Layout() {
 
       {/* Main Content */}
       <main className="flex-grow">
-        <Outlet />
+        <Suspense fallback={<PageSkeletonLoader />}>
+          <Outlet />
+        </Suspense>
       </main>
 
       {/* Footer */}
       <footer className="relative z-10 bg-slate-900 text-slate-300 py-16 mt-20">
-        <div className="max-w-[1920px] mx-auto px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8">
+        <div className="max-w-[1600px] mx-auto px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8">
           
           {/* Col 1: Brand & Desc */}
           <div className="col-span-1 md:col-span-12 lg:col-span-4">
@@ -350,7 +354,7 @@ export default function Layout() {
         </div>
 
         {/* Partners */}
-        <div className="max-w-[1920px] mx-auto px-6 lg:px-8 mt-16 pt-10 border-t border-slate-800">
+        <div className="max-w-[1600px] mx-auto px-6 lg:px-8 mt-16 pt-10 border-t border-slate-800">
           <h4 className="text-slate-400 font-semibold text-sm uppercase tracking-wider text-center lg:text-left mb-6">
             {t("footer.partners")}
           </h4>
@@ -377,7 +381,7 @@ export default function Layout() {
         </div>
 
         {/* Bottom bar */}
-        <div className="max-w-[1920px] mx-auto px-6 lg:px-8 mt-10 pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500">
+        <div className="max-w-[1600px] mx-auto px-6 lg:px-8 mt-10 pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500">
           <p className="text-lg">{t("footer.copyright")}</p>
           <div className="flex gap-8 text-lg">
             <Link to="/chinh-sach-bao-mat" className="hover:text-white transition-colors">{t("footer.privacy_policy")}</Link>

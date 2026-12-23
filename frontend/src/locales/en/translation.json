@@ -1,8 +1,7 @@
 {
   "partners": {
     "agi": "Agricultural Genetics Institute",
-    "fat": "Faculty of Agricultural Technology",
-    "vinbigdata": "VinBigData"
+    "fat": "Faculty of Agricultural Technology"
   },
   "nav": {
     "documents": "Documents",
@@ -23,7 +22,7 @@
   },
   "footer": {
     "partners": "Partners",
-    "desc": "The leading portal for cassava varieties and plant diseases, supporting farmers in mastering their crops and optimizing yields. A modern, accurate search platform by international standards.",
+    "desc": "A database of cassava varieties, diseases and genes for research, breeding and production. Gene data come from NCBI RefSeq, documents mostly from CIAT and other published sources.",
     "explore": "Explore",
     "about_us": "About Us",
     "privacy_policy": "Privacy Policy",
@@ -99,10 +98,11 @@
     "stats_varieties": "Cassava Varieties",
     "stats_diseases": "Disease Types",
     "stats_genes": "Gene Data",
+    "stats_note": "Genes and coding sequences come from NCBI RefSeq. Varieties and diseases were compiled by the team from published sources.",
     "stats_ai": "Coding sequences",
     "cat_title": "Categories",
     "cat_heading": "Explore the Database",
-    "cat_subheading": "Quick access to specialized knowledge modules that are continuously updated.",
+    "cat_subheading": "The three main data sections of the database.",
     "cat_varieties_desc": "Explore a catalog of drought-tolerant, disease-resistant cassava varieties with the highest starch yield.",
     "cat_diseases_desc": "Early identification and management of common diseases such as mosaic and witches' broom.",
     "cat_genes_desc": "Access the internal multi-species database to deeply research genes and chromosomes.",
@@ -477,6 +477,7 @@
     "illustration_alt": "Illustration for {{name}}",
     "photo": "Field photo",
     "photo_alt": "Photo of {{name}}",
+    "photo_credits": "Varieties without their own photo show illustrative cassava leaf photos from Wikimedia Commons by {{authors}}.",
     "results_one": "{{count}} result",
     "sourced": "Sourced",
     "sourced_hint": "Checked against papers in the document library",
@@ -972,6 +973,7 @@
     }
   },
   "news": {
+    "original_note": "Article titles are kept in English as published.",
     "ticker": "Highlights",
     "ticker_pause": "Pause headlines",
     "ticker_play": "Resume headlines",
@@ -1084,6 +1086,7 @@
     "results_units": "{{count}} papers and chapters",
     "results_units_one": "{{count}} paper or chapter",
     "no_result": "No matching documents.",
+    "jump_to": "Jump to",
     "featured": "Start here",
     "featured_desc": "The reference handbook, the workshops held in Vietnam and the practical fact sheets for farmers.",
     "single_file": "Read the full text",
@@ -1161,6 +1164,7 @@
   },
   "gene_report": {
     "cite_title": "Cite this record",
+    "cite_show": "Show citation",
     "cite_hint": "Copy this line into a methods section or lab notebook so others can find the same record.",
     "cite_text": "Cassava Hub. Gene {{gene}}. Data from NCBI Gene, NCBI RefSeq GCF_001659605.2 and Ensembl Plants, Manihot esculenta genome v8. Accessed {{date}}. {{url}}",
     "tab": "Overview",
@@ -1180,7 +1184,7 @@
     "length": "Gene length",
     "transcripts": "Transcripts",
     "no_annotation": "This gene has no Ensembl Plants annotation. The details above come from NCBI.",
-    "no_database": "The annotation database is not installed. Run import_ensembl_annotation.py in the backend folder.",
+    "no_database": "Annotation data is being updated. Please check back soon.",
     "structure_title": "Gene structure",
     "structure_hint": "Each row is one transcript. Dark blocks are protein-coding sequence, light blocks are untranslated regions and lines are introns.",
     "legend_cds": "Coding sequence",

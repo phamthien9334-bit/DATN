@@ -56,7 +56,7 @@ export default function GeneBioinfoTab({ analysisData }) {
       transition={{ duration: 0.22, ease: "easeOut" }}
       className="w-full"
     >
-      <div className="bg-white/95 backdrop-blur-xl border border-gray-100 rounded-3xl p-6 md:p-8 shadow-sm mb-6">
+      <div className="bg-white border border-gray-100 rounded-3xl p-6 md:p-8 shadow-sm mb-6">
         <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 flex items-center gap-3 mb-6">
           <FaTools className="text-primary" /> {t("gene.tab_bioinfo") || "Công cụ Tin sinh học nâng cao"}
         </h2>

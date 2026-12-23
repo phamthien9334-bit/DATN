@@ -43,7 +43,7 @@ export default function RangeFilter({ label, domain, value, onChange }) {
     <div className="px-1">
       <div className="flex items-end gap-3">
         {field("lo", lo, t("var_ui.filter_min"))}
-        <span className="pb-2 text-gray-400" aria-hidden="true">-</span>
+        <span className="pb-2 text-gray-500" aria-hidden="true">-</span>
         {field("hi", hi, t("var_ui.filter_max"))}
       </div>
     </div>

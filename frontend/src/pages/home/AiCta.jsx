@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { LuArrowRight, LuChartColumn, LuFileText, LuMessageCircle, LuSend, LuShieldPlus, LuSprout } from "react-icons/lu";
-import { FlaskEmblem, Helix } from "../../components/common/ScienceDecor";
+import { FlaskEmblem } from "../../components/common/ScienceDecor";
 
 const CHAT_PATH = "/tro-chuyen-ai";
 const PHOTO_MASK = "radial-gradient(ellipse 65% 75% at 70% 50%, black 30%, transparent 75%)";
@@ -32,10 +32,9 @@ export default function AiCta() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.6 }}
-      className="max-w-[1920px] mx-auto px-6 lg:px-8 mt-32 mb-10"
+      className="max-w-[1600px] mx-auto px-6 lg:px-8 mt-32 mb-10"
     >
-      <div className="relative overflow-hidden rounded-[2.5rem] border border-green-100 bg-gradient-to-br from-green-50 via-white to-green-50/70 px-6 py-14 md:px-12 md:py-20 shadow-xl shadow-green-900/5">
-        <Helix className="hidden md:block absolute -left-6 top-6 w-40 h-80 text-primary/10 -rotate-12" />
+      <div className="relative overflow-hidden rounded-lg border border-gray-300 bg-white px-6 py-14 md:px-12 md:py-20">
         <img
           src="/images/home/cta-root.webp"
           alt=""
@@ -53,7 +52,7 @@ export default function AiCta() {
 
           <form
             onSubmit={(e) => { e.preventDefault(); openChat(question); }}
-            className="mt-9 flex items-center gap-2 rounded-full border border-gray-200 bg-white p-2 pl-5 text-left shadow-lg shadow-gray-200/60 focus-within:border-primary/50 focus-within:ring-4 focus-within:ring-primary/10 transition-all"
+            className="mt-9 flex items-center gap-2 rounded-lg border border-gray-300 bg-white p-2 pl-5 text-left focus-within:border-primary transition-all"
           >
             <LuMessageCircle className="w-6 h-6 shrink-0 text-gray-500" aria-hidden="true" />
             <span className="h-6 w-px shrink-0 bg-gray-200" aria-hidden="true" />
@@ -63,13 +62,13 @@ export default function AiCta() {
               onChange={(e) => setQuestion(e.target.value)}
               placeholder={t("chat_ai.placeholder_short")}
               aria-label={t("chat_ai.placeholder_short")}
-              className="min-w-0 flex-1 bg-transparent px-1 py-2 text-gray-800 placeholder:text-gray-400 focus:outline-none"
+              className="min-w-0 flex-1 bg-transparent px-1 py-2 text-gray-800 placeholder:text-gray-500 focus:outline-none"
             />
             <button
               type="submit"
               aria-label={t("home.btn_chat_ai")}
               title={t("home.btn_chat_ai")}
-              className="w-12 h-12 shrink-0 flex items-center justify-center rounded-full bg-primary text-white shadow-md shadow-primary/30 hover:bg-primary-dark transition-colors"
+              className="w-12 h-12 shrink-0 flex items-center justify-center rounded-md bg-primary text-white hover:bg-primary-dark transition-colors"
             >
               <LuSend className="w-5 h-5 -translate-x-px translate-y-px" />
             </button>
@@ -81,7 +80,7 @@ export default function AiCta() {
                 <button
                   type="button"
                   onClick={() => openChat(t(`chat_ai.topics.${key}.prompt`))}
-                  className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-700 shadow-sm hover:border-primary/40 hover:text-primary hover:-translate-y-0.5 transition-all"
+                  className="inline-flex items-center gap-2 rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700 hover:border-primary hover:text-primary transition-all"
                 >
                   <Icon className="w-4 h-4 text-primary" aria-hidden="true" />
                   {t(`chat_ai.topics.${key}.title`)}

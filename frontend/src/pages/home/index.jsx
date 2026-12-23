@@ -1,10 +1,11 @@
-import { FaMagnifyingGlass, FaArrowRightLong, FaSeedling, FaBug, FaDna, FaLeaf } from "react-icons/fa6";
+import { FaMagnifyingGlass, FaArrowRightLong } from "react-icons/fa6";
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import AnimatedPage from "../../components/common/AnimatedPage";
 import { partners } from "../../data/partners";
+import { cassavaVarieties } from "../../data/cassavaVarieties";
 import AiCta from "./AiCta";
 import NewsPortal from "./NewsPortal";
 
@@ -38,21 +39,18 @@ export default function Home() {
     {
       title: t("nav.varieties"),
       desc: t("home.cat_varieties_desc"),
-      icon: <FaSeedling className="w-10 h-10 text-primary mb-4" />,
       link: "/giong-cay",
       bgImage: "/images/home/cat-varieties.webp"
     },
     {
       title: t("nav.diseases"),
       desc: t("home.cat_diseases_desc"),
-      icon: <FaBug className="w-10 h-10 text-[#E76F51] mb-4" />,
       link: "/benh-cay",
       bgImage: "/images/cat-benh.webp"
     },
     {
       title: t("nav.gene_lookup"),
       desc: t("home.cat_genes_desc"),
-      icon: <FaDna className="w-10 h-10 text-[#2A9D8F] mb-4" />,
       link: "/tra-cuu-gen",
       bgImage: "/images/cat-gen.webp"
     }
@@ -84,11 +82,11 @@ export default function Home() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: false, margin: "-50px" }}
         transition={{ duration: 0.6 }}
-        className="relative z-20 max-w-[1920px] mx-auto px-6 lg:px-8 mt-16"
+        className="relative z-20 max-w-[1600px] mx-auto px-6 lg:px-8 mt-16"
       >
         <div className="premium-card rounded-2xl p-5 md:p-8 lg:p-10 flex flex-wrap justify-around items-center divide-y md:divide-y-0 md:divide-x divide-gray-100 gap-y-8 premium-hover">
           <div className="text-center px-4 w-1/2 md:w-1/4 mb-4 md:mb-0">
-            <h4 className="text-3xl md:text-4xl font-black text-primary mb-1">50</h4>
+            <h4 className="text-3xl md:text-4xl font-black text-primary mb-1">{cassavaVarieties.length.toLocaleString(i18n.language)}</h4>
             <p className="text-gray-500 font-medium">{t("home.stats_varieties")}</p>
           </div>
           <div className="text-center px-4 w-1/2 md:w-1/4 mb-4 md:mb-0">
@@ -104,16 +102,11 @@ export default function Home() {
             <p className="text-gray-500 font-medium">{t("home.stats_ai")}</p>
           </div>
         </div>
+        <p className="mt-3 text-xs text-gray-600">{t("home.stats_note")}</p>
       </motion.section>
 
       {/* Cards Section - The "Xem thêm" features */}
-      <section className="max-w-[1920px] mx-auto mt-24 relative">
-        {/* Subtle Watermark Icons */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden -z-10">
-          <FaLeaf className="absolute top-40 -right-20 w-96 h-96 text-primary/10 rotate-90" />
-          <FaSeedling className="absolute -bottom-20 -left-20 w-80 h-80 text-primary/10 -rotate-12" />
-        </div>
-
+      <section className="max-w-[1600px] mx-auto mt-24 relative">
         <motion.div 
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -139,21 +132,18 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, margin: "-50px" }}
               transition={{ duration: 0.5, delay: index * 0.15 }}
-              className="group premium-card premium-hover rounded-3xl overflow-hidden flex flex-col"
+              className="group premium-card premium-hover rounded-lg overflow-hidden flex flex-col"
             >
               <div className="h-56 overflow-hidden relative">
                 <div className="absolute inset-0 bg-slate-900/20 group-hover:bg-transparent transition-colors z-10"></div>
-                <img src={cat.bgImage} alt={cat.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                <img src={cat.bgImage} alt={cat.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               </div>
-              <div className="p-5 md:p-8 flex flex-col flex-grow relative bg-white/50 backdrop-blur-sm">
-                <div className="absolute -top-12 right-8 premium-card p-4 rounded-2xl z-20">
-                  {cat.icon}
-                </div>
-                <h4 className="text-2xl font-bold text-gray-900 mb-4 pr-16">{cat.title}</h4>
+              <div className="p-5 md:p-6 flex flex-col flex-grow bg-white">
+                                <h4 className="text-2xl font-bold text-gray-900 mb-4">{cat.title}</h4>
                 <p className="text-gray-600 mb-8 flex-grow text-base leading-relaxed text-justify">{cat.desc}</p>
                 <Link 
                   to={cat.link}
-                  className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white px-6 py-3 mt-4 rounded-full font-bold text-lg group/btn transition-all duration-300 shadow-md shadow-primary/20 hover:shadow-xl hover:-translate-y-1"
+                  className="inline-flex items-center gap-2 self-start border border-primary text-primary hover:bg-primary hover:text-white px-5 py-2 mt-4 rounded-md font-semibold text-base group/btn transition-colors"
                 >
                   {t("home.btn_view_more")} <FaArrowRightLong className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform" />
                 </Link>
@@ -170,7 +160,7 @@ export default function Home() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-50px" }}
         transition={{ duration: 0.6 }}
-        className="max-w-[1920px] mx-auto px-6 lg:px-8 mt-32"
+        className="max-w-[1600px] mx-auto px-6 lg:px-8 mt-32"
         aria-labelledby="partners-heading"
       >
         <div className="text-center max-w-3xl mx-auto mb-12">
@@ -183,7 +173,7 @@ export default function Home() {
           <p className="text-gray-500 text-base md:text-lg">{t("home.partners_subheading")}</p>
         </div>
 
-        <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
           {partners.map((partner) => (
             <li key={partner.id}>
               <a
