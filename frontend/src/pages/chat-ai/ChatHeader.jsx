@@ -3,5 +3,5 @@ import PageHeader from "../../components/common/PageHeader";
 
 export default function ChatHeader() {
   const { t } = useTranslation();
-  return <PageHeader title={t("chat_ai.title_1")} accent={t("chat_ai.title_2")} description={t("chat_ai.subtitle")} />;
+  return <PageHeader compact title={t("chat_ai.title_1")} accent={t("chat_ai.title_2")} description={t("chat_ai.subtitle")} />;
 }

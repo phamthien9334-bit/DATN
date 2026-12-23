@@ -23,9 +23,10 @@ export default function PageHeader({
   aside,
   children,
   width = "max-w-[1600px]",
+  compact = false,
 }) {
   return (
-    <section className="relative overflow-hidden bg-white border-b border-gray-300 pt-28 pb-8">
+    <section className={`relative overflow-hidden bg-white border-b border-gray-300 ${compact ? "pt-[4.75rem] pb-4" : "pt-28 pb-8"}`}>
       {image && (
         <img
           src={image}
@@ -51,7 +52,7 @@ export default function PageHeader({
               </h1>
               {subtitle && <p className="mt-1 font-serif italic text-2xl text-gray-700">{subtitle}</p>}
             </div>
-            {description && <p className="mt-4 text-lg text-gray-600 leading-relaxed">{description}</p>}
+            {description && <p className={`${compact ? "mt-2" : "mt-4"} text-lg text-gray-600 leading-relaxed`}>{description}</p>}
           </motion.div>
           {aside && <div className="relative w-full lg:w-auto shrink-0">{aside}</div>}
         </div>

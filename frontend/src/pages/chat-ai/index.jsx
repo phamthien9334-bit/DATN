@@ -295,14 +295,14 @@ export default function ChatAI() {
   };
 
   return (
-    <AnimatedPage className="min-h-screen pb-10">
+    <AnimatedPage className="pb-4">
       <ChatHeader />
 
-      <div className="mt-6 px-4 lg:px-8 max-w-[1600px] mx-auto w-full">
+      <div className="mt-4 px-4 lg:px-8 max-w-[1600px] mx-auto w-full">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="relative flex h-[calc(100svh-13rem)] min-h-[520px] overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-xl shadow-gray-200/60"
+          className="relative flex h-[calc(100svh-13rem)] min-h-[420px] overflow-hidden rounded-lg border border-gray-300 bg-white"
         >
           {/* Sidebar (desktop) */}
           <aside className="hidden md:block w-80 shrink-0 border-r border-gray-100" aria-label={t('chat_ai.history')}>
@@ -353,7 +353,7 @@ export default function ChatAI() {
                       <Icon className="w-5 h-5 md:w-8 md:h-8 shrink-0 text-primary" aria-hidden="true" />
                       <span className="min-w-0">
                         <span className="block font-bold text-gray-900 group-hover:text-primary transition-colors">{t(`chat_ai.topics.${key}.title`)}</span>
-                        <span className="hidden sm:block mt-0.5 text-xs text-gray-500 truncate">{t(`chat_ai.topics.${key}.desc`)}</span>
+                        <span className="hidden sm:block mt-0.5 text-xs text-gray-500 leading-snug">{t(`chat_ai.topics.${key}.desc`)}</span>
                       </span>
                     </button>
                   ))}
