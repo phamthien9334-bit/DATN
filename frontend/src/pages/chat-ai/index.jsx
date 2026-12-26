@@ -3,7 +3,9 @@ import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
+  LuCheck,
   LuChartColumn,
+  LuCopy,
   LuFileText,
   LuFlaskConical,
   LuHistory,
@@ -54,6 +56,56 @@ function WelcomeCard() {
     </div>
   );
 }
+
+function CodeBlock({ className, children, ...props }) {
+  const [copied, setCopied] = useState(false);
+  const match = /language-(\w+)/.exec(className || '');
+  const raw = String(children || '').replace(/\n$/, '');
+  const isBlock = Boolean(match) || raw.includes('\n');
+
+  if (!isBlock) {
+    return (
+      <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.88em] font-semibold text-emerald-900" {...props}>
+        {children}
+      </code>
+    );
+  }
+
+  const lang = match ? match[1] : 'code';
+  const onCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(raw);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Ignore clipboard permission failure
+    }
+  };
+
+  return (
+    <div className="not-prose my-3 overflow-hidden rounded-xl border border-slate-800 bg-slate-950 text-slate-100 shadow-sm">
+      <div className="flex items-center justify-between border-b border-slate-800 bg-slate-900/90 px-3.5 py-1.5 text-xs text-slate-400">
+        <span className="font-mono font-semibold uppercase tracking-wider">{lang}</span>
+        <button
+          type="button"
+          onClick={onCopy}
+          className="inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 font-sans font-semibold text-slate-300 transition-colors hover:bg-slate-800 hover:text-white"
+        >
+          {copied ? <LuCheck className="h-3.5 w-3.5 text-emerald-400" /> : <LuCopy className="h-3.5 w-3.5" />}
+          <span>{copied ? 'Copied' : 'Copy'}</span>
+        </button>
+      </div>
+      <pre className="overflow-x-auto p-3.5 font-mono text-xs md:text-[13px] leading-relaxed">
+        <code>{raw}</code>
+      </pre>
+    </div>
+  );
+}
+
+const MARKDOWN_COMPONENTS = {
+  pre: ({ children }) => <>{children}</>,
+  code: CodeBlock,
+};
 
 export default function ChatAI() {
   const { t, i18n } = useTranslation();
@@ -183,72 +235,43 @@ export default function ChatAI() {
       let finalThinking = [];
       const headers = { 'Content-Type': 'application/json' };
 
-      // 1. Try the shared answer cache first. It only holds answers to opening
-      // questions without an image, so a follow-up always goes to the model.
-      const isOpeningQuestion = !messages.slice(1).some((m) => m.role === 'user');
-      if (!userImage && isOpeningQuestion) {
-        try {
-          const cacheRes = await fetch("/api/chat/search", {
-            method: "POST",
-            headers,
-            body: JSON.stringify({ query: userMessage, language: i18n.language }),
-          });
-          if (cacheRes.ok) {
-            const cacheData = await cacheRes.json();
-            if (cacheData.found) {
-              finalResponse = cacheData.data.answer;
-              finalThinking = [
-                isVi
-                  ? 'Khớp chính xác câu hỏi trong bộ nhớ đệm tri thức nội bộ.'
-                  : 'Exact match retrieved from verified local QA cache.',
-              ];
-            }
-          }
-        } catch {
-          // Silent catch for backend cache misses
+      setThinkingStage(isVi ? 'Đang suy luận ML (TF-IDF + SVD-LSA + BM25 + 36.299 gen)...' : 'Running ML reasoning (TF-IDF + SVD-LSA + BM25 + 36,299 genes)...');
+      const history = [];
+      const pastMessages = messages.slice(1);
+      for (let index = 0; index < pastMessages.length; index += 1) {
+        const current = pastMessages[index];
+        const next = pastMessages[index + 1];
+        if (current.role === 'user' && next?.role === 'model') {
+          history.push(
+            { role: 'user', content: current.content || ' ' },
+            { role: 'model', content: next.content },
+          );
+          index += 1;
         }
       }
-
-      // 2. Query Local AI (or configured backend)
-      if (!finalResponse) {
-        setThinkingStage(isVi ? 'Đang tra cứu CSDL giống, bệnh & 36.299 gen...' : 'Searching varieties, diseases & 36,299 genes...');
-        const history = [];
-        const pastMessages = messages.slice(1);
-        for (let index = 0; index < pastMessages.length; index += 1) {
-          const current = pastMessages[index];
-          const next = pastMessages[index + 1];
-          if (current.role === 'user' && next?.role === 'model') {
-            history.push(
-              { role: 'user', content: current.content || ' ' },
-              { role: 'model', content: next.content },
-            );
-            index += 1;
-          }
-        }
-        const response = await fetch('/api/chat/generate', {
-          method: 'POST',
-          headers,
-          body: JSON.stringify({
-            message: userMessage,
-            image: userImage,
-            history: history.slice(-12),
-            language: i18n.language,
-          }),
-        });
-        if (!response.ok) {
-          const failure = new Error('AI request failed');
-          failure.status = response.status;
-          throw failure;
-        }
-        const responseData = await response.json();
-        if (!responseData.answer) {
-          throw new Error('AI response was empty');
-        }
-        finalResponse = responseData.answer;
-        finalSources = responseData.sources || [];
-        finalSuggestions = Array.isArray(responseData.suggestions) ? responseData.suggestions : [];
-        finalThinking = Array.isArray(responseData.thinking) ? responseData.thinking : [];
+      const response = await fetch('/api/chat/generate', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          message: userMessage,
+          image: userImage,
+          history: history.slice(-12),
+          language: i18n.language,
+        }),
+      });
+      if (!response.ok) {
+        const failure = new Error('AI request failed');
+        failure.status = response.status;
+        throw failure;
       }
+      const responseData = await response.json();
+      if (!responseData.answer) {
+        throw new Error('AI response was empty');
+      }
+      finalResponse = responseData.answer;
+      finalSources = responseData.sources || [];
+      finalSuggestions = Array.isArray(responseData.suggestions) ? responseData.suggestions : [];
+      finalThinking = Array.isArray(responseData.thinking) ? responseData.thinking : [];
 
       // Give the user a clear, natural reasoning beat before streaming the answer
       setThinkingStage(isVi ? 'Đang kiểm chứng & tổng hợp câu trả lời trọng tâm...' : 'Verifying facts & composing focused answer...');
@@ -468,7 +491,7 @@ export default function ChatAI() {
                             )}
                             {msg.content && (
                               <div className="font-sans text-[15px] md:text-base leading-relaxed prose prose-sm md:prose-base max-w-none prose-headings:font-sans prose-headings:font-bold prose-headings:text-gray-900 prose-p:text-gray-800 prose-strong:text-gray-900 prose-ul:text-gray-800 prose-li:marker:text-primary prose-table:block prose-table:overflow-x-auto prose-table:rounded-lg prose-table:border prose-table:border-gray-200 prose-th:bg-green-50/80 prose-th:px-3 prose-th:py-2 prose-th:text-left prose-td:px-3 prose-td:py-2 prose-td:border-t prose-td:border-gray-100 prose-blockquote:border-l-primary prose-blockquote:bg-amber-50/50 prose-blockquote:py-1 prose-blockquote:px-3 prose-blockquote:rounded-r-lg">
-                                <ReactMarkdown remarkPlugins={[remarkGfm]}>{msg.content}</ReactMarkdown>
+                                <ReactMarkdown remarkPlugins={[remarkGfm]} components={MARKDOWN_COMPONENTS}>{msg.content}</ReactMarkdown>
                               </div>
                             )}
                           </>

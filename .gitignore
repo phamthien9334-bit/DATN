@@ -35,6 +35,7 @@ frontend/.vite/
 *.db
 *.db-*
 *.sqlite3
+*.npz
 
 # Logs
 logs/

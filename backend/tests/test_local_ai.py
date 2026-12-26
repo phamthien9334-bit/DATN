@@ -101,3 +101,49 @@ def test_local_ai_gene_family_mining(client):
     answer = res.json()["answer"]
     assert "gen" in answer.lower()
     assert len(res.json().get("suggestions", [])) >= 2
+
+
+def test_local_ai_bioinformatics_python_code_generation(client):
+    res = client.post(
+        "/api/chat/generate",
+        json={"message": "Viết code Python Biopython tải trình tự FASTA và tính %GC cho gen sắn", "language": "vi"},
+    )
+    assert res.status_code == 200
+    body = res.json()
+    assert "```python" in body["answer"]
+    assert "Bio.Seq" in body["answer"]
+    assert len(body.get("thinking", [])) >= 1
+
+
+def test_local_ai_reimann_and_hectare_calculators(client):
+    r1 = client.post(
+        "/api/chat/generate",
+        json={"message": "Cân Reimann 5 kg củ ngoài không khí, cân trong nước được 0.56 kg thì chữ bột bao nhiêu?", "language": "vi"},
+    )
+    assert r1.status_code == 200
+    assert "1.1261" in r1.json()["answer"]
+
+    r2 = client.post(
+        "/api/chat/generate",
+        json={"message": "Trồng 2.5 ha sắn cần bao nhiêu hom giống và phân bón?", "language": "vi"},
+    )
+    assert r2.status_code == 200
+    assert "27,500" in r2.json()["answer"] or "34,375" in r2.json()["answer"]
+
+
+def test_local_ai_live_dna_sequence_analyzer_and_chr12(client):
+    dna = client.post(
+        "/api/chat/generate",
+        json={"message": "Phân tích trình tự GGTGATGTTCTTGGAGGACTCCCCCCTGCCATGGCC", "language": "vi"},
+    )
+    assert dna.status_code == 200
+    assert "36 bp" in dna.json()["answer"]
+    assert "GC" in dna.json()["answer"]
+
+    chr12 = client.post(
+        "/api/chat/generate",
+        json={"message": "Nhiễm sắc thể số 12 của cây sắn có bao nhiêu gen?", "language": "vi"},
+    )
+    assert chr12.status_code == 200
+    assert "1,718" in chr12.json()["answer"]
+    assert "CMD2" in chr12.json()["answer"]
