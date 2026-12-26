@@ -24,6 +24,8 @@ from contextlib import closing
 from pathlib import Path
 from typing import Any
 
+from rapidfuzz import fuzz
+
 from services import chat_cache, document_search, gene_cache
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
@@ -254,7 +256,49 @@ class LocalCassavaAI:
             if hit and d["id"] not in seen:
                 matched.append(d)
                 seen.add(d["id"])
+        if matched:
+            return matched
+
+        # Symptom-based diagnostic scoring for informal farmer/researcher descriptions
+        symptom_rules = [
+            (1, ["xoan", "kham", "dom vang", "bien dang", "lun coi", "la nho vang", "con trang bay"]),
+            (2, ["soc nau", "loi cu nau", "hoai tu cu", "vet nau than"]),
+            (3, ["choi rong", "moc cum", "nhu choi", "long ngan", "nhieu choi nach", "khong tao cu"]),
+            (4, ["ung nuoc", "giot dau", "nhua vang", "chet nguoc", "heo ru ngon", "chay kho la"]),
+            (5, ["dom nau", "dom tron nau", "la gia rung"]),
+            (7, ["than thu", "loet than", "thoi ngon"]),
+            (8, ["thoi cu", "mem nhun", "mui chua", "mui hoi", "ngap ung"]),
+            (12, ["rep sap", "bot trang", "xoan ngon", "bui trang"]),
+            (13, ["nhen do", "to nhen", "cham vang li ti"]),
+            (14, ["bo phan", "con trang nho", "mat duoi la"]),
+        ]
+        scored_symptoms = []
+        for did, cues in symptom_rules:
+            hits = sum(1 for cue in cues if cue in plain)
+            if hits >= 2 or (hits == 1 and any(w in plain for w in ("trieu chung", "bi benh", "la bi", "cu bi", "cay bi", "symptom"))):
+                scored_symptoms.append((hits, did))
+        if scored_symptoms:
+            scored_symptoms.sort(reverse=True)
+            best_id = scored_symptoms[0][1]
+            for d in self._diseases:
+                if d["id"] == best_id:
+                    return [d]
         return matched
+
+    def _fuzzy_variety_match(self, query: str) -> dict[str, Any] | None:
+        """Catch minor typos in variety names (e.g., 'KM940' or 'Rayong9')."""
+        plain = strip_accents(query).lower()
+        if not any(w in plain for w in ("giong", "km", "hn", "rayong", "ku", "hls", "bk", "variety")):
+            return None
+        best_score, best_v = 0.0, None
+        for v in self._varieties:
+            name = strip_accents(v["name"].split("(")[0]).lower().strip()
+            if len(name) < 3:
+                continue
+            score = fuzz.partial_ratio(name, plain)
+            if score > best_score and score >= 88:
+                best_score, best_v = score, v
+        return best_v
 
     # --- Hybrid BM25 + TF-IDF Cosine Retrieval ---
     def retrieve(self, query: str, limit: int = 5) -> list[tuple[float, dict[str, Any]]]:
@@ -330,6 +374,16 @@ class LocalCassavaAI:
 
     # --- Formatters ---
     def _format_variety(self, v: dict[str, Any], is_vi: bool) -> str:
+        chars_plain = strip_accents(v["characteristics_vi"]).lower()
+        proactive_note = ""
+        if "man cam" in chars_plain and ("kham" in chars_plain or "cmd" in chars_plain):
+            proactive_note = (
+                "\n\n> **Gợi ý chủ động:** Giống này có mức độ mẫn cảm với bệnh Khảm lá (CMD). "
+                "Nếu khu vực của bạn đang có áp lực dịch CMD, nên ưu tiên hom sạch bệnh hoặc cân nhắc chuyển sang các giống kháng như **HN 1, HN 3, HN 5, KM 505**."
+                if is_vi
+                else "\n\n> **Proactive note:** This variety is susceptible to Cassava Mosaic Disease (CMD). "
+                "In CMD-endemic regions, use certified clean stakes or consider resistant alternatives such as **HN 1, HN 3, HN 5, or KM 505**."
+            )
         if is_vi:
             return (
                 f"### Giống sắn **{v['name']}**\n\n"
@@ -337,7 +391,7 @@ class LocalCassavaAI:
                 f"- **Đơn vị chọn tạo:** {v['creator_vi']} ({v['year']})\n"
                 f"- **Năng suất củ tươi:** `{v['yield_str']}` tấn/ha\n"
                 f"- **Hàm lượng tinh bột:** `{v['starch_str']}%`\n\n"
-                f"**Đặc điểm nổi bật:**\n{v['characteristics_vi']}\n\n"
+                f"**Đặc điểm nổi bật:**\n{v['characteristics_vi']}{proactive_note}\n\n"
                 f"*Xem đầy đủ thông số và so sánh trực quan tại mục **Giống cây** (`/giong-cay`).*"
             )
         return (
@@ -346,8 +400,101 @@ class LocalCassavaAI:
             f"- **Breeder / Release:** {v['creator_en']} ({v['year']})\n"
             f"- **Fresh root yield:** `{v['yield_str']}` tons/ha\n"
             f"- **Starch content:** `{v['starch_str']}%`\n\n"
-            f"**Key traits:**\n{v['characteristics_en']}\n\n"
+            f"**Key traits:**\n{v['characteristics_en']}{proactive_note}\n\n"
             f"*Explore full agronomic traits and comparisons in **Varieties** (`/giong-cay`).*"
+        )
+
+    def _format_gene_family(self, fam: dict[str, Any], is_vi: bool) -> str:
+        samples = fam.get("samples", [])
+        if is_vi:
+            lines = [
+                f"### {fam['title_vi']}\n",
+                f"- **Số lượng gen trong CSDL *Manihot esculenta v8*:** **`{fam['count']:,}` gen**.\n",
+                "**Một số gen tiêu biểu (có thể tra cứu trực tiếp tại `/tra-cuu-gen`):**",
+            ]
+            for s in samples[:5]:
+                lines.append(f"- **`{s['name']}`** (GeneID: `{s['uid']}`, NST: `{s['chromosome'] or 'N/A'}`): {s['description']}")
+            return "\n".join(lines)
+        lines = [
+            f"### {fam['title_en']}\n",
+            f"- **Indexed loci in *Manihot esculenta v8*:** **`{fam['count']:,}` genes**.\n",
+            "**Representative genes (searchable in `/tra-cuu-gen`):**",
+        ]
+        for s in samples[:5]:
+            lines.append(f"- **`{s['name']}`** (GeneID: `{s['uid']}`, Chr: `{s['chromosome'] or 'N/A'}`): {s['description']}")
+        return "\n".join(lines)
+
+    def _suggestions_for(self, topic: str, is_vi: bool, entity: str = "") -> list[str]:
+        if topic == "variety":
+            name = entity or "KM 94"
+            peer = "HN 5" if "hn" not in name.lower() else "KM 94"
+            return (
+                [
+                    f"So sánh {name} và {peer}",
+                    "Giống sắn nào kháng bệnh khảm lá tốt nhất?",
+                    "Quy trình bón phân N-P-K tăng tinh bột sắn",
+                ]
+                if is_vi
+                else [
+                    f"Compare {name} and {peer}",
+                    "Which cassava varieties resist CMD?",
+                    "Balanced N-P-K fertilization for high starch",
+                ]
+            )
+        if topic == "disease":
+            return (
+                [
+                    "Giống sắn nào kháng bệnh khảm lá (CMD)?",
+                    "Quy trình chọn hom giống sạch bệnh & IPM",
+                    "Locus kháng bệnh CMD2 (MePOLD1) nằm ở đâu?",
+                ]
+                if is_vi
+                else [
+                    "Which varieties resist Cassava Mosaic Disease?",
+                    "Clean seed systems and IPM guidelines",
+                    "Where is the CMD2 (MePOLD1) resistance locus?",
+                ]
+            )
+        if topic == "gene":
+            return (
+                [
+                    "Hệ gen tham chiếu Manihot esculenta v8 có bao nhiêu NST?",
+                    "Gen MeGBSS1 và chỉnh sửa sắn nếp CRISPR",
+                    "Hướng dẫn chạy Local BLAST và thiết kế mồi PCR",
+                ]
+                if is_vi
+                else [
+                    "Manihot esculenta v8 reference genome overview",
+                    "MeGBSS1 and waxy cassava CRISPR editing",
+                    "How to use Local BLAST and PCR Primer Design",
+                ]
+            )
+        if topic == "agronomy":
+            return (
+                [
+                    "Top giống sắn năng suất cao nhất hiện nay",
+                    "Cách xử lý hiện tượng chỉ xanh sau thu hoạch (PPD)",
+                    "Chọn giống sắn phù hợp từng vùng ở Việt Nam",
+                ]
+                if is_vi
+                else [
+                    "Top high-yield cassava varieties",
+                    "How to reduce Post-harvest Physiological Deterioration (PPD)",
+                    "Regional cassava variety recommendations in Vietnam",
+                ]
+            )
+        return (
+            [
+                "So sánh KM 94 và HN 5",
+                "Triệu chứng và phòng trừ bệnh chổi rồng",
+                "Gen MeGBSS1 có chức năng gì?",
+            ]
+            if is_vi
+            else [
+                "Compare KM 94 and HN 5",
+                "Cassava Witches' Broom symptoms & management",
+                "What is the function of MeGBSS1?",
+            ]
         )
 
     def _format_variety_comparison(self, items: list[dict[str, Any]], is_vi: bool) -> str:
@@ -487,6 +634,29 @@ class LocalCassavaAI:
         )
         return "\n".join(lines)
 
+    def answer_with_suggestions(
+        self,
+        message: str,
+        language: str = "vi",
+        history: list[dict[str, str]] | None = None,
+        has_image: bool = False,
+    ) -> tuple[str, list[dict[str, Any]], list[str]]:
+        text, sources = self.answer(message=message, language=language, history=history, has_image=has_image)
+        is_vi = (language or "vi").lower().startswith("vi")
+        plain = strip_accents(f"{message} {text[:240]}").lower()
+
+        if any(k in plain for k in ("giong san", "cassava variety", "so sanh", "nang suat", "tinh bot")):
+            matched_v = self._match_varieties(message or text[:120])
+            entity = matched_v[0]["name"] if matched_v else ""
+            return text, sources, self._suggestions_for("variety", is_vi, entity=entity)
+        if any(k in plain for k in ("benh", "kham la", "choi rong", "bac la", "thoi cu", "cmd", "cwbd", "cbb", "disease", "pathogen")):
+            return text, sources, self._suggestions_for("disease", is_vi)
+        if any(k in plain for k in ("gen ", "gene", "loc110", "gbss1", "cmd2", "sweet", "cyp79", "nhiem sac the", "chromosome", "blast", "primer")):
+            return text, sources, self._suggestions_for("gene", is_vi)
+        if any(k in plain for k in ("bon phan", "thoi vu", "ppd", "chi xanh", "vung trong", "ky thuat trong", "fertiliz", "planting")):
+            return text, sources, self._suggestions_for("agronomy", is_vi)
+        return text, sources, self._suggestions_for("default", is_vi)
+
     # --- Main Answer Entrypoint ---
     def answer(
         self,
@@ -572,8 +742,12 @@ class LocalCassavaAI:
             if parts:
                 return "\n\n".join(parts), []
 
-        # 7. Exact single variety or disease match
+        # 7. Exact single variety or disease match (plus fuzzy fallback for minor typos)
         matched_diseases = self._match_diseases(effective_query)
+        if not matched_varieties and not matched_diseases:
+            fuzzy_v = self._fuzzy_variety_match(effective_query)
+            if fuzzy_v:
+                matched_varieties = [fuzzy_v]
         if matched_varieties and not matched_diseases:
             return self._format_variety(matched_varieties[0], is_vi), []
         if matched_diseases and not matched_varieties:
@@ -609,6 +783,27 @@ class LocalCassavaAI:
                 sections.append(self._format_disease(payload, is_vi))
             elif kind == "variety":
                 sections.append(self._format_variety(payload, is_vi))
+            elif kind == "gene_family":
+                sections.append(self._format_gene_family(payload, is_vi))
+            elif kind == "chapter":
+                parent = payload["pub_title_vi" if is_vi else "pub_title_en"]
+                meta = ", ".join(str(x) for x in [payload.get("authors"), payload.get("year")] if x)
+                if is_vi:
+                    sections.append(
+                        f"### Bài viết / Chương tài liệu liên quan\n\n"
+                        f"- **Tiêu đề:** {payload['title']}\n"
+                        f"- **Thuộc ấn phẩm:** *{parent}* ({meta or 'N/A'})\n"
+                        + (f"- **Chuyên mục:** {payload['section']}\n" if payload.get("section") else "")
+                        + "\n*Mở mục **Tài liệu** (`/tai-lieu`) để tìm và đọc trực tiếp ấn phẩm này.*"
+                    )
+                else:
+                    sections.append(
+                        f"### Related Library Chapter / Paper\n\n"
+                        f"- **Title:** {payload['title']}\n"
+                        f"- **Publication:** *{parent}* ({meta or 'N/A'})\n"
+                        + (f"- **Section:** {payload['section']}\n" if payload.get("section") else "")
+                        + "\n*Open **Documents** (`/tai-lieu`) to view the full publication.*"
+                    )
             elif kind == "genomics_ref":
                 note = payload["note_vi" if is_vi else "note_en"]
                 sections.append(f"### {payload['title']}\n\n- **Nguồn:** {payload['source']}\n- **Tóm tắt:** {note}")

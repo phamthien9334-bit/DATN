@@ -147,20 +147,20 @@ CURATED_KNOWLEDGE = [
     {
         "id": "genomics_cmd2_resistance",
         "category": "genomics",
-        "title_vi": "Locus kháng bệnh khảm lá sắn CMD2 trên nhiễm sắc thể số 12",
-        "title_en": "CMD2 Cassava Mosaic Disease Resistance Locus on Chromosome 12",
-        "keywords": "CMD2 MeCMD2 chromosome 12 NST 12 khang kham la SLCMV mosaic resistance marker S12_7926132 TMEB419 HN1 HN3 HN5",
+        "title_vi": "Locus kháng bệnh khảm lá sắn CMD2 (gen MePOLD1) trên nhiễm sắc thể số 12",
+        "title_en": "CMD2 Cassava Mosaic Disease Resistance Locus (MePOLD1) on Chromosome 12",
+        "keywords": "CMD2 MeCMD2 MePOLD1 110628780 chromosome 12 NST 12 khang kham la SLCMV mosaic resistance marker S12_7926132 TMEB419 HN1 HN3 HN5 Lim 2022",
         "content_vi": (
-            "### Locus kháng bệnh khảm lá sắn `CMD2`\n\n"
-            "- **Vị trí hệ gen:** Định vị trên **Nhiễm sắc thể số 12 (Chromosome 12)** của hệ gen *Manihot esculenta*, liên kết chặt với các chỉ thị phân tử như `S12_7926132`.\n"
+            "### Locus kháng bệnh khảm lá sắn `CMD2` (Gen ứng viên `MePOLD1`)\n\n"
+            "- **Vị trí hệ gen & GeneID:** Định vị trên **Nhiễm sắc thể số 12 (Chromosome 12)**, liên kết chặt với chỉ thị `S12_7926132`. Nghiên cứu của *Lim và cs. (2022, Nature Communications)* xác định gen ứng viên là **`MePOLD1`** (GeneID: `110628780` — DNA polymerase delta subunit 1).\n"
             "- **Cơ chế di truyền:** Locus trội tự nhiên giúp cây sắn kháng mạnh các chủng virus gây bệnh khảm lá (CMD / SLCMV) mà không làm giảm năng suất củ.\n"
-            "- **Ứng dụng chọn giống tại Việt Nam:** Được chuyển nạp thông qua lai hữu tính và chọn lọc bằng chỉ thị phân tử (MAS) để phát triển các giống sắn kháng CMD như **HN1, HN3, HN5** (nguồn gốc từ dòng TMEB419/TME3 của IITA-CIAT)."
+            "- **Ứng dụng chọn giống tại Việt Nam:** Được chuyển nạp qua lai hữu tính và chọn lọc bằng chỉ thị phân tử (MAS) để tạo các giống sắn kháng CMD chủ lực như **HN1, HN3, HN5** (nguồn gốc dòng TMEB419/TME3)."
         ),
         "content_en": (
-            "### `CMD2` Cassava Mosaic Disease Resistance Locus\n\n"
-            "- **Genomic location:** Mapped to **Chromosome 12** of *Manihot esculenta* (closely linked to SNP markers such as `S12_7926132`).\n"
-            "- **Genetics:** A major dominant resistance locus conferring strong protection against cassava mosaic begomoviruses (including SLCMV).\n"
-            "- **Breeding impact:** Deployed via marker-assisted selection (MAS) in Vietnam and Southeast Asia to breed CMD-resistant cultivars such as **HN1, HN3, and HN5**."
+            "### `CMD2` Cassava Mosaic Disease Resistance Locus (`MePOLD1`)\n\n"
+            "- **Genomic location & GeneID:** Mapped to **Chromosome 12** (linked to marker `S12_7926132`). *Lim et al. (2022, Nature Communications)* identified **`MePOLD1`** (GeneID: `110628780`, DNA polymerase delta subunit 1) as the causal resistance gene.\n"
+            "- **Genetics:** Dominant resistance locus conferring strong field resistance against cassava mosaic begomoviruses (including SLCMV).\n"
+            "- **Breeding impact:** Deployed via marker-assisted selection (MAS) in Vietnam and Southeast Asia in cultivars such as **HN1, HN3, and HN5**."
         ),
     },
     {
@@ -260,6 +260,116 @@ CURATED_KNOWLEDGE = [
             "- **IGV.js, Workspace & Citations:** Visualize loci, bulk-export FASTA files, and export **APA / BibTeX / RIS** citations."
         ),
     },
+    {
+        "id": "agronomy_planting_technique",
+        "category": "agronomy",
+        "title_vi": "Kỹ thuật trồng sắn, thời vụ, chọn hom giống và mật độ chuẩn",
+        "title_en": "Cassava Cultivation, Planting Seasons, Stake Selection, and Spacing",
+        "keywords": "ky thuat trong san thoi vu mat do khoang cach chon hom giong cham soc dat trong lam dat vun goc",
+        "content_vi": (
+            "### Kỹ thuật Trồng & Chăm sóc Sắn Chuẩn Khoa học\n\n"
+            "1. **Thời vụ trồng theo vùng sinh thái Việt Nam:**\n"
+            "   - *Miền Bắc & Bắc Trung Bộ:* Trồng vụ Xuân (tháng 1–3 dương lịch), thu hoạch tháng 10–12.\n"
+            "   - *Tây Nguyên & Duyên hải Nam Trung Bộ:* Trồng đầu mùa mưa (tháng 4–5).\n"
+            "   - *Đông Nam Bộ (Tây Ninh, Đồng Nai, Bình Phước):* Vụ chính đầu mùa mưa (tháng 4–6) và vụ Đông Xuân trên đất chủ động nước (tháng 10–11).\n"
+            "2. **Tiêu chuẩn chọn & cắt hom giống:** Chọn thân bánh tẻ (8–12 tháng tuổi) từ ruộng **sạch bệnh hoàn toàn**, đường kính hom 2–3 cm, chặt dài **15–20 cm** có **5–7 mắt mầm** khỏe, vết cắt phẳng không dập vỏ.\n"
+            "3. **Mật độ & khoảng cách trồng:** Phổ biến **0,8 m × 1,0 m** (~12.500 cây/ha) với giống ít phân cành (KM419, KM94) hoặc **1,0 m × 1,0 m** (~10.000 cây/ha) với đất tốt/giống tán rộng.\n"
+            "4. **Làm cỏ & chăm sóc:** Làm cỏ sạch trong **60 ngày đầu** (giai đoạn quyết định hình thành củ); kết hợp vun gốc nhẹ giúp thoát nước và hạn chế đổ ngã."
+        ),
+        "content_en": (
+            "### Scientific Cassava Cultivation & Planting Guide\n\n"
+            "1. **Planting seasons in Vietnam:** North/North-Central (Jan–Mar), Central Highlands (Apr–May, start of rainy season), Southeast Vietnam (Apr–Jun main crop; Oct–Nov irrigated winter-spring crop).\n"
+            "2. **Stake selection:** Harvest mature stems (8–12 months old) from **disease-free fields**, 2–3 cm diameter, cut **15–20 cm** long with **5–7 healthy nodes**.\n"
+            "3. **Spacing & density:** **0.8 m × 1.0 m** (~12,500 plants/ha) for erect/non-branching cultivars (KM419, KM94) or **1.0 m × 1.0 m** (~10,000 plants/ha) on fertile soils.\n"
+            "4. **Weed control:** Keep fields weed-free during the critical **first 60 days** after planting when storage root initiation occurs."
+        ),
+    },
+    {
+        "id": "agronomy_fertilizer_soil",
+        "category": "agronomy",
+        "title_vi": "Quy trình bón phân cân đối N-P-K và chống xói mòn đất trồng sắn",
+        "title_en": "Balanced N-P-K Fertilization and Soil Conservation for Cassava",
+        "keywords": "bon phan phan bon NPK dam lan kali phan huu co xoi mon dat doc trong xen dau lac ngo cai tao dat",
+        "content_vi": (
+            "### Quy trình Bón phân Cân đối & Bảo vệ Đất Trồng Sắn\n\n"
+            "- **Nhu cầu dinh dưỡng đặc thù:** Cây sắn hút rất nhiều **Kali (K)** để tổng hợp và vận chuyển tinh bột về củ (tỷ lệ khuyến nghị thường giàu K, cân đối N-P-K khoảng `80–100 kg N : 40–60 kg P₂O₅ : 80–120 kg K₂O / ha` tùy độ phì đất, kết hợp **5–10 tấn phân hữu cơ/chuồng hoai mục**).\n"
+            "- **Chia đợt bón hiệu quả:**\n"
+            "  1. *Bón lót:* 100% phân hữu cơ + 100% Lân (P) + 20–30% Đạm (N) + 20–30% Kali (K).\n"
+            "  2. *Bón thúc đợt 1 (30–45 ngày sau trồng):* 40% N + 30–40% K kết hợp làm cỏ lần 1.\n"
+            "  3. *Bón thúc đợt 2 (60–90 ngày sau trồng):* Phần N và K còn lại để nuôi củ, tăng hàm lượng tinh bột.\n"
+            "- **Chống thoái hóa & xói mòn đất dốc:** Trồng sắn theo đường đồng mức, trồng băng cỏ chắn xói mòn (cỏ vetiver/paspalum) và **trồng xen đậu phộng, đậu xanh hoặc đậu đen** giúp cố định đạm sinh học và giữ ẩm mặt đất."
+        ),
+        "content_en": (
+            "### Balanced Fertilization & Soil Conservation in Cassava\n\n"
+            "- **Nutrient balance:** Cassava has a high demand for **Potassium (K)** to drive starch synthesis and root bulking. Typical balanced rates are `80–100 kg N : 40–60 kg P₂O₅ : 80–120 kg K₂O / ha` plus **5–10 t/ha composted organic manure**.\n"
+            "- **Split application:** Basal (100% organic + 100% P + 20–30% N/K), 1st top-dressing at 30–45 DAP (40% N + 30–40% K), 2nd top-dressing at 60–90 DAP (remaining N & K).\n"
+            "- **Erosion control on slopes:** Plant along contours, establish grass contour hedgerows, and intercrop with legumes (groundnut, mungbean) to fix nitrogen and protect topsoil."
+        ),
+    },
+    {
+        "id": "postharvest_ppd_storage",
+        "category": "postharvest",
+        "title_vi": "Hiện tượng chỉ xanh / Thối sinh lý sau thu hoạch (PPD) và cách bảo quản củ & hom sắn",
+        "title_en": "Post-harvest Physiological Deterioration (PPD) and Cassava Root/Stake Storage",
+        "keywords": "PPD chi xanh thoi sinh ly sau thu hoach bao quan cu bao quan hom giong scopoletin ROS oxy hoa thu hoach che bien",
+        "content_vi": (
+            "### Hiện tượng Chỉ xanh / Thối sinh lý sau thu hoạch (PPD)\n\n"
+            "- **Bản chất khoa học:** Củ sắn tươi hư hỏng rất nhanh trong vòng **24–72 giờ** sau khi thu hoạch do **PPD (*Post-harvest Physiological Deterioration*)** — hiện tượng stress oxy hóa nội sinh (tích tụ gốc tự do **ROS** và hợp chất phenolic **scopoletin** làm các bó mạch củ chuyển màu xanh đen/nâu), sau đó mới bị nấm/vi khuẩn thứ cấp xâm nhập gây thối.\n"
+            "- **Biện pháp giảm thiểu PPD:**\n"
+            "  - Thu hoạch đúng độ chín (9–11 tháng), tránh làm trầy xước cơ học củ.\n"
+            "  - Vận chuyển và chế biến (băm lát phơi khô, nghiền tinh bột) ngay trong vòng **24–48 giờ** sau nhổ.\n"
+            "  - Bảo quản củ tươi ngắn ngày bằng tráng sáp (waxing), bảo quản lạnh/độ ẩm cao hoặc chọn giống có hàm lượng beta-carotene/chất chống oxy hóa cao.\n"
+            "- **Bảo quản hom giống qua mùa khô/đông:** Bó đứng thân sắn còn nguyên dài nơi râm mát, thoáng gió, tránh ẩm ướt gây nấm mốc và chỉ chặt hom ngay trước khi trồng."
+        ),
+        "content_en": (
+            "### Post-harvest Physiological Deterioration (PPD) & Storage\n\n"
+            "- **Biology:** Fresh cassava roots deteriorate within **24–72 hours** after harvest due to **PPD** — an oxidative stress cascade involving **ROS** and **scopoletin** accumulation causing blue-black vascular streaking, followed by microbial decay.\n"
+            "- **Mitigation:** Minimize mechanical wounding at harvest, process roots (chipping/drying or starch extraction) within **24–48 hours**, or apply waxing/cold-storage for fresh markets.\n"
+            "- **Stake storage:** Store full-length stems upright in cool, shaded, well-ventilated areas and cut stakes immediately before planting."
+        ),
+    },
+    {
+        "id": "biotech_breeding_tissue_culture",
+        "category": "genomics",
+        "title_vi": "Công nghệ sinh học sắn: Nuôi cấy mô sạch bệnh, MAS, Genomic Selection và CRISPR/Cas9",
+        "title_en": "Cassava Biotechnology: Meristem Culture, MAS, Genomic Selection, and CRISPR/Cas9",
+        "keywords": "nuoi cay mo meristem tissue culture chon giong MAS Genomic Selection CRISPR Cas9 chinh sua gen cong nghe sinh hoc nhan giong sach benh",
+        "content_vi": (
+            "### Công nghệ Sinh học & Chọn giống Sắn Hiện đại\n\n"
+            "1. **Nuôi cấy mô đỉnh sinh trưởng (*Meristem culture*):** Kết hợp xử lý nhiệt (*thermotherapy*) giúp loại bỏ hoàn toàn virus khảm lá (SLCMV) và nấm chổi rồng (*Ceratobasidium theobromae*), tạo nguồn cây mẹ siêu nguyên chủng sạch bệnh.\n"
+            "2. **Chọn lọc bằng chỉ thị phân tử (MAS):** Sử dụng chỉ thị SNP liên kết locus **`CMD2` (`MePOLD1`)** trên NST 12 giúp sàng lọc sớm cây con kháng bệnh khảm lá ngay ở giai đoạn vườn ươm.\n"
+            "3. **Chọn lọc hệ gen (*Genomic Selection*):** Dự đoán giá trị giống (GEBV) cho các tính trạng đa gen như năng suất củ, hàm lượng tinh bột và chất khô, rút ngắn chu kỳ chọn giống từ 8–10 năm xuống còn 3–5 năm.\n"
+            "4. **Chỉnh sửa gen CRISPR/Cas9:** Đã thành công trên các gen mục tiêu như **`MeGBSS1`** (tạo sắn nếp không amylose), **`CYP79D1/CYP79D2`** (giảm mạnh độc tố HCN) và vùng promoter **`MeSWEET10a`** (tăng kháng bệnh bạc lá CBB)."
+        ),
+        "content_en": (
+            "### Modern Cassava Biotechnology & Breeding\n\n"
+            "1. **Meristem culture & thermotherapy:** Eliminates SLCMV and vascular pathogens (*Ceratobasidium theobromae*) to establish certified clean foundation seed.\n"
+            "2. **Marker-Assisted Selection (MAS):** Uses chromosome-12 SNP markers linked to **`CMD2` (`MePOLD1`)** to screen CMD resistance at the seedling stage.\n"
+            "3. **Genomic Selection (GS):** Predicts genomic breeding values for complex traits (yield, dry matter, starch), shortening breeding cycles.\n"
+            "4. **CRISPR/Cas9 genome editing:** Demonstrated on **`MeGBSS1`** (amylose-free waxy starch), **`CYP79D1/CYP79D2`** (low-cyanide cassava), and **`MeSWEET10a`** promoter (CBB resistance)."
+        ),
+    },
+    {
+        "id": "vietnam_regions_varieties",
+        "category": "agronomy",
+        "title_vi": "Chọn giống sắn phù hợp theo từng vùng sinh thái trọng điểm tại Việt Nam",
+        "title_en": "Regional Cassava Variety Recommendations Across Vietnam",
+        "keywords": "vung trong tay ninh dong nai binh phuoc gia lai dak lak tay nguyen son la yen bai mien bac dong nam bo chon giong phu hop",
+        "content_vi": (
+            "### Gợi ý Chọn giống Sắn theo Vùng Sinh thái Việt Nam\n\n"
+            "- **Đông Nam Bộ (Tây Ninh, Đồng Nai, Bình Phước — vùng áp lực dịch CMD cao):** Ưu tiên tuyệt đối các giống kháng/chống chịu bệnh khảm lá như **HN1, HN3, HN5, KM505**; hạn chế trồng mới giống mẫn cảm như KM94, KM419 bằng hom không rõ nguồn gốc.\n"
+            "- **Tây Nguyên (Gia Lai, Đắk Lắk, Kon Tum — diện tích lớn, đất đỏ bazan):** Phù hợp các giống năng suất và tinh bột cao như **KM140, KM419, KM98-5, HN5** (kết hợp hom sạch bệnh và bón phân cân đối K).\n"
+            "- **Trung du & Miền núi phía Bắc (Sơn La, Yên Bái, Phú Thọ — đất dốc, có mùa đông lạnh):** Chọn giống chịu hạn, chịu đất nghèo dinh dưỡng, thu hoạch linh hoạt như **KM94, KM98-7, Sa21-12, BK** kết hợp trồng xen đậu lạc chống xói mòn.\n"
+            "- **Duyên hải Nam Trung Bộ & Bắc Trung Bộ:** Ưu tiên giống ngắn ngày, chịu hạn tốt như **KM140, KM98-1, HN3**."
+        ),
+        "content_en": (
+            "### Regional Cassava Variety Recommendations in Vietnam\n\n"
+            "- **Southeast Vietnam (Tay Ninh, Dong Nai, Binh Phuoc — high CMD pressure):** Prioritize CMD-resistant varieties (**HN1, HN3, HN5, KM505**) with certified clean stakes.\n"
+            "- **Central Highlands (Gia Lai, Dak Lak, Kon Tum — basalt soils):** High-yield, high-starch lines (**KM140, KM419, KM98-5, HN5**) with balanced potassium fertilization.\n"
+            "- **Northern Midlands & Mountains (Son La, Yen Bai, Phu Tho — sloped soils):** Drought-tolerant, adaptable varieties (**KM94, KM98-7, BK**) intercropped with legumes.\n"
+            "- **Central Coast:** Early-bulking, drought-tolerant cultivars (**KM140, KM98-1, HN3**)."
+        ),
+    },
 ]
 
 
@@ -338,34 +448,147 @@ def build_corpus() -> dict:
         return str(val or "")
 
     publications = []
+    chapters = []
     for pub in docs_json.get("publications", []):
+        pub_id = str(pub.get("id", ""))
+        pub_year = pub.get("year")
+        pub_title_vi = _as_text(pub.get("title_vi") or pub.get("title"), "vi")
+        pub_title_en = _as_text(pub.get("title_en") or pub.get("title"), "en")
+        pub_topics = [str(t) for t in (pub.get("topics") or [])]
+        pub_countries = [str(c) for c in (pub.get("countries") or [])]
+
         parts_summary = []
-        for part in (pub.get("parts") or [])[:25]:
+        for idx, part in enumerate(pub.get("parts") or [], 1):
             ptitle = _as_text(part.get("title"), "vi")
             pauth = _as_text(part.get("authors"), "vi")
+            psec = _as_text(part.get("section"), "vi")
             if ptitle:
                 parts_summary.append(f"{ptitle} ({pauth})" if pauth else ptitle)
+                chapters.append({
+                    "id": str(part.get("id") or f"{pub_id}_p{idx}"),
+                    "pub_id": pub_id,
+                    "pub_title_vi": pub_title_vi,
+                    "pub_title_en": pub_title_en,
+                    "year": pub_year,
+                    "title": ptitle,
+                    "authors": pauth,
+                    "section": psec,
+                    "topics": pub_topics,
+                    "countries": pub_countries,
+                })
         publications.append({
-            "id": str(pub.get("id", "")),
+            "id": pub_id,
             "type": str(pub.get("type", "")),
-            "year": pub.get("year"),
-            "title_vi": _as_text(pub.get("title_vi") or pub.get("title"), "vi"),
-            "title_en": _as_text(pub.get("title_en") or pub.get("title"), "en"),
+            "year": pub_year,
+            "title_vi": pub_title_vi,
+            "title_en": pub_title_en,
             "authors": _as_text(pub.get("authors"), "vi"),
-            "topics": [str(t) for t in (pub.get("topics") or [])],
-            "countries": [str(c) for c in (pub.get("countries") or [])],
+            "topics": pub_topics,
+            "countries": pub_countries,
             "parts_preview": "; ".join(parts_summary[:12]),
             "parts_count": len(pub.get("parts") or []),
         })
 
+    # Mine real functional gene family & chromosome summaries from gene_cache.db
+    gene_families = _mine_gene_families()
+
     return {
-        "version": 1,
+        "version": 2,
         "varieties": varieties,
         "diseases": diseases,
         "genomics_references": genomics_refs,
         "publications": publications,
+        "chapters": chapters,
+        "gene_families": gene_families,
         "curated": CURATED_KNOWLEDGE,
     }
+
+
+def _mine_gene_families() -> list[dict]:
+    """Mine real gene counts and sample loci from backend/gene_cache.db (36,299 genes)."""
+    gene_db = Path(os.getenv("GENE_DB_PATH", "").strip() or (BACKEND_DIR / "gene_cache.db"))
+    if not gene_db.exists():
+        return []
+
+    family_specs = [
+        (
+            "fam_starch",
+            "Họ gen tổng hợp & chuyển hóa tinh bột (Starch & Sucrose)",
+            "Starch & Sucrose Biosynthesis Gene Family",
+            "starch synthase|amylose|glucan|sucrose synthase|ADP-glucose|isoamylase|pullulanase",
+            "tinh bot starch synthase amylose sucrose glucan gbss sbe agpase",
+        ),
+        (
+            "fam_disease_resistance",
+            "Họ gen kháng bệnh thực vật (Disease Resistance / NBS-LRR / PR)",
+            "Plant Disease Resistance (NBS-LRR / R-genes / PR) Family",
+            "disease resistance|TMV resistance|pathogenesis-related|LRR receptor|WRKY",
+            "khang benh disease resistance nbs lrr r-gene wrky pathogenesis immunity",
+        ),
+        (
+            "fam_drought_stress",
+            "Họ gen chống chịu hạn & stress phi sinh học (Drought / Heat / Salt)",
+            "Drought, Heat & Abiotic Stress Response Genes",
+            "dehydration|drought|heat shock|late embryogenesis|DREB|abscisic acid|aquaporin",
+            "chiu han drought heat shock stress phi sinh hoc aba dreb aquaporin lea",
+        ),
+        (
+            "fam_sugar_transporter",
+            "Họ gen vận chuyển đường (SWEET / Sugar Transporters)",
+            "Sugar Transporter (SWEET / SUT / STP) Gene Family",
+            "bidirectional sugar transporter|SWEET|sucrose transport|sugar transport",
+            "van chuyen duong sugar transporter sweet sucrose phloem sink",
+        ),
+        (
+            "fam_cyanogenesis",
+            "Họ gen tổng hợp & phân giải Cyanogenic (HCN / Cytochrome P450)",
+            "Cyanogenic Glucoside & Cytochrome P450 Gene Family",
+            "cytochrome P450|linamarase|beta-glucosidase|hydroxynitrile",
+            "doc to hcn cyanide linamarin cytochrome p450 cyp79d1 cyp79d2 glucosidase",
+        ),
+        (
+            "fam_photosynthesis",
+            "Họ gen quang hợp & cố định carbon (Photosynthesis / RuBisCO)",
+            "Photosynthesis & Carbon Fixation Gene Family",
+            "photosystem|chlorophyll a-b binding|ribulose bisphosphate|RuBisCO",
+            "quang hop photosynthesis chlorophyll rubisco rbcs lhcb carbon fixation",
+        ),
+        (
+            "fam_transcription_factors",
+            "Họ nhân tố phiên mã điều hòa sinh trưởng (MYB / NAC / bHLH / AP2)",
+            "Major Transcription Factors (MYB / NAC / bHLH / AP2-ERF)",
+            "transcription factor MYB|NAC domain|transcription factor bHLH|ethylene-responsive transcription",
+            "nhan to phien ma transcription factor myb nac bhlh erf ap2 dieu hoa gen",
+        ),
+    ]
+
+    results = []
+    with closing(sqlite3.connect(str(gene_db))) as conn:
+        for fid, title_vi, title_en, pattern, kw in family_specs:
+            terms = [t.strip() for t in pattern.split("|") if t.strip()]
+            where = " OR ".join("LOWER(description) LIKE ?" for _ in terms)
+            params = [f"%{t.lower()}%" for t in terms]
+            total = conn.execute(
+                f"SELECT COUNT(*) FROM gene_summary_cache WHERE {where}", params
+            ).fetchone()[0]
+            samples = conn.execute(
+                f"SELECT uid, name, chromosome, description FROM gene_summary_cache "
+                f"WHERE {where} LIMIT 6",
+                params,
+            ).fetchall()
+            if total > 0:
+                results.append({
+                    "id": fid,
+                    "title_vi": title_vi,
+                    "title_en": title_en,
+                    "keywords": kw,
+                    "count": total,
+                    "samples": [
+                        {"uid": s[0], "name": s[1], "chromosome": s[2], "description": s[3]}
+                        for s in samples
+                    ],
+                })
+    return results
 
 
 def _corpus_to_documents(corpus: dict) -> list[dict]:
@@ -445,6 +668,37 @@ def _corpus_to_documents(corpus: dict) -> list[dict]:
             "title_en": p["title_en"],
             "search_text": f"{search_text} {expand_synonyms(search_text)}",
             "payload": p,
+        })
+
+    for ch in corpus.get("chapters", []):
+        search_text = " ".join([
+            ch["title"], ch.get("authors", ""), ch.get("section", ""),
+            ch.get("pub_title_vi", ""), ch.get("pub_title_en", ""),
+            str(ch.get("year") or ""), " ".join(ch.get("topics") or []),
+        ])
+        docs.append({
+            "doc_id": f"chapter:{ch['id']}",
+            "kind": "chapter",
+            "entity_id": str(ch["id"]),
+            "title_vi": ch["title"],
+            "title_en": ch["title"],
+            "search_text": f"{search_text} {expand_synonyms(search_text)}",
+            "payload": ch,
+        })
+
+    for fam in corpus.get("gene_families", []):
+        sample_txt = " ".join(
+            f"{s['name']} {s['uid']} {s['description']}" for s in fam.get("samples", [])
+        )
+        search_text = " ".join([fam["title_vi"], fam["title_en"], fam.get("keywords", ""), sample_txt])
+        docs.append({
+            "doc_id": f"gene_family:{fam['id']}",
+            "kind": "gene_family",
+            "entity_id": fam["id"],
+            "title_vi": fam["title_vi"],
+            "title_en": fam["title_en"],
+            "search_text": f"{search_text} {expand_synonyms(search_text)}",
+            "payload": fam,
         })
 
     return docs
@@ -550,6 +804,8 @@ def train_database(corpus: dict, db_path: Path) -> dict:
             "diseases": len(corpus.get("diseases", [])),
             "genomics_references": len(corpus.get("genomics_references", [])),
             "publications": len(corpus.get("publications", [])),
+            "chapters": len(corpus.get("chapters", [])),
+            "gene_families": len(corpus.get("gene_families", [])),
             "curated_topics": len(corpus.get("curated", [])),
             "vocabulary_size": len(idf),
         }

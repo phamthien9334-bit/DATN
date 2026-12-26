@@ -156,20 +156,24 @@ export default function ChatAI() {
     }
   }, [input]);
 
-  const handleSend = async () => {
-    if (!input.trim() && !selectedImage || isLoading) return;
+  const handleSend = async (overrideText = null) => {
+    const textToSend = typeof overrideText === 'string' ? overrideText : input;
+    if ((!textToSend.trim() && !selectedImage) || isLoading) return;
 
-    const userMessage = input.trim();
-    const userImage = selectedImage;
+    const userMessage = textToSend.trim();
+    const userImage = typeof overrideText === 'string' ? null : selectedImage;
 
-    setInput('');
-    setSelectedImage(null);
+    if (typeof overrideText !== 'string') {
+      setInput('');
+      setSelectedImage(null);
+    }
     setMessages(prev => [...prev, { role: 'user', content: userMessage, image: userImage }]);
     setIsLoading(true);
 
     try {
       let finalResponse = null;
       let finalSources = [];
+      let finalSuggestions = [];
       const headers = { 'Content-Type': 'application/json' };
 
       // 1. Try the shared answer cache first. It only holds answers to opening
@@ -229,9 +233,10 @@ export default function ChatAI() {
         }
         finalResponse = responseData.answer;
         finalSources = responseData.sources || [];
+        finalSuggestions = Array.isArray(responseData.suggestions) ? responseData.suggestions : [];
       }
 
-      setMessages(prev => [...prev, { role: 'model', content: finalResponse, sources: finalSources }]);
+      setMessages(prev => [...prev, { role: 'model', content: finalResponse, sources: finalSources, suggestions: finalSuggestions }]);
     } catch (error) {
       const key = error.status === 429 ? 'chat_ai.too_many' : 'chat_ai.connection_error';
       setMessages(prev => [...prev, { role: 'error', content: t(key) }]);
@@ -428,6 +433,20 @@ export default function ChatAI() {
                           </div>
                         )}
                       </div>
+                      {!isUser && !isError && !isWelcome && msg.suggestions?.length > 0 && idx === messages.length - 1 && !isLoading && (
+                        <div className="mt-2.5 flex flex-wrap gap-2">
+                          {msg.suggestions.map((suggestion) => (
+                            <button
+                              key={suggestion}
+                              type="button"
+                              onClick={() => handleSend(suggestion)}
+                              className="rounded-full border border-primary/25 bg-green-50/70 px-3.5 py-1.5 text-left text-xs font-semibold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white"
+                            >
+                              {suggestion}
+                            </button>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </motion.div>
                 );

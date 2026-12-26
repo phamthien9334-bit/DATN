@@ -68,3 +68,36 @@ def test_local_ai_multiturn_followup(client):
     assert res.status_code == 200
     answer = res.json()["answer"]
     assert "Khảm lá" in answer or "SLCMV" in answer
+
+
+def test_local_ai_proactive_suggestions_and_symptom_diagnosis(client):
+    res = client.post(
+        "/api/chat/generate",
+        json={"message": "Cây sắn nhà tôi có triệu chứng lá bị xoăn vàng biến dạng và lùn còi", "language": "vi"},
+    )
+    assert res.status_code == 200
+    body = res.json()
+    assert "Khảm lá" in body["answer"]
+    assert isinstance(body.get("suggestions"), list) and len(body["suggestions"]) >= 2
+
+
+def test_local_ai_agronomy_and_ppd_deep_knowledge(client):
+    res = client.post(
+        "/api/chat/generate",
+        json={"message": "Hiện tượng chỉ xanh sau thu hoạch PPD là gì và bảo quản củ thế nào?", "language": "vi"},
+    )
+    assert res.status_code == 200
+    answer = res.json()["answer"]
+    assert "PPD" in answer
+    assert "24" in answer or "scopoletin" in answer.lower()
+
+
+def test_local_ai_gene_family_mining(client):
+    res = client.post(
+        "/api/chat/generate",
+        json={"message": "Có bao nhiêu gen thuộc họ kháng bệnh thực vật NBS-LRR ở sắn?", "language": "vi"},
+    )
+    assert res.status_code == 200
+    answer = res.json()["answer"]
+    assert "gen" in answer.lower()
+    assert len(res.json().get("suggestions", [])) >= 2

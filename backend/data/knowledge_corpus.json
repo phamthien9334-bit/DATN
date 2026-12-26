@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "varieties": [
     {
       "id": 1,
@@ -2556,6 +2556,6332 @@
       "parts_count": 0
     }
   ],
+  "chapters": [
+    {
+      "id": "19mZAVdtvuk5gGJF4OITmIIDHJG7OVBF3",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Opening Address: Strengthening International Cooperation in Cassava Research and Development Programs",
+      "authors": "Prof. Dr. Ngo The Dan, Vice Minister",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1ODgz57z0Xt_oAzS6Hb7jgq03PBxl1V27",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "The Role of Improved Cassava Cultivars in Generating Income for Better Farm Management",
+      "authors": "Kazuo Kawano",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1c3fLha3cNFbNAqiu8a8lmZvU5ZmWutgr",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Present Situation of Cassava Production and the Research and Development Strategy in Vietnam",
+      "authors": "Pham Van Bien, Hoang Kim, Joel J. Wang and Reinhardt H. Howeler",
+      "section": "Present Situation and Future Potential",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "13BXcHq_B6UrEdZ3cDccWVIf7qZd99SWS",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Present Situation and Future Potential of Cassava in Thailand",
+      "authors": "Klanarong Sriroth, Chareinsuk Rojanaridpiched, Vicharn Vichukit, Preecha Suriyaphan and Christopher G. Oates",
+      "section": "Present Situation and Future Potential",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1VYIiKym6I6hlmZL2E4UznswUhPFbpxJt",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Present Situation and Future Potential of Cassava in Indonesia",
+      "authors": "Nasir Saleh, Koes Hartojo and Suyamto",
+      "section": "Present Situation and Future Potential",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1iFepaapJlb2l5_W3LGGYAeoY9A6arR5p",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Present Situation and Future Potential of Cassava in India",
+      "authors": "S. Edison",
+      "section": "Present Situation and Future Potential",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1Fnd76munKIGf7lS8-hKaO0R5dDhMN1lN",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Present Situation and Future Potential of Cassava in China",
+      "authors": "Tian Yinong, Lin Xiong and Jin Shuren",
+      "section": "Present Situation and Future Potential",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1xUAXfQXk8-J5smlixcggSDjtXkq94LS_",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Status and Potentials of the Philippines Cassava Industry",
+      "authors": "Jose L. Bacusmo",
+      "section": "Present Situation and Future Potential",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1Cd_exGMsgXinE2FcnyNl27jmfz6-RHab",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Present Situation and Future Potential of Cassava in Malaysia",
+      "authors": "Tan Swee Lian and Khatijah Idris",
+      "section": "Present Situation and Future Potential",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1wR52g7GjQkRPNgJK_ra0p12Vgu5mPlgK",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Cassava in Asia: Designing Crop Research for Competitive Markets",
+      "authors": "Clair H. Hershey and Reinhardt H. Howeler",
+      "section": "Present Situation and Future Potential",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1sBFjKfxKWtuR0KjLV0ErHYk2oS6uSELp",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Cassava Breeding and Varietal Dissemination in Vietnam from 1975 to 2000",
+      "authors": "Hoang Kim, Pham Van Bien, Tran Ngoc Quyen, Tran Ngoc Ngoan, Trinh Phuong Loan and Kazuo Kawano",
+      "section": "Breeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1Xt0Cqgpd9JbV9AJJQOW7Al-ome0Ke1oe",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Cassava Breeding and Varietal Dissemination in Thailand - Major Achievements during the Past 25 years",
+      "authors": "Supachai Sarakarn, Atchara Limsila, Watana Watananonta, Danai Suparhan and Preecha Suriyapan",
+      "section": "Breeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1Gjp6_y2iG4cb3RCgsJH_1mMpgusV4DEO",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Cassava Breeding and Varietal Dissemination in Indonesia during 1975-2000",
+      "authors": "Koes Hartojo, Soemarjo Poespodarsono and Palupi Puspitorini",
+      "section": "Breeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1xvKagHg_jwQYQveMJ_s7XFw3zQ9UKZAV",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Cassava Breeding and Varietal Dissemination in India - Major Achievements during the Past 25-30 Years",
+      "authors": "K. Abraham, S.G. Nair and S.K. Naskar",
+      "section": "Breeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1IDehvYGYTzO9Pf5wU0N1ecpBC-3PH1dC",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "A Historical Account of Progress Made in Cassava Varietal Improvement in China",
+      "authors": "Lin Xiong, Li Kaimian, Tian Yinong, Huang Jie and Xu Ruili",
+      "section": "Breeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1SkxByms-8Xp1O0pFbKP0MYfL6YC1b21u",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Cassava Breeding and Varietal Dissemination in the Philippines Major Achievements During the Past 20 Years",
+      "authors": "Algerico M. Mariscal, Reynaldo V. Bergantin and Anita D. Troyo",
+      "section": "Breeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1LhkDgDXJiQAtzUNDe0OE8LcZZyJH0l1G",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Cassava Breeding and Agronomy Research in Malaysia During the Past 15 years",
+      "authors": "Tan Swee Lian",
+      "section": "Breeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1-6TA68tIJaosKfekryCJqXNtOjgm9pHt",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Cassava Agronomy Research and Adoption of Improved Practices in Vietnam",
+      "authors": "Nguyen Huu Hy, Nguyen The Dang and Pham Van Bien",
+      "section": "Agronomy",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1l-M9t-hGN1wfSdbDCybgfuP_YAVwDHMT",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Cassava Agronomy Research and Adoption of Improved Practices in Thailand - Major Achievements During the Past 35 Years",
+      "authors": "Anuchit Tongglum, Preecha Suriyapan and Reinhardt H. Howeler",
+      "section": "Agronomy",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1UWSmQanm-T3TzRtyU87wFrffQlW2HRJy",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Cassava Agronomy Research and Adoption of Improved Practices in Indonesia - Major Achievements During the Past 20 Years",
+      "authors": "J. Wargiono, Yudi Widodo and Wani Hadi Utomo",
+      "section": "Agronomy",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1tlJXbvZgdZMgG-F6j8Qui6jxuuQqLj9q",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Cassava Agronomy Research and Adoption of Improved Practices in India - Major Achievements During the Past 30 Years",
+      "authors": "James George, C.R. Mohankumar, G.M. Nair and C.S. Ravindran",
+      "section": "Agronomy",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "15P9Lk_o4AFmJIj_dsEEN11G242YR0IKt",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Cassava Agronomy Research and Adoption of Improved Practices in China - Major Achievements During the Past 20 Years",
+      "authors": "Li Jun, Huang Jie, Tian Yinong and Zhang Weite",
+      "section": "Agronomy",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1GWRRCsVx_wEOaxF2aMrITKou85fveUZB",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Cassava Agronomy Research and Adoption of Improved Practices in the Philippines - Major Achievements During the Past 20 Years",
+      "authors": "Fernando A. Evangelio",
+      "section": "Agronomy",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1haxGmKK5xlHN99Ewpcx4iJIUxEqjlrEG",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Effect of Date of Planting and Rainfall Distribution on the Yield of Five Cassava Varieties in Lampung, Indonesia",
+      "authors": "Ir. Fauzan and Palupi Puspitorini",
+      "section": "Agronomy",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "19Nr77XCuMJlIWq6es-1N0kwgywvBAm4W",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Cassava Agronomy Research in Asia: Has it Benefited Cassava Farmers?",
+      "authors": "Reinhardt H. Howeler",
+      "section": "Agronomy",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1KanSfLHa9a9ccm-Z6oc29zBuWP8lYTI3",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Farmer Participatory Research in Cassava Soil Management and Varietal Dissemination in Vietnam - Results of Phase 1 and Plans for Phase 2 of the Nippon Foundation Project",
+      "authors": "Nguyen the Dang, Tran Ngoc Ngoan, Dinh Ngoc Lan, Le Sy Loi and Thai Phien",
+      "section": "Farmer Participatory Research",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "11oZxHpbX2HzKOBB0akAaHzzgmjoHieBF",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Reducing Soil Erosion in Cassava Production Systems in Thailand A Farmer Participatory Approach",
+      "authors": "Wilawan Vongkasem, Kaival Klakhaeng, Somnuek Hemvijit, Anuchit Tongglum,Sompong Katong, Danai Suparhan and Reinhardt H. Howeler",
+      "section": "Farmer Participatory Research",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1v7EyEvcI1KOcsfZRKdMp0PxNVGZb5Kj4",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Practices and Progress in Farmer Participatory Research in China",
+      "authors": "Huang Jie, Li Kaimian, Zhang Weite, Lin Xiong and Reinhardt H. Howeler",
+      "section": "Farmer Participatory Research",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1kaTLs3PH2mPQagy34E0vx1XmZHiw7oND",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Implementation of Farmer Participatory Research (FPR) in the Transfer of Cassava Technologies in Indonesia",
+      "authors": "Wani Hadi Utomo, Suyamto and Aldon Sinaga",
+      "section": "Farmer Participatory Research",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1m22yUwgjf6DJaMrD0ig0H3_pGh_7gqOi",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Biodegradable Plastics from Cassava Starch in Thailand",
+      "authors": "Klanarong Sriroth, Rungsima Chollakup, Kuakoon Piyachomkwan and Christopher G. Oates",
+      "section": "New Products",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1ErIQfLtJZMvH1HX_G4Kuyl8p9k3maeQU",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Cassava Technology Assessment and Transfer Through Users Participation in India",
+      "authors": "M. Anantharaman and S. Ramanathan",
+      "section": "Farmer Participatory Research",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1JDs3SxilOsTkRYz_wEw0bjKPrG9-VXPq",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "The Use of Farmer Participatory Research (FPR) in the Nippon Foundation Project: Improving the Sustainability of Cassava-based Cropping Systems in Asia",
+      "authors": "Reinhardt H. Howeler",
+      "section": "Farmer Participatory Research",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1-lv8M8eGmPOvMqFO2tOr__LhUQFgM503",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "The Nippon Foundation Project on Improving the Sustainability of Cassava-Based Cropping Systems in Asia - A Project Evaluation Report",
+      "authors": "John K. Lynam and Keith T. Ingram",
+      "section": "Farmer Participatory Research",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1tMH8Y_GhOLWSv2ZeNigsirGaSJZgUvFG",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "The Use of Cassava Leaf Silage for Feeding Growing Pigs and Sows in Central Vietnam",
+      "authors": "Nguyen Thi Hoa Ly, Nguyen Thi Loc, Du Thanh Hang and Le Van An",
+      "section": "New Products",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1N8UqoUz9z1RWCSUGA_7aoCoaRG78MoLy",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "The Use of Dry Cassava Roots and Silage from Leaves for Pig Feeding in Yunnan Province of China",
+      "authors": "Liu Jian Ping and Zhuang Zhong Tang",
+      "section": "New Products",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1RhCpPhbMOmnkgjNSjLk0hxTWra_pAuo7",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Production and Use of Modified Starch and Starch Derivatives in China",
+      "authors": "Jin Shuren",
+      "section": "New Products",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1lArE6s_rSZ34NaZEa06pMeXJbttEJ8_0",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "New Cassava Products of Future Potential in India",
+      "authors": "T. Premkumar, G. Padmaja, S.N. Moorthy, S.K. Nanda, Mathew George and C. Balagopalan",
+      "section": "New Products",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1BGjl14RtZsP0BdyiTm9lY8Orf4oVZ13L",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Production and Use of Cassava Flour: A new Product of Future Potential in Indonesia",
+      "authors": "Sri Widowati and Koes Hartojo",
+      "section": "New Products",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1Outrnim3DfaJQ_S1juAXdTilIiiCXFSt",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "New Products of Future Potential in the Philippines: Cassava Flour and Grates",
+      "authors": "Alan B. Loreto and Ramon R. Orias",
+      "section": "New Products",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1Oup9Syd16fAOXy9CJ1IfLXOUrKszHoqu",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Global Cassava Starch Markets: Current Situation and Outlook",
+      "authors": "Guy Henry and Andrew Westby",
+      "section": "New Products",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1TYRLxlkdycW_vW6jKe0SbXiNBYFBpELr",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Global Cassava Strategy for the New Millennium: CIAT’s Perspective",
+      "authors": "Hernan Ceballos",
+      "section": "CIAT Collaboration",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1LUlKFNy0y49zBGavg8uhUxZJsi9rPo7V",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "Cassava Biotechnology Research at CIAT/Colombia",
+      "authors": "M. Fregene, W. Roca, E. Okogbenin, A. Akano, C. Mba, C. Chavarriagga, J. Tohme, B. Ospina and H. Ceballos",
+      "section": "CIAT Collaboration",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "1cn-k5zGM6yo1RRWK_qHm4Uq9ZjoHa7oZ",
+      "pub_id": "6th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 6",
+      "pub_title_en": "6th Asian Cassava Workshop",
+      "year": 2000,
+      "title": "CLAYUCA: Latin American and Caribbean Consortium to Support Cassava Research and Development",
+      "authors": "Bernardo Ospina",
+      "section": "CIAT Collaboration",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ]
+    },
+    {
+      "id": "12WXrYZdHRUGeCPFS8dnhIUga--6i90ns",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Workshop Opening Adress",
+      "authors": "Dr. Suthep Limthongkul",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "17UbakTHa0rJ_tGIeiwmsQSY3NPgC8XZA",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "A New Outlook for Cassava in Thailand -Keynote Address-",
+      "authors": "Charae Chutharatkul",
+      "section": "Present Situation and Future Potential",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1012rkkRJe3VPZMVNuclSRQdmSRYgCpL-",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Cassava Research and Development Strategies in India",
+      "authors": "S. Edison",
+      "section": "Present Situation and Future Potential",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1VD7QbblKStsFlM9UTiu_G6Xjt6j44_CZ",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "New Developments in the Cassava Sector of Vietnam",
+      "authors": "Pham Van Bien, Hoang Kim, Tran Ngoc Ngoan, Reinhardt H. Howeler and Joel J. Wang",
+      "section": "Present Situation and Future Potential",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1HV5S1C8f9tNhkX8iCr4j-eYoNkEJO8-0",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Cassava Production for Industrial Utilization in China - Present and Future Perspectives",
+      "authors": "Wenquan Wang",
+      "section": "Present Situation and Future Potential",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1ntP9rUynK1nFb55pbbJ9iFieBr-xvISC",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Cassava Production and Utilization in Cambodia",
+      "authors": "Huang Jie, Seng Srey, Kang Aun, Chiv Phiny, Suon Serey and Tian Yinong",
+      "section": "Present Situation and Future Potential",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1OOrgomgRsCGhjZxfLuS6G6vZHzMvkAwH",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Production and Utilization of Cassava in Integrated Farming Systems for Smallholder Farmers in Vietnam and Cambodia",
+      "authors": "T.R. Preston",
+      "section": "Present Situation and Future Potential",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1kzLqxW1bFIytj8fCUHgp39P4W28DN8jT",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Cassava Germplasm Conservation and Crop Improvement in Thailand",
+      "authors": "Supachai Sarakarn, Atchara Limsila, Danai Suparhan, Prapit Wongtiem, Jinnajar Hansetasuk and Watana Watananonta",
+      "section": "Cassava Germplasm Conservation and Breeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1MZThQ0R33bC2q94IcZZUPajJhOHjXWXc",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Breeding and Dissemination of New Cassava Varieties in Thailand",
+      "authors": "Chareinsuk Rojanaridpiched, Vicharn Vichukit, Ed Sarobol and Prapart Changlek",
+      "section": "Cassava Germplasm Conservation and Breeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1njT_IviRZOpUBnwZpd_jLX7x6R7PvyDr",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Cassava Germplasm Conservation and Improvement in India",
+      "authors": "M. Unnikrishnan, C.S. Easwari Amma, M.T. Sreekumari M.N. Sheela and C. Mohan",
+      "section": "Cassava Germplasm Conservation and Breeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1XF18DKLbMEVQIAfYwoQubPV6ginpHBmZ",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Cassava Breeding and Varietal Release in China",
+      "authors": "Tian Yinong and Li Kaimian",
+      "section": "Cassava Germplasm Conservation and Breeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1VTfgrr5IXob0Zrtr66d7d68Ic0LsMXkW",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Cassava Breeding and Varietal Release in the Philippines",
+      "authors": "Algerico M. Mariscal, Reynaldo V. Bergantin and Anita D. Troyo",
+      "section": "Cassava Germplasm Conservation and Breeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1LPXkjvQZ5chR8pSjLvrXe4o0R6RYLONB",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Genetic Improvement of Cassava in Vietnam: Current Status and Future Approaches",
+      "authors": "Hoang Kim, Tran Ngoc Ngoan, Trinh Thi Phuong Loan, Bui Trang Viet, Vo Van Tuan, Tran Cong Khanh, Tran Ngoc Quyen and Hernan Ceballos",
+      "section": "Cassava Germplasm Conservation and Breeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1tpIFDCTd6RvtG2-Ta0m2xkajidjEnFMJ",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "A New Evaluation Scheme for Cassava Breeding at CIAT",
+      "authors": "Hernan Ceballos, J.C. Perez, F. Calle, G. Jaramillo, J.I. Lenis, N. Morante and J. López",
+      "section": "Cassava Germplasm Conservation and Breeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1GUyOsbX2ojoYTpPVqaMWaBC6nmAvwDsd",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Cryopreservation of In Vitro Grown Shoot Tips of Cassava",
+      "authors": "Rommanee Charoensub, Salak Phansiri, Akira Sakai and Wichein Yongmanitchai",
+      "section": "Cassava Germplasm Conservation and Breeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "185ekmOB3nCSe-gRbOk3ZBNdPR9heZ5y7",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Biotechnology in Cassava Germplasm Conservation and Breeding in India",
+      "authors": "Santha V. Pillai, S. Sundaresan and M.N. Sheela",
+      "section": "Cassava Germplasm Conservation and Breeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1QHE4pCkY0YZcq6KW6EVsbVpTFffKar2n",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "The Use of Doubled-Haploids in Cassava Breeding",
+      "authors": "Hernan Ceballos, J.C. Perez, C. Iglesias, M. Fregene, F. Calle, G. Jaramillo, N. Morante and J. López",
+      "section": "Cassava Germplasm Conservation and Breeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1u1u5lg-qZ3eKasuaaJjDdwzMWqFnyhHM",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Micro-Propagation of Cassava Plants Through the Temporary Immersion System and Hardening of Massive Numbers of Cassava Vitro Plants",
+      "authors": "Bernardo Ospina, Roberto Segovia and Armando Bedoya",
+      "section": "Cassava Germplasm Conservation and Breeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1MmTV1yW7m-Ke_zFxkxtz5V13mOo1iL-V",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Cassava Agronomy Research and Its Contribution to a Secure Food System in Indonesia",
+      "authors": "J. Wargiono and A. Ispandi",
+      "section": "Cassava Agronomy",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1CPsiPECFF67hCB7d-NUYKPuJEUFzdHyp",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Cassava Agronomy in India - Low Input Management",
+      "authors": "T.V.R. Nayar, G. Suja, K. Susan John and V. Ravi",
+      "section": "Cassava Agronomy",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1kqtLDzYw5pJR6jiSjs_cj5h_7vW-DO6D",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Cassava Agronomy Research in Vietnam",
+      "authors": "Nguyen Huu Hy, Nguyen The Dang, Pham Van Bien, Tran Thi Dung, Nguyen Thi Cach and Thai Phien",
+      "section": "Cassava Agronomy",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "16hsazrUzUkKrcUYewaOu8UDHLzXM22ec",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Cassava Long-Term Fertility Trials in Thailand",
+      "authors": "Chumpol Nakviroj, Kobkiet Paisancharoen, Opas Boonseng, Chairoj Wongwiwatchai and Saman Roongruang",
+      "section": "Cassava Agronomy",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1idhfZfYmixNEC2g0lkHaqQgeG4ZTQOWI",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Soil Fertility Improvement Through Manures and Cropping Systems and the Effect on Cassava Productivity in Thailand",
+      "authors": "Chairoj Wongwiwatchai, Kobkiet Paisancharoen, and Chamlong Kokram",
+      "section": "Cassava Agronomy",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1Vo38aWlHdoirIS85dXy1EbGGdmzcKPDl",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Soil Organic Matter Management for Sustainable Cassava Production in Vietnam",
+      "authors": "Thai Phien and Nguyen Cong Vinh",
+      "section": "Cassava Agronomy",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "18ZYGpOTgkf8OtJCeIF1NMGZmJnIrZAw3",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Minimum Tillage for Cassava in Thailand",
+      "authors": "Somphob Jongruaysub, Patcharin Namwong, Anusorn Tiensiriroek, Chalermchart Laochaikarm, Arriya Joodkong, Sompong Katong, Watana Watananonta and Reinhardt H. Howeler",
+      "section": "Cassava Agronomy",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1Jqqr5wPStkFHXds7Wxf2xhTFAvDP464o",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Plant Protection Problems in Cassava in India",
+      "authors": "S. Edison",
+      "section": "Cassava Agronomy",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "16LMMwTFTKsgHOeOHjpwoNs8U2wT2QNnS",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Mechanization Possibilities for Cassava Production in Malaysia",
+      "authors": "H. Md. Akhir and A.B. Sukra",
+      "section": "Cassava Agronomy",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1bvXF7XnNyxlQB6grHhWC-fr7eCtuGfbq",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Mechanization of Cassava Production in Colombia",
+      "authors": "Bernardo Ospina, Luis Fernando Cadavid, Martha Garcia and César Alcalde",
+      "section": "Cassava Agronomy",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1cnzXacplJr__goucicZA3Jqh9cz0_yWt",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Agronomic Practices for Sustainable Cassava Production in Asia",
+      "authors": "Reinhardt H. Howeler",
+      "section": "Cassava Agronomy",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1Zs_U8fcRJwHpZG1iBrq1jfCZ6qVHvtf5",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Sustaining Cassava Farmers and our Earth: Background of The Nippon Foundation Project in Asia",
+      "authors": "Reinhardt H. Howeler",
+      "section": "Farmer Participatory Research and Extension",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1svUIsOBSywtTLFRkfjlqAy6hpVLJMrSG",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Farmer Participatory Research Activities in the Nippon Foundation Cassava Project in Thailand",
+      "authors": "Watana Watananonta, Wilawan Vongkasem, Kaival Klakhaeng and Reinhardt H. Howeler",
+      "section": "Farmer Participatory Research and Extension",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1EemDDOkMOSysvorX5bYWS35TumRiNAQZ",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Farmer Participatory Extension (FPE) Methodologies Used in the Cassava Project in Thailand",
+      "authors": "Wilawan Vongkasem, Kaival Klakhaeng, Kitty Srakaew, Ratana Sevatasai, Watana Watananonta and Reinhardt H. Howeler",
+      "section": "Farmer Participatory Research and Extension",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1k1rfcAQCfqIWLTx02UUVhKNPoFJY4kP5",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Farmer Participatory Research (FPR) on Soil Erosion Control and Fertilizer Use for Cassava in Vietnam: 1999-2002",
+      "authors": "Nguyen The Dang",
+      "section": "Farmer Participatory Research and Extension",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1FygpHmhxQF9uOM7qwSVWsjMM2735wdxn",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Farmer Participatory Variety Trials Conducted in Vietnam",
+      "authors": "Nguyen Thi Cach, Trinh Thi Phuong Loan, Hoang Van Tat, Tran Ngoc Ngoan, Nguyen The Dang, Nguyen Viet Hung, Hoang Kim, Pham Van Bien, Nguyen Huu Hy, Vo Van Tuan, Thai Phien, Tran Thi Dung and Nguyen Thi Sam",
+      "section": "Farmer Participatory Research and Extension",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "17Tyf-6C6L3Vm8Xvi4aZ22Qoaq9xwnEAA",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Farmer Participatory Research (FPR) Trials on Cassava Intercropping Systems in Vietnam",
+      "authors": "Tran Thi Dung and Nguyen Thi Sam",
+      "section": "Farmer Participatory Research and Extension",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1gB6BymlX7Trgevr9mLWZ3uky-V8fDtqK",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "The Adoption of New Technologies and the Socio-Economic Impact of the Nippon Foundation Cassava Project in Vietnam",
+      "authors": "Tran Ngoc Ngoan and Reinhardt H. Howeler",
+      "section": "Farmer Participatory Research and Extension",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1_LCL09NR2Z5AjENzs1Wh_QW6CHet7eXf",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Farmer Participatory Research (FPR) in Hainan Province of China",
+      "authors": "Li Kaimian, Ye Jianqiu, Huang Jie and Reinhardt H. Howeler",
+      "section": "Farmer Participatory Research and Extension",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1UZNKml8q3ofFo_O98YYMnr8_l12arkw9",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Farmer Participatory Research (FPR) in Guangxi and Yunnan Provinces of China",
+      "authors": "Tian Yinong, Li Jun and Liu Jianping",
+      "section": "Farmer Participatory Research and Extension",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1F5jkVgzocYUB-SbhsKMPbVF0af5tVyTa",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Achievements and Lessons Learned in the Nippon Foundation Cassava Project in Asia",
+      "authors": "Reinhardt H. Howeler",
+      "section": "Farmer Participatory Research and Extension",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1asWS_MpgUsFicjLUoIalISoQ0ZKzwMEi",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Farmer Participatory Research (FPR) in Cassava Through the Institution-Village Linkage Programme (TVLP) in India",
+      "authors": "S. Ramanathan and M. Anantharaman",
+      "section": "Farmer Participatory Research and Extension",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1KEzTWKTByQrDD903AxCQQESmgYiw4uvR",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Farmer Participatory Research and Extension Approaches Used in the Asialand Sloping Lands Project of IWMI",
+      "authors": "Suraphol Chandrapatya",
+      "section": "Farmer Participatory Research and Extension",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1n99ZjEnTQSL3IynpiT2F8_2oJgthvpzf",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "The Development of a Cassava Growth Model in Thailand",
+      "authors": "Vinai Sarawat, Sukit Ratanasriwong, Korntong Puangprakon and Attachai Jintrawet",
+      "section": "Cassava Growth Models",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1egQEMRnlqTChaC6gYBfUkmfdVf6mhUyp",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "The Development of a Cassava Growth Model in India",
+      "authors": "V.S. Santhosh Mithra, C.S. Ravindran and J. Sreekumar",
+      "section": "Cassava Growth Models",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1uWGUatOykprupyIwUmvD3Yt600TERNyU",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Contribution of Cassava Leaves Used as Vegetable to Improve Human Nutrition in Indonesia",
+      "authors": "J. Wargiono, N. Richana and A. Hidajat",
+      "section": "Cassava Roots and Leaves for Human Nutrition and Animal Feeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1z4w_sdfouF6SfHvD93hTGtzvwHiyLIXT",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Cassava Leaf Production Research in Thailand",
+      "authors": "Atchara Limsila, Saowaree Tungsukul, Peaingpen Sarawat, Watana Watananonta, Atapon Boonsing, Somyot Pichitporn, and Reinhardt H. Howeler",
+      "section": "Cassava Roots and Leaves for Human Nutrition and Animal Feeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "14WFk_gBCmSvjL5yFVG8QIJOdGGL1l2kr",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Research on Cassava Foliage Production in Colombia",
+      "authors": "Bernardo Ospina, Luis Fernando Cadavid, Jorge Luis Gil and Alvaro Andrés Alban",
+      "section": "Cassava Roots and Leaves for Human Nutrition and Animal Feeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "12XOs8aBw27_Ps5jKeRwcJXvNdUbl4uJ6",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Cassava Leaf Production Research in China",
+      "authors": "Li Kaimian, Ye Jianquo, Xu Zuili, Tian Yinong and Li Jun",
+      "section": "Cassava Roots and Leaves for Human Nutrition and Animal Feeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1l1lSxhyXPrpemmA5JO9iqlDaZbTFnQ3p",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Cassava Leaf Production Research in Vietnam",
+      "authors": "Nguyen Huu Hy, Nguyen Thi Cach and Tran Quoc An",
+      "section": "Cassava Roots and Leaves for Human Nutrition and Animal Feeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1jclClsjdHsmCDsQAXrUiOm9h7euNCb1c",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Cassava Leaves and Forage Crops for Ruminant Feed in the Establishment of Sustainable Cassava Farming Systems in Indonesia",
+      "authors": "J. Wargiono and B. Sudaryanto",
+      "section": "Cassava Roots and Leaves for Human Nutrition and Animal Feeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1fX4uFgJOqOGmTOFKBm3uxCTVh5uDa1qB",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "The Role of Cassava Hay as Animal Feed",
+      "authors": "Metha Wanapat",
+      "section": "Cassava Roots and Leaves for Human Nutrition and Animal Feeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "13aLmm5Hr9yO-2WzOsh4ueJ_dTkmiBoJz",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "The Use of Cassava Roots and Leaves for Feeding Pigs in Vietnam",
+      "authors": "Le Duc Ngoan and Nguyen Thi Hoa Ly",
+      "section": "Cassava Roots and Leaves for Human Nutrition and Animal Feeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1kml1bikSzi5LesTie0oBUZ_N7mOVondB",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Cassava Root and Leaf Meals as the Main Ingredients in Poultry Feeding: Some Experiences in Colombia",
+      "authors": "Julian Buitrago, Bernardo Ospina, Jorge Luis Gil and Hernando Aparicio",
+      "section": "Cassava Roots and Leaves for Human Nutrition and Animal Feeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1DEPrILMhMABliMs7QeApTMcVyxeTGbN1",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Clean Cassava Chips for Animal Feeding in Thailand",
+      "authors": "Uthai Kanto and Sukanya Juttupornpong",
+      "section": "Cassava Roots and Leaves for Human Nutrition and Animal Feeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1NapYEJwGKUcyS3WMhM5ocMjQyTrQaCt7",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Post-Harvest Management of Cassava for Industrial Utilization in India",
+      "authors": "S.K. Nanda, C. Balagopalan, G. Padmaja, S.N. Moorthy and M.S. Sajeev",
+      "section": "Post-Harvest Handling, Processing and Marketing",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1TVKaKGRvhKVjsB8U1y1Dxj9qBhF8ANZ4",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Modified Cassava Starch in Malaysian Food Products",
+      "authors": "Khatijah Idris and Abdul Malik Othman",
+      "section": "Post-Harvest Handling, Processing and Marketing",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "12BuTg5YZ9hr2sdg6W9e9G7VJMUQSbR2q",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Recent Developments in Cassava Starch and Derived Products Used in Food Processing in Indonesia",
+      "authors": "N. Richana, J. Wargiono and Nasir Saleh",
+      "section": "Post-Harvest Handling, Processing and Marketing",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "10yRbAG4p8fO9D0tohdQdDaALDzLl4fVk",
+      "pub_id": "7th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 7",
+      "pub_title_en": "7th Asian Cassava Workshop",
+      "year": 2002,
+      "title": "Tapioca Products and Trade in Thailand",
+      "authors": "Mongkol Tungphaisal",
+      "section": "Post-Harvest Handling, Processing and Marketing",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ]
+    },
+    {
+      "id": "1DV99twkiLsQ9aavVz5_fRJh6J7mGV5qj",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Welcome",
+      "authors": "Rod Lefroy, Regional Coordinator of CIAT-in-Asia",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1owg__QQHyCTxWZPIpM_WqG1aIcuyBC6O",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Opening of Workshop",
+      "authors": "Dr. Monthathip Chanphengxay, Director General of NAFRI",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1-W5Kx5pPcFBVx8Ymv2yCXMHCVkLuLyA-",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "High-value Cassava: From a Dream to a Concrete Reality",
+      "authors": "Hernan Ceballos, T. Sanchez, A. Rosero, A.P. Tofini, K. Denyer, A. Smith, D. Defour, N. Moranto, J.C. Perez, M. Fregene and C. Egesi",
+      "section": "Keynote address",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1NZSCG7IFVnUcF94RMAwkpmWMIDKnmrxd",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Cassava in Asia: A Potential New Green Revolution in the Making",
+      "authors": "Reinhardt H. Howeler",
+      "section": "Current Situation of Cassava in Asia",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1OlCJ7l6CXw2nATIWj1k6qg7yodNHZ57z",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Institutional Collaboration to Develop Cassava for the Benefit of the Cassava Sector in Thailand",
+      "authors": "Morakot Tanticharoen",
+      "section": "Current Situation of Cassava in Asia",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1OzlqKdqEb6FVRm-Z_ujWo6QeJ4I-kniN",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Traditional and New Uses of Cassava Roots in Indonesia",
+      "authors": "J. Wargiono and N. Richana",
+      "section": "Current Situation of Cassava in Asia",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1vcT6Q74QDYA5suyWm1TBd_XjOsVv__VC",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Harmonizing the Supply of Cassava to Meet the Increasing Demand for Food and Various Other Uses in Indonesia",
+      "authors": "Yudi Widodo",
+      "section": "Current Situation of Cassava in Asia",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "12hmjCIvFNNgczKpGxvcoTsF33fZbVStq",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Current Situation of Cassava in Vietnam",
+      "authors": "Hoang Kim, Nguyen Van Bo, Hoang Long, Nguyen Trong Hien, Hernan Ceballos and Reinhardt Howeler",
+      "section": "Current Situation of Cassava in Asia",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1cTsAYA6A4sIjEEjAL_ktydSwiGDn5nj6",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Cassava Research and Development Strategies in India",
+      "authors": "K. Abraham and S. Edison",
+      "section": "Current Situation of Cassava in Asia",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "13R41kkHFaBsVhjHwta1IpdPUv21jx0fN",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "A New Future for Cassava in Animal Feed and Biofuel in China",
+      "authors": "Tian Yinong",
+      "section": "Current Situation of Cassava in Asia",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1Z3u_JQQxRH--lh9IgksiePRP3Qbj4vm7",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Current Situation and Future Potential of Cassava in Cambodia",
+      "authors": "Ung Sopheap",
+      "section": "Current Situation of Cassava in Asia",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1e5Yh6D0GLTsm0u2bJq1T-OaePZ1SHqnF",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Cassava Research and Development in the Philippines",
+      "authors": "Algerico M. Mariscal",
+      "section": "Current Situation of Cassava in Asia",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1INbUx7tAJ-YfVCelVTrArI9QQF8kL8iw",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Cassava: Getting a New Lease on Life in Malaysia",
+      "authors": "Tan Swee Lian and Engku Ismail bin Engku Ahmad",
+      "section": "Current Situation of Cassava in Asia",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1wgZB-CPM811iub2CKgfLopE6VYrq30d3",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Cassava Production and Utilization in Myanmar",
+      "authors": "Tin Maung Aye and Thant Lwin Oo",
+      "section": "Current Situation of Cassava in Asia",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1fuQq678_y3RBarKFMFw3r48bgWpmBwnC",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "The Differentiation of Cyanide Content in Young Cassava Using Gene Expression",
+      "authors": "Suchirat Sakuanrungsirikul, Theerawut Wongwarat, Peaingpen Sarawat and Piyada Theerakulpisut",
+      "section": "Cassava Germplasm Conservation, Characterization and Breeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1zadd0qqQVcI0_1a4OklqKcbpXDl7XSiE",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Recent Progress in Cassava Breeding in Indonesia",
+      "authors": "Sholihin",
+      "section": "Cassava Germplasm Conservation, Characterization and Breeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1YGo4fwmBnKhjaiBBz6cNqGlZ5pGzJ6tE",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Recent Progress in Cassava Breeding and the Selection of Improved Cultivars in Vietnam",
+      "authors": "Hoang Kim, Nguyen Van Bo, Hoang Long, Tran Cong Khanh, Hernan Ceballos, Rod Lefroy, Keith Fahrney, Tin Maung Aye and Reinhardt Howeler",
+      "section": "Cassava Germplasm Conservation, Characterization and Breeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1cSms5MxSz21d5ssvzhIcUePvxgiZzvI1",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Recent Progress in Cassava Breeding in India",
+      "authors": "K. Abraham, S. Edison, M.T. Sreekumari, M.N. Sheela, M. Unnikrishnan and Santha V. Pillai",
+      "section": "Cassava Germplasm Conservation, Characterization and Breeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "15mBOsXNPLph2yQo_M_kyVYHwpStIR6g_",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Technologies of Breeding, Cultivation and Industrialization for Cassava in China",
+      "authors": "Li Kaimian, Jiang Shengjun and Ye Jiangqiu",
+      "section": "Integrated Research and Development, and the Application of Key",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "10L8f8QehAxmkJycNuNCqGefdJtiyPvmJ",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Soil Fertility Research for Cassava in India",
+      "authors": "G. Byju, M. Nedunchezhiyan and G. Ramnandam",
+      "section": "Cassava Agronomy",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1__oEAkCJ3--YICa3R3uZRP-o-zSd21fT",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Cassava Agronomy Research in China",
+      "authors": "Huang Jie, Li Kaimian, Ye Jianqiu, Zhang Zhenwen and Lu Xiaojing",
+      "section": "Cassava Agronomy",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1qI7HXBc3CviUrgWOvXrDtefQ1JZ5HgEk",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Does Cassava Production Degrade or Improve the Soil?",
+      "authors": "Reinhardt H. Howeler",
+      "section": "Cassava Agronomy",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1XBWY0LsuS9OQuGmt5Il8f47D6nBy5sia",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Opening Remarks",
+      "authors": "Mr. Takeju Ogata, President of the Nippon Foundation",
+      "section": "The Nippon Foundation Cassava Projects in Asia",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1dcXTvJSa-t2yXYdJKjH07hymyEmjdFq0",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "The Impact of the Nippon Foundation Cassava Project in Thailand - Five Years On",
+      "authors": "Kaival Klakhaeng and Wilawan Vongkasem",
+      "section": "The Nippon Foundation Cassava Projects in Asia",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1bAOcRTx2Xa87q408kd2gLI2aX8y0XGl2",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "The Impact of the Nippon Foundation Cassava Project in China - Five Years On",
+      "authors": "Tian Yinong and Li Kaimian",
+      "section": "The Nippon Foundation Cassava Projects in Asia",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1NRDZoKPgzvKrBxRDWHKz3zZPXFIyy-do",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "The Nippon Foundation Cassava Project in Lao PDR",
+      "authors": "Tin Maung Aye, V. Phimphachanhvongsod and Panthasin Kanthavong",
+      "section": "The Nippon Foundation Cassava Projects in Asia",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1SGFb91PwVDkR2A3H9TxUZsKGhqDv3Oec",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Results of the Cassava Survey in Lao PDR",
+      "authors": "Thiphavong Boupha, Silinthone Sacklokham, Phosy Chanhming and Tin Maung Aye",
+      "section": "The Nippon Foundation Cassava Projects in Asia",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1WaKS2US9EtQruzb6Cyk73X3Xtc4dKTJ_",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Enhancing Cassava Production and its Utilization through the Nippon Foundation Cassava Project in Cambodia",
+      "authors": "Ung Sopheap, Ouk Makara, Reinhardt Howeler and Tin Maung Aye",
+      "section": "The Nippon Foundation Cassava Projects in Asia",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "17cgvk9yJOAVzAPUfO1HT10zRbKRm-uXp",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Results of the Cassava Survey in Cambodia",
+      "authors": "El Sotheary",
+      "section": "The Nippon Foundation Cassava Projects in Asia",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1HYB_tdC17-1Or6FU1vNzBEQaypwjkFIe",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "The ACIAR Cassava Project in Indonesia",
+      "authors": "Wani Hadi Utomo, Marjuki, Wargiono, Koes Hartoyo, Suharjo, Endah Retnaningtyas, Djoko Santoso, Adi Wijaya and Reinhardt Howeler",
+      "section": "Other Cassava Initiatives in Asia and Africa",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1mMaCHGQNY7TWlICsvycV0FeSMj9ENcVF",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Opportunities for Improving Livelihoods and Intensifying Production by Linking Smallholders to Cassava Agro-industries",
+      "authors": "Keith Fahrney, Rod Lefroy, Duong Van Son, Tian Yinong, Lao Thao, Nguyen Thi Tinh and Tin Maung Aye",
+      "section": "Other Cassava Initiatives in Asia and Africa",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1y96ReOj-DMlTC1mJTWpSC-v4-BW2N9o0",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "The Role of Contract Farming in the Development of a Competitive Cassava Subsector: Insights from the Central Highlands of Vietnam",
+      "authors": "Tiago S. Wandschneider",
+      "section": "Other Cassava Initiatives in Asia and Africa",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1-ilOrpU70g8KgdorC0alLmAtspYQhAxT",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "The Great Lakes Cassava Initiative (GLCI): Part of a Local Answer to Continental Disease Threats",
+      "authors": "Jonathan Schofield and James Legg",
+      "section": "Other Cassava Initiatives in Asia and Africa",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1rLOncUI6gI6GZIVBjc2NmWKteWkU5TaA",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Cassava Pests Management in India",
+      "authors": "C.A. Jayaprakas",
+      "section": "Cassava Pests and Diseases",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1x2LJH87fbepcbTdtc3e_YhWbv4aH_hjD",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Status of Cassava Mosaic Viruses Occurring in India",
+      "authors": "Vinayaka Hegde, T. Makeshkumar, M.L. Jeeva and S. Edison",
+      "section": "Cassava Pests and Diseases",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1W2WgWt6O7_o_OL03VheJH-LdBbCk-KfY",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "The Use of Molecular Markers to Identify and Breed for Resistance to African and Indian Cassava Mosaic Disease",
+      "authors": "E. Okogbenin, M. Freegene, L.G. Santos, C. Ospina, P. Hurtado, I. Moreno, H. Ceballos, J. Tohme, C. Egesi, K. Ogundapo, S. Kahya, C. Mba, E. Okai, H. Gomez and C. de Vicente",
+      "section": "Cassava Pests and Diseases",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1xILwY-0AydcbKHVNYyqWFQLUW8d4aCB2",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Cassava Leaf Production and Utilization for Animal Feeding in Thailand",
+      "authors": "Nilubon Taweekul, Chalaem Martwanna, Peaingpen Sarawat and Atchara Limsila",
+      "section": "Use of Cassava Roots and Leaves for Animal Feeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1ZX8Lb8cJDiBKvTwQxkdlf-U45JYYr4VI",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Use of Cassava Roots and Foliage in Monogastric and Ruminant Feeding",
+      "authors": "Julián Buitrago A.",
+      "section": "Use of Cassava Roots and Leaves for Animal Feeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1pzQCnygfmga4J5q1gtvo_PWLrW9H70ng",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Development and Practical Uses of Cassava as Feed for Livestock",
+      "authors": "Metha Wanapat, V. Chanthakhoun, A. Cherdthong and S. Wanapat",
+      "section": "Use of Cassava Roots and Leaves for Animal Feeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1rr74OIuApVxQvGJ64XGGhEFuN22vfIZy",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Evaluation of the Economic Efficiency of Using Cassava Leaves of Variety KM 94 in Diets for Pigs in Central Vietnam",
+      "authors": "Nguyen Thi Hoa Ly, Dinh Van Dung, Le Duc Ngoan, Tin Maung Aye and Reinhardt Howeler",
+      "section": "Use of Cassava Roots and Leaves for Animal Feeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1y1IDxxOirQUTjUJhiVtgwohVIEt3RYpF",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "The Use of Cassava Starch Factory Waste (Pulp) as Feed for Dairy Cattle by Smallholder Farmers in East Java, Indonesia",
+      "authors": "Marjuki",
+      "section": "Use of Cassava Roots and Leaves for Animal Feeding",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1VRNhFVHZlrjVa9PtgVurjKIgbH1nzUtY",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Cassava-Based Bio-Ethanol and Bio-Chemicals: Future Prospects for the Greater Mekong Subregion",
+      "authors": "Samai Jai-In, Sittha Sukkasi, Boonyawan Yoosuk, Ukrit Sahapatsombut and Piyarath Saosee",
+      "section": "New Developments in Cassava Processing",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1ff77f88AY1J6EQxnNP_330ElnvQL3UuW",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Processing of Cassava into Bio-Ethanol",
+      "authors": "Klanarong Sriroth and Kuakoon Piyachomkwan",
+      "section": "New Developments in Cassava Processing",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1nRzQ9UGOcGkGVTt-FOu_oJ2dBQuPVuWJ",
+      "pub_id": "8th-asian-cassava-workshop",
+      "pub_title_vi": "Hội thảo sắn châu Á lần 8",
+      "pub_title_en": "8th Asian Cassava Workshop",
+      "year": 2008,
+      "title": "Fuel-Ethanol Market Assessment and the Potential Role of Cassava in Biofuel Production in Thailand",
+      "authors": "Surapong Charoenrath",
+      "section": "New Developments in Cassava Processing",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ]
+    },
+    {
+      "id": "1tDq_unpFgNDNngey8D8HJDBF6fnxQ_Rb",
+      "pub_id": "cassava-handbook-a-reference-manual-2012",
+      "pub_title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "pub_title_en": "Cassava Handbook, a reference manual 2012",
+      "year": 2012,
+      "title": "Recent Trends in Production and Utilization of Cassava in Asia",
+      "authors": "Reinhardt H. Howeler",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ]
+    },
+    {
+      "id": "12O1bj96T_57DLU2oxwJWyzk9_hvAbjLC",
+      "pub_id": "cassava-handbook-a-reference-manual-2012",
+      "pub_title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "pub_title_en": "Cassava Handbook, a reference manual 2012",
+      "year": 2012,
+      "title": "Cassava: A Basic Energy Source in the Tropics",
+      "authors": "James H. Cock",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ]
+    },
+    {
+      "id": "1UFLjDmh8hKaJHzYx0NTESUQ9QI8-4s75",
+      "pub_id": "cassava-handbook-a-reference-manual-2012",
+      "pub_title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "pub_title_en": "Cassava Handbook, a reference manual 2012",
+      "year": 2012,
+      "title": "Cassava Growth and Development",
+      "authors": "James H. Cock",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ]
+    },
+    {
+      "id": "1dphGdAtq-WdlTs1lP0EbXdn3XDtQgy_8",
+      "pub_id": "cassava-handbook-a-reference-manual-2012",
+      "pub_title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "pub_title_en": "Cassava Handbook, a reference manual 2012",
+      "year": 2012,
+      "title": "Basic Concepts of Quantitative Genetics",
+      "authors": "Juan Carlos Pérez, Hernán Ceballos, Fernando Calle, Nelson Morante and Jorge Ivan Lenis",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ]
+    },
+    {
+      "id": "11w9CJz--A48fFKpU-wiZRq7DrXW2MyqY",
+      "pub_id": "cassava-handbook-a-reference-manual-2012",
+      "pub_title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "pub_title_en": "Cassava Handbook, a reference manual 2012",
+      "year": 2012,
+      "title": "Cassava Genetic Improvement",
+      "authors": "Juan Carlos Pérez, Hernán Ceballos, Fernando Calle, Nelson Morante and Jorge Ivan Lenis",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ]
+    },
+    {
+      "id": "1pvFW8K5_QT03b5CB-C4YcuimlIp6Orps",
+      "pub_id": "cassava-handbook-a-reference-manual-2012",
+      "pub_title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "pub_title_en": "Cassava Handbook, a reference manual 2012",
+      "year": 2012,
+      "title": "Heterosis and Inbreeding in Cassava: Experimental Results and Perspectives",
+      "authors": "Hernán Ceballos, Fernando Calle, Juan Carlos Pérez, Nelson Morante and Jorge Ivan Lenis",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ]
+    },
+    {
+      "id": "1UEoE5Cjn8dWdEm9fhoGDPZJ0gi44EA3g",
+      "pub_id": "cassava-handbook-a-reference-manual-2012",
+      "pub_title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "pub_title_en": "Cassava Handbook, a reference manual 2012",
+      "year": 2012,
+      "title": "Use of Biotechnology Tools in Cassava Breeding",
+      "authors": "E. Okogbenin, S.S. Kahya and M. Fregene",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ]
+    },
+    {
+      "id": "1A9Urr98X5XI_gJ1IyKgJYiUt9z7CF0qF",
+      "pub_id": "cassava-handbook-a-reference-manual-2012",
+      "pub_title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "pub_title_en": "Cassava Handbook, a reference manual 2012",
+      "year": 2012,
+      "title": "Use of Tissue Culture for Germplasm Conservation and Transfer",
+      "authors": "E. Okogbenin, E.N.A. Mbanaso and F. Ewa",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ]
+    },
+    {
+      "id": "1cvwpkC5pCp6Bj3yK3WQWeyWyJy80u5D-",
+      "pub_id": "cassava-handbook-a-reference-manual-2012",
+      "pub_title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "pub_title_en": "Cassava Handbook, a reference manual 2012",
+      "year": 2012,
+      "title": "Theory and Use of Molecular Markers",
+      "authors": "E. Okogbenin, S.S. Kahya, B. Olasanmi and M. Fregene",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ]
+    },
+    {
+      "id": "1AjQAR6n0kYmcvHKjZ3Mld05_-V5ha-jr",
+      "pub_id": "cassava-handbook-a-reference-manual-2012",
+      "pub_title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "pub_title_en": "Cassava Handbook, a reference manual 2012",
+      "year": 2012,
+      "title": "Cassava Pests in Latin America, Africa and Asia",
+      "authors": "Anthony C. Bellotti, Carlos Julio Herrera, María del Pilar Hernández, Bernardo Arias, José María Guerrero and Elsa L. Melo",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ]
+    },
+    {
+      "id": "1gPC3RihtUNVIsDEvJ8F3o029X6GtNJEz",
+      "pub_id": "cassava-handbook-a-reference-manual-2012",
+      "pub_title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "pub_title_en": "Cassava Handbook, a reference manual 2012",
+      "year": 2012,
+      "title": "Cassava Diseases in Latin America, Africa and Asia",
+      "authors": "Elizabeth Alvarez, Germán Alberto Llano and Juan Fernando Mejía",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ]
+    },
+    {
+      "id": "1gIhJkAqs39LGc6-V7dvEcaBk_ay6vejP",
+      "pub_id": "cassava-handbook-a-reference-manual-2012",
+      "pub_title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "pub_title_en": "Cassava Handbook, a reference manual 2012",
+      "year": 2012,
+      "title": "Diagnosis of Nutritional Problems of Cassava",
+      "authors": "Reinhardt H. Howeler",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ]
+    },
+    {
+      "id": "1K_vmiPTnPS_CTTnZpGjcCciNVJturR7E",
+      "pub_id": "cassava-handbook-a-reference-manual-2012",
+      "pub_title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "pub_title_en": "Cassava Handbook, a reference manual 2012",
+      "year": 2012,
+      "title": "Conducting Cassava Experiments in the Greenhouse and Field",
+      "authors": "Reinhardt H. Howeler",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ]
+    },
+    {
+      "id": "176P8Rkgi7ZLETj9clVE-2IUSVUodJBNX",
+      "pub_id": "cassava-handbook-a-reference-manual-2012",
+      "pub_title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "pub_title_en": "Cassava Handbook, a reference manual 2012",
+      "year": 2012,
+      "title": "Dry Matter Accumulation and Nutrient Absorption and Distribution During the Growth Cycle of Cassava",
+      "authors": "Reinhardt H. Howeler",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ]
+    },
+    {
+      "id": "1iHVpOkgYYe2zoyT_HdorWZmqB8_Q0C58",
+      "pub_id": "cassava-handbook-a-reference-manual-2012",
+      "pub_title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "pub_title_en": "Cassava Handbook, a reference manual 2012",
+      "year": 2012,
+      "title": "Effect of Cassava Production on Soil Fertility and the Long-term Fertilizer Requirements to Maintain High Yields",
+      "authors": "Reinhardt H. Howeler",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ]
+    },
+    {
+      "id": "1tey02bUA98gTrkcWLzaknZv5KS9IsV8I",
+      "pub_id": "cassava-handbook-a-reference-manual-2012",
+      "pub_title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "pub_title_en": "Cassava Handbook, a reference manual 2012",
+      "year": 2012,
+      "title": "Short- and Long-term N, P and K Requirements of Cassava",
+      "authors": "Reinhardt H. Howeler",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ]
+    },
+    {
+      "id": "1BACWD8-iA4XUwPb1xQuwhveloNHVbfY0",
+      "pub_id": "cassava-handbook-a-reference-manual-2012",
+      "pub_title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "pub_title_en": "Cassava Handbook, a reference manual 2012",
+      "year": 2012,
+      "title": "Secondary and Micronutrient Requirements of Cassava and the Use of Soil Amendments",
+      "authors": "Reinhardt H. Howeler",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ]
+    },
+    {
+      "id": "1z_BHyj5Meuss_EiI4r5mfDBQtan1UHCD",
+      "pub_id": "cassava-handbook-a-reference-manual-2012",
+      "pub_title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "pub_title_en": "Cassava Handbook, a reference manual 2012",
+      "year": 2012,
+      "title": "Soil Fertility Maintenance: Organic Solutions",
+      "authors": "Reinhardt H. Howeler",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ]
+    },
+    {
+      "id": "1dHdhsVS7zq1ESGyf-V2PVXz4Mwkf5wxW",
+      "pub_id": "cassava-handbook-a-reference-manual-2012",
+      "pub_title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "pub_title_en": "Cassava Handbook, a reference manual 2012",
+      "year": 2012,
+      "title": "Importance of Mycorrhiza for Phosphorus Absorption by Cassava",
+      "authors": "Reinhardt H. Howeler",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ]
+    },
+    {
+      "id": "1kRnewT7_dU2f9bOZ4bOafbBKszN15oW6",
+      "pub_id": "cassava-handbook-a-reference-manual-2012",
+      "pub_title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "pub_title_en": "Cassava Handbook, a reference manual 2012",
+      "year": 2012,
+      "title": "Soil Erosion Control",
+      "authors": "Reinhardt H. Howeler",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ]
+    },
+    {
+      "id": "1vdknCgqMPXB99UGqrU8VePliTe56Bn2E",
+      "pub_id": "cassava-handbook-a-reference-manual-2012",
+      "pub_title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "pub_title_en": "Cassava Handbook, a reference manual 2012",
+      "year": 2012,
+      "title": "Farmer Participation in Research and Extension: The Key to Achieving Adoption of More Sustainable Cassava Production Practices in Asia",
+      "authors": "Reinhardt H. Howeler",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ]
+    },
+    {
+      "id": "1BvP-b0H1YpIuyCzKpwsmhbFWl7u-AKcv",
+      "pub_id": "cassava-handbook-a-reference-manual-2012",
+      "pub_title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "pub_title_en": "Cassava Handbook, a reference manual 2012",
+      "year": 2012,
+      "title": "Cassava Agronomy: Land Preparation, Time and Method of Planting and Harvest, Plant Spacing and Weed Control",
+      "authors": "Tin Maung Aye",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ]
+    },
+    {
+      "id": "1kmD15_rd9lkgVeqKm2gkqeaWE8U0uJ-o",
+      "pub_id": "cassava-handbook-a-reference-manual-2012",
+      "pub_title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "pub_title_en": "Cassava Handbook, a reference manual 2012",
+      "year": 2012,
+      "title": "Cassava Agronomy: Intercropping Systems",
+      "authors": "Tin Maung Aye and Reinhardt H. Howeler",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ]
+    },
+    {
+      "id": "1_wkwjfuKlu8tMvZIc_cisYCHK2zWz9Uv",
+      "pub_id": "cassava-handbook-a-reference-manual-2012",
+      "pub_title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "pub_title_en": "Cassava Handbook, a reference manual 2012",
+      "year": 2012,
+      "title": "Cassava Leaf Production for Animal Feeding",
+      "authors": "Reinhardt H. Howeler",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ]
+    },
+    {
+      "id": "1_mFV7vkyVcOnpQEi0ywflBID41y7TaPP",
+      "pub_id": "cassava-handbook-a-reference-manual-2012",
+      "pub_title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "pub_title_en": "Cassava Handbook, a reference manual 2012",
+      "year": 2012,
+      "title": "Fresh and Ensiled Cassava Roots and Foliage for Swine and Ruminants",
+      "authors": "Julian Buitrago A.",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ]
+    },
+    {
+      "id": "1eQ6GkHrIx10jUnPhDkdu1XL470hTVPFW",
+      "pub_id": "cassava-handbook-a-reference-manual-2012",
+      "pub_title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "pub_title_en": "Cassava Handbook, a reference manual 2012",
+      "year": 2012,
+      "title": "Dry Cassava Root and Foliage Meal for Poultry, Swine and Ruminants",
+      "authors": "Julian Buitrago A.",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ]
+    },
+    {
+      "id": "1C15-uB3mxGXV8H6fSXfyCWFzRBPw9MRB",
+      "pub_id": "cassava-handbook-a-reference-manual-2012",
+      "pub_title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "pub_title_en": "Cassava Handbook, a reference manual 2012",
+      "year": 2012,
+      "title": "Recent Developments with Dried Cassava Root and Foliage Meal for Poultry and Swine",
+      "authors": "Julian Buitrago A.",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ]
+    },
+    {
+      "id": "1TS6Be2UFmhUvStVS1UvKofV7VduZOUZK",
+      "pub_id": "cassava-handbook-a-reference-manual-2012",
+      "pub_title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "pub_title_en": "Cassava Handbook, a reference manual 2012",
+      "year": 2012,
+      "title": "Use of Cassava for Small-scale Ethanol Production with Value-added By-products",
+      "authors": "Bernardo Ospina Patiño, Sonia Gallego Castillo, Harold Ospina Patiño and Jorge Luis Gil",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ]
+    },
+    {
+      "id": "1m1PBzTMAO0OH741b6Ze9rIvLUleDVrdN",
+      "pub_id": "integrated-cassava-based-cropping-systems",
+      "pub_title_vi": "Hệ thống canh tác tổng hợp dựa trên cây sắn",
+      "pub_title_en": "Integrated Cassava-Based Cropping Systems",
+      "year": 2003,
+      "title": "Background and General Methodology Used in the Nippon Foundation Project",
+      "authors": "Reinhardt H. Howeler",
+      "section": "",
+      "topics": [
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "cn",
+        "th",
+        "vn"
+      ]
+    },
+    {
+      "id": "1PZYuYz9HG79hWe2y3PqU9sztMO2FwSyi",
+      "pub_id": "integrated-cassava-based-cropping-systems",
+      "pub_title_vi": "Hệ thống canh tác tổng hợp dựa trên cây sắn",
+      "pub_title_en": "Integrated Cassava-Based Cropping Systems",
+      "year": 2003,
+      "title": "Adoption of New Technologies and their Impact on Cassava Production in China",
+      "authors": "Li Kaimian, Tian Yinong, Huang Jie, Ye Jianqiu and Li Jun",
+      "section": "China",
+      "topics": [
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "cn",
+        "th",
+        "vn"
+      ]
+    },
+    {
+      "id": "1s4ckEk6RWhQOK-i2_cjMHALkUmpUi1ww",
+      "pub_id": "integrated-cassava-based-cropping-systems",
+      "pub_title_vi": "Hệ thống canh tác tổng hợp dựa trên cây sắn",
+      "pub_title_en": "Integrated Cassava-Based Cropping Systems",
+      "year": 2003,
+      "title": "The FPR Project in Hainan Province of China",
+      "authors": "Huang Jie, Li Kaimian, Ye Jianqiu, Liu Guodao and R.H. Howeler",
+      "section": "China",
+      "topics": [
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "cn",
+        "th",
+        "vn"
+      ]
+    },
+    {
+      "id": "16d6FvUS_-FLBc8-IGXP5Nn_daveHZk6b",
+      "pub_id": "integrated-cassava-based-cropping-systems",
+      "pub_title_vi": "Hệ thống canh tác tổng hợp dựa trên cây sắn",
+      "pub_title_en": "Integrated Cassava-Based Cropping Systems",
+      "year": 2003,
+      "title": "The FPR Project in Guangxi Province of China",
+      "authors": "Tian Yinong and Li Jun",
+      "section": "China",
+      "topics": [
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "cn",
+        "th",
+        "vn"
+      ]
+    },
+    {
+      "id": "1fO8AdTlqMtT553qd-kgWQBg3RituL3du",
+      "pub_id": "integrated-cassava-based-cropping-systems",
+      "pub_title_vi": "Hệ thống canh tác tổng hợp dựa trên cây sắn",
+      "pub_title_en": "Integrated Cassava-Based Cropping Systems",
+      "year": 2003,
+      "title": "Farmer Participatory Research (FPR) and Extension (FPE) Methodologies Used in Thailand",
+      "authors": "Wilawan Vongkasem, Kaival Klakhaeng, Kitti Srakaew, Ratana Sevatasai, Watana Watananonta and R.H. Howeler",
+      "section": "Thailand",
+      "topics": [
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "cn",
+        "th",
+        "vn"
+      ]
+    },
+    {
+      "id": "1XyNSHSxbdOPaw7zRJhV6WqLAI1DMhJi3",
+      "pub_id": "integrated-cassava-based-cropping-systems",
+      "pub_title_vi": "Hệ thống canh tác tổng hợp dựa trên cây sắn",
+      "pub_title_en": "Integrated Cassava-Based Cropping Systems",
+      "year": 2003,
+      "title": "The Use of a Farmer Participatory Approach in Cassava Technology Transfer in Thailand",
+      "authors": "Banyat Vankaew, Preecha Petpraphai, Watana Watananonta, Wilawan Vongkasem and R.H. Howeler",
+      "section": "Thailand",
+      "topics": [
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "cn",
+        "th",
+        "vn"
+      ]
+    },
+    {
+      "id": "1fL6xFXLOBghNf5BDnlKn0vV6-RMgnFJF",
+      "pub_id": "integrated-cassava-based-cropping-systems",
+      "pub_title_vi": "Hệ thống canh tác tổng hợp dựa trên cây sắn",
+      "pub_title_en": "Integrated Cassava-Based Cropping Systems",
+      "year": 2003,
+      "title": "Adoption of New Technologies and their Impact on Cassava Production in Thailand",
+      "authors": "Watana Watananonta, Kaival Klakhaeng, Wilawan Vongkasem and R.H. Howeler",
+      "section": "Thailand",
+      "topics": [
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "cn",
+        "th",
+        "vn"
+      ]
+    },
+    {
+      "id": "1Awg-Aeg39bjViRpOkx-92qmnM3QTZnLM",
+      "pub_id": "integrated-cassava-based-cropping-systems",
+      "pub_title_vi": "Hệ thống canh tác tổng hợp dựa trên cây sắn",
+      "pub_title_en": "Integrated Cassava-Based Cropping Systems",
+      "year": 2003,
+      "title": "Working Together for Success in Thailand: A Case Study of Khut Dook “Cassava Development Village”",
+      "authors": "Surapong Charoenrath, Anurat Srisura, Kaival Klakhaeng and Watana Watananonta",
+      "section": "Thailand",
+      "topics": [
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "cn",
+        "th",
+        "vn"
+      ]
+    },
+    {
+      "id": "1urCYoI-fBu0ut1qb999G9B6Jqk9qNXlm",
+      "pub_id": "integrated-cassava-based-cropping-systems",
+      "pub_title_vi": "Hệ thống canh tác tổng hợp dựa trên cây sắn",
+      "pub_title_en": "Integrated Cassava-Based Cropping Systems",
+      "year": 2003,
+      "title": "Evolution of FPR Methodologies Used and Results Obtained in Vietnam",
+      "authors": "Tran Ngoc Ngoan",
+      "section": "Vietnam",
+      "topics": [
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "cn",
+        "th",
+        "vn"
+      ]
+    },
+    {
+      "id": "1NMagLl089z2x2QryhchXb9XuxgIGjUF5",
+      "pub_id": "integrated-cassava-based-cropping-systems",
+      "pub_title_vi": "Hệ thống canh tác tổng hợp dựa trên cây sắn",
+      "pub_title_en": "Integrated Cassava-Based Cropping Systems",
+      "year": 2003,
+      "title": "The FPR Cassava Project and its Impact in Thai Nguyen, Tuyen Quang and Phu Tho Provinces of North Vietnam",
+      "authors": "Nguyen The Dang, Nguyen Viet Hung, Nguyen Duc Nhuan, Thai Phien and Tran Minh Tien",
+      "section": "Vietnam",
+      "topics": [
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "cn",
+        "th",
+        "vn"
+      ]
+    },
+    {
+      "id": "12ejTwW118B0M41BHlX1DH4vCJ_Bm-ywg",
+      "pub_id": "integrated-cassava-based-cropping-systems",
+      "pub_title_vi": "Hệ thống canh tác tổng hợp dựa trên cây sắn",
+      "pub_title_en": "Integrated Cassava-Based Cropping Systems",
+      "year": 2003,
+      "title": "The FPR Cassava Project and its Impact in Ha Tay, Hoa Binh and Thanh Hoa Provinces of North Vietnam",
+      "authors": "Trinh Thi Phuong Loan, Thai Phien, Hoang Van Tat, Dao Huy Chien, Nguyen Hue, Nguyen Thi Bong and R.H. Howeler",
+      "section": "Vietnam",
+      "topics": [
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "cn",
+        "th",
+        "vn"
+      ]
+    },
+    {
+      "id": "14yreqMEr6Hc_Mi9gPGnVqi2aee1NHymP",
+      "pub_id": "integrated-cassava-based-cropping-systems",
+      "pub_title_vi": "Hệ thống canh tác tổng hợp dựa trên cây sắn",
+      "pub_title_en": "Integrated Cassava-Based Cropping Systems",
+      "year": 2003,
+      "title": "The FPR Cassava Project in Thua Thien-Hue Province of Central Vietnam",
+      "authors": "Nguyen Thi Cach",
+      "section": "Vietnam",
+      "topics": [
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "cn",
+        "th",
+        "vn"
+      ]
+    },
+    {
+      "id": "1PRxS3Kgf0TTog9JivY2XEubZQS1ZCq0a",
+      "pub_id": "integrated-cassava-based-cropping-systems",
+      "pub_title_vi": "Hệ thống canh tác tổng hợp dựa trên cây sắn",
+      "pub_title_en": "Integrated Cassava-Based Cropping Systems",
+      "year": 2003,
+      "title": "The FPR Cassava Project and its Impact on the Use of Ensiled Cassava Roots and Leaves for On-farm Pig Feeding in Central Vietnam",
+      "authors": "Nguyen Thi Hoa Ly, Dao Thi Phuong, Le Van Phuoc, Le Van An and R.H. Howeler",
+      "section": "Vietnam",
+      "topics": [
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "cn",
+        "th",
+        "vn"
+      ]
+    },
+    {
+      "id": "1hfJz4KNatTo2coacnTUSF9f2lFnBctmO",
+      "pub_id": "integrated-cassava-based-cropping-systems",
+      "pub_title_vi": "Hệ thống canh tác tổng hợp dựa trên cây sắn",
+      "pub_title_en": "Integrated Cassava-Based Cropping Systems",
+      "year": 2003,
+      "title": "The FPR Cassava Project and its Impact in South Vietnam",
+      "authors": "Nguyen Huu Hy, Tran Thi Dung, Nguyen Thi Sam, Tran Cong Khanh, Vo Van Tuan and Tong Quoc An",
+      "section": "Vietnam",
+      "topics": [
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "cn",
+        "th",
+        "vn"
+      ]
+    },
+    {
+      "id": "13OJ90CksN-hgVborF9yKh62F4Vs6Tnim",
+      "pub_id": "integrated-cassava-based-cropping-systems",
+      "pub_title_vi": "Hệ thống canh tác tổng hợp dựa trên cây sắn",
+      "pub_title_en": "Integrated Cassava-Based Cropping Systems",
+      "year": 2003,
+      "title": "Integration of Northern Upland Program with Farmer Participatory Research for Sustainable Cassava Production in North Vietnam",
+      "authors": "L.Q. Doanh, T.T.O. Loan, T.N. Ngoan, H.D. Tuan, N.V. Hung, D.H. Chien, H.V. Tat, L.Q. Thanh and D.Q. Minh",
+      "section": "Vietnam",
+      "topics": [
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "cn",
+        "th",
+        "vn"
+      ]
+    },
+    {
+      "id": "15QmoYAxNxhBfQdKUJteqO66aQ7irxiLn",
+      "pub_id": "integrated-cassava-based-cropping-systems",
+      "pub_title_vi": "Hệ thống canh tác tổng hợp dựa trên cây sắn",
+      "pub_title_en": "Integrated Cassava-Based Cropping Systems",
+      "year": 2003,
+      "title": "Results, Achievements and Impact of the Nippon Foundation Cassava Project",
+      "authors": "Reinhardt H. Howeler",
+      "section": "Vietnam",
+      "topics": [
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "cn",
+        "th",
+        "vn"
+      ]
+    },
+    {
+      "id": "1T233Gi6dGKP48k7ESxpbwyBiuwe-DoY8",
+      "pub_id": "use-of-cassava-roots-and-leaves-for-animal-feeding",
+      "pub_title_vi": "Sử dụng củ và lá sắn làm thức ăn chăn nuôi",
+      "pub_title_en": "Use of Cassava Roots and Leaves for Animal Feeding",
+      "year": 2005,
+      "title": "Cassava in Asia: Present Situation and its Future Potential",
+      "authors": "Reinhardt H. Howeler",
+      "section": "Cassava Production and Use in Asia",
+      "topics": [
+        "agronomy",
+        "processing",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "vn",
+        "id",
+        "kh",
+        "cn"
+      ]
+    },
+    {
+      "id": "170bMaN9xcZi1Qq8-SI-qwK8zIZx9rxrb",
+      "pub_id": "use-of-cassava-roots-and-leaves-for-animal-feeding",
+      "pub_title_vi": "Sử dụng củ và lá sắn làm thức ăn chăn nuôi",
+      "pub_title_en": "Use of Cassava Roots and Leaves for Animal Feeding",
+      "year": 2005,
+      "title": "Working with Farmers in Asia: Spreading New Varieties, Improved Practices …….. and New Hope",
+      "authors": "Reinhardt H. Howeler",
+      "section": "Cassava Production and Use in Asia",
+      "topics": [
+        "agronomy",
+        "processing",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "vn",
+        "id",
+        "kh",
+        "cn"
+      ]
+    },
+    {
+      "id": "1eyxZ520fSh4eP2b4q1JiWyr--z-7JHWR",
+      "pub_id": "use-of-cassava-roots-and-leaves-for-animal-feeding",
+      "pub_title_vi": "Sử dụng củ và lá sắn làm thức ăn chăn nuôi",
+      "pub_title_en": "Use of Cassava Roots and Leaves for Animal Feeding",
+      "year": 2005,
+      "title": "Cassava Leaf Production Research Conducted in Rayong and Khon Kaen, Thailand",
+      "authors": "Chalaem Martwana, Peaingphen Sarawat, Atchara Limsila, Saowaree Tangsakul, Chairote Wongwiwatchai, Suk Kebwai, Watana Watananonta and Reinhardt Howeler",
+      "section": "Cassava Leaf Production Practices",
+      "topics": [
+        "agronomy",
+        "processing",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "vn",
+        "id",
+        "kh",
+        "cn"
+      ]
+    },
+    {
+      "id": "1INoPZsM6RDO9apBSf8T3u_GwvHuwLk88",
+      "pub_id": "use-of-cassava-roots-and-leaves-for-animal-feeding",
+      "pub_title_vi": "Sử dụng củ và lá sắn làm thức ăn chăn nuôi",
+      "pub_title_en": "Use of Cassava Roots and Leaves for Animal Feeding",
+      "year": 2005,
+      "title": "Cassava Leaf Production Research in Vietnam",
+      "authors": "Nguyen Huu Hy, Nguyen Thi Cach and Tong Quoc An",
+      "section": "Cassava Leaf Production Practices",
+      "topics": [
+        "agronomy",
+        "processing",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "vn",
+        "id",
+        "kh",
+        "cn"
+      ]
+    },
+    {
+      "id": "1Gt1_UHVQmDYMnnd8kBqTE11wRjUQ0uEV",
+      "pub_id": "use-of-cassava-roots-and-leaves-for-animal-feeding",
+      "pub_title_vi": "Sử dụng củ và lá sắn làm thức ăn chăn nuôi",
+      "pub_title_en": "Use of Cassava Roots and Leaves for Animal Feeding",
+      "year": 2005,
+      "title": "Cassava Leaf and Forage Crops for Ruminant Feed in Cassava-Livestock Integrated Farming Systems",
+      "authors": "J. Wargiono",
+      "section": "Cassava Leaf Production Practices",
+      "topics": [
+        "agronomy",
+        "processing",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "vn",
+        "id",
+        "kh",
+        "cn"
+      ]
+    },
+    {
+      "id": "1wrJWsI05eMthzWJW1hfcQCE18pMPkxtg",
+      "pub_id": "use-of-cassava-roots-and-leaves-for-animal-feeding",
+      "pub_title_vi": "Sử dụng củ và lá sắn làm thức ăn chăn nuôi",
+      "pub_title_en": "Use of Cassava Roots and Leaves for Animal Feeding",
+      "year": 2005,
+      "title": "Characteristics and Management of Cassava Used for Animal Feeding",
+      "authors": "Julian A. Buitrago",
+      "section": "Use of Cassava Roots and Leaves for Feeding Ruminants",
+      "topics": [
+        "agronomy",
+        "processing",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "vn",
+        "id",
+        "kh",
+        "cn"
+      ]
+    },
+    {
+      "id": "1ki_zTl30wQP3T9LYQ6JSqLQWWMayrAeU",
+      "pub_id": "use-of-cassava-roots-and-leaves-for-animal-feeding",
+      "pub_title_vi": "Sử dụng củ và lá sắn làm thức ăn chăn nuôi",
+      "pub_title_en": "Use of Cassava Roots and Leaves for Animal Feeding",
+      "year": 2005,
+      "title": "Potential Uses of Cassava as Ruminant Feeds",
+      "authors": "Metha Wanapat",
+      "section": "Use of Cassava Roots and Leaves for Feeding Ruminants",
+      "topics": [
+        "agronomy",
+        "processing",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "vn",
+        "id",
+        "kh",
+        "cn"
+      ]
+    },
+    {
+      "id": "1zkjkDgB5e9Is7vUHK3ZLUhANn0HNrUo0",
+      "pub_id": "use-of-cassava-roots-and-leaves-for-animal-feeding",
+      "pub_title_vi": "Sử dụng củ và lá sắn làm thức ăn chăn nuôi",
+      "pub_title_en": "Use of Cassava Roots and Leaves for Animal Feeding",
+      "year": 2005,
+      "title": "Establishment and Development of Cassava-based Local Feed Resources for Smallholder Dairy Farmers in the Northeast of Thailand",
+      "authors": "M.Wanapat, Anan Petlum, C. Wachirapakorn, N. Wongnen, N. Chantaraprasan and D. Thong-untang",
+      "section": "Use of Cassava Roots and Leaves for Feeding Ruminants",
+      "topics": [
+        "agronomy",
+        "processing",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "vn",
+        "id",
+        "kh",
+        "cn"
+      ]
+    },
+    {
+      "id": "1cZqRxe-jt_s7h9RU8bz07EjBMD9jH0XJ",
+      "pub_id": "use-of-cassava-roots-and-leaves-for-animal-feeding",
+      "pub_title_vi": "Sử dụng củ và lá sắn làm thức ăn chăn nuôi",
+      "pub_title_en": "Use of Cassava Roots and Leaves for Animal Feeding",
+      "year": 2005,
+      "title": "Effect of Cassava Hay in High-Quality Feed Block as an Anthelmintic in Steers Grazing on Ruzi Grass",
+      "authors": "Metha Wanapat and Sittisak Khampa",
+      "section": "Use of Cassava Roots and Leaves for Feeding Ruminants",
+      "topics": [
+        "agronomy",
+        "processing",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "vn",
+        "id",
+        "kh",
+        "cn"
+      ]
+    },
+    {
+      "id": "1mXmkF6Kvk3hnkgPCDK5T27az6EMXBPhL",
+      "pub_id": "use-of-cassava-roots-and-leaves-for-animal-feeding",
+      "pub_title_vi": "Sử dụng củ và lá sắn làm thức ăn chăn nuôi",
+      "pub_title_en": "Use of Cassava Roots and Leaves for Animal Feeding",
+      "year": 2005,
+      "title": "Ensiled Cassava Tops Used as a Ruminant Feed",
+      "authors": "Ngo Van Man, Duong Nguyen Khang and Hans Wiktorsson",
+      "section": "Use of Cassava Roots and Leaves for Feeding Ruminants",
+      "topics": [
+        "agronomy",
+        "processing",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "vn",
+        "id",
+        "kh",
+        "cn"
+      ]
+    },
+    {
+      "id": "1ig7ccI6GxdeqO8r5j4ljXuAJ7qR6N6q2",
+      "pub_id": "use-of-cassava-roots-and-leaves-for-animal-feeding",
+      "pub_title_vi": "Sử dụng củ và lá sắn làm thức ăn chăn nuôi",
+      "pub_title_en": "Use of Cassava Roots and Leaves for Animal Feeding",
+      "year": 2005,
+      "title": "The Use of Cassava Roots and Leaves in Livestock Feeding in Indonesia",
+      "authors": "J. Marjuki, Soebarinoto and Wani Hadi Utomo",
+      "section": "Use of Cassava Roots and Leaves for Ruminant and Non-Ruminant Feeding",
+      "topics": [
+        "agronomy",
+        "processing",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "vn",
+        "id",
+        "kh",
+        "cn"
+      ]
+    },
+    {
+      "id": "1XkKBIkANM0N5qXYSaHk8orO-iVAI5j49",
+      "pub_id": "use-of-cassava-roots-and-leaves-for-animal-feeding",
+      "pub_title_vi": "Sử dụng củ và lá sắn làm thức ăn chăn nuôi",
+      "pub_title_en": "Use of Cassava Roots and Leaves for Animal Feeding",
+      "year": 2005,
+      "title": "Research on the Use of Cassava Leaves for Livestock Feeding in Cambodia",
+      "authors": "Khieu Borin, Chhay Ty, T.R. Preston and R.B. Ogle",
+      "section": "Use of Cassava Roots and Leaves for Ruminant and Non-Ruminant Feeding",
+      "topics": [
+        "agronomy",
+        "processing",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "vn",
+        "id",
+        "kh",
+        "cn"
+      ]
+    },
+    {
+      "id": "16Voyi5qsiAh95GW6cGbnDFdIOj3tvqHZ",
+      "pub_id": "use-of-cassava-roots-and-leaves-for-animal-feeding",
+      "pub_title_vi": "Sử dụng củ và lá sắn làm thức ăn chăn nuôi",
+      "pub_title_en": "Use of Cassava Roots and Leaves for Animal Feeding",
+      "year": 2005,
+      "title": "Advantages of Cassava in Animal Health Improvement",
+      "authors": "Uthai Kanto, Chanin Tirawattanawanich, Sukanya Juttupornpong, Suwanna Promthong and O. Moonthong",
+      "section": "Use of Cassava Roots and Leaves for Ruminant and Non-Ruminant Feeding",
+      "topics": [
+        "agronomy",
+        "processing",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "vn",
+        "id",
+        "kh",
+        "cn"
+      ]
+    },
+    {
+      "id": "1cjSB94jWjK-WNf2zRedheJGTYrhLbYuP",
+      "pub_id": "use-of-cassava-roots-and-leaves-for-animal-feeding",
+      "pub_title_vi": "Sử dụng củ và lá sắn làm thức ăn chăn nuôi",
+      "pub_title_en": "Use of Cassava Roots and Leaves for Animal Feeding",
+      "year": 2005,
+      "title": "Use of Cassava Root Meal and Leaf Silage for Animal Feeding in Yunnan Province of China",
+      "authors": "Liu Jianping and Tian Yinong",
+      "section": "Use of Cassava Roots and Leaves for Ruminant and Non-Ruminant Feeding",
+      "topics": [
+        "agronomy",
+        "processing",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "vn",
+        "id",
+        "kh",
+        "cn"
+      ]
+    },
+    {
+      "id": "1rg3WWnCiNd8nI8EWl8mqq_rNU_TSc6Nm",
+      "pub_id": "use-of-cassava-roots-and-leaves-for-animal-feeding",
+      "pub_title_vi": "Sử dụng củ và lá sắn làm thức ăn chăn nuôi",
+      "pub_title_en": "Use of Cassava Roots and Leaves for Animal Feeding",
+      "year": 2005,
+      "title": "Nutritive Value of Cassava Leaves for Monogastric Animals",
+      "authors": "Bui Huy Nhu Phuc, Brian Ogle and Jan Erik Lindberg",
+      "section": "Use of Cassava Roots and Leaves as well as Sweet Potato Leaves for Feeding Monogastric Animals",
+      "topics": [
+        "agronomy",
+        "processing",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "vn",
+        "id",
+        "kh",
+        "cn"
+      ]
+    },
+    {
+      "id": "1tamnVQc_wvm0xpRMRRzU8pVweFfI4DWQ",
+      "pub_id": "use-of-cassava-roots-and-leaves-for-animal-feeding",
+      "pub_title_vi": "Sử dụng củ và lá sắn làm thức ăn chăn nuôi",
+      "pub_title_en": "Use of Cassava Roots and Leaves for Animal Feeding",
+      "year": 2005,
+      "title": "The Use of Ensiled Cassava Roots for Crossbred (Large White x Mong Cai) Pigs in Central Vietnam",
+      "authors": "Nguyen Thi Loc",
+      "section": "Use of Cassava Roots and Leaves as well as Sweet Potato Leaves for Feeding Monogastric Animals",
+      "topics": [
+        "agronomy",
+        "processing",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "vn",
+        "id",
+        "kh",
+        "cn"
+      ]
+    },
+    {
+      "id": "1m360dMS2C1mhxCJRPKbx30ZdKd5jshdt",
+      "pub_id": "use-of-cassava-roots-and-leaves-for-animal-feeding",
+      "pub_title_vi": "Sử dụng củ và lá sắn làm thức ăn chăn nuôi",
+      "pub_title_en": "Use of Cassava Roots and Leaves for Animal Feeding",
+      "year": 2005,
+      "title": "The Use of Ensiled Cassava Roots and Leaves for On-farm Pig Feeding in Central Vietnam",
+      "authors": "Nguyen Thi Hoa Ly, Dao Thi Phuong, Le Van Phuoc, Le Van An and Reinhardt Howeler",
+      "section": "Use of Cassava Roots and Leaves as well as Sweet Potato Leaves for Feeding Monogastric Animals",
+      "topics": [
+        "agronomy",
+        "processing",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "vn",
+        "id",
+        "kh",
+        "cn"
+      ]
+    },
+    {
+      "id": "1zRJSkjH_PKcm9XoPweq9kgbAm1rObjxa",
+      "pub_id": "use-of-cassava-roots-and-leaves-for-animal-feeding",
+      "pub_title_vi": "Sử dụng củ và lá sắn làm thức ăn chăn nuôi",
+      "pub_title_en": "Use of Cassava Roots and Leaves for Animal Feeding",
+      "year": 2005,
+      "title": "Utilization of Sweet Potato Leaves Supplemented with Lysine and Methionine as Protein Source for Feeding Pigs",
+      "authors": "Le Van An",
+      "section": "Use of Cassava Roots and Leaves as well as Sweet Potato Leaves for Feeding Monogastric Animals",
+      "topics": [
+        "agronomy",
+        "processing",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "vn",
+        "id",
+        "kh",
+        "cn"
+      ]
+    },
+    {
+      "id": "1KXleo59oiNx8uY7gboeXSf0LxeE4MR5V",
+      "pub_id": "cassava-fact-sheets-for-laos",
+      "pub_title_vi": "Bộ tờ thông tin kỹ thuật sắn tại Lào",
+      "pub_title_en": "Cassava fact sheets for Laos",
+      "year": 2012,
+      "title": "Selection of appropriate land, land preparation and planting methods for Lao PDR",
+      "authors": "",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "la"
+      ]
+    },
+    {
+      "id": "1lppCf4hASwo9SdBIkjLwCIMXGRW2YbRD",
+      "pub_id": "cassava-fact-sheets-for-laos",
+      "pub_title_vi": "Bộ tờ thông tin kỹ thuật sắn tại Lào",
+      "pub_title_en": "Cassava fact sheets for Laos",
+      "year": 2012,
+      "title": "Improved Cassava Varieties for Smallholder Farmers in Lao PDR",
+      "authors": "",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "la"
+      ]
+    },
+    {
+      "id": "1nmQUYnMTUJ9m3Fp84Nzz4GKwb4dFvFEh",
+      "pub_id": "cassava-fact-sheets-for-laos",
+      "pub_title_vi": "Bộ tờ thông tin kỹ thuật sắn tại Lào",
+      "pub_title_en": "Cassava fact sheets for Laos",
+      "year": 2012,
+      "title": "Selection Storage and preparation of quality planting materials for Lao PDR",
+      "authors": "",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "la"
+      ]
+    },
+    {
+      "id": "1eINvNPjQxS7AKQJF3IkTDLNvS6z2fcSp",
+      "pub_id": "cassava-fact-sheets-for-laos",
+      "pub_title_vi": "Bộ tờ thông tin kỹ thuật sắn tại Lào",
+      "pub_title_en": "Cassava fact sheets for Laos",
+      "year": 2012,
+      "title": "Intercropping for food security weed control soil fertility improvement in Lao PDR",
+      "authors": "",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "la"
+      ]
+    },
+    {
+      "id": "12FMzIUY2h9D1QzmVndwkIvgArc1R5Ec-",
+      "pub_id": "cassava-fact-sheets-for-laos",
+      "pub_title_vi": "Bộ tờ thông tin kỹ thuật sắn tại Lào",
+      "pub_title_en": "Cassava fact sheets for Laos",
+      "year": 2012,
+      "title": "Balanced fertilizer application to maintain or improve soil fertility in Laos",
+      "authors": "",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "la"
+      ]
+    },
+    {
+      "id": "1lCS362sIIYyk5OqSHDXertzYSrPTmhtm",
+      "pub_id": "cassava-fact-sheets-for-laos",
+      "pub_title_vi": "Bộ tờ thông tin kỹ thuật sắn tại Lào",
+      "pub_title_en": "Cassava fact sheets for Laos",
+      "year": 2012,
+      "title": "Erosion control practices in Lao PDR",
+      "authors": "",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "la"
+      ]
+    },
+    {
+      "id": "1LG1TYIEBHhmqd822EEeNTYqxBzXgjmeB",
+      "pub_id": "cassava-fact-sheets-for-laos",
+      "pub_title_vi": "Bộ tờ thông tin kỹ thuật sắn tại Lào",
+      "pub_title_en": "Cassava fact sheets for Laos",
+      "year": 2012,
+      "title": "Emerging pests and diseases in Lao PDR",
+      "authors": "",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "la"
+      ]
+    },
+    {
+      "id": "1MEZheqM0c2U4ZUfawvEWoPChiTnMu5RH",
+      "pub_id": "cassava-fact-sheets-for-laos",
+      "pub_title_vi": "Bộ tờ thông tin kỹ thuật sắn tại Lào",
+      "pub_title_en": "Cassava fact sheets for Laos",
+      "year": 2012,
+      "title": "Crop duration and harvest practices in Lao PDR",
+      "authors": "",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "la"
+      ]
+    },
+    {
+      "id": "1yExxNxb_uhTm-FyE5zOJL4trivAjEdpE",
+      "pub_id": "cassava-fact-sheets-for-laos",
+      "pub_title_vi": "Bộ tờ thông tin kỹ thuật sắn tại Lào",
+      "pub_title_en": "Cassava fact sheets for Laos",
+      "year": 2012,
+      "title": "Does cassava degrade soils in Lao PDR",
+      "authors": "",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "la"
+      ]
+    },
+    {
+      "id": "1c0ahEuq3cX8yCitQ-ffX9MN-qYjK5_2z",
+      "pub_id": "cassava-fact-sheets-for-laos",
+      "pub_title_vi": "Bộ tờ thông tin kỹ thuật sắn tại Lào",
+      "pub_title_en": "Cassava fact sheets for Laos",
+      "year": 2012,
+      "title": "Use of roots and leaves for feeding various animals in Lao PDR",
+      "authors": "",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "la"
+      ]
+    },
+    {
+      "id": "1qEGA6WjBTM_3Ga6BCbt5wE1_lGSvQNp5",
+      "pub_id": "cassava-fact-sheets-for-cambodia",
+      "pub_title_vi": "Bộ tờ thông tin kỹ thuật sắn tại Campuchia",
+      "pub_title_en": "Cassava fact sheets for Cambodia",
+      "year": 2012,
+      "title": "Improved cassava varieties for smallholder farmers in Cambodia",
+      "authors": "",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "kh"
+      ]
+    },
+    {
+      "id": "18Q_gVPu6YHSRAZ0mspsiN7JlVd7g7JI6",
+      "pub_id": "cassava-fact-sheets-for-cambodia",
+      "pub_title_vi": "Bộ tờ thông tin kỹ thuật sắn tại Campuchia",
+      "pub_title_en": "Cassava fact sheets for Cambodia",
+      "year": 2012,
+      "title": "Selection Storage and preparation of quality planting materials in Cambodia",
+      "authors": "",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "kh"
+      ]
+    },
+    {
+      "id": "1FHaFgQ11M6WagHM34hk3jWQPjUX9B5xW",
+      "pub_id": "cassava-fact-sheets-for-cambodia",
+      "pub_title_vi": "Bộ tờ thông tin kỹ thuật sắn tại Campuchia",
+      "pub_title_en": "Cassava fact sheets for Cambodia",
+      "year": 2012,
+      "title": "Selection of appropriate land, land preparation and planting methods in Cambodia",
+      "authors": "",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "kh"
+      ]
+    },
+    {
+      "id": "1WCnvo-g4clqVfOHhXvWtGKS1Wv9lEMyx",
+      "pub_id": "cassava-fact-sheets-for-cambodia",
+      "pub_title_vi": "Bộ tờ thông tin kỹ thuật sắn tại Campuchia",
+      "pub_title_en": "Cassava fact sheets for Cambodia",
+      "year": 2012,
+      "title": "Intercropping for food security weed control soil fertility improvement in Cambodia",
+      "authors": "",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "kh"
+      ]
+    },
+    {
+      "id": "14rA-TgJNfbeN77KqC_S1pTUXcuxshlQr",
+      "pub_id": "cassava-fact-sheets-for-cambodia",
+      "pub_title_vi": "Bộ tờ thông tin kỹ thuật sắn tại Campuchia",
+      "pub_title_en": "Cassava fact sheets for Cambodia",
+      "year": 2012,
+      "title": "Crop duration and harvest practices in Cambodia",
+      "authors": "",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "kh"
+      ]
+    },
+    {
+      "id": "1vyKxWPieWLFjRW2NpYa26Q2tfaTTIR9s",
+      "pub_id": "cassava-fact-sheets-for-cambodia",
+      "pub_title_vi": "Bộ tờ thông tin kỹ thuật sắn tại Campuchia",
+      "pub_title_en": "Cassava fact sheets for Cambodia",
+      "year": 2012,
+      "title": "Does cassava degrade soils in Cambodia",
+      "authors": "",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "kh"
+      ]
+    },
+    {
+      "id": "1rZFnTYsIxHHgH8wVKm0bLD6iSTew9lIe",
+      "pub_id": "cassava-fact-sheets-for-cambodia",
+      "pub_title_vi": "Bộ tờ thông tin kỹ thuật sắn tại Campuchia",
+      "pub_title_en": "Cassava fact sheets for Cambodia",
+      "year": 2012,
+      "title": "Balanced fertilizer application to maintain or improve soil fertility in Cambodia",
+      "authors": "",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "kh"
+      ]
+    },
+    {
+      "id": "1a_QL-6IKgcM96NzKuG8tY0fdbA75Ogr1",
+      "pub_id": "cassava-fact-sheets-for-cambodia",
+      "pub_title_vi": "Bộ tờ thông tin kỹ thuật sắn tại Campuchia",
+      "pub_title_en": "Cassava fact sheets for Cambodia",
+      "year": 2012,
+      "title": "Emerging pests and diseases in Cambodia",
+      "authors": "",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "kh"
+      ]
+    },
+    {
+      "id": "1AwdlID8wtvW5hSJBdWXdmNdytM2itG64",
+      "pub_id": "cassava-fact-sheets-for-cambodia",
+      "pub_title_vi": "Bộ tờ thông tin kỹ thuật sắn tại Campuchia",
+      "pub_title_en": "Cassava fact sheets for Cambodia",
+      "year": 2012,
+      "title": "Use of roots and leaves for feeding various animals in Cambodia",
+      "authors": "",
+      "section": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "kh"
+      ]
+    }
+  ],
+  "gene_families": [
+    {
+      "id": "fam_starch",
+      "title_vi": "Họ gen tổng hợp & chuyển hóa tinh bột (Starch & Sucrose)",
+      "title_en": "Starch & Sucrose Biosynthesis Gene Family",
+      "keywords": "tinh bot starch synthase amylose sucrose glucan gbss sbe agpase",
+      "count": 223,
+      "samples": [
+        {
+          "uid": "110609003",
+          "name": "LOC110609003",
+          "chromosome": "2",
+          "description": "granule-bound starch enzyme tổng hợp (synthase) 1, thuộc lục lạp/amyloplastic-like (granule-bound starch synthase 1, chloroplastic/amyloplastic-like)"
+        },
+        {
+          "uid": "110614985",
+          "name": "LOC110614985",
+          "chromosome": "5",
+          "description": "1,4-alpha-glucan-branching enzyme 1, thuộc lục lạp/amyloplastic (1,4-alpha-glucan-branching enzyme 1, chloroplastic/amyloplastic)"
+        },
+        {
+          "uid": "110601941",
+          "name": "LOC110601941",
+          "chromosome": "1",
+          "description": "soluble starch enzyme tổng hợp (synthase) 1, thuộc lục lạp/amyloplastic (soluble starch synthase 1, chloroplastic/amyloplastic)"
+        },
+        {
+          "uid": "122724701",
+          "name": "LOC122724701",
+          "chromosome": "9",
+          "description": "1,4-alpha-glucan-branching enzyme 3, thuộc lục lạp/amyloplastic-like (1,4-alpha-glucan-branching enzyme 3, chloroplastic/amyloplastic-like)"
+        },
+        {
+          "uid": "122723227",
+          "name": "LOC122723227",
+          "chromosome": "3",
+          "description": "glucan endo-1,3-beta-glucosidase 5-like"
+        },
+        {
+          "uid": "122723111",
+          "name": "LOC122723111",
+          "chromosome": "2",
+          "description": "alpha-1,4 glucan phosphorylase L isozyme, thuộc lục lạp/amyloplastic-like (alpha-1,4 glucan phosphorylase L isozyme, chloroplastic/amyloplastic-like)"
+        }
+      ]
+    },
+    {
+      "id": "fam_disease_resistance",
+      "title_vi": "Họ gen kháng bệnh thực vật (Disease Resistance / NBS-LRR / PR)",
+      "title_en": "Plant Disease Resistance (NBS-LRR / R-genes / PR) Family",
+      "keywords": "khang benh disease resistance nbs lrr r-gene wrky pathogenesis immunity",
+      "count": 678,
+      "samples": [
+        {
+          "uid": "110631349",
+          "name": "LOC110631349",
+          "chromosome": "14",
+          "description": "probable WRKY transcription yếu tố 41 (probable WRKY transcription factor 41)"
+        },
+        {
+          "uid": "110631303",
+          "name": "LOC110631303",
+          "chromosome": "14",
+          "description": "probable WRKY transcription yếu tố 14 (probable WRKY transcription factor 14)"
+        },
+        {
+          "uid": "110630726",
+          "name": "LOC110630726",
+          "chromosome": "14",
+          "description": "probable WRKY transcription yếu tố 27 (probable WRKY transcription factor 27)"
+        },
+        {
+          "uid": "110630562",
+          "name": "LOC110630562",
+          "chromosome": "13",
+          "description": "WRKY transcription yếu tố 1 (WRKY transcription factor 1)"
+        },
+        {
+          "uid": "110630526",
+          "name": "LOC110630526",
+          "chromosome": "1",
+          "description": "probable WRKY transcription yếu tố 4 (probable WRKY transcription factor 4)"
+        },
+        {
+          "uid": "110630278",
+          "name": "LOC110630278",
+          "chromosome": "13",
+          "description": "probable WRKY transcription yếu tố 75 (probable WRKY transcription factor 75)"
+        }
+      ]
+    },
+    {
+      "id": "fam_drought_stress",
+      "title_vi": "Họ gen chống chịu hạn & stress phi sinh học (Drought / Heat / Salt)",
+      "title_en": "Drought, Heat & Abiotic Stress Response Genes",
+      "keywords": "chiu han drought heat shock stress phi sinh hoc aba dreb aquaporin lea",
+      "count": 232,
+      "samples": [
+        {
+          "uid": "110627150",
+          "name": "LOC110627150",
+          "chromosome": "11",
+          "description": "ABSCISIC ACID-INSENSITIVE 5-like protein 1"
+        },
+        {
+          "uid": "110623725",
+          "name": "LOC110623725",
+          "chromosome": "9",
+          "description": "protein ABSCISIC ACID-INSENSITIVE 5"
+        },
+        {
+          "uid": "110621747",
+          "name": "LOC110621747",
+          "chromosome": "8",
+          "description": "protein ABSCISIC ACID-INSENSITIVE 5"
+        },
+        {
+          "uid": "110614882",
+          "name": "LOC110614882",
+          "chromosome": "5",
+          "description": "ABSCISIC ACID-INSENSITIVE 5-like protein 5"
+        },
+        {
+          "uid": "110612512",
+          "name": "LOC110612512",
+          "chromosome": "4",
+          "description": "ABSCISIC ACID-INSENSITIVE 5-like protein 1"
+        },
+        {
+          "uid": "110606524",
+          "name": "LOC110606524",
+          "chromosome": "18",
+          "description": "ABSCISIC ACID-INSENSITIVE 5-like protein 3"
+        }
+      ]
+    },
+    {
+      "id": "fam_sugar_transporter",
+      "title_vi": "Họ gen vận chuyển đường (SWEET / Sugar Transporters)",
+      "title_en": "Sugar Transporter (SWEET / SUT / STP) Gene Family",
+      "keywords": "van chuyen duong sugar transporter sweet sucrose phloem sink",
+      "count": 68,
+      "samples": [
+        {
+          "uid": "110631146",
+          "name": "LOC110631146",
+          "chromosome": "14",
+          "description": "bidirectional sugar protein vận chuyển SWEET10 (bidirectional sugar transporter SWEET10)"
+        },
+        {
+          "uid": "110629811",
+          "name": "LOC110629811",
+          "chromosome": "13",
+          "description": "bidirectional sugar protein vận chuyển N3 (bidirectional sugar transporter N3)"
+        },
+        {
+          "uid": "110629324",
+          "name": "LOC110629324",
+          "chromosome": "1",
+          "description": "bidirectional sugar protein vận chuyển SWEET4 (bidirectional sugar transporter SWEET4)"
+        },
+        {
+          "uid": "110627906",
+          "name": "LOC110627906",
+          "chromosome": "12",
+          "description": "bidirectional sugar protein vận chuyển N3 (bidirectional sugar transporter N3)"
+        },
+        {
+          "uid": "110621928",
+          "name": "LOC110621928",
+          "chromosome": "9",
+          "description": "bidirectional sugar protein vận chuyển SWEET16 (bidirectional sugar transporter SWEET16)"
+        },
+        {
+          "uid": "110621421",
+          "name": "LOC110621421",
+          "chromosome": "8",
+          "description": "bidirectional sugar protein vận chuyển SWEET16 (bidirectional sugar transporter SWEET16)"
+        }
+      ]
+    },
+    {
+      "id": "fam_cyanogenesis",
+      "title_vi": "Họ gen tổng hợp & phân giải Cyanogenic (HCN / Cytochrome P450)",
+      "title_en": "Cyanogenic Glucoside & Cytochrome P450 Gene Family",
+      "keywords": "doc to hcn cyanide linamarin cytochrome p450 cyp79d1 cyp79d2 glucosidase",
+      "count": 415,
+      "samples": [
+        {
+          "uid": "110630413",
+          "name": "LOC110630413",
+          "chromosome": "13",
+          "description": "(S)-hydroxynitrile lyase-like"
+        },
+        {
+          "uid": "110619850",
+          "name": "LOC110619850",
+          "chromosome": "7",
+          "description": "beta-glucosidase 12"
+        },
+        {
+          "uid": "122724866",
+          "name": "LOC122724866",
+          "chromosome": "10",
+          "description": "cytochrome P450 90A1-like"
+        },
+        {
+          "uid": "122724813",
+          "name": "LOC122724813",
+          "chromosome": "10",
+          "description": "cytochrome P450 714C2-like"
+        },
+        {
+          "uid": "122724065",
+          "name": "LOC122724065",
+          "chromosome": "7",
+          "description": "beta-glucosidase 24-like"
+        },
+        {
+          "uid": "122724053",
+          "name": "LOC122724053",
+          "chromosome": "7",
+          "description": "beta-glucosidase 12-like"
+        }
+      ]
+    },
+    {
+      "id": "fam_photosynthesis",
+      "title_vi": "Họ gen quang hợp & cố định carbon (Photosynthesis / RuBisCO)",
+      "title_en": "Photosynthesis & Carbon Fixation Gene Family",
+      "keywords": "quang hop photosynthesis chlorophyll rubisco rbcs lhcb carbon fixation",
+      "count": 92,
+      "samples": [
+        {
+          "uid": "110616119",
+          "name": "RBCS",
+          "chromosome": "5",
+          "description": "ribulose bisphosphate enzyme carboxylase small tiểu đơn vị, thuộc lục lạp-like (ribulose bisphosphate carboxylase small subunit, chloroplastic-like)"
+        },
+        {
+          "uid": "6000069",
+          "name": "psbN",
+          "chromosome": "Unplaced",
+          "description": "hệ quang hợp II protein N (photosystem II protein N)"
+        },
+        {
+          "uid": "6000067",
+          "name": "psbL",
+          "chromosome": "Unplaced",
+          "description": "hệ quang hợp II protein L (photosystem II protein L)"
+        },
+        {
+          "uid": "6000057",
+          "name": "ycf4",
+          "chromosome": "Unplaced",
+          "description": "hệ quang hợp I assembly protein Ycf4 (photosystem I assembly protein Ycf4)"
+        },
+        {
+          "uid": "6000052",
+          "name": "psbK",
+          "chromosome": "Unplaced",
+          "description": "hệ quang hợp II protein K (photosystem II protein K)"
+        },
+        {
+          "uid": "6000044",
+          "name": "psbD",
+          "chromosome": "Unplaced",
+          "description": "hệ quang hợp II protein D2 (photosystem II protein D2)"
+        }
+      ]
+    },
+    {
+      "id": "fam_transcription_factors",
+      "title_vi": "Họ nhân tố phiên mã điều hòa sinh trưởng (MYB / NAC / bHLH / AP2)",
+      "title_en": "Major Transcription Factors (MYB / NAC / bHLH / AP2-ERF)",
+      "keywords": "nhan to phien ma transcription factor myb nac bhlh erf ap2 dieu hoa gen",
+      "count": 525,
+      "samples": [
+        {
+          "uid": "110613723",
+          "name": "LOC110613723",
+          "chromosome": "4",
+          "description": "ethylene-responsive transcription yếu tố RAP2-12 (ethylene-responsive transcription factor RAP2-12)"
+        },
+        {
+          "uid": "110629328",
+          "name": "LOC110629328",
+          "chromosome": "13",
+          "description": "ethylene-responsive transcription yếu tố 9 (ethylene-responsive transcription factor 9)"
+        },
+        {
+          "uid": "110629541",
+          "name": "LOC110629541",
+          "chromosome": "13",
+          "description": "NAC vùng (domain)-containing protein 73 (NAC domain-containing protein 73)"
+        },
+        {
+          "uid": "110628027",
+          "name": "LOC110628027",
+          "chromosome": "12",
+          "description": "NAC vùng (domain)-containing protein 73 (NAC domain-containing protein 73)"
+        },
+        {
+          "uid": "110627976",
+          "name": "LOC110627976",
+          "chromosome": "12",
+          "description": "NAC vùng (domain)-containing protein 104 (NAC domain-containing protein 104)"
+        },
+        {
+          "uid": "110613036",
+          "name": "LOC110613036",
+          "chromosome": "1",
+          "description": "NAC vùng (domain)-containing protein 41 (NAC domain-containing protein 41)"
+        }
+      ]
+    }
+  ],
   "curated": [
     {
       "id": "genomics_reference_v8",
@@ -2569,11 +8895,11 @@
     {
       "id": "genomics_cmd2_resistance",
       "category": "genomics",
-      "title_vi": "Locus kháng bệnh khảm lá sắn CMD2 trên nhiễm sắc thể số 12",
-      "title_en": "CMD2 Cassava Mosaic Disease Resistance Locus on Chromosome 12",
-      "keywords": "CMD2 MeCMD2 chromosome 12 NST 12 khang kham la SLCMV mosaic resistance marker S12_7926132 TMEB419 HN1 HN3 HN5",
-      "content_vi": "### Locus kháng bệnh khảm lá sắn `CMD2`\n\n- **Vị trí hệ gen:** Định vị trên **Nhiễm sắc thể số 12 (Chromosome 12)** của hệ gen *Manihot esculenta*, liên kết chặt với các chỉ thị phân tử như `S12_7926132`.\n- **Cơ chế di truyền:** Locus trội tự nhiên giúp cây sắn kháng mạnh các chủng virus gây bệnh khảm lá (CMD / SLCMV) mà không làm giảm năng suất củ.\n- **Ứng dụng chọn giống tại Việt Nam:** Được chuyển nạp thông qua lai hữu tính và chọn lọc bằng chỉ thị phân tử (MAS) để phát triển các giống sắn kháng CMD như **HN1, HN3, HN5** (nguồn gốc từ dòng TMEB419/TME3 của IITA-CIAT).",
-      "content_en": "### `CMD2` Cassava Mosaic Disease Resistance Locus\n\n- **Genomic location:** Mapped to **Chromosome 12** of *Manihot esculenta* (closely linked to SNP markers such as `S12_7926132`).\n- **Genetics:** A major dominant resistance locus conferring strong protection against cassava mosaic begomoviruses (including SLCMV).\n- **Breeding impact:** Deployed via marker-assisted selection (MAS) in Vietnam and Southeast Asia to breed CMD-resistant cultivars such as **HN1, HN3, and HN5**."
+      "title_vi": "Locus kháng bệnh khảm lá sắn CMD2 (gen MePOLD1) trên nhiễm sắc thể số 12",
+      "title_en": "CMD2 Cassava Mosaic Disease Resistance Locus (MePOLD1) on Chromosome 12",
+      "keywords": "CMD2 MeCMD2 MePOLD1 110628780 chromosome 12 NST 12 khang kham la SLCMV mosaic resistance marker S12_7926132 TMEB419 HN1 HN3 HN5 Lim 2022",
+      "content_vi": "### Locus kháng bệnh khảm lá sắn `CMD2` (Gen ứng viên `MePOLD1`)\n\n- **Vị trí hệ gen & GeneID:** Định vị trên **Nhiễm sắc thể số 12 (Chromosome 12)**, liên kết chặt với chỉ thị `S12_7926132`. Nghiên cứu của *Lim và cs. (2022, Nature Communications)* xác định gen ứng viên là **`MePOLD1`** (GeneID: `110628780` — DNA polymerase delta subunit 1).\n- **Cơ chế di truyền:** Locus trội tự nhiên giúp cây sắn kháng mạnh các chủng virus gây bệnh khảm lá (CMD / SLCMV) mà không làm giảm năng suất củ.\n- **Ứng dụng chọn giống tại Việt Nam:** Được chuyển nạp qua lai hữu tính và chọn lọc bằng chỉ thị phân tử (MAS) để tạo các giống sắn kháng CMD chủ lực như **HN1, HN3, HN5** (nguồn gốc dòng TMEB419/TME3).",
+      "content_en": "### `CMD2` Cassava Mosaic Disease Resistance Locus (`MePOLD1`)\n\n- **Genomic location & GeneID:** Mapped to **Chromosome 12** (linked to marker `S12_7926132`). *Lim et al. (2022, Nature Communications)* identified **`MePOLD1`** (GeneID: `110628780`, DNA polymerase delta subunit 1) as the causal resistance gene.\n- **Genetics:** Dominant resistance locus conferring strong field resistance against cassava mosaic begomoviruses (including SLCMV).\n- **Breeding impact:** Deployed via marker-assisted selection (MAS) in Vietnam and Southeast Asia in cultivars such as **HN1, HN3, and HN5**."
     },
     {
       "id": "genomics_megbss1_starch",
@@ -2619,6 +8945,51 @@
       "keywords": "BLAST primer PCR IGV.js batch lookup workspace FASTA tra cuu gen cong cu huong dan",
       "content_vi": "### Các công cụ sinh tin học tích hợp trên Cassava Hub\n\n- **Tra cứu Gen (`/tra-cuu-gen`):** Tìm kiếm 36.299 gen sắn theo tên (`MeGBSS1`, `SWEET`), mô tả (`starch synthase`), mã Locus (`LOC110609003`), hoặc lọc theo 18 nhiễm sắc thể.\n- **Local BLAST (`/blast`):** So sánh trình tự DNA/CDS trực tiếp với 29.735 trình tự mã hóa RefSeq của sắn ngay trên máy chủ, không cần chờ NCBI.\n- **Thiết kế mồi PCR (`/thiet-ke-moi`):** Tự động tính Tm, %GC, kiểm tra dimer/hairpin và kiểm tra độ đặc hiệu mồi trên toàn bộ hệ gen sắn.\n- **Trình duyệt hệ gen IGV.js & Workspace:** Xem trực quan vị trí gen, tải nhanh hàng loạt trình tự FASTA và trích dẫn chuẩn **APA / BibTeX / RIS**.",
       "content_en": "### Bioinformatics Tools on Cassava Hub\n\n- **Gene Lookup (`/tra-cuu-gen`):** Search 36,299 cassava genes by symbol (`MeGBSS1`, `SWEET`), description (`starch synthase`), Locus ID (`LOC110609003`), or browse all 18 chromosomes.\n- **Local BLAST (`/blast`):** Fast local sequence alignment against 29,735 RefSeq cassava coding sequences.\n- **PCR Primer Design (`/thiet-ke-moi`):** Calculates Tm, GC%, secondary structures, and checks genome-wide amplicon specificity.\n- **IGV.js, Workspace & Citations:** Visualize loci, bulk-export FASTA files, and export **APA / BibTeX / RIS** citations."
+    },
+    {
+      "id": "agronomy_planting_technique",
+      "category": "agronomy",
+      "title_vi": "Kỹ thuật trồng sắn, thời vụ, chọn hom giống và mật độ chuẩn",
+      "title_en": "Cassava Cultivation, Planting Seasons, Stake Selection, and Spacing",
+      "keywords": "ky thuat trong san thoi vu mat do khoang cach chon hom giong cham soc dat trong lam dat vun goc",
+      "content_vi": "### Kỹ thuật Trồng & Chăm sóc Sắn Chuẩn Khoa học\n\n1. **Thời vụ trồng theo vùng sinh thái Việt Nam:**\n   - *Miền Bắc & Bắc Trung Bộ:* Trồng vụ Xuân (tháng 1–3 dương lịch), thu hoạch tháng 10–12.\n   - *Tây Nguyên & Duyên hải Nam Trung Bộ:* Trồng đầu mùa mưa (tháng 4–5).\n   - *Đông Nam Bộ (Tây Ninh, Đồng Nai, Bình Phước):* Vụ chính đầu mùa mưa (tháng 4–6) và vụ Đông Xuân trên đất chủ động nước (tháng 10–11).\n2. **Tiêu chuẩn chọn & cắt hom giống:** Chọn thân bánh tẻ (8–12 tháng tuổi) từ ruộng **sạch bệnh hoàn toàn**, đường kính hom 2–3 cm, chặt dài **15–20 cm** có **5–7 mắt mầm** khỏe, vết cắt phẳng không dập vỏ.\n3. **Mật độ & khoảng cách trồng:** Phổ biến **0,8 m × 1,0 m** (~12.500 cây/ha) với giống ít phân cành (KM419, KM94) hoặc **1,0 m × 1,0 m** (~10.000 cây/ha) với đất tốt/giống tán rộng.\n4. **Làm cỏ & chăm sóc:** Làm cỏ sạch trong **60 ngày đầu** (giai đoạn quyết định hình thành củ); kết hợp vun gốc nhẹ giúp thoát nước và hạn chế đổ ngã.",
+      "content_en": "### Scientific Cassava Cultivation & Planting Guide\n\n1. **Planting seasons in Vietnam:** North/North-Central (Jan–Mar), Central Highlands (Apr–May, start of rainy season), Southeast Vietnam (Apr–Jun main crop; Oct–Nov irrigated winter-spring crop).\n2. **Stake selection:** Harvest mature stems (8–12 months old) from **disease-free fields**, 2–3 cm diameter, cut **15–20 cm** long with **5–7 healthy nodes**.\n3. **Spacing & density:** **0.8 m × 1.0 m** (~12,500 plants/ha) for erect/non-branching cultivars (KM419, KM94) or **1.0 m × 1.0 m** (~10,000 plants/ha) on fertile soils.\n4. **Weed control:** Keep fields weed-free during the critical **first 60 days** after planting when storage root initiation occurs."
+    },
+    {
+      "id": "agronomy_fertilizer_soil",
+      "category": "agronomy",
+      "title_vi": "Quy trình bón phân cân đối N-P-K và chống xói mòn đất trồng sắn",
+      "title_en": "Balanced N-P-K Fertilization and Soil Conservation for Cassava",
+      "keywords": "bon phan phan bon NPK dam lan kali phan huu co xoi mon dat doc trong xen dau lac ngo cai tao dat",
+      "content_vi": "### Quy trình Bón phân Cân đối & Bảo vệ Đất Trồng Sắn\n\n- **Nhu cầu dinh dưỡng đặc thù:** Cây sắn hút rất nhiều **Kali (K)** để tổng hợp và vận chuyển tinh bột về củ (tỷ lệ khuyến nghị thường giàu K, cân đối N-P-K khoảng `80–100 kg N : 40–60 kg P₂O₅ : 80–120 kg K₂O / ha` tùy độ phì đất, kết hợp **5–10 tấn phân hữu cơ/chuồng hoai mục**).\n- **Chia đợt bón hiệu quả:**\n  1. *Bón lót:* 100% phân hữu cơ + 100% Lân (P) + 20–30% Đạm (N) + 20–30% Kali (K).\n  2. *Bón thúc đợt 1 (30–45 ngày sau trồng):* 40% N + 30–40% K kết hợp làm cỏ lần 1.\n  3. *Bón thúc đợt 2 (60–90 ngày sau trồng):* Phần N và K còn lại để nuôi củ, tăng hàm lượng tinh bột.\n- **Chống thoái hóa & xói mòn đất dốc:** Trồng sắn theo đường đồng mức, trồng băng cỏ chắn xói mòn (cỏ vetiver/paspalum) và **trồng xen đậu phộng, đậu xanh hoặc đậu đen** giúp cố định đạm sinh học và giữ ẩm mặt đất.",
+      "content_en": "### Balanced Fertilization & Soil Conservation in Cassava\n\n- **Nutrient balance:** Cassava has a high demand for **Potassium (K)** to drive starch synthesis and root bulking. Typical balanced rates are `80–100 kg N : 40–60 kg P₂O₅ : 80–120 kg K₂O / ha` plus **5–10 t/ha composted organic manure**.\n- **Split application:** Basal (100% organic + 100% P + 20–30% N/K), 1st top-dressing at 30–45 DAP (40% N + 30–40% K), 2nd top-dressing at 60–90 DAP (remaining N & K).\n- **Erosion control on slopes:** Plant along contours, establish grass contour hedgerows, and intercrop with legumes (groundnut, mungbean) to fix nitrogen and protect topsoil."
+    },
+    {
+      "id": "postharvest_ppd_storage",
+      "category": "postharvest",
+      "title_vi": "Hiện tượng chỉ xanh / Thối sinh lý sau thu hoạch (PPD) và cách bảo quản củ & hom sắn",
+      "title_en": "Post-harvest Physiological Deterioration (PPD) and Cassava Root/Stake Storage",
+      "keywords": "PPD chi xanh thoi sinh ly sau thu hoach bao quan cu bao quan hom giong scopoletin ROS oxy hoa thu hoach che bien",
+      "content_vi": "### Hiện tượng Chỉ xanh / Thối sinh lý sau thu hoạch (PPD)\n\n- **Bản chất khoa học:** Củ sắn tươi hư hỏng rất nhanh trong vòng **24–72 giờ** sau khi thu hoạch do **PPD (*Post-harvest Physiological Deterioration*)** — hiện tượng stress oxy hóa nội sinh (tích tụ gốc tự do **ROS** và hợp chất phenolic **scopoletin** làm các bó mạch củ chuyển màu xanh đen/nâu), sau đó mới bị nấm/vi khuẩn thứ cấp xâm nhập gây thối.\n- **Biện pháp giảm thiểu PPD:**\n  - Thu hoạch đúng độ chín (9–11 tháng), tránh làm trầy xước cơ học củ.\n  - Vận chuyển và chế biến (băm lát phơi khô, nghiền tinh bột) ngay trong vòng **24–48 giờ** sau nhổ.\n  - Bảo quản củ tươi ngắn ngày bằng tráng sáp (waxing), bảo quản lạnh/độ ẩm cao hoặc chọn giống có hàm lượng beta-carotene/chất chống oxy hóa cao.\n- **Bảo quản hom giống qua mùa khô/đông:** Bó đứng thân sắn còn nguyên dài nơi râm mát, thoáng gió, tránh ẩm ướt gây nấm mốc và chỉ chặt hom ngay trước khi trồng.",
+      "content_en": "### Post-harvest Physiological Deterioration (PPD) & Storage\n\n- **Biology:** Fresh cassava roots deteriorate within **24–72 hours** after harvest due to **PPD** — an oxidative stress cascade involving **ROS** and **scopoletin** accumulation causing blue-black vascular streaking, followed by microbial decay.\n- **Mitigation:** Minimize mechanical wounding at harvest, process roots (chipping/drying or starch extraction) within **24–48 hours**, or apply waxing/cold-storage for fresh markets.\n- **Stake storage:** Store full-length stems upright in cool, shaded, well-ventilated areas and cut stakes immediately before planting."
+    },
+    {
+      "id": "biotech_breeding_tissue_culture",
+      "category": "genomics",
+      "title_vi": "Công nghệ sinh học sắn: Nuôi cấy mô sạch bệnh, MAS, Genomic Selection và CRISPR/Cas9",
+      "title_en": "Cassava Biotechnology: Meristem Culture, MAS, Genomic Selection, and CRISPR/Cas9",
+      "keywords": "nuoi cay mo meristem tissue culture chon giong MAS Genomic Selection CRISPR Cas9 chinh sua gen cong nghe sinh hoc nhan giong sach benh",
+      "content_vi": "### Công nghệ Sinh học & Chọn giống Sắn Hiện đại\n\n1. **Nuôi cấy mô đỉnh sinh trưởng (*Meristem culture*):** Kết hợp xử lý nhiệt (*thermotherapy*) giúp loại bỏ hoàn toàn virus khảm lá (SLCMV) và nấm chổi rồng (*Ceratobasidium theobromae*), tạo nguồn cây mẹ siêu nguyên chủng sạch bệnh.\n2. **Chọn lọc bằng chỉ thị phân tử (MAS):** Sử dụng chỉ thị SNP liên kết locus **`CMD2` (`MePOLD1`)** trên NST 12 giúp sàng lọc sớm cây con kháng bệnh khảm lá ngay ở giai đoạn vườn ươm.\n3. **Chọn lọc hệ gen (*Genomic Selection*):** Dự đoán giá trị giống (GEBV) cho các tính trạng đa gen như năng suất củ, hàm lượng tinh bột và chất khô, rút ngắn chu kỳ chọn giống từ 8–10 năm xuống còn 3–5 năm.\n4. **Chỉnh sửa gen CRISPR/Cas9:** Đã thành công trên các gen mục tiêu như **`MeGBSS1`** (tạo sắn nếp không amylose), **`CYP79D1/CYP79D2`** (giảm mạnh độc tố HCN) và vùng promoter **`MeSWEET10a`** (tăng kháng bệnh bạc lá CBB).",
+      "content_en": "### Modern Cassava Biotechnology & Breeding\n\n1. **Meristem culture & thermotherapy:** Eliminates SLCMV and vascular pathogens (*Ceratobasidium theobromae*) to establish certified clean foundation seed.\n2. **Marker-Assisted Selection (MAS):** Uses chromosome-12 SNP markers linked to **`CMD2` (`MePOLD1`)** to screen CMD resistance at the seedling stage.\n3. **Genomic Selection (GS):** Predicts genomic breeding values for complex traits (yield, dry matter, starch), shortening breeding cycles.\n4. **CRISPR/Cas9 genome editing:** Demonstrated on **`MeGBSS1`** (amylose-free waxy starch), **`CYP79D1/CYP79D2`** (low-cyanide cassava), and **`MeSWEET10a`** promoter (CBB resistance)."
+    },
+    {
+      "id": "vietnam_regions_varieties",
+      "category": "agronomy",
+      "title_vi": "Chọn giống sắn phù hợp theo từng vùng sinh thái trọng điểm tại Việt Nam",
+      "title_en": "Regional Cassava Variety Recommendations Across Vietnam",
+      "keywords": "vung trong tay ninh dong nai binh phuoc gia lai dak lak tay nguyen son la yen bai mien bac dong nam bo chon giong phu hop",
+      "content_vi": "### Gợi ý Chọn giống Sắn theo Vùng Sinh thái Việt Nam\n\n- **Đông Nam Bộ (Tây Ninh, Đồng Nai, Bình Phước — vùng áp lực dịch CMD cao):** Ưu tiên tuyệt đối các giống kháng/chống chịu bệnh khảm lá như **HN1, HN3, HN5, KM505**; hạn chế trồng mới giống mẫn cảm như KM94, KM419 bằng hom không rõ nguồn gốc.\n- **Tây Nguyên (Gia Lai, Đắk Lắk, Kon Tum — diện tích lớn, đất đỏ bazan):** Phù hợp các giống năng suất và tinh bột cao như **KM140, KM419, KM98-5, HN5** (kết hợp hom sạch bệnh và bón phân cân đối K).\n- **Trung du & Miền núi phía Bắc (Sơn La, Yên Bái, Phú Thọ — đất dốc, có mùa đông lạnh):** Chọn giống chịu hạn, chịu đất nghèo dinh dưỡng, thu hoạch linh hoạt như **KM94, KM98-7, Sa21-12, BK** kết hợp trồng xen đậu lạc chống xói mòn.\n- **Duyên hải Nam Trung Bộ & Bắc Trung Bộ:** Ưu tiên giống ngắn ngày, chịu hạn tốt như **KM140, KM98-1, HN3**.",
+      "content_en": "### Regional Cassava Variety Recommendations in Vietnam\n\n- **Southeast Vietnam (Tay Ninh, Dong Nai, Binh Phuoc — high CMD pressure):** Prioritize CMD-resistant varieties (**HN1, HN3, HN5, KM505**) with certified clean stakes.\n- **Central Highlands (Gia Lai, Dak Lak, Kon Tum — basalt soils):** High-yield, high-starch lines (**KM140, KM419, KM98-5, HN5**) with balanced potassium fertilization.\n- **Northern Midlands & Mountains (Son La, Yen Bai, Phu Tho — sloped soils):** Drought-tolerant, adaptable varieties (**KM94, KM98-7, BK**) intercropped with legumes.\n- **Central Coast:** Early-bulking, drought-tolerant cultivars (**KM140, KM98-1, HN3**)."
     }
   ]
 }
