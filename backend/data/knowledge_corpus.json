@@ -1,0 +1,2624 @@
+{
+  "version": 1,
+  "varieties": [
+    {
+      "id": 1,
+      "name": "KM 94",
+      "name_en": "KM 94",
+      "origin_vi": "Giống Kasetsart 50 của Thái Lan, mã gốc MKUC 28-77-3, nhập năm 1990 qua chương trình Thái Lan và CIAT",
+      "origin_en": "The Thai variety Kasetsart 50, original code MKUC 28-77-3, introduced in 1990 through the Thai and CIAT programme",
+      "creator_vi": "Trung tâm Nghiên cứu Nông nghiệp Hưng Lộc, Viện Khoa học Kỹ thuật Nông nghiệp Miền Nam",
+      "creator_en": "Hung Loc Agricultural Research Centre, Institute of Agricultural Sciences for Southern Vietnam",
+      "year": "1995",
+      "yield_str": "28.3 - 43.5",
+      "yield_min": 28.3,
+      "yield_max": 43.5,
+      "starch_str": "27.9 - 29.7",
+      "starch_min": 27.9,
+      "starch_max": 29.7,
+      "characteristics_vi": "Giống chủ lực của ngành sắn Việt Nam từ cuối thập niên 90. Đây chính là giống KU 50 của Thái Lan được đặt tên lại khi công nhận ở Việt Nam.\n\n• Nguồn gốc: Nhập năm 1990 từ chương trình chọn giống Thái Lan và CIAT, công nhận năm 1995.\n• Nông học: Thời gian sinh trưởng 9 đến 11 tháng. Củ đẹp, ruột trắng, hom giống tốt, chống chịu khá với sâu bệnh chính và thích nghi với điều kiện bất lợi.\n• Năng suất: Trung bình 39,6 tấn/ha củ tươi, 28,9% tinh bột và 40,2% chất khô qua 18 khảo nghiệm vùng năm 1997 và 1998.\n• Lan rộng: Riêng KM 94 và các giống mới khác đã phủ khoảng 60.000 ha năm 2000 và 94.500 ha năm 2002, gần một phần ba diện tích sắn cả nước.\n• Lưu ý: Hàm lượng HCN trong củ cao hơn KM 140, nên dùng cho chế biến hơn là ăn tươi. Giống mẫn cảm với bệnh khảm lá sắn.",
+      "characteristics_en": "The backbone of Vietnamese cassava since the late 1990s. It is the Thai variety KU 50, renamed when it was released in Vietnam.\n\n• Origin: Introduced in 1990 from the Thai and CIAT breeding programme and released in 1995.\n• Agronomy: Grows for 9 to 11 months. Good root shape, white flesh and good stake quality, tolerant to the main pests and diseases and well adapted to poor conditions.\n• Yield: On average 39.6 t/ha of fresh roots, 28.9% starch and 40.2% dry matter across 18 regional trials in 1997 and 1998.\n• Spread: KM 94 and the other new varieties covered about 60,000 ha in 2000 and 94,500 ha in 2002, close to a third of Vietnam's cassava area.\n• Note: Its roots contain more HCN than KM 140, so it suits processing better than fresh eating. It is susceptible to cassava mosaic disease."
+    },
+    {
+      "id": 2,
+      "name": "KM 140",
+      "name_en": "KM 140",
+      "origin_vi": "Lai hữu tính KM 98-1 x KM 36, lai năm 1998. KM 36 là dòng Xanh Vĩnh Phú 2",
+      "origin_en": "Cross of KM 98-1 x KM 36 made in 1998. KM 36 is the clone Xanh Vinh Phu 2",
+      "creator_vi": "Trung tâm Nghiên cứu Nông nghiệp Hưng Lộc và Đại học Nông Lâm TP. Hồ Chí Minh",
+      "creator_en": "Hung Loc Agricultural Research Centre and Nong Lam University, Ho Chi Minh City",
+      "year": "2007",
+      "yield_str": "33.0 - 42.5",
+      "yield_min": 33.0,
+      "yield_max": 42.5,
+      "starch_str": "25.6 - 30.4",
+      "starch_min": 25.6,
+      "starch_max": 30.4,
+      "characteristics_vi": "Giống lai trong nước, công nhận ở Nam Bộ năm 2007 và cho năng suất cao hơn KM 94 trong nhiều khảo nghiệm.\n\n• Nguồn gốc: Con lai giữa KM 98-1 và KM 36, tức Xanh Vĩnh Phú 2, tổ hợp lai năm 1998.\n• Nông học: Thời gian sinh trưởng 8 đến 10 tháng. Dạng cây đẹp, hom giống tốt, chỉ số thu hoạch khoảng 0,65 và chống chịu sâu bệnh tốt.\n• Thu sớm: Trồng đầu mùa mưa, thu ở 8 tháng đạt 28,4% tinh bột, cao hơn KM 94 cùng thời điểm là 26,2%.\n• Ứng dụng: HCN trong củ khoảng 106 mg/kg chất khô, thấp hơn KM 94, nên có thể dùng ăn tươi lẫn chế biến. Được trồng xen với ngô trong các mô hình ở Đồng Nai.",
+      "characteristics_en": "A Vietnamese hybrid released in the south in 2007 that outyielded KM 94 in many trials.\n\n• Origin: A cross between KM 98-1 and KM 36, also called Xanh Vinh Phu 2, made in 1998.\n• Agronomy: Grows for 8 to 10 months. Good plant type and stake quality, a harvest index of about 0.65 and good resistance to pests and diseases.\n• Early harvest: Planted at the start of the rains and harvested at 8 months it reached 28.4% starch, against 26.2% for KM 94.\n• Uses: Root HCN of about 106 mg/kg dry matter, lower than KM 94, so it can be eaten fresh as well as processed. Used in cassava and maize intercropping trials in Dong Nai."
+    },
+    {
+      "id": 3,
+      "name": "KM 419",
+      "name_en": "KM 419",
+      "origin_vi": "Lai hữu tính BKA900 x dòng tự thụ của KM 98-5",
+      "origin_en": "Cross of BKA900 x a selfed line of KM 98-5",
+      "creator_vi": "Đại học Nông Lâm TP. Hồ Chí Minh và Viện Khoa học Kỹ thuật Nông nghiệp Miền Nam",
+      "creator_en": "Nong Lam University, Ho Chi Minh City and the Institute of Agricultural Sciences for Southern Vietnam",
+      "year": "2013",
+      "yield_str": "38.0 - 55.0",
+      "yield_min": 38.0,
+      "yield_max": 55.0,
+      "starch_str": "28.0 - 30.0",
+      "starch_min": 28.0,
+      "starch_max": 30.0,
+      "characteristics_vi": "Giống sắn đột phá mang lại năng suất sinh khối và củ tươi cao kỷ lục tại Việt Nam.\n\n• Hình thái: Thân cây vươn thẳng tắp, gần như không phân cành (hoặc phân cành rất muộn), giúp tăng mật độ trồng lên tới 12.000 cây/ha. Lá to, xanh đậm, sinh khối lá lớn.\n• Nông học: Năng suất củ tươi có thể đạt ngưỡng 55 tấn/ha ở điều kiện thâm canh tốt. Thời gian thu hoạch rất linh hoạt, có thể nhổ sớm ở tháng thứ 7 mà vẫn cho bột khá.\n• Kháng bệnh: Hơi mẫn cảm với bệnh chổi rồng (Witches' Broom) và Khảm lá (CMD).\n• Ứng dụng: Củ khổng lồ, là lựa chọn số 1 cho các nhà máy sắn lát xuất khẩu và chế biến thức ăn chăn nuôi quy mô công nghiệp.",
+      "characteristics_en": "Breakthrough cassava variety brings record high biomass and fresh tuber yields in Vietnam.\n\n• Morphology: The tree trunk stretches straight, with almost no branches (or very late branching), helping to increase planting density up to 12,000 trees/ha. Large, dark green leaves, large leaf biomass.\n• Agronomy: Fresh tuber yield can reach 55 tons/ha under good intensive farming conditions. Harvest time is very flexible, you can pluck it as early as 7 months and still produce good powder.\n• Disease resistance: Slightly susceptible to Witches' Broom and Mosaic Leaf Disease (CMD).\n• Application: Giant tubers, the number 1 choice for export cassava chip factories and industrial-scale animal feed processing."
+    },
+    {
+      "id": 4,
+      "name": "KM 505",
+      "name_en": "KM 505",
+      "origin_vi": "Lai hữu tính KM 140 x KM 94",
+      "origin_en": "Sexual hybrid KM 140 x KM 94",
+      "creator_vi": "Viện Di truyền Nông nghiệp (AGI)",
+      "creator_en": "Agricultural Genetics Institute (AGI)",
+      "year": "2020",
+      "yield_str": "35.0 - 45.0",
+      "yield_min": 35.0,
+      "yield_max": 45.0,
+      "starch_str": "27.0 - 28.0",
+      "starch_min": 27.0,
+      "starch_max": 28.0,
+      "characteristics_vi": "Giống chiến lược thế hệ mới được tung ra nhằm đối phó với đại dịch Khảm lá sắn đang tàn phá.\n\n• Hình thái: Dáng cây lai giữa KM140 và KM94, phân cành bậc 1 ở độ cao 80-90cm. Tán lá xum xuê, cuống xanh viền đỏ.\n• Nông học: Hệ rễ phát triển mạnh, củ ăn sâu và phình to đều. Thích ứng mạnh với vùng đất pha cát ở Tây Ninh và Bình Phước.\n• Kháng bệnh: Mang gen kháng (chống chịu) bệnh Khảm lá (CMD) ở mức độ vừa đến khá. Khi bị nhiễm, lá chỉ nhăn nhẹ chứ không teo tóp, cây vẫn tạo củ bình thường.\n• Ứng dụng: Đảm bảo sinh kế cho nông dân vùng dịch, cân bằng giữa năng suất và sự an toàn sinh học.",
+      "characteristics_en": "The new generation strategic variety was launched in response to the devastating Cassava Leaf Mosaic epidemic.\n\n• Morphology: Plant shape is a cross between KM140 and KM94, with first-order branches at a height of 80-90cm. Lush foliage, green stems with red edges.\n• Agronomy: The root system develops strongly, the tubers penetrate deeply and swell evenly. Strongly adapted to sandy soils in Tay Ninh and Binh Phuoc.\n• Disease resistance: Carrying the gene for resistance (tolerance) to Mosaic Leaf Disease (CMD) at a moderate to high level. When infected, the leaves only slightly wrinkle, not shriveled, and the plant still produces tubers normally.\n• Application: Ensuring livelihoods for farmers in epidemic areas, balancing productivity and biosecurity."
+    },
+    {
+      "id": 5,
+      "name": "Rayong 9",
+      "name_en": "Rayong 9",
+      "origin_vi": "Lai tạo từ tổ hợp CMR 31-19-23 x OY 1",
+      "origin_en": "Hybrid from the combination CMR 31-19-23 x OY 1",
+      "creator_vi": "Cục Nông nghiệp Thái Lan (DOA)",
+      "creator_en": "Thailand Department of Agriculture (DOA)",
+      "year": "2005",
+      "yield_str": "30.0 - 40.0",
+      "yield_min": 30.0,
+      "yield_max": 40.0,
+      "starch_str": "29.0 - 32.0",
+      "starch_min": 29.0,
+      "starch_max": 32.0,
+      "characteristics_vi": "Giống sắn Thái Lan nổi tiếng thế giới với danh hiệu 'Siêu tinh bột'.\n\n• Hình thái: Cây mọc thẳng, cao trên 2m, không phân cành. Lá có 5-7 thùy, mỏng và hẹp.\n• Nông học: Điểm đặc biệt nhất là hàm lượng tinh bột có thể chạm mức 32% (rất hiếm có). Sinh trưởng tốt nhất vào đầu mùa mưa.\n• Kháng bệnh: Kháng tốt bệnh bạc lá vi khuẩn (CBB) và đốm nâu. Mẫn cảm nhẹ với rệp sáp bột hồng.\n• Ứng dụng: Rất cứng và đắng do hàm lượng mủ cao. Tuyệt đối không dùng để luộc ăn. Chủ yếu xuất khẩu tinh bột biến tính (Modified Starch) chất lượng cao.",
+      "characteristics_en": "Thai cassava variety is world famous with the title 'Super Starch'.\n\n• Morphology: The tree grows straight, over 2m high, without branches. Leaves have 5-7 lobes, thin and narrow.\n• Agronomy: The most special feature is that the starch content can reach 32% (very rare). Best growth at the beginning of the rainy season.\n• Disease resistance: Good resistance to bacterial leaf blight (CBB) and brown spot. Slightly sensitive to pink mealybug.\n• Application: Very hard and bitter due to high latex content. Absolutely do not use it to boil and eat. Mainly exporting high quality Modified Starch."
+    },
+    {
+      "id": 6,
+      "name": "KU 50 (Kasetsart 50)",
+      "name_en": "KU 50 (Kasetsart 50)",
+      "origin_vi": "Lai tạo từ tổ hợp Rayong 1 x Rayong 90",
+      "origin_en": "Bred from Rayong 1 x Rayong 90 combination",
+      "creator_vi": "Đại học Kasetsart (Thái Lan)",
+      "creator_en": "Kasetsart University (Thailand)",
+      "year": "1992",
+      "yield_str": "30.0 - 42.0",
+      "yield_min": 30.0,
+      "yield_max": 42.0,
+      "starch_str": "26.0 - 28.0",
+      "starch_min": 26.0,
+      "starch_max": 28.0,
+      "characteristics_vi": "Huyền thoại sắn của Châu Á, là vật liệu gốc cho rất nhiều thế hệ lai tạo sau này.\n\n• Hình thái: Dáng cây to khỏe, thân nhám, màu nâu xanh. Phân cành bậc 1 rất cao. Sức sống mãnh liệt.\n• Nông học: Thích nghi vô song với mọi điều kiện từ khô hạn khốc liệt đến đất nghèo kiệt quệ. Nếu thiếu nước, cây tự rụng bớt lá để bảo vệ củ.\n• Kháng bệnh: Kháng sâu đục thân và các loại nấm rễ.\n• Ứng dụng: Phổ cập rộng rãi toàn khu vực tiểu vùng sông Mekong. Tạo ra hàng triệu USD doanh thu từ xuất khẩu sắn lát.",
+      "characteristics_en": "The legendary cassava of Asia is the source material for many future generations of hybridization.\n\n• Morphology: Big and strong tree shape, rough trunk, greenish brown color. Level 1 branching is very high. Intense vitality.\n• Agronomy: Unrivaled adaptation to all conditions from severe drought to exhausted poor soils. If there is a lack of water, the plant will lose its leaves to protect the tuber.\n• Disease resistance: Resistant to stem borers and mycorrhizal fungi.\n• Application: Widely spread throughout the Mekong sub-region. Generate millions of dollars in revenue from exporting cassava chips."
+    },
+    {
+      "id": 7,
+      "name": "HN 3",
+      "name_en": "HN 3",
+      "origin_vi": "Chọn lọc từ tập đoàn giống nhập nội",
+      "origin_en": "Selected from a group of imported varieties",
+      "creator_vi": "Trung tâm Nghiên cứu Nông nghiệp Hưng Lộc",
+      "creator_en": "Hung Loc Agricultural Research Center",
+      "year": "2018",
+      "yield_str": "35.0 - 42.0",
+      "yield_min": 35.0,
+      "yield_max": 42.0,
+      "starch_str": "27.5 - 28.5",
+      "starch_min": 27.5,
+      "starch_max": 28.5,
+      "characteristics_vi": "Giống mới đang dần chiếm lĩnh diện tích tại khu vực Đông Nam Bộ.\n\n• Hình thái: Thân lóng ngắn, nhặt mắt, dự trữ lượng lớn tinh bột trong hom giống giúp nảy mầm nhanh chớp nhoáng (chỉ sau 5-7 ngày).\n• Nông học: Tạo củ tập trung, vỏ củ mỏng, dễ thu hoạch bằng máy kéo cơ giới mà không bị gãy vỡ củ.\n• Kháng bệnh: Thể hiện tính kháng vi-rút khảm lá ở mức độ đồng ruộng tốt. Lá giữ được màu xanh đen đến tận khi thu hoạch.\n• Ứng dụng: Phù hợp cho mô hình canh tác cánh đồng mẫu lớn, kết hợp cơ giới hóa toàn diện.",
+      "characteristics_en": "New varieties are gradually taking over the area in the Southeast region.\n\n• Morphology: The stem is short, has no eyes, and stores a large amount of starch in the cuttings to help germinate quickly (after only 5-7 days).\n• Agronomy: Creates concentrated tubers, thin skin, easy to harvest with motorized tractors without breaking the tubers.\n• Disease resistance: Shows good resistance to leaf mosaic virus at field level. The leaves retain their dark green color until harvest.\n• Application: Suitable for large-scale field farming models, combined with comprehensive mechanization."
+    },
+    {
+      "id": 8,
+      "name": "HN 5",
+      "name_en": "HN 5",
+      "origin_vi": "Chọn lọc từ tập đoàn giống lai",
+      "origin_en": "Selected from a group of hybrid varieties",
+      "creator_vi": "Trung tâm Nghiên cứu Nông nghiệp Hưng Lộc",
+      "creator_en": "Hung Loc Agricultural Research Center",
+      "year": "2020",
+      "yield_str": "38.0 - 45.0",
+      "yield_min": 38.0,
+      "yield_max": 45.0,
+      "starch_str": "28.0 - 29.5",
+      "starch_min": 28.0,
+      "starch_max": 29.5,
+      "characteristics_vi": "Biến thể ưu tú với khả năng sinh khối cực kỳ mạnh mẽ.\n\n• Hình thái: Tán lá rậm rạp như một chiếc ô khổng lồ, che phủ hoàn toàn mặt đất chỉ sau 3 tháng trồng.\n• Nông học: Giữ ẩm đất rất tốt nhờ bóng râm của tán, tiết kiệm chi phí làm cỏ cho nông dân. Năng suất sinh học (thân lá) và năng suất củ đều đạt đỉnh.\n• Kháng bệnh: Hạn chế được sự bùng phát của nhện đỏ (do môi trường rợp bóng làm giảm nhiệt độ bề mặt đất).\n• Ứng dụng: Toàn năng. Có thể ủ chua thân lá làm thức ăn cho bò sữa, và bán củ cho nhà máy tinh bột.",
+      "characteristics_en": "Elite variant with extremely strong biomass ability.\n\n• Appearance: Dense foliage like a giant umbrella, completely covering the ground after only 3 months of planting.\n• Agronomy: Maintains soil moisture very well thanks to canopy shade, saving weeding costs for farmers. Biological productivity (leaf stems) and tuber productivity both peaked.\n• Disease resistance: Limits red spider outbreaks (because shady environments reduce soil surface temperatures).\n• Application: Omnipotent. You can ferment the stems and leaves as food for dairy cows, and sell the tubers to starch factories."
+    },
+    {
+      "id": 9,
+      "name": "TME 419",
+      "name_en": "TME 419",
+      "origin_vi": "Nguồn gen bản địa Landrace",
+      "origin_en": "Landrace indigenous genetic resources",
+      "creator_vi": "IITA (Viện Nghiên cứu Nông nghiệp Nhiệt đới Quốc tế)",
+      "creator_en": "IITA (International Institute for Tropical Agriculture)",
+      "year": "1998",
+      "yield_str": "25.0 - 35.0",
+      "yield_min": 25.0,
+      "yield_max": 35.0,
+      "starch_str": "22.0 - 25.0",
+      "starch_min": 22.0,
+      "starch_max": 25.0,
+      "characteristics_vi": "Cứu tinh của Châu Phi trước đại dịch Khảm lá sắn Châu Phi (ACMD).\n\n• Hình thái: Dáng cao lêu nghêu đặc trưng của sắn hoang dã. Vỏ lụa của củ có màu hồng nhạt rất đẹp.\n• Nông học: Năng suất không quá cao nhưng cực kỳ ổn định qua các mùa vụ và miễn nhiễm hoàn toàn với các tác động của thời tiết thất thường.\n• Kháng bệnh: Sở hữu gen kháng CMD trội (CMD2), bảo vệ cây 100% trước virus.\n• Ứng dụng: Mềm, bở, hàm lượng độc tố HCN cực thấp. Rất được phụ nữ Tây Phi ưa chuộng để giã làm bột Gari và bánh Fufu truyền thống.",
+      "characteristics_en": "Africa's savior before the African Cassava Mosaic Mosaic (ACMD) pandemic.\n\n• Morphology: Lanky appearance typical of wild cassava. The silk skin of the tuber has a very beautiful light pink color.\n• Agronomy: Productivity is not too high but extremely stable throughout the seasons and completely immune to the effects of erratic weather.\n• Disease resistance: Possessing a dominant CMD resistance gene (CMD2), protects plants 100% against viruses.\n• Application: Soft, friable, extremely low HCN toxin content. Very popular with West African women for pounding Gari powder and traditional Fufu cakes."
+    },
+    {
+      "id": 10,
+      "name": "TMS 30572",
+      "name_en": "TMS 30572",
+      "origin_vi": "Lai giống cổ điển",
+      "origin_en": "Classic crossbreeding",
+      "creator_vi": "IITA (Nigeria)",
+      "creator_en": "IITA (Nigeria)",
+      "year": "1977",
+      "yield_str": "20.0 - 30.0",
+      "yield_min": 20.0,
+      "yield_max": 30.0,
+      "starch_str": "20.0 - 24.0",
+      "starch_min": 20.0,
+      "starch_max": 24.0,
+      "characteristics_vi": "Biểu tượng của cuộc cách mạng xanh tại lục địa đen.\n\n• Hình thái: Cây phân cành rất thấp và rộng, tạo thành dạng bụi xum xuê.\n• Nông học: Phát triển mạnh trên nền đất feralit đỏ vàng, chịu được mưa dầm rề rã vùng nhiệt đới xích đạo.\n• Kháng bệnh: Kháng đa yếu tố: Bạc lá vi khuẩn (CBB), Khảm lá (CMD), và Bệnh thán thư.\n• Ứng dụng: Giống sắn an ninh lương thực. Củ có thể chứa độc tố HCN, cần chế biến đúng cách trước khi ăn. Hom giống dễ bảo quản.",
+      "characteristics_en": "Symbol of the green revolution on the dark continent.\n\n• Morphology: The tree branches very low and wide, forming a luxuriant bush.\n• Agronomy: Grows strongly on red-yellow feralit soil, can withstand heavy rain in the equatorial tropics.\n• Disease resistance: Multifactor resistance: Bacterial leaf blight (CBB), Mosaic leaf blight (CMD), and Anthracnose.\n• Application: Cassava varieties for food security. Roots may contain toxic HCN and must be properly processed before eating. Seed cuttings are easy to preserve."
+    },
+    {
+      "id": 11,
+      "name": "HL 23",
+      "name_en": "HL 23",
+      "origin_vi": "Chọn lọc từ tập đoàn giống sắn địa phương",
+      "origin_en": "Selected from the local cassava germplasm collection",
+      "creator_vi": "Trung tâm Nghiên cứu Nông nghiệp Hưng Lộc",
+      "creator_en": "Hung Loc Agricultural Research Centre",
+      "year": "1993",
+      "yield_str": "22.0 - 26.0",
+      "yield_min": 22.0,
+      "yield_max": 26.0,
+      "starch_str": "25.0 - 27.5",
+      "starch_min": 25.0,
+      "starch_max": 27.5,
+      "characteristics_vi": "Một trong ba giống HL được chọn ở Hưng Lộc giai đoạn 1986 đến 1993 và là giống chính ở Nam Bộ trước khi có KM 94.\n\n• Nguồn gốc: Chọn lọc từ tập đoàn giống địa phương, không phải giống lai.\n• Lan rộng: HL 20, HL 23 và HL 24 từng được trồng khoảng 70.000 đến 80.000 ha mỗi năm ở miền Nam.\n• Nông học: Thời gian sinh trưởng 8 đến 12 tháng. Trong 18 khảo nghiệm vùng năm 1997 và 1998 đạt 23,7 tấn/ha, 25,4% tinh bột.\n• Vai trò: Dùng làm giống đối chứng để đánh giá các giống mới. Các giống KM cho năng suất cao hơn HL 23 khoảng 8 đến 10 tấn/ha và tinh bột cao hơn khoảng 3%.",
+      "characteristics_en": "One of three HL varieties selected at Hung Loc between 1986 and 1993, and the main southern variety before KM 94.\n\n• Origin: Selected from the local germplasm collection, not a hybrid.\n• Spread: HL 20, HL 23 and HL 24 were planted on about 70,000 to 80,000 ha a year in the south.\n• Agronomy: Grows for 8 to 12 months. Across 18 regional trials in 1997 and 1998 it gave 23.7 t/ha and 25.4% starch.\n• Role: Used as the check for new varieties. The KM varieties yielded about 8 to 10 t/ha more than HL 23, with about 3% more starch."
+    },
+    {
+      "id": 12,
+      "name": "HL 20",
+      "name_en": "HL 20",
+      "origin_vi": "Chọn lọc từ tập đoàn giống sắn địa phương",
+      "origin_en": "Selected from the local cassava germplasm collection",
+      "creator_vi": "Trung tâm Nghiên cứu Nông nghiệp Hưng Lộc",
+      "creator_en": "Hung Loc Agricultural Research Centre",
+      "year": "1990",
+      "yield_str": "22.0 - 28.0",
+      "yield_min": 22.0,
+      "yield_max": 28.0,
+      "starch_str": "24.0 - 26.0",
+      "starch_min": 24.0,
+      "starch_max": 26.0,
+      "characteristics_vi": "Giống 'chạy lụt' lừng danh của đồng bào miền Trung.\n\n• Nông học: Điểm đặc sắc là thời gian sinh trưởng cực ngắn (thu hoạch ở 6.5 - 7 tháng). Giúp nông dân kịp thu hoạch chạy lũ trước tháng 10 Âm lịch.\n• Kháng bệnh: Thân mọng nước nhưng chịu ngập úng nhẹ trong 3-5 ngày không thối rễ.\n• Ứng dụng: Lựa chọn số một cho cơ cấu mùa vụ hẹp tại Duyên hải miền Trung.",
+      "characteristics_en": "The famous 'flood running' variety of the people of the Central region.\n\n• Agronomy: The unique feature is the extremely short growing time (harvest in 6.5 - 7 months). Help farmers harvest and avoid floods before the 10th lunar month.\n• Disease resistance: Stems are succulent but can withstand light waterlogging for 3-5 days without root rot.\n• Application: Number one choice for narrow crop structure in the Central Coast."
+    },
+    {
+      "id": 13,
+      "name": "KM 98-1",
+      "name_en": "KM 98-1",
+      "origin_vi": "Chọn từ hạt lai F1 nhập năm 1995 từ chương trình Thái Lan và CIAT, tổ hợp Rayong 1 x Rayong 5",
+      "origin_en": "Selected from F1 seed introduced in 1995 from the Thai and CIAT programme, cross Rayong 1 x Rayong 5",
+      "creator_vi": "Trung tâm Nghiên cứu Nông nghiệp Hưng Lộc, Viện Khoa học Kỹ thuật Nông nghiệp Miền Nam",
+      "creator_en": "Hung Loc Agricultural Research Centre, Institute of Agricultural Sciences for Southern Vietnam",
+      "year": "1999",
+      "yield_str": "28.8 - 43.1",
+      "yield_min": 28.8,
+      "yield_max": 43.1,
+      "starch_str": "26.8 - 28.6",
+      "starch_min": 26.8,
+      "starch_max": 28.6,
+      "characteristics_vi": "Giống đa dụng được Bộ Nông nghiệp và Phát triển nông thôn công nhận năm 1999, dùng được cho ăn tươi, thức ăn chăn nuôi và chế biến.\n\n• Nguồn gốc: Chọn từ hạt lai Rayong 1 x Rayong 5 nhập năm 1995.\n• Nông học: Thời gian sinh trưởng 7 đến 10 tháng, thu hoạch sớm được và kéo dài được thời gian thu. Củ đẹp, ruột trắng, dạng cây tốt.\n• Chất lượng: Hàm lượng cyanogen thấp. Chỉ số thu hoạch cao, khoảng 0,66.\n• Vai trò: Là bố hoặc mẹ của KM 140 và KM 98-5. Ở Nghệ An giống này còn có tên NA 1, và cũng được thử nghiệm ở Lào và Campuchia.",
+      "characteristics_en": "A multipurpose variety released by the Ministry of Agriculture and Rural Development in 1999, for fresh eating, feed and processing.\n\n• Origin: Selected from Rayong 1 x Rayong 5 seed introduced in 1995.\n• Agronomy: Grows for 7 to 10 months, can be harvested early and over a long window. Good root shape, white flesh and good plant type.\n• Quality: Low cyanogenic potential and a high harvest index of about 0.66.\n• Role: A parent of KM 140 and KM 98-5. In Nghe An it is also called NA 1, and it has been tested in Laos and Cambodia."
+    },
+    {
+      "id": 14,
+      "name": "KM 98-5",
+      "name_en": "KM 98-5",
+      "origin_vi": "Lai hữu tính KM 98-1 x Rayong 90, lai năm 1998",
+      "origin_en": "Cross of KM 98-1 x Rayong 90 made in 1998",
+      "creator_vi": "Trung tâm Nghiên cứu Nông nghiệp Hưng Lộc và Đại học Nông Lâm TP. Hồ Chí Minh",
+      "creator_en": "Hung Loc Agricultural Research Centre and Nong Lam University, Ho Chi Minh City",
+      "year": "2009",
+      "yield_str": "34.2 - 46.0",
+      "yield_min": 34.2,
+      "yield_max": 46.0,
+      "starch_str": "27.2 - 29.8",
+      "starch_min": 27.2,
+      "starch_max": 29.8,
+      "characteristics_vi": "Giống năng suất và tinh bột cao, công nhận ở Nam Bộ năm 2009.\n\n• Nguồn gốc: Bài năm 2008 ghi là con lai KM 98-1 x Rayong 90, lai năm 1998. Bài năm 2002 lại ghi chọn từ hạt lai Rayong 1 x Rayong 5 nhập năm 1996, nên nguồn gốc chính xác cần đối chiếu thêm.\n• Nông học: Thời gian sinh trưởng 8 đến 10 tháng, thu hoạch sớm được.\n• Năng suất: Trên đất xám Tây Ninh đạt 34,5 đến 37,8 tấn/ha, 27,2 đến 29,8% tinh bột, cao hơn KM 94 và KM 140.\n• Vai trò: Cùng KM 140, KM 98-1 và SM 937-26 là các giống chủ lực ở Đông Nam Bộ, Duyên hải Nam Trung Bộ và Tây Nguyên.",
+      "characteristics_en": "A high-yield, high-starch variety released in southern Vietnam in 2009.\n\n• Origin: The 2008 paper gives it as KM 98-1 x Rayong 90, crossed in 1998. The 2002 paper says it came from Rayong 1 x Rayong 5 seed introduced in 1996, so the exact pedigree needs checking.\n• Agronomy: Grows for 8 to 10 months and can be harvested early.\n• Yield: On grey soil in Tay Ninh it gave 34.5 to 37.8 t/ha and 27.2 to 29.8% starch, more than KM 94 and KM 140.\n• Role: With KM 140, KM 98-1 and SM 937-26, one of the main varieties in the south-east, the south-central coast and the Central Highlands."
+    },
+    {
+      "id": 15,
+      "name": "Rayong 72",
+      "name_en": "Rayong 72",
+      "origin_vi": "Lai hữu tính Rayong 1 x Rayong 5",
+      "origin_en": "Cross of Rayong 1 x Rayong 5",
+      "creator_vi": "Trung tâm Nghiên cứu Cây trồng Rayong, Cục Nông nghiệp Thái Lan",
+      "creator_en": "Rayong Field Crops Research Centre, Thai Department of Agriculture",
+      "year": "1999",
+      "yield_str": "30.0 - 39.2",
+      "yield_min": 30.0,
+      "yield_max": 39.2,
+      "starch_str": "19.3 - 31.4",
+      "starch_min": 19.3,
+      "starch_max": 31.4,
+      "characteristics_vi": "Giống mới nhất của dòng Rayong tính đến năm 2002, công nhận năm 1999 và được khuyến cáo riêng cho vùng Đông Bắc Thái Lan.\n\n• Nguồn gốc: Chọn từ hạt lai F1 Rayong 1 x Rayong 5 của Cục Nông nghiệp Thái Lan.\n• Năng suất: Trong 48 khảo nghiệm ở Đông Bắc, năng suất củ tươi cao hơn Rayong 1, Rayong 5, Rayong 90 và KU 50 từ 18 đến 31%. Nảy mầm tốt và chịu hạn.\n• Hạn chế: Hàm lượng tinh bột thấp ở miền Đông Thái Lan. Lát sắn khô lâu và dễ hút ẩm lại nên nhà máy sắn lát không ưa, nhưng nhà máy tinh bột vẫn thu mua.\n• Khu vực: Cho năng suất cao nhất trong khảo nghiệm ở Viêng Chăn và Xiêng Khoảng, Lào.",
+      "characteristics_en": "The newest Rayong variety as of 2002, released in 1999 and recommended only for north-eastern Thailand.\n\n• Origin: Selected from Rayong 1 x Rayong 5 F1 seed of the Thai Department of Agriculture.\n• Yield: Across 48 trials in the north-east its fresh root yield was 18 to 31% above Rayong 1, Rayong 5, Rayong 90 and KU 50. Good germination and drought tolerance.\n• Drawback: Low starch content in eastern Thailand. Its chips dry slowly and take up moisture again, so chip factories avoid it, though starch factories buy it.\n• Region: Gave the highest yields in trials at Vientiane and Xieng Khouang in Laos."
+    },
+    {
+      "id": 16,
+      "name": "Huay Bong 60",
+      "name_en": "Huay Bong 60",
+      "origin_vi": "Lai hữu tính Rayong 5 x KU 50",
+      "origin_en": "Sexual hybrid Rayong 5 x KU 50",
+      "creator_vi": "Đại học Kasetsart và Quỹ Viện Phát triển Sắn Thái Lan",
+      "creator_en": "Kasetsart University and the Thai Tapioca Development Institute Foundation",
+      "year": "2003",
+      "yield_str": "30.0 - 42.0",
+      "yield_min": 30.0,
+      "yield_max": 42.0,
+      "starch_str": "26.0 - 28.0",
+      "starch_min": 26.0,
+      "starch_max": 28.0,
+      "characteristics_vi": "Giống của Đại học Kasetsart và Quỹ Viện Phát triển Sắn Thái Lan, nhanh chóng thay thế Rayong 1 và Rayong 60 ở nhiều vùng.\n\n• Lan rộng: Đến năm 2007 nông dân trong các điểm của dự án Nippon Foundation ở Thái Lan chủ yếu trồng KU 50 và Huay Bong 60.\n• Năng suất: Ở Kampong Cham, Campuchia, đạt 54 tấn/ha và 29,2% tinh bột, ngang KU 50, chỉ số thu hoạch khoảng 0,70.\n• Nguồn gốc: Tài liệu chưa thống nhất. Bảng giống ở Việt Nam năm 2009 ghi HB 60 là con lai giữa Rayong 1 x Rayong 5 với KU 50.\n• Lưu ý: Là một trong các giống bị bệnh thối củ ở Buriram và Nakhon Ratchasima, cùng Rayong 5 và KU 50.",
+      "characteristics_en": "Bred by Kasetsart University and the Thai Tapioca Development Institute Foundation, it quickly replaced Rayong 1 and Rayong 60 in many areas.\n\n• Spread: By 2007 farmers at the Nippon Foundation project sites in Thailand grew mainly KU 50 and Huay Bong 60.\n• Yield: In Kampong Cham, Cambodia, it gave 54 t/ha and 29.2% starch, on a par with KU 50, with a harvest index of about 0.70.\n• Origin: Sources differ. The 2009 Vietnamese variety table lists HB 60 as a cross of Rayong 1 x Rayong 5 with KU 50.\n• Note: One of the varieties showing root rot in Buriram and Nakhon Ratchasima, with Rayong 5 and KU 50."
+    },
+    {
+      "id": 17,
+      "name": "Huay Bong 80",
+      "name_en": "Huay Bong 80",
+      "origin_vi": "Lai hữu tính Rayong 5 x Rayong 90",
+      "origin_en": "Sexual hybrid Rayong 5 x Rayong 90",
+      "creator_vi": "TTDI & ĐH Kasetsart",
+      "creator_en": "TTDI & Kasetsart University",
+      "year": "2008",
+      "yield_str": "35.0 - 45.0",
+      "yield_min": 35.0,
+      "yield_max": 45.0,
+      "starch_str": "27.0 - 29.0",
+      "starch_min": 27.0,
+      "starch_max": 29.0,
+      "characteristics_vi": "Bản nâng cấp toàn diện của Huay Bong 60.\n\n• Kháng bệnh: Cải thiện rõ rệt khả năng chống bệnh bạc lá và cháy lá vi khuẩn.\n• Nông học: Khả năng giữ hàm lượng tinh bột trên đồng ruộng rất tốt (chậm bị giảm bột khi có mưa muộn). Năng suất củ tươi vô cùng ấn tượng trên đất feralit.",
+      "characteristics_en": "Comprehensive upgrade of Huay Bong 60.\n\n• Disease resistance: Significantly improved resistance to leaf blight and bacterial leaf blight.\n• Agronomy: Ability to retain starch content in the field very well (slow loss of starch when there is late rain). The yield of fresh tubers is extremely impressive on feralit soil."
+    },
+    {
+      "id": 18,
+      "name": "Xanh Vĩnh Phú",
+      "name_en": "Xanh Vinh Phu",
+      "origin_vi": "Giống địa phương miền Bắc",
+      "origin_en": "Northern Vietnamese local variety",
+      "creator_vi": "Giống địa phương",
+      "creator_en": "Local variety",
+      "year": "N/A",
+      "yield_str": "16.9 - 19.8",
+      "yield_min": 16.9,
+      "yield_max": 19.8,
+      "starch_str": "20.0 - 21.0",
+      "starch_min": 20.0,
+      "starch_max": 21.0,
+      "characteristics_vi": "Giống địa phương phổ biến nhất ở miền Bắc trước năm 1985, cùng với sắn Gòn và H34.\n\n• Vai trò: Là giống đối chứng trong các khảo nghiệm ở Thái Nguyên, Hà Tây và Yên Bái để đánh giá các giống mới.\n• Năng suất: Trung bình 19,8 tấn/ha ở Thái Nguyên giai đoạn 1996 đến 1998 và 18,9 tấn/ha, 20,4% tinh bột ở Hà Tây năm 1998. KM 94 cho năng suất cao hơn khoảng 40%.\n• Nguồn gen: Dòng KM 36, tức Xanh Vĩnh Phú 2, là bố của giống KM 140.\n• Ứng dụng: Giống ăn tươi truyền thống. Cần gọt vỏ, ngâm nước và luộc chín kỹ trước khi ăn.",
+      "characteristics_en": "The most common northern local variety before 1985, together with Gon and H34.\n\n• Role: The check variety in trials in Thai Nguyen, Ha Tay and Yen Bai when new varieties were evaluated.\n• Yield: On average 19.8 t/ha in Thai Nguyen from 1996 to 1998 and 18.9 t/ha with 20.4% starch in Ha Tay in 1998. KM 94 yielded about 40% more.\n• Genetic resource: The clone KM 36, also called Xanh Vinh Phu 2, is the male parent of KM 140.\n• Uses: A traditional eating variety. Peel, soak and boil it thoroughly before eating."
+    },
+    {
+      "id": 19,
+      "name": "Đồng Nai (Sắn Đỏ)",
+      "name_en": "Đồng Nai (Sắn Đỏ)",
+      "origin_vi": "Giống chọn lọc",
+      "origin_en": "Selective breed",
+      "creator_vi": "Nông dân Đông Nam Bộ",
+      "creator_en": "Southeast Farmers",
+      "year": "N/A",
+      "yield_str": "18.0 - 25.0",
+      "yield_min": 18.0,
+      "yield_max": 25.0,
+      "starch_str": "22.0 - 24.0",
+      "starch_min": 22.0,
+      "starch_max": 24.0,
+      "characteristics_vi": "Biến thể sắn ngọt cổ truyền.\n\n• Hình thái: Cuống lá đỏ chót, vỏ lụa củ có màu hồng tím sậm. Ruột hơi ngả vàng.\n• Kháng bệnh: Kháng sâu bệnh hoàn toàn tự nhiên nhờ sự tiến hóa lâu đời.\n• Ứng dụng: Rất thơm, khi luộc củ nứt bung như hoa, bở tơi. Thường được trồng ở góc vườn phục vụ gia đình.",
+      "characteristics_en": "Variation of traditional sweet cassava.\n\n• Morphology: Leaf petioles are red, tuber silk skin is dark pink-purple. The intestines are slightly yellow.\n• Disease resistance: Pest resistance is completely natural thanks to long-standing evolution.\n• Application: Very fragrant, when boiled, the tubers burst open like flowers and become friable. Often grown in the corner of the garden to serve the family."
+    },
+    {
+      "id": 20,
+      "name": "MCol 1505",
+      "name_en": "MCol 1505",
+      "origin_vi": "Nguồn gen hoang dã",
+      "origin_en": "Wild genetic resources",
+      "creator_vi": "CIAT (Colombia)",
+      "creator_en": "CIAT (Colombia)",
+      "year": "1980s",
+      "yield_str": "25.0 - 30.0",
+      "yield_min": 25.0,
+      "yield_max": 30.0,
+      "starch_str": "24.0 - 26.0",
+      "starch_min": 24.0,
+      "starch_max": 26.0,
+      "characteristics_vi": "Kho báu di truyền của thế giới.\n\n• Giá trị cốt lõi: Mang trong mình hệ thống gen kháng nhện đỏ (Red mite) và bọ trĩ (Thrips) vô song nhờ lớp lông tơ vi rỉ dày đặc trên bề mặt lá dưới.\n• Ứng dụng: Ít dùng để sản xuất trực tiếp nhưng là cây mẹ/bố không thể thiếu trong mọi chương trình lai tạo sắn hiện đại trên thế giới.",
+      "characteristics_en": "The world's genetic treasure.\n\n• Core value: Carrying with it an unparalleled genetic system of resistance to Red mite and Thrips thanks to the dense layer of microscopic hairs on the surface of the lower leaves.\n• Application: Rarely used for direct production but is an indispensable mother/father plant in all modern cassava breeding programs in the world."
+    },
+    {
+      "id": 21,
+      "name": "SM 3106-25",
+      "name_en": "SM 3106-25",
+      "origin_vi": "Dòng lai ưu tú",
+      "origin_en": "Elite hybrid line",
+      "creator_vi": "CIAT",
+      "creator_en": "CIAT",
+      "year": "2000s",
+      "yield_str": "30.0 - 35.0",
+      "yield_min": 30.0,
+      "yield_max": 35.0,
+      "starch_str": "26.0 - 28.0",
+      "starch_min": 26.0,
+      "starch_max": 28.0,
+      "characteristics_vi": "Sự kết tinh của công nghệ lai tạo tại Colombia.\n\n• Nông học: Thân cây trơn nhẵn bóng, không có khía sâu, ngăn chặn triệt để sâu đục thân đẻ trứng. Tỷ lệ nảy mầm đạt mức hoàn hảo.\n• Ứng dụng: Được phân phối miễn phí cho các quốc gia đang phát triển để đánh giá sinh thái.",
+      "characteristics_en": "The crystallization of hybrid technology in Colombia.\n\n• Agronomy: The tree trunk is smooth and shiny, without deep grooves, completely preventing stem borers from laying eggs. Germination rate is perfect.\n• Application: Distributed free of charge to developing countries for ecological assessment."
+    },
+    {
+      "id": 22,
+      "name": "TMEB 419",
+      "name_en": "TMEB 419",
+      "origin_vi": "Cải tiến từ TME 419",
+      "origin_en": "Improved from TME 419",
+      "creator_vi": "IITA (Nigeria)",
+      "creator_en": "IITA (Nigeria)",
+      "year": "2010s",
+      "yield_str": "30.0 - 40.0",
+      "yield_min": 30.0,
+      "yield_max": 40.0,
+      "starch_str": "24.0 - 26.0",
+      "starch_min": 24.0,
+      "starch_max": 26.0,
+      "characteristics_vi": "Phiên bản nâng cấp công nghệ sinh học.\n\n• Hình thái: Tăng cường hệ thống mô mạch dẫn nước. Củ mập và ngắn hơn bản gốc, giúp thu hoạch không bị gãy đoạn giữa.\n• Kháng bệnh: Giữ nguyên gen kháng CMD2 siêu cường, tăng cường kháng bệnh Thối rễ (Root rot disease).",
+      "characteristics_en": "Biotechnology upgraded version.\n\n• Morphology: Strengthens the water-conducting vascular tissue system. The tubers are fatter and shorter than the original, helping to harvest without breaking in the middle.\n• Disease resistance: Maintains the super strong CMD2 resistance gene, enhancing resistance to Root rot disease."
+    },
+    {
+      "id": 23,
+      "name": "TMS 98/0505",
+      "name_en": "TMS 98/0505",
+      "origin_vi": "Dòng lai tiền Vitamin A",
+      "origin_en": "Pre-Vitamin A hybrid line",
+      "creator_vi": "IITA (Nigeria)",
+      "creator_en": "IITA (Nigeria)",
+      "year": "2005",
+      "yield_str": "25.0 - 35.0",
+      "yield_min": 25.0,
+      "yield_max": 35.0,
+      "starch_str": "23.0 - 25.0",
+      "starch_min": 23.0,
+      "starch_max": 25.0,
+      "characteristics_vi": "Sản phẩm của dự án HarvestPlus - Công cụ chống suy dinh dưỡng.\n\n• Tính chất: Ruột củ có màu vàng rực rỡ (Yellow Cassava) do chứa hàm lượng cao Beta-carotene (Tiền chất Vitamin A).\n• Ứng dụng: Nhằm xóa bỏ căn bệnh mù lòa ở trẻ em Châu Phi do thiếu hụt Vitamin A trong chế độ ăn rễ củ nghèo nàn.",
+      "characteristics_en": "Product of HarvestPlus project - Tool to fight malnutrition.\n\n• Properties: The root of the tuber has a bright yellow color (Yellow Cassava) due to its high content of Beta-carotene (Vitamin A precursor).\n• Application: To eliminate blindness in African children due to Vitamin A deficiency in poor root diets."
+    },
+    {
+      "id": 24,
+      "name": "CBR 1",
+      "name_en": "CBR 1",
+      "origin_vi": "Đột biến/Lai tạo",
+      "origin_en": "Mutation/Hybridization",
+      "creator_vi": "Viện Nông nghiệp Đông Phi",
+      "creator_en": "East African Agricultural Institute",
+      "year": "2015",
+      "yield_str": "20.0 - 30.0",
+      "yield_min": 20.0,
+      "yield_max": 30.0,
+      "starch_str": "22.0 - 24.0",
+      "starch_min": 22.0,
+      "starch_max": 24.0,
+      "characteristics_vi": "Tấm khiên chống lại thảm họa CBSD.\n\n• Kháng bệnh: Bệnh Hoại tử Sọc Nâu sắn (CBSD) làm củ thối đen từ bên trong. CBR 1 là giống hiếm hoi mang gen chặn đứng vi-rút CBSV, giữ cho ruột củ trắng ngần.\n• Nhược điểm: Lá bản rộng thoát hơi nước nhiều, kém chịu hạn.",
+      "characteristics_en": "Shield against disaster CBSD.\n\n• Disease resistance: Cassava Brown Striped Necrosis Disease (CBSD) causes the tubers to rot black from the inside. CBR 1 is a rare variety that carries a gene that stops the CBSV virus, keeping the tuber's intestines white.\n• Disadvantages: Wide leaves release a lot of water, poor drought tolerance."
+    },
+    {
+      "id": 25,
+      "name": "HN 1",
+      "name_en": "HN 1",
+      "origin_vi": "Chọn lọc tập đoàn lai",
+      "origin_en": "Selecting hybrid corporations",
+      "creator_vi": "Viện Di truyền Nông nghiệp (AGI)",
+      "creator_en": "Agricultural Genetics Institute (AGI)",
+      "year": "2015",
+      "yield_str": "35.0 - 40.0",
+      "yield_min": 35.0,
+      "yield_max": 40.0,
+      "starch_str": "27.0 - 29.0",
+      "starch_min": 27.0,
+      "starch_max": 29.0,
+      "characteristics_vi": "Dòng triển vọng của phía Bắc Việt Nam.\n\n• Nông học: Thích ứng cực tốt với mùa đông lạnh giá ở các tỉnh miền núi phía Bắc. Lá chịu sương giá nhẹ không bị cháy.\n• Ứng dụng: Giúp rải vụ thu hoạch ra cả mùa xuân thay vì dồn ứ vào cuối mùa đông.",
+      "characteristics_en": "Prospects of Northern Vietnam.\n\n• Agronomy: Extremely well adapted to cold winters in the northern mountainous provinces. Leaves withstand light frosts and do not burn.\n• Application: Helps spread the harvest throughout the spring instead of storing it up at the end of winter."
+    },
+    {
+      "id": 26,
+      "name": "KM 7",
+      "name_en": "KM 7",
+      "origin_vi": "Lai hữu tính",
+      "origin_en": "Sexual hybridization",
+      "creator_vi": "IAS",
+      "creator_en": "IAS",
+      "year": "2021",
+      "yield_str": "38.0 - 48.0",
+      "yield_min": 38.0,
+      "yield_max": 48.0,
+      "starch_str": "27.5 - 29.0",
+      "starch_min": 27.5,
+      "starch_max": 29.0,
+      "characteristics_vi": "Sự trỗi dậy của giống kháng bệnh.\n\n• Kháng bệnh: Được đánh giá mang mức độ chống chịu CMD cấp 1 (gần như không nhiễm). Đang là 'vàng trắng' tại vùng dịch bệnh Tây Ninh và Campuchia.\n• Nông học: Củ dài đồng đều, xếp 2 lớp, năng suất đánh bại cả KM94 thời kỳ đỉnh cao.",
+      "characteristics_en": "The rise of disease-resistant varieties.\n\n• Disease resistance: Evaluated as level 1 CMD resistance (almost uninfected). Currently \"white gold\" in epidemic areas of Tay Ninh and Cambodia.\n• Agronomy: Roots are uniformly long, arranged in 2 layers, yield beats even KM94 at its peak."
+    },
+    {
+      "id": 27,
+      "name": "Sắn Đỏ (Red Cassava - Nam Mỹ)",
+      "name_en": "Sắn Đỏ (Red Cassava - Nam Mỹ)",
+      "origin_vi": "Giống bản địa",
+      "origin_en": "Native varieties",
+      "creator_vi": "Thổ dân Amazon",
+      "creator_en": "Amazon natives",
+      "year": "N/A",
+      "yield_str": "15.0 - 22.0",
+      "yield_min": 15.0,
+      "yield_max": 22.0,
+      "starch_str": "20.0 - 23.0",
+      "starch_min": 20.0,
+      "starch_max": 23.0,
+      "characteristics_vi": "Báu vật văn hóa của rừng Amazon.\n\n• Đặc điểm: Thân lá đỏ thẫm rực rỡ, chứa chất chống oxy hóa Anthocyanin tự nhiên cao. Rất đắng (độc tố HCN cao).\n• Ứng dụng: Dùng để ủ rượu lên men truyền thống của các bộ lạc, vỏ cây dùng trong y học bản địa.",
+      "characteristics_en": "Cultural treasures of the Amazon forest.\n\n• Characteristics: Vibrant dark red leaf stems, containing high natural Anthocyanin antioxidants. Very bitter (high HCN toxicity).\n• Application: Used to brew traditional tribal fermented wine, bark used in indigenous medicine."
+    },
+    {
+      "id": 28,
+      "name": "Rayong 11",
+      "name_en": "Rayong 11",
+      "origin_vi": "CMR43-08-89 x Rayong 9",
+      "origin_en": "CMR43-08-89 x Rayong 9",
+      "creator_vi": "DOA Thái Lan",
+      "creator_en": "DOA Thailand",
+      "year": "2010",
+      "yield_str": "35.0 - 48.0",
+      "yield_min": 35.0,
+      "yield_max": 48.0,
+      "starch_str": "28.0 - 30.0",
+      "starch_min": 28.0,
+      "starch_max": 30.0,
+      "characteristics_vi": "Thế hệ tinh bột mới nhất.\n\n• Kháng bệnh: Cải thiện rõ sức kháng đốm lá (Brown leaf spot). Cây nhặt mắt, dự trữ nước ở lõi thân rất lớn, sống sót qua các đợt El Nino hạn hán gay gắt kéo dài 3-4 tháng.",
+      "characteristics_en": "Latest generation starch.\n\n• Disease resistance: Significantly improved resistance to Brown leaf spot. The tree picks up eyes, has a large water reserve in the core of the trunk, and survives severe El Nino droughts lasting 3-4 months."
+    },
+    {
+      "id": 29,
+      "name": "KU 50 (Tây Ninh)",
+      "name_en": "KU 50 (Tây Ninh)",
+      "origin_vi": "Biến dị địa lý",
+      "origin_en": "Geographic variation",
+      "creator_vi": "Nông dân chọn lọc",
+      "creator_en": "Selective farmers",
+      "year": "2000s",
+      "yield_str": "32.0 - 40.0",
+      "yield_min": 32.0,
+      "yield_max": 40.0,
+      "starch_str": "26.0 - 28.0",
+      "starch_min": 26.0,
+      "starch_max": 28.0,
+      "characteristics_vi": "Sự tiến hóa vi mô.\n\n• Nông học: Qua hơn 20 năm trồng liên tục tại Tây Ninh, dòng KU50 này đã tự biến dị để thích ứng tuyệt đối với nền nhiệt độ cao và chế độ tưới phun mưa tự động của vùng đất này. Hom nảy mầm nhanh hơn KU50 gốc.",
+      "characteristics_en": "Microevolution.\n\n• Agronomy: After more than 20 years of continuous cultivation in Tay Ninh, this KU50 line has mutated to perfectly adapt to the high temperatures and automatic sprinkler irrigation regime of this land. The cuttings germinate faster than the original KU50."
+    },
+    {
+      "id": 30,
+      "name": "KM 60",
+      "name_en": "KM 60",
+      "origin_vi": "Giống Rayong 60 của Thái Lan, nhập năm 1989 qua chương trình Thái Lan và CIAT",
+      "origin_en": "The Thai variety Rayong 60, introduced in 1989 through the Thai and CIAT programme",
+      "creator_vi": "Trung tâm Nghiên cứu Nông nghiệp Hưng Lộc, Viện Khoa học Kỹ thuật Nông nghiệp Miền Nam",
+      "creator_en": "Hung Loc Agricultural Research Centre, Institute of Agricultural Sciences for Southern Vietnam",
+      "year": "1993",
+      "yield_str": "24.5 - 38.0",
+      "yield_min": 24.5,
+      "yield_max": 38.0,
+      "starch_str": "27.4 - 29.6",
+      "starch_min": 27.4,
+      "starch_max": 29.6,
+      "characteristics_vi": "Giống sắn mới đầu tiên được công nhận trong giai đoạn 1993 đến 1999, chính là giống Rayong 60 của Thái Lan.\n\n• Nguồn gốc: Nhập năm 1989 từ chương trình Thái Lan và CIAT, công nhận năm 1993.\n• Nông học: Thời gian sinh trưởng 7 đến 10 tháng, khuyến cáo thu hoạch sớm. Năng suất củ tươi cao, đặc tính nông học tốt, củ đẹp.\n• Hạn chế: Ruột củ hơi vàng.\n• Năng suất: Ở Đông Nam Bộ khoảng 20 tấn/ha ngoài sản xuất, so với 12 tấn/ha của giống địa phương. Tinh bột đo tại nhà máy Vedan khoảng 27 đến 28%.",
+      "characteristics_en": "The first new variety released in Vietnam's 1993 to 1999 programme. It is the Thai variety Rayong 60.\n\n• Origin: Introduced in 1989 from the Thai and CIAT programme and released in 1993.\n• Agronomy: Grows for 7 to 10 months and is recommended for early harvest. High fresh yield, excellent agronomic traits and good root shape.\n• Drawback: Slightly yellow flesh.\n• Yield: About 20 t/ha on farms in the south-east, against 12 t/ha for local varieties. Starch measured at the Vedan factory was about 27 to 28%."
+    },
+    {
+      "id": 31,
+      "name": "KM 39",
+      "name_en": "KM 39",
+      "origin_vi": "Lai hữu tính",
+      "origin_en": "Sexual hybridization",
+      "creator_vi": "IAS",
+      "creator_en": "IAS",
+      "year": "2005",
+      "yield_str": "30.0 - 38.0",
+      "yield_min": 30.0,
+      "yield_max": 38.0,
+      "starch_str": "27.0 - 29.0",
+      "starch_min": 27.0,
+      "starch_max": 29.0,
+      "characteristics_vi": "Giống chuyên chống xói mòn.\n\n• Hình thái: Tán cây mở rộng rạp sát mặt đất, phân cành thấp (dưới 40cm). Rễ cắm ngang, ôm chặt đất.\n• Ứng dụng: Được quy hoạch trồng rào dọc theo các dốc đồi núi Tây Nguyên để giữ mùn, chống sạt lở đất đỏ.",
+      "characteristics_en": "Varieties that specialize in preventing erosion.\n\n• Morphology: Canopy expands close to the ground, branches are low (under 40cm). The roots are planted horizontally, hugging the soil tightly.\n• Application: It is planned to plant hedges along the hilly slopes of the Central Highlands to preserve humus and prevent red soil landslides."
+    },
+    {
+      "id": 32,
+      "name": "Bình Thuận 1",
+      "name_en": "Bình Thuận 1",
+      "origin_vi": "Giống bản địa",
+      "origin_en": "Native varieties",
+      "creator_vi": "Nông dân Bình Thuận",
+      "creator_en": "Farmers in Binh Thuan",
+      "year": "N/A",
+      "yield_str": "20.0 - 28.0",
+      "yield_min": 20.0,
+      "yield_max": 28.0,
+      "starch_str": "25.0 - 26.5",
+      "starch_min": 25.0,
+      "starch_max": 26.5,
+      "characteristics_vi": "Bậc thầy sinh tồn trên sa mạc cát.\n\n• Nông học: Sống sót và cho củ trên những vùng đồi cát ven biển mặn chát của Bình Thuận, nơi lượng mưa dưới 800mm/năm. Lá có lớp sáp dày chống bốc hơi nước cực đoan.",
+      "characteristics_en": "Master of sand desert survival.\n\n• Agronomy: Survive and produce tubers in the salty coastal sand dunes of Binh Thuan, where rainfall is less than 800mm/year. The leaves have a thick layer of wax that prevents extreme water evaporation."
+    },
+    {
+      "id": 33,
+      "name": "Gia Lai 2",
+      "name_en": "Gia Lai 2",
+      "origin_vi": "Giống địa phương",
+      "origin_en": "Local varieties",
+      "creator_vi": "Nông dân Tây Nguyên",
+      "creator_en": "Farmers in the Central Highlands",
+      "year": "N/A",
+      "yield_str": "25.0 - 35.0",
+      "yield_min": 25.0,
+      "yield_max": 35.0,
+      "starch_str": "26.0 - 28.0",
+      "starch_min": 26.0,
+      "starch_max": 28.0,
+      "characteristics_vi": "Chúa tể đất Bazan.\n\n• Nông học: Tận dụng tối đa lượng Sắt và Nhôm trong đất đỏ Bazan rỉ sắt để tổng hợp diệp lục. Thân cây to lực lưỡng, kháng được gió lốc xoáy giật cấp 7-8 trong mùa mưa Tây Nguyên.",
+      "characteristics_en": "Lord of Bazan land.\n\n• Agronomy: Make the most of Iron and Aluminum in rusty Basalt red soil to synthesize chlorophyll. The tree trunk is large and strong, resistant to tornado winds of level 7-8 during the rainy season in the Central Highlands."
+    },
+    {
+      "id": 34,
+      "name": "SM 1438-2",
+      "name_en": "SM 1438-2",
+      "origin_vi": "Dòng lai CIAT",
+      "origin_en": "CIAT hybrid line",
+      "creator_vi": "CIAT",
+      "creator_en": "CIAT",
+      "year": "1995",
+      "yield_str": "28.0 - 36.0",
+      "yield_min": 28.0,
+      "yield_max": 36.0,
+      "starch_str": "25.0 - 27.0",
+      "starch_min": 25.0,
+      "starch_max": 27.0,
+      "characteristics_vi": "Cây bố mẹ huyền thoại của ngành lai giống.\n\n• Ứng dụng: Mang nguồn gen quy định số lượng củ trên khóm lớn (có thể tạo 20-25 củ con). Thường dùng thụ phấn chéo để lai tạo các dòng cao sản thế hệ mới.",
+      "characteristics_en": "Legendary parent tree of the breeding industry.\n\n• Application: Carry genetic resources that regulate the number of tubers on a large clump (can create 20-25 baby tubers). Cross-pollination is often used to breed new generation high-yielding lines."
+    },
+    {
+      "id": 35,
+      "name": "TMS 91/02324",
+      "name_en": "TMS 91/02324",
+      "origin_vi": "Dòng lai IITA",
+      "origin_en": "IITA hybrid line",
+      "creator_vi": "IITA",
+      "creator_en": "IITA",
+      "year": "1998",
+      "yield_str": "22.0 - 32.0",
+      "yield_min": 22.0,
+      "yield_max": 32.0,
+      "starch_str": "22.0 - 25.0",
+      "starch_min": 22.0,
+      "starch_max": 25.0,
+      "characteristics_vi": "Vua kháng đa bệnh vùng nhiệt đới.\n\n• Kháng bệnh: Đề kháng tuyệt đối với thán thư (Anthracnose) và lở cổ rễ. Đặc biệt lá cây có lớp biểu bì nhám khiến côn trùng chích hút khó tấn công. An toàn sinh học cực cao.",
+      "characteristics_en": "King of tropical multi-disease resistance.\n\n• Disease resistance: Absolute resistance to anthracnose and root rot. In particular, leaves have rough cuticles that make it difficult for sucking insects to attack. Extremely high biological safety."
+    },
+    {
+      "id": 36,
+      "name": "MCol 22",
+      "name_en": "MCol 22",
+      "origin_vi": "Gen bản địa Colombia",
+      "origin_en": "Colombian indigenous genes",
+      "creator_vi": "CIAT",
+      "creator_en": "CIAT",
+      "year": "1970s",
+      "yield_str": "18.0 - 25.0",
+      "yield_min": 18.0,
+      "yield_max": 25.0,
+      "starch_str": "23.0 - 25.0",
+      "starch_min": 23.0,
+      "starch_max": 25.0,
+      "characteristics_vi": "Giống địa phương của Colombia, được CIAT lưu giữ và dùng làm nguồn gen cho chọn giống ở châu Á.\n\n• Nguồn gen: Một trong tám giống gốc của các giống Thái Lan quan trọng như Rayong 3, Rayong 60, Rayong 90 và KU 50.\n• Con cháu: Là bố của Rayong 2, giống ăn tươi giàu caroten và ít HCN của Thái Lan, và tham gia vào Sriracha 1.\n• Ứng dụng: Chủ yếu dùng làm vật liệu lai tạo và nghiên cứu.",
+      "characteristics_en": "A Colombian landrace kept by CIAT and used as a breeding source in Asia.\n\n• Genetic resource: One of the eight landraces behind the main Thai varieties such as Rayong 3, Rayong 60, Rayong 90 and KU 50.\n• Offspring: The male parent of Rayong 2, a Thai eating variety rich in carotene and low in HCN, and a grandparent of Sriracha 1.\n• Uses: Mainly breeding material and research."
+    },
+    {
+      "id": 37,
+      "name": "NARC Cassava 1",
+      "name_en": "NARC Cassava 1",
+      "origin_vi": "Nhập nội và lai tạo",
+      "origin_en": "Introgression and hybridization",
+      "creator_vi": "Viện Pakistan",
+      "creator_en": "Pakistan Institute",
+      "year": "2012",
+      "yield_str": "20.0 - 25.0",
+      "yield_min": 20.0,
+      "yield_max": 25.0,
+      "starch_str": "22.0 - 24.0",
+      "starch_min": 22.0,
+      "starch_max": 24.0,
+      "characteristics_vi": "Cuộc cách mạng nông nghiệp trên đất cằn.\n\n• Nông học: Giống sắn hiếm hoi được thuần hóa để trồng tại khu vực khí hậu nóng nực, bán hoang mạc của Nam Á. Có thể chịu đựng biên độ nhiệt ngày và đêm lên tới 20 độ C.",
+      "characteristics_en": "Agricultural revolution on barren land.\n\n• Agronomy: Rare cassava varieties were domesticated for cultivation in hot, semi-desert climates of South Asia. Can endure day and night temperature fluctuations up to 20 degrees Celsius."
+    },
+    {
+      "id": 38,
+      "name": "Sree Visakham",
+      "name_en": "Sree Visakham",
+      "origin_vi": "Con lai giữa một giống địa phương và một giống của Madagascar",
+      "origin_en": "A cross between a local cultivar and a variety from Madagascar",
+      "creator_vi": "Viện Nghiên cứu Cây có củ Trung ương Ấn Độ, CTCRI",
+      "creator_en": "Central Tuber Crops Research Institute, India",
+      "year": "1977",
+      "yield_str": "35.0 - 38.0",
+      "yield_min": 35.0,
+      "yield_max": 38.0,
+      "starch_str": "26.0 - 28.0",
+      "starch_min": 26.0,
+      "starch_max": 28.0,
+      "characteristics_vi": "Giống ăn tươi cải tiến của Ấn Độ, công nhận năm 1977 cùng với Sree Sahya.\n\n• Nguồn gốc: Con lai giữa một giống địa phương và một giống của Madagascar.\n• Đặc điểm: Củ gọn, ruột vàng nhờ hàm lượng caroten cao, khoảng 466 IU trong 100 g.\n• Nông học: Thời gian sinh trưởng 10 tháng, năng suất 35 đến 38 tấn/ha. Chất lượng ăn tốt hơn các giống lai đầu tiên H-97, H-165 và H-226.\n• Vai trò: Được dùng lai với dòng cận phối để tạo Sree Rekha và Sree Prabha.",
+      "characteristics_en": "An improved Indian eating variety released in 1977 together with Sree Sahya.\n\n• Origin: A cross between a local cultivar and a variety from Madagascar.\n• Traits: Compact roots with yellow flesh from a high carotene content, about 466 IU per 100 g.\n• Agronomy: Grows for 10 months and yields 35 to 38 t/ha. Better eating quality than the first hybrids H-97, H-165 and H-226.\n• Role: Crossed with inbred lines to produce Sree Rekha and Sree Prabha."
+    },
+    {
+      "id": 39,
+      "name": "Sree Sahya",
+      "name_en": "Sree Sahya",
+      "origin_vi": "Con lai nhiều bố mẹ gồm năm giống, hai nhập nội và ba bản địa",
+      "origin_en": "A multiple cross of five parents, two introduced and three local",
+      "creator_vi": "Viện Nghiên cứu Cây có củ Trung ương Ấn Độ, CTCRI",
+      "creator_en": "Central Tuber Crops Research Institute, India",
+      "year": "1977",
+      "yield_str": "35.0 - 40.0",
+      "yield_min": 35.0,
+      "yield_max": 40.0,
+      "starch_str": "27.0 - 29.0",
+      "starch_min": 27.0,
+      "starch_max": 29.0,
+      "characteristics_vi": "Giống ăn tươi cải tiến của Ấn Độ, công nhận năm 1977.\n\n• Nguồn gốc: Con lai nhiều bố mẹ gồm năm giống, hai giống nhập nội và ba giống bản địa.\n• Đặc điểm: Củ có cổ dài. Được xem là giống chịu hạn.\n• Nông học: Thời gian sinh trưởng 10 đến 11 tháng, năng suất 35 đến 40 tấn/ha.\n• Vai trò: Dạng tứ bội của Sree Sahya là bố mẹ của Sree Harsha, giống sắn tam bội đầu tiên.",
+      "characteristics_en": "An improved Indian eating variety released in 1977.\n\n• Origin: A multiple cross of five parents, two introduced and three local.\n• Traits: Long-necked roots. Regarded as drought tolerant.\n• Agronomy: Grows for 10 to 11 months and yields 35 to 40 t/ha.\n• Role: A tetraploid form of Sree Sahya is a parent of Sree Harsha, the first triploid cassava variety."
+    },
+    {
+      "id": 40,
+      "name": "Sree Prakash",
+      "name_en": "Sree Prakash",
+      "origin_vi": "Chọn lọc từ giống bản địa, mã S-856",
+      "origin_en": "Selected from a local variety, code S-856",
+      "creator_vi": "Viện Nghiên cứu Cây có củ Trung ương Ấn Độ, CTCRI",
+      "creator_en": "Central Tuber Crops Research Institute, India",
+      "year": "1987",
+      "yield_str": "35.0 - 40.0",
+      "yield_min": 35.0,
+      "yield_max": 40.0,
+      "starch_str": "24.0 - 26.0",
+      "starch_min": 24.0,
+      "starch_max": 26.0,
+      "characteristics_vi": "Giống ngắn ngày của Ấn Độ, công nhận năm 1987, phù hợp với hệ thống canh tác trên đất lúa vùng trũng.\n\n• Nguồn gốc: Chọn lọc từ giống bản địa, không phải giống lai.\n• Nông học: Cây tương đối thấp, giữ lá tốt. Thời gian sinh trưởng 7 đến 8 tháng, năng suất 35 đến 40 tấn/ha.\n• Phân bón: Ở Tamil Nadu khuyến cáo 75 kg N, 25 kg P2O5 và 75 kg K2O cho mỗi ha với khoảng cách 75 x 75 cm.\n• Ứng dụng: Phổ biến làm sắn ăn ở Kerala và dùng cho công nghiệp ở Andhra Pradesh và Tamil Nadu.",
+      "characteristics_en": "A short-duration Indian variety released in 1987, suited to paddy-based systems in low-lying areas.\n\n• Origin: A selection from a local variety, not a hybrid.\n• Agronomy: Fairly short plants with good leaf retention. Grows for 7 to 8 months and yields 35 to 40 t/ha.\n• Fertiliser: In Tamil Nadu 75 kg N, 25 kg P2O5 and 75 kg K2O per ha are recommended at 75 x 75 cm spacing.\n• Uses: A popular eating variety in Kerala and used by industry in Andhra Pradesh and Tamil Nadu."
+    },
+    {
+      "id": 41,
+      "name": "Roho Ha",
+      "name_en": "Roho Ha",
+      "origin_vi": "Lai tạo nội địa",
+      "origin_en": "Domestic hybridization",
+      "creator_vi": "Viện Nghiên cứu Indonesia",
+      "creator_en": "Institute of Indonesian Studies",
+      "year": "2000s",
+      "yield_str": "25.0 - 32.0",
+      "yield_min": 25.0,
+      "yield_max": 32.0,
+      "starch_str": "23.0 - 25.0",
+      "starch_min": 23.0,
+      "starch_max": 25.0,
+      "characteristics_vi": "Linh hồn của ngành Tapioca Pearl.\n\n• Ứng dụng: Củ có kết cấu tinh bột amyloid đặc biệt, tạo độ dai dẻo hoàn hảo khi gia nhiệt. Đây là giống chuyên dùng để chiết xuất làm trân châu trà sữa (Tapioca pearls) nổi danh xuất khẩu khắp Châu Á.",
+      "characteristics_en": "The soul of the Tapioca Pearl industry.\n\n• Application: The tuber has a special amyloid starch structure, creating perfect flexibility when heated. This is a specialized variety used to extract milk tea pearls (Tapioca pearls) famous for export throughout Asia."
+    },
+    {
+      "id": 42,
+      "name": "Adira 1",
+      "name_en": "Adira 1",
+      "origin_vi": "Thụ phấn tự do, cây mẹ là giống Mentega ruột vàng",
+      "origin_en": "Open pollinated, with the yellow-fleshed variety Mentega as mother",
+      "creator_vi": "Indonesia",
+      "creator_en": "Indonesia",
+      "year": "1978",
+      "yield_str": "20.0 - 25.0",
+      "yield_min": 20.0,
+      "yield_max": 25.0,
+      "starch_str": "22.0 - 24.0",
+      "starch_min": 22.0,
+      "starch_max": 24.0,
+      "characteristics_vi": "Giống năng suất cao đầu tiên được công nhận ở Indonesia, năm 1978.\n\n• Nguồn gốc: Thụ phấn tự do, cây mẹ là giống Mentega. Mentega trong tiếng Indonesia nghĩa là bơ, vì ruột củ màu vàng.\n• Đặc điểm: Củ không đắng, vỏ ngoài nâu đỏ, ruột vàng. Màu vàng không ảnh hưởng tới màu và chất lượng tinh bột.\n• Nông học: Được xếp vào nhóm chín sớm, thích hợp vùng mưa nhiều.\n• Phân bố: Trồng nhiều quanh Bogor ở Tây Java và huyện Pati ở Trung Java, gần các cơ sở làm tinh bột nhỏ. Tinh bột trong củ giảm nhanh sau thu hoạch.",
+      "characteristics_en": "The first high-yielding variety released in Indonesia, in 1978.\n\n• Origin: Open pollinated, with Mentega as the mother. Mentega means butter in Indonesian, after its yellow flesh.\n• Traits: Non-bitter roots, reddish brown skin and yellow flesh. The yellow colour does not affect starch colour or quality.\n• Agronomy: Classed as early maturing and suited to high rainfall areas.\n• Distribution: Grown around Bogor in West Java and in Pati district in Central Java, near small starch processors. Root starch drops quickly after harvest."
+    },
+    {
+      "id": 43,
+      "name": "Adira 4",
+      "name_en": "Adira 4",
+      "origin_vi": "Thụ phấn tự do từ giống BIC 528",
+      "origin_en": "Open pollinated from BIC 528",
+      "creator_vi": "Indonesia",
+      "creator_en": "Indonesia",
+      "year": "1986",
+      "yield_str": "30.0 - 35.0",
+      "yield_min": 30.0,
+      "yield_max": 35.0,
+      "starch_str": "25.0 - 27.0",
+      "starch_min": 25.0,
+      "starch_max": 27.0,
+      "characteristics_vi": "Giống rất phổ biến ở Java, công nhận năm 1986.\n\n• Nguồn gốc: Thụ phấn tự do từ cây mẹ BIC 528.\n• Đặc điểm: Củ đắng nên chỉ dùng cho công nghiệp và làm sắn khô. Vì vậy được ưa chuộng ở nơi có lợn rừng phá hoặc hay bị trộm củ.\n• Nông học: Thích nghi rộng hơn Adira 1 và được xếp vào nhóm giống ổn định. Chịu nhện đỏ tốt hơn UJ 5, tức KU 50.\n• Vai trò: Là cây mẹ của giống Malang 4, công nhận năm 2001.",
+      "characteristics_en": "A very popular variety in Java, released in 1986.\n\n• Origin: Open pollinated from the mother BIC 528.\n• Traits: Bitter roots, so it is used only by industry and for dried cassava. This makes it popular where wild pigs or root theft are a problem.\n• Agronomy: More widely adapted than Adira 1 and classed as stable. More tolerant of red mites than UJ 5, which is KU 50.\n• Role: The mother of Malang 4, released in 2001."
+    },
+    {
+      "id": 44,
+      "name": "Lakan",
+      "name_en": "Lakan",
+      "origin_vi": "Chọn lọc từ nguồn gen địa phương, mã UPL Ca 2",
+      "origin_en": "Selected from local germplasm, code UPL Ca 2",
+      "creator_vi": "Đại học Philippines Los Baños",
+      "creator_en": "University of the Philippines Los Baños",
+      "year": "1990s",
+      "yield_str": "22.0 - 40.0",
+      "yield_min": 22.0,
+      "yield_max": 40.0,
+      "starch_str": "20.0 - 21.0",
+      "starch_min": 20.0,
+      "starch_max": 21.0,
+      "characteristics_vi": "Giống nổi tiếng nhất trong ba giống do Đại học Philippines Los Baños công nhận.\n\n• Nguồn gốc: Chọn lọc từ nguồn gen địa phương, mã UPL Ca 2.\n• Nông học: Thời gian sinh trưởng 10 đến 12 tháng, năng suất khoảng 40 tấn/ha, chất khô 35% và tinh bột 20,4%.\n• Ứng dụng: Dùng cho ăn, thức ăn chăn nuôi và tinh bột. Năm 1997 khoảng 5.000 ha Lakan và Golden Yellow được trồng để cung cấp cho San Miguel làm thức ăn chăn nuôi và cồn.\n• Vai trò: Giống đối chứng trong khảo nghiệm các dòng Thái Lan và CIAT ở Philippines.",
+      "characteristics_en": "The best known of the three varieties released by the University of the Philippines Los Baños.\n\n• Origin: Selected from local germplasm, code UPL Ca 2.\n• Agronomy: Grows for 10 to 12 months, yields about 40 t/ha with 35% dry matter and 20.4% starch.\n• Uses: Food, feed and starch. In 1997 about 5,000 ha of Lakan and Golden Yellow were grown to supply San Miguel with feed and alcohol.\n• Role: The check variety in Philippine trials of Thai and CIAT lines."
+    },
+    {
+      "id": 45,
+      "name": "Golden Yellow",
+      "name_en": "Golden Yellow",
+      "origin_vi": "Chọn lọc từ nguồn gen địa phương, mã PR-C 24",
+      "origin_en": "Selected from local germplasm, code PR-C 24",
+      "creator_vi": "Trung tâm Nghiên cứu và Đào tạo Cây có củ Philippines, ViSCA, Baybay, Leyte",
+      "creator_en": "Philippine Root Crops Research and Training Centre, ViSCA, Baybay, Leyte",
+      "year": "1980",
+      "yield_str": "43.0",
+      "yield_min": 43.0,
+      "yield_max": 43.0,
+      "starch_str": "21.5",
+      "starch_min": 21.5,
+      "starch_max": 21.5,
+      "characteristics_vi": "Một trong ba giống được Trung tâm Cây có củ Philippines ở Baybay, Leyte công nhận tháng 3 năm 1980.\n\n• Nguồn gốc: Chọn lọc từ nguồn gen địa phương, mã PR-C 24.\n• Nông học: Thời gian sinh trưởng 8 đến 10 tháng, năng suất 43 tấn/ha, chất khô 39,3% và tinh bột 21,5%.\n• Đặc điểm: Ruột vàng, có beta caroten. Lượng caroten giảm khi củ bị hư hỏng sinh lý sau thu hoạch.\n• Ứng dụng: Chủ yếu dùng làm lương thực và thức ăn chăn nuôi.",
+      "characteristics_en": "One of three varieties released by the Philippine Root Crops Centre at Baybay, Leyte, in March 1980.\n\n• Origin: Selected from local germplasm, code PR-C 24.\n• Agronomy: Grows for 8 to 10 months, yields 43 t/ha with 39.3% dry matter and 21.5% starch.\n• Traits: Yellow flesh containing beta carotene, which falls as the roots deteriorate after harvest.\n• Uses: Mainly food and feed."
+    },
+    {
+      "id": 46,
+      "name": "UMC 1",
+      "name_en": "UMC 1",
+      "origin_vi": "Lai tạo",
+      "origin_en": "Hybridization",
+      "creator_vi": "Viện Nông nghiệp Malaysia (MARDI)",
+      "creator_en": "Malaysian Agricultural Institute (MARDI)",
+      "year": "2000",
+      "yield_str": "28.0 - 34.0",
+      "yield_min": 28.0,
+      "yield_max": 34.0,
+      "starch_str": "25.0 - 27.0",
+      "starch_min": 25.0,
+      "starch_max": 27.0,
+      "characteristics_vi": "Quái kiệt đất đầm lầy.\n\n• Kháng bệnh: Được lai tạo để khắc chế vùng đất than bùn (Peat soil) chua loét ở Malaysia. Rễ tiết ra một loại enzyme trung hòa pH xunh quanh vùng tạo củ, giúp cây sinh trưởng bình thường trong môi trường ngập úng nhẹ.",
+      "characteristics_en": "Damn the swamp land.\n\n• Disease resistance: Bred to overcome acidic peat soil in Malaysia. The roots secrete an enzyme that neutralizes pH around the tuber formation area, helping the plant grow normally in a slightly flooded environment."
+    },
+    {
+      "id": 47,
+      "name": "Black Twig",
+      "name_en": "Black Twig",
+      "origin_vi": "Giống thương mại địa phương",
+      "origin_en": "Local commercial variety",
+      "creator_vi": "Giống địa phương Malaysia",
+      "creator_en": "Malaysian local variety",
+      "year": "1970s",
+      "yield_str": "30.0 - 35.0",
+      "yield_min": 30.0,
+      "yield_max": 35.0,
+      "starch_str": "24.0 - 28.0",
+      "starch_min": 24.0,
+      "starch_max": 28.0,
+      "characteristics_vi": "Giống làm tinh bột thương mại chính ở Malaysia, dùng làm chuẩn để đánh giá các giống mới của MARDI.\n\n• Nông học: Thời gian sinh trưởng khoảng 12 tháng, năng suất 30 đến 35 tấn/ha.\n• Chất lượng: Tinh bột 24 đến 28%, cao hơn các giống mới Perintis và MM 92.\n• Ghi chú: Perintis cho 50 đến 60 tấn/ha nhưng chỉ 20 đến 22% tinh bột nên nhà máy tinh bột vẫn chuộng Black Twig.",
+      "characteristics_en": "The main commercial starch variety in Malaysia, used as the standard for new MARDI varieties.\n\n• Agronomy: Grows for about 12 months and yields 30 to 35 t/ha.\n• Quality: 24 to 28% starch, higher than the newer Perintis and MM 92.\n• Note: Perintis yields 50 to 60 t/ha but only 20 to 22% starch, so starch factories still prefer Black Twig."
+    },
+    {
+      "id": 48,
+      "name": "Faro 4",
+      "name_en": "Faro 4",
+      "origin_vi": "Giống lai",
+      "origin_en": "Hybrid",
+      "creator_vi": "Cuba",
+      "creator_en": "Cuba",
+      "year": "1995",
+      "yield_str": "25.0 - 30.0",
+      "yield_min": 25.0,
+      "yield_max": 30.0,
+      "starch_str": "23.0 - 25.0",
+      "starch_min": 23.0,
+      "starch_max": 25.0,
+      "characteristics_vi": "Chiến binh vùng vịnh biển.\n\n• Nông học: Chịu được sương muối và hơi nước mặn thổi vào từ bờ biển Caribe. Không bị cháy lá khi trồng ở vùng duyên hải sát thềm lục địa mặn mòi gió biển.",
+      "characteristics_en": "Warriors of the Gulf Coast.\n\n• Agronomy: Resistant to frost and salt water vapor blown in from the Caribbean coast. No leaf scorch when grown in coastal areas close to the continental shelf exposed to salty sea breezes."
+    },
+    {
+      "id": 49,
+      "name": "BR 112",
+      "name_en": "BR 112",
+      "origin_vi": "Lai tạo",
+      "origin_en": "Hybridization",
+      "creator_vi": "Embrapa (Brazil)",
+      "creator_en": "Embrapa (Brazil)",
+      "year": "2010",
+      "yield_str": "35.0 - 45.0",
+      "yield_min": 35.0,
+      "yield_max": 45.0,
+      "starch_str": "27.0 - 29.0",
+      "starch_min": 27.0,
+      "starch_max": 29.0,
+      "characteristics_vi": "Niềm tự hào Nam Mỹ thời hiện đại.\n\n• Nông học: Được áp dụng công nghệ chỉnh sửa gen đánh dấu phân tử, củ sắn phình to vượt trội và kháng tuyệt đối với bệnh cháy lá thán thư tàn phá rừng rậm nhiệt đới ẩm ướt Amazon.",
+      "characteristics_en": "Modern South American pride.\n\n• Agronomy: Applying molecular marker gene editing technology, cassava tubers swell exceptionally well and are absolutely resistant to the anthracnose leaf blight disease that devastates the humid tropical Amazon jungle."
+    },
+    {
+      "id": 50,
+      "name": "Manteiga (Sắn Bơ)",
+      "name_en": "Manteiga (Sắn Bơ)",
+      "origin_vi": "Bản địa",
+      "origin_en": "Native",
+      "creator_vi": "Brazil",
+      "creator_en": "Brazil",
+      "year": "N/A",
+      "yield_str": "18.0 - 25.0",
+      "yield_min": 18.0,
+      "yield_max": 25.0,
+      "starch_str": "22.0 - 25.0",
+      "starch_min": 22.0,
+      "starch_max": 25.0,
+      "characteristics_vi": "Món quà tinh túy của tạo hóa.\n\n• Ứng dụng: 'Manteiga' trong tiếng Bồ Đào Nha có nghĩa là Bơ. Thịt sắn vàng ươm, khi nướng lên thơm lừng mùi bơ sữa béo ngậy tan chảy, là thành phần không thể thiếu trong món nướng Churrasco truyền thống của người dân Brazil.",
+      "characteristics_en": "The quintessential gift of creation.\n\n• Application: 'Manteiga' means Butter in Portuguese. The golden cassava meat, when grilled, is fragrant with the smell of melted buttermilk. It is an indispensable ingredient in the traditional Brazilian Churrasco grilled dish."
+    },
+    {
+      "id": 51,
+      "name": "KM 98-7",
+      "name_en": "KM 98-7",
+      "origin_vi": "Dòng SM 1717-12 chọn từ hạt lai nhập từ CIAT",
+      "origin_en": "Clone SM 1717-12 selected from hybrid seed introduced from CIAT",
+      "creator_vi": "Trường Đại học Nông Lâm Thái Nguyên và Viện Khoa học Nông nghiệp Việt Nam",
+      "creator_en": "Thai Nguyen University of Agriculture and Forestry and the Vietnam Agricultural Science Institute",
+      "year": "2008",
+      "yield_str": "25.4 - 31.1",
+      "yield_min": 25.4,
+      "yield_max": 31.1,
+      "starch_str": "28.4",
+      "starch_min": 28.4,
+      "starch_max": 28.4,
+      "characteristics_vi": "Giống cho vùng trung du và miền núi phía Bắc, công nhận năm 2008.\n\n• Nguồn gốc: Dòng SM 1717-12 do Trường Đại học Nông Lâm Thái Nguyên đề xuất, sau đặt tên KM 98-7.\n• Năng suất: Ở khảo nghiệm cùng nông dân tại Thái Nguyên năm 1998 đạt 25,4 tấn/ha và chất khô 39,5%, cao hơn Xanh Vĩnh Phú khoảng 50%.\n• Thử nghiệm: Được đánh giá tại Thanh Ba, Phú Thọ và Lương Sơn, Hòa Bình.\n• Lan rộng: Cùng KM 21-12 đang được đưa tới nhiều hộ nông dân vùng núi phía Bắc.",
+      "characteristics_en": "A variety for the northern midlands and mountains, released in 2008.\n\n• Origin: Clone SM 1717-12, put forward by Thai Nguyen University and later named KM 98-7.\n• Yield: In farmer trials in Thai Nguyen in 1998 it gave 25.4 t/ha and 39.5% dry matter, about 50% more than Xanh Vinh Phu.\n• Testing: Evaluated in Thanh Ba, Phu Tho and Luong Son, Hoa Binh.\n• Spread: Being taken to many households in the northern mountains together with KM 21-12."
+    },
+    {
+      "id": 52,
+      "name": "SM 937-26",
+      "name_en": "SM 937-26",
+      "origin_vi": "Dòng lai của chương trình Thái Lan và CIAT, nhập năm 1990",
+      "origin_en": "A Thai and CIAT breeding line, introduced in 1990",
+      "creator_vi": "Trung tâm Nghiên cứu Nông nghiệp Hưng Lộc, Viện Khoa học Kỹ thuật Nông nghiệp Miền Nam",
+      "creator_en": "Hung Loc Agricultural Research Centre, Institute of Agricultural Sciences for Southern Vietnam",
+      "year": "1995",
+      "yield_str": "31.9",
+      "yield_min": 31.9,
+      "yield_max": 31.9,
+      "starch_str": "29.2",
+      "starch_min": 29.2,
+      "starch_max": 29.2,
+      "characteristics_vi": "Một trong ba giống năng suất và tinh bột cao cho chế biến được công nhận năm 1995, cùng KM 94 và KM 60.\n\n• Nguồn gốc: Giữ nguyên tên dòng SM 937-26, nhập năm 1990 từ chương trình Thái Lan và CIAT.\n• Đặc điểm: Năng suất củ tươi và tinh bột cao, củ đẹp, ruột trắng, dạng cây và hom giống tốt.\n• Năng suất: Ở Tây Hòa, Đồng Nai năm 2009 đạt 31,9 tấn/ha, 29,2% tinh bột và 39,8% chất khô.\n• Vai trò: Còn là giống chủ lực ở Đông Nam Bộ, Duyên hải Nam Trung Bộ và Tây Nguyên, đồng thời là nguồn lai của dòng KM 397.",
+      "characteristics_en": "One of three high-yield, high-starch processing varieties released in 1995, with KM 94 and KM 60.\n\n• Origin: Kept its line name SM 937-26, introduced in 1990 from the Thai and CIAT programme.\n• Traits: High fresh yield and starch, good root shape, white flesh, good plant type and stake quality.\n• Yield: At Tay Hoa, Dong Nai, in 2009 it gave 31.9 t/ha, 29.2% starch and 39.8% dry matter.\n• Role: Still a main variety in the south-east, the south-central coast and the Central Highlands, and a parent of the line KM 397."
+    },
+    {
+      "id": 53,
+      "name": "KM 21-12",
+      "name_en": "KM 21-12",
+      "origin_vi": "Dòng chọn tạo của Chương trình Sắn Việt Nam",
+      "origin_en": "A line bred by the Vietnam Cassava Programme",
+      "creator_vi": "Viện Khoa học Nông nghiệp Việt Nam và Trường Đại học Nông Lâm Thái Nguyên",
+      "creator_en": "Vietnam Agricultural Science Institute and Thai Nguyen University of Agriculture and Forestry",
+      "year": "N/A",
+      "yield_str": "32.1 - 44.6",
+      "yield_min": 32.1,
+      "yield_max": 44.6,
+      "starch_str": "29.7",
+      "starch_min": 29.7,
+      "starch_max": 29.7,
+      "characteristics_vi": "Dòng sắn triển vọng cho miền núi phía Bắc.\n\n• Năng suất: Ba khảo nghiệm vùng ở Yên Bái năm 2009 cho trung bình 36,6 tấn/ha, cao nhất trong các giống thử, với 29,7% tinh bột và 39,8% chất khô.\n• So sánh: Cao hơn KM 94 khoảng 7 tấn/ha trong cùng khảo nghiệm.\n• Lan rộng: Cùng KM 98-7 đang được đưa tới nhiều hộ nông dân vùng núi phía Bắc.\n• Ghi chú: Tài liệu chưa nêu năm công nhận chính thức.",
+      "characteristics_en": "A promising line for the northern mountains.\n\n• Yield: Three regional trials in Yen Bai in 2009 averaged 36.6 t/ha, the highest of the varieties tested, with 29.7% starch and 39.8% dry matter.\n• Comparison: About 7 t/ha more than KM 94 in the same trials.\n• Spread: Being taken to many households in the northern mountains together with KM 98-7.\n• Note: The documents give no official release year."
+    },
+    {
+      "id": 54,
+      "name": "Rayong 1",
+      "name_en": "Rayong 1",
+      "origin_vi": "Chọn lọc từ giống địa phương Thái Lan",
+      "origin_en": "Selected from a Thai landrace",
+      "creator_vi": "Cục Nông nghiệp Thái Lan",
+      "creator_en": "Thai Department of Agriculture",
+      "year": "1975",
+      "yield_str": "25.9 - 40.0",
+      "yield_min": 25.9,
+      "yield_max": 40.0,
+      "starch_str": "18.2 - 25.2",
+      "starch_min": 18.2,
+      "starch_max": 25.2,
+      "characteristics_vi": "Giống địa phương được đặt tên chính thức năm 1975, từng được xem là giống sắn quan trọng nhất thế giới.\n\n• Vai trò: Là giống chính của Thái Lan từ thập niên 60 đến 90. Thành công của ngành sắn Thái Lan phần lớn nhờ giống này.\n• Nông học: Năng suất và tinh bột trung bình, hom nảy mầm tốt, cây ít phân cành, thích nghi rộng và chịu đầu tư thấp.\n• Nguồn gen: Là bố mẹ của Rayong 60, KU 50 và Rayong 72, và qua đó của KM 94, KM 98-1, KM 140.\n• Hiện trạng: Đến năm 2000 chỉ còn khoảng 13 đến 20% diện tích sắn Thái Lan.",
+      "characteristics_en": "A landrace given its official name in 1975 and once called the world's most important cassava cultivar.\n\n• Role: Thailand's main variety from the 1960s to the 1990s. The success of the Thai cassava industry owes much to it.\n• Agronomy: Moderate yield and starch, good stake germination, few branches, wide adaptation and low input needs.\n• Genetic resource: A parent of Rayong 60, KU 50 and Rayong 72, and through them of KM 94, KM 98-1 and KM 140.\n• Today: By 2000 it covered only about 13 to 20% of the Thai cassava area."
+    },
+    {
+      "id": 55,
+      "name": "Rayong 60",
+      "name_en": "Rayong 60",
+      "origin_vi": "Lai hữu tính MCol 1684 x Rayong 1",
+      "origin_en": "Cross of MCol 1684 x Rayong 1",
+      "creator_vi": "Trung tâm Nghiên cứu Cây trồng Rayong, Cục Nông nghiệp Thái Lan",
+      "creator_en": "Rayong Field Crops Research Centre, Thai Department of Agriculture",
+      "year": "1987",
+      "yield_str": "26.4 - 43.0",
+      "yield_min": 26.4,
+      "yield_max": 43.0,
+      "starch_str": "17.8 - 28.2",
+      "starch_min": 17.8,
+      "starch_max": 28.2,
+      "characteristics_vi": "Giống chọn từ hạt lai của CIAT, công nhận ở Thái Lan năm 1987.\n\n• Nguồn gốc: Mẹ là MCol 1684 của Colombia, bố là Rayong 1.\n• Nông học: Năng suất củ tươi cao, khuyến cáo thu hoạch sớm, đặc tính nông học rất tốt.\n• Lan rộng: Khoảng 18% diện tích sắn Thái Lan năm 2000. Nhập vào Việt Nam năm 1989 và được công nhận với tên KM 60.\n• Hạn chế: Tinh bột dao động mạnh, chỉ 17,8 đến 20,3% ở một số khảo nghiệm tại Lào và Campuchia.",
+      "characteristics_en": "Selected from CIAT hybrid seed and released in Thailand in 1987.\n\n• Origin: Mother MCol 1684 from Colombia, father Rayong 1.\n• Agronomy: High fresh yield, recommended for early harvest, excellent agronomic traits.\n• Spread: About 18% of the Thai cassava area in 2000. Introduced to Vietnam in 1989 and released there as KM 60.\n• Drawback: Starch varies widely, only 17.8 to 20.3% in some trials in Laos and Cambodia."
+    },
+    {
+      "id": 56,
+      "name": "Rayong 90",
+      "name_en": "Rayong 90",
+      "origin_vi": "Lai hữu tính CMC 76 x V43",
+      "origin_en": "Cross of CMC 76 x V43",
+      "creator_vi": "Trung tâm Nghiên cứu Cây trồng Rayong, Cục Nông nghiệp Thái Lan",
+      "creator_en": "Rayong Field Crops Research Centre, Thai Department of Agriculture",
+      "year": "1991",
+      "yield_str": "23.9 - 37.0",
+      "yield_min": 23.9,
+      "yield_max": 37.0,
+      "starch_str": "23.5 - 31.4",
+      "starch_min": 23.5,
+      "starch_max": 31.4,
+      "characteristics_vi": "Giống chất khô cao của Thái Lan, công nhận năm 1991.\n\n• Nguồn gốc: Chọn từ hạt lai của Cục Nông nghiệp Thái Lan, mẹ CMC 76, bố V43 từ quần đảo Virgin.\n• Nông học: Hàm lượng chất khô cao, năng suất tương đối cao.\n• Lan rộng: Khoảng 18% diện tích sắn Thái Lan năm 2000.\n• Nguồn gen: Là bố của KU 50, tức KM 94, và theo bài năm 2008 là bố của KM 98-5.",
+      "characteristics_en": "A high dry matter Thai variety released in 1991.\n\n• Origin: Selected from Thai Department of Agriculture hybrid seed, mother CMC 76, father V43 from the Virgin Islands.\n• Agronomy: High dry matter content and fairly high yield.\n• Spread: About 18% of the Thai cassava area in 2000.\n• Genetic resource: The father of KU 50, which is KM 94, and according to the 2008 paper also of KM 98-5."
+    }
+  ],
+  "diseases": [
+    {
+      "id": 1,
+      "name_vi": "Khảm lá sắn (CMD)",
+      "name_en": "Cassava Mosaic Disease (CMD)",
+      "scientific_name": "Cassava Mosaic Disease",
+      "category_vi": "Vi-rút",
+      "category_en": "Virus",
+      "pathogen_vi": "Sri Lankan Cassava Mosaic Virus (SLCMV)",
+      "pathogen_en": "Sri Lankan Cassava Mosaic Virus (SLCMV)",
+      "symptoms_vi": "Triệu chứng đặc trưng là các đốm vàng hoặc khảm vàng xen kẽ với vùng xanh bình thường trên lá. Lá bị biến dạng, nhăn nheo, teo tóp và cuốn lại. Kích thước lá giảm đi đáng kể. Cây chậm phát triển, lùn còi, năng suất củ và tinh bột giảm mạnh (từ 20-90%).",
+      "symptoms_en": "Characteristic symptoms are yellow spots or yellow mosaic interspersed with normal green areas on leaves. Leaves become deformed, wrinkled, shriveled, and curled. Leaf size is significantly reduced. Plants grow slowly, become stunted, and root and starch yields drop sharply (by 20-90%).",
+      "epidemiology_vi": "Bệnh lây lan qua hai con đường chính: do côn trùng môi giới (Bọ phấn trắng - Bemisia tabaci) chích hút truyền vi-rút từ cây bệnh sang cây khỏe; và do con người sử dụng hom giống lấy từ cây đã nhiễm bệnh. Bệnh phát sinh mạnh vào mùa khô, nhiệt độ cao.",
+      "epidemiology_en": "The disease spreads mainly through two ways: vector insects (Whitefly - Bemisia tabaci) transmit the virus from diseased to healthy plants; and human use of cuttings from infected plants. The disease breaks out strongly in the dry season with high temperatures.",
+      "management_vi": "Sử dụng giống kháng/chống chịu (KM 7, HN 3, HN 5). Nhổ bỏ và tiêu hủy triệt để cây bệnh ngay khi phát hiện. Tuyệt đối không dùng hom từ ruộng đã nhiễm bệnh. Quản lý quần thể bọ phấn trắng bằng thuốc BVTV sinh học hoặc luân canh cây trồng.",
+      "management_en": "Use resistant/tolerant varieties (KM 7, HN 3, HN 5). Uproot and completely destroy diseased plants as soon as they are detected. Absolutely do not use cuttings from infected fields. Manage whitefly populations with biological pesticides or crop rotation."
+    },
+    {
+      "id": 2,
+      "name_vi": "Sọc nâu sắn (CBSD)",
+      "name_en": "Cassava Brown Streak Disease (CBSD)",
+      "scientific_name": "Cassava Brown Streak Disease",
+      "category_vi": "Vi-rút",
+      "category_en": "Virus",
+      "pathogen_vi": "Cassava brown streak virus (CBSV)",
+      "pathogen_en": "Cassava brown streak virus (CBSV)",
+      "symptoms_vi": "Lá xuất hiện các sọc hoặc đốm vàng dọc theo gân phụ nhưng lá không bị biến dạng, dễ nhầm với thiếu hụt dinh dưỡng. Thân xuất hiện các vệt nâu hoặc đen (sọc nâu). Củ bị hoại tử, lõi củ có màu nâu đen, xốp và nứt nẻ, không thể sử dụng hay chế biến.",
+      "symptoms_en": "Leaves show yellow streaks or spots along the secondary veins but are not deformed, easily confused with nutrient deficiency. Stems show brown or black streaks. Roots become necrotic, the core is dark brown, spongy, and cracked, rendering them unusable.",
+      "epidemiology_vi": "Lây truyền qua hom giống nhiễm bệnh và lây qua bọ phấn trắng. Bệnh cực kỳ nguy hiểm vì triệu chứng trên lá có thể biến mất ở giai đoạn trưởng thành, khiến nông dân khó phát hiện cho đến khi nhổ củ lên mới thấy bị hỏng hoàn toàn.",
+      "epidemiology_en": "Transmitted through infected cuttings and whiteflies. The disease is extremely dangerous because leaf symptoms can disappear at maturity, making it difficult to detect until the roots are harvested.",
+      "management_vi": "Thiết lập hệ thống nhân giống sạch bệnh có chứng nhận. Lai tạo gen kháng từ các dòng sắn hoang dã. Vệ sinh nông cụ sát khuẩn khi cắt hom. Trồng xen canh để giảm sự di chuyển của bọ phấn trắng.",
+      "management_en": "Establish a certified disease-free propagation system. Crossbreed resistant genes from wild cassava lines. Sanitize agricultural tools when cutting. Intercrop to reduce whitefly movement."
+    },
+    {
+      "id": 3,
+      "name_vi": "Chổi rồng (Witches' Broom)",
+      "name_en": "Witches' Broom",
+      "scientific_name": "Cassava Witches' Broom Disease (CWBD)",
+      "category_vi": "Nấm",
+      "category_en": "Fungus",
+      "pathogen_vi": "Các nghiên cứu công bố năm 2023 và 2024 tại Đông Nam Á cho thấy bệnh liên quan đến nấm Ceratobasidium theobromae. Trước đây bệnh được cho là do phytoplasma, nhưng giải trình tự cây bệnh trong nghiên cứu năm 2023 không phát hiện phytoplasma. Cơ chế gây bệnh vẫn đang được nghiên cứu thêm.",
+      "pathogen_en": "Studies published in 2023 and 2024 in Southeast Asia link the disease to the fungus Ceratobasidium theobromae. It was long attributed to a phytoplasma, but sequencing of diseased plants in the 2023 study found none. How the fungus causes the disease is still being studied.",
+      "symptoms_vi": "Thân cây đâm ra rất nhiều chồi nách, các chồi này ngắn, lá nhỏ xíu và xếp xít nhau tạo thành hình dáng như cái chổi rồng. Lóng thân cực ngắn. Cây suy yếu, củ không phình to được hoặc rễ hoàn toàn không tạo củ.",
+      "symptoms_en": "The stem produces many axillary shoots, these shoots are short, leaves are tiny and tightly packed together forming a witches' broom shape. Internodes are extremely short. The plant is weakened, roots cannot enlarge or completely fail to form.",
+      "epidemiology_vi": "Bệnh lây qua hom giống lấy từ cây nhiễm bệnh và đã được chứng minh truyền qua ghép. Đường lây tự nhiên ngoài đồng ruộng vẫn đang được nghiên cứu.",
+      "epidemiology_en": "Spreads through cuttings taken from infected plants and has been shown to pass through grafting. How it spreads naturally in the field is still being studied.",
+      "management_vi": "Nhổ bỏ và tiêu hủy cây bệnh cùng tàn dư. Chỉ lấy hom từ ruộng khỏe, có nguồn gốc rõ ràng. Không vận chuyển hom từ vùng có bệnh. Cần phân biệt với triệu chứng ngộ độc thuốc trừ cỏ nhóm hormone vì hai hiện tượng dễ nhầm lẫn.",
+      "management_en": "Uproot and destroy diseased plants and their debris. Take cuttings only from healthy fields of known origin. Do not move cuttings out of affected areas. Distinguish it from hormone herbicide injury, which looks similar."
+    },
+    {
+      "id": 4,
+      "name_vi": "Bạc lá vi khuẩn (CBB)",
+      "name_en": "Cassava Bacterial Blight (CBB)",
+      "scientific_name": "Cassava Bacterial Blight",
+      "category_vi": "Vi khuẩn",
+      "category_en": "Bacteria",
+      "pathogen_vi": "Xanthomonas axonopodis pv. manihotis",
+      "pathogen_en": "Xanthomonas axonopodis pv. manihotis",
+      "symptoms_vi": "Bắt đầu bằng các đốm úng nước (nhìn như giọt dầu) trên lá. Các đốm này lan rộng, làm lá cháy khô (bạc lá) và rụng sớm. Cuống lá rủ xuống nhưng vẫn dính vào thân. Nhựa vi khuẩn màu vàng đục ứa ra từ cuống lá và thân. Ngọn cây héo rũ, chết ngược (die-back).",
+      "symptoms_en": "Starts with water-soaked spots (looking like oil drops) on leaves. These spots spread, causing leaves to dry out (blight) and drop early. Petioles droop but remain attached to the stem. Opaque yellow bacterial exudate oozes from petioles and stems. The top of the plant wilts and dies back.",
+      "epidemiology_vi": "Phát triển cực kỳ ác liệt trong mùa mưa dầm, độ ẩm không khí >90%, nhiệt độ 25-30 độ C. Lây lan qua nước mưa bắn tóe, gió, nông cụ bị nhiễm, hoặc côn trùng cọ xát. Vi khuẩn tồn tại trong rác thải nông nghiệp trên đồng ruộng.",
+      "epidemiology_en": "Develops extremely fiercely during the rainy season, air humidity >90%, temperature 25-30 degrees C. Spreads via splashing rain, wind, infected tools, or insect rubbing. Bacteria survive in agricultural debris in the field.",
+      "management_vi": "Sử dụng giống sạch bệnh. Xử lý hom bằng dung dịch nước nóng 50 độ C trong 10-15 phút. Dọn sạch và đốt tàn dư cây bệnh. Luân canh cây lúa hoặc ngô ít nhất 6 tháng để ngắt chu kỳ sinh học của vi khuẩn.",
+      "management_en": "Use disease-free varieties. Treat cuttings with 50-degree C hot water for 10-15 minutes. Clear and burn diseased plant debris. Rotate with rice or corn for at least 6 months to break the biological cycle of the bacteria."
+    },
+    {
+      "id": 5,
+      "name_vi": "Đốm nâu lá sắn (Brown Leaf Spot)",
+      "name_en": "Brown Leaf Spot",
+      "scientific_name": "Cercospora henningsii",
+      "category_vi": "Nấm",
+      "category_en": "Fungus",
+      "pathogen_vi": "Passalora henningsii",
+      "pathogen_en": "Passalora henningsii",
+      "symptoms_vi": "Lá già (phía dưới gốc) xuất hiện các đốm tròn màu nâu có viền rõ rệt, kích thước từ 3-15mm. Ở giữa đốm đôi khi có màu xám tro. Khi bệnh nặng, các đốm liên kết lại làm lá chuyển vàng, khô và rụng sớm hàng loạt, làm giảm sinh khối quang hợp.",
+      "symptoms_en": "Older leaves (near the base) show distinct brown circular spots, 3-15mm in size. The center of the spot is sometimes ash gray. When severe, spots merge causing leaves to turn yellow, dry, and drop en masse, reducing photosynthetic biomass.",
+      "epidemiology_vi": "Nấm phát triển mạnh vào mùa mưa ẩm ướt nhiệt đới. Bào tử nấm lây lan nhờ gió và nước mưa. Mật độ trồng quá dày, thiếu thông thoáng sẽ kích thích nấm bùng phát.",
+      "epidemiology_en": "The fungus thrives in the wet tropical rainy season. Fungal spores spread via wind and rain. Overcrowded planting and poor ventilation stimulate fungal outbreaks.",
+      "management_vi": "Đảm bảo khoảng cách trồng hợp lý (0.8m x 1m). Thường bệnh không gây giảm năng suất quá nghiêm trọng nên ít khi cần dùng thuốc hóa học. Nếu bùng phát, có thể phun thuốc gốc Đồng (Copper) hoặc Mancozeb.",
+      "management_en": "Ensure proper planting distance (0.8m x 1m). The disease usually does not cause severe yield loss so chemical pesticides are rarely needed. If an outbreak occurs, Copper-based fungicides or Mancozeb can be applied."
+    },
+    {
+      "id": 6,
+      "name_vi": "Đốm trắng lá sắn (White Leaf Spot)",
+      "name_en": "White Leaf Spot",
+      "scientific_name": "Cercospora caribaea",
+      "category_vi": "Nấm",
+      "category_en": "Fungus",
+      "pathogen_vi": "Phaeoramularia manihotis",
+      "pathogen_en": "Phaeoramularia manihotis",
+      "symptoms_vi": "Các đốm tròn nhỏ hơn đốm nâu (1-5mm), có tâm màu trắng và viền đỏ tím hoặc nâu đậm. Mặt dưới của đốm có thể thấy tơ nấm màu xám nhạt. Lá bị nhiễm nặng sẽ vàng ố và rụng cục bộ.",
+      "symptoms_en": "Circular spots smaller than brown spots (1-5mm), with a white center and dark red-purple or brown border. The underside of the spot may show light gray fungal threads. Heavily infected leaves will yellow and drop locally.",
+      "epidemiology_vi": "Phát triển mạnh ở vùng cao, nơi có độ ẩm cao và sương mù, nhiệt độ mát mẻ (20-25 độ C).",
+      "epidemiology_en": "Develops strongly in highland areas with high humidity, fog, and cool temperatures (20-25 degrees C).",
+      "management_vi": "Không yêu cầu biện pháp kiểm soát triệt để vì không gây thiệt hại nặng đến kinh tế. Tránh trồng sắn quá rậm rạp ở vùng trũng sương.",
+      "management_en": "Does not require radical control measures as it does not cause severe economic damage. Avoid planting cassava too densely in foggy lowlands."
+    },
+    {
+      "id": 7,
+      "name_vi": "Thán thư (Anthracnose)",
+      "name_en": "Anthracnose",
+      "scientific_name": "Cassava Anthracnose Disease",
+      "category_vi": "Nấm",
+      "category_en": "Fungus",
+      "pathogen_vi": "Colletotrichum gloeosporioides f. sp. manihotis",
+      "pathogen_en": "Colletotrichum gloeosporioides f. sp. manihotis",
+      "symptoms_vi": "Xuất hiện các đốm thối loét sẫm màu trên phần thân non và cuống lá. Các vết loét này hình ô-van, lõm sâu, có thể ứa nhựa trong suốt. Thân cây bị gãy ngang tại các vết loét này nếu có gió. Ở lá, tạo thành các đốm cháy hoại tử làm rách lá.",
+      "symptoms_en": "Dark necrotic spots appear on young stems and petioles. These lesions are oval, deep, and may ooze clear sap. The stem breaks at these lesions if there is wind. On leaves, it forms necrotic blight spots causing tearing.",
+      "epidemiology_vi": "Nấm xâm nhập chủ yếu qua vết thương cơ giới (do xước, hoặc do rệp sáp chích hút). Phát triển mạnh ở nơi có sương ẩm, mưa kéo dài liên tục nhiều ngày.",
+      "epidemiology_en": "The fungus mainly enters through mechanical wounds (scratches or mealybug feeding). Develops strongly in areas with heavy dew and prolonged continuous rain.",
+      "management_vi": "Diệt trừ côn trùng chích hút (đặc biệt rệp sáp) vì chúng là tác nhân mở đường cho nấm thán thư xâm nhập. Đốt các thân cây bị gãy. Phun thuốc trừ nấm gốc Propineb hoặc Azoxystrobin.",
+      "management_en": "Control sap-sucking insects (especially mealybugs) as they pave the way for anthracnose. Burn broken stems. Spray Propineb or Azoxystrobin-based fungicides."
+    },
+    {
+      "id": 8,
+      "name_vi": "Thối rễ do nấm (Root Rot)",
+      "name_en": "Root Rot",
+      "scientific_name": "Cassava Root Rot",
+      "category_vi": "Nấm",
+      "category_en": "Fungus",
+      "pathogen_vi": "Phytophthora spp., Fusarium spp., Pythium spp.",
+      "pathogen_en": "Phytophthora spp., Fusarium spp., Pythium spp.",
+      "symptoms_vi": "Bệnh tấn công trực tiếp vào củ. Củ đang phát triển bị thối mềm, bốc mùi chua nồng, tiết ra dịch nhớt (nếu do nấm vi khuẩn kết hợp) hoặc thối khô, xơ xác (do nấm Fusarium). Rễ chuyển sang màu nâu đen. Cây héo rũ từ dưới lên trên.",
+      "symptoms_en": "The disease directly attacks the roots. Developing roots become soft, emit a strong sour smell, and ooze slime (if combined with bacteria) or become dry and fibrous (Fusarium). Roots turn dark brown. The plant wilts from bottom to top.",
+      "epidemiology_vi": "Xảy ra nghiêm trọng nhất ở những cánh đồng thoát nước kém, bị ngập úng hoặc đọng vũng sau các trận mưa lớn. Đất sét nặng làm tăng nguy cơ thối rễ.",
+      "epidemiology_en": "Occurs most severely in poorly drained fields, flooded or waterlogged after heavy rains. Heavy clay soils increase the risk of root rot.",
+      "management_vi": "Đánh luống cao, xẻ rãnh thoát nước sâu. Không trồng sắn trên đất dễ ngập úng. Xử lý đất bằng vôi bột và nấm đối kháng Trichoderma trước khi xuống giống.",
+      "management_en": "Make high ridges, dig deep drainage ditches. Do not plant cassava on waterlogged soil. Treat the soil with lime and antagonistic Trichoderma fungi before planting."
+    },
+    {
+      "id": 9,
+      "name_vi": "Rỉ sắt (Rust)",
+      "name_en": "Cassava Rust",
+      "scientific_name": "Cassava Rust",
+      "category_vi": "Nấm",
+      "category_en": "Fungus",
+      "pathogen_vi": "Uromyces manihotis",
+      "pathogen_en": "Uromyces manihotis",
+      "symptoms_vi": "Mặt dưới lá xuất hiện vô số các mụn mủ nhỏ li ti màu cam, vàng gỉ sắt, hoặc nâu đỏ. Khi nấm bùng phát mạnh, bào tử nấm rụng lả tả như bụi phấn. Làm giảm mạnh chức năng quang hợp, cây rụng lá.",
+      "symptoms_en": "The underside of the leaf shows numerous tiny orange, rusty yellow, or reddish-brown pustules. When the fungus breaks out strongly, spores fall off like chalk dust. Severely reduces photosynthetic function, causing leaf drop.",
+      "epidemiology_vi": "Phát triển nhanh trong điều kiện mát, ẩm ướt vào cuối mùa mưa hoặc mùa sương giá.",
+      "epidemiology_en": "Develops rapidly in cool, wet conditions at the end of the rainy season or foggy season.",
+      "management_vi": "Nhặt bỏ lá mang mầm bệnh. Sử dụng thuốc bảo vệ thực vật đặc trị rỉ sắt thuộc nhóm Triazole (như Difenoconazole, Tebuconazole).",
+      "management_en": "Remove leaves carrying the pathogen. Use specific rust-targeting pesticides from the Triazole group (like Difenoconazole, Tebuconazole)."
+    },
+    {
+      "id": 10,
+      "name_vi": "Bệnh ghẻ thân (Super elongation disease)",
+      "name_en": "Super Elongation Disease",
+      "scientific_name": "Sphaceloma manihoticola",
+      "category_vi": "Nấm",
+      "category_en": "Fungus",
+      "pathogen_vi": "Elsinoë brasiliensis",
+      "pathogen_en": "Elsinoë brasiliensis",
+      "symptoms_vi": "Cây phát triển chiều cao đột biến, lóng thân vươn dài lêu nghêu, mảnh khảnh và cong vẹo. Thân, cuống lá, gân lá có vô số vết loét xù xì như bị ghẻ. Cây trở nên giòn, dễ gãy đứt, củ nhỏ li ti.",
+      "symptoms_en": "The plant grows abnormally tall, internodes are lanky, slender, and distorted. Stems, petioles, and veins have numerous rough cankers like scabs. The plant becomes brittle, breaks easily, and roots are tiny.",
+      "epidemiology_vi": "Bệnh lây lan mạnh ở Châu Mỹ và đang mở rộng, đặc biệt trong điều kiện mưa ẩm.",
+      "epidemiology_en": "The disease spreads rapidly in the Americas and is expanding, especially in wet rainy conditions.",
+      "management_vi": "Dùng dao rựa hơ qua lửa hoặc sát trùng bằng cồn khi thu hoạch hom. Không dùng phần thân ngọn làm hom giống.",
+      "management_en": "Pass the machete over fire or disinfect with alcohol when harvesting cuttings. Do not use the top stem as cuttings."
+    },
+    {
+      "id": 11,
+      "name_vi": "Sâu đục thân (Stem borers)",
+      "name_en": "Stem Borers",
+      "scientific_name": "Chilomima clarkei",
+      "category_vi": "Côn trùng",
+      "category_en": "Insects",
+      "pathogen_vi": "Sâu non của ngài đục thân",
+      "pathogen_en": "Larvae of the stem borer moth",
+      "symptoms_vi": "Sâu non đục vào bên trong thân cây, ăn rỗng ruột. Tại vết đục có mùn cưa và phân sâu đùn ra ngoài, đôi khi có nhựa rỉ ra. Gió to làm cây bị gãy ngang đoạn thân bị đục rỗng. Ảnh hưởng nghiêm trọng tới chất lượng hom giống.",
+      "symptoms_en": "Larvae bore into the stem, hollowing it out. Sawdust and frass are pushed out at the entry hole, sometimes oozing sap. Strong winds cause the stem to break at the hollowed section. Seriously affects cutting quality.",
+      "epidemiology_vi": "Phát triển mạnh vào giai đoạn giữa và cuối vụ. Sâu non ẩn mình rất sâu bên trong lóng cây.",
+      "epidemiology_en": "Thrives in the middle and late season. Larvae hide very deep inside the internodes.",
+      "management_vi": "Loại bỏ hoàn toàn các hom có dấu hiệu lỗ mọt đục. Thu gom và tiêu hủy thân tàn dư vụ trước. Không lạm dụng thuốc phun vì thuốc khó ngấm vào ruột thân cây.",
+      "management_en": "Completely discard cuttings showing borer holes. Collect and destroy crop residues from the previous season. Do not overuse sprays as they rarely penetrate the stem core."
+    },
+    {
+      "id": 12,
+      "name_vi": "Rệp sáp bột hồng (Pink Mealybug)",
+      "name_en": "Pink Mealybug",
+      "scientific_name": "Phenacoccus manihoti",
+      "category_vi": "Côn trùng chích hút",
+      "category_en": "Sucking Insects",
+      "pathogen_vi": "Rệp sáp bột hồng",
+      "pathogen_en": "Pink Mealybug",
+      "symptoms_vi": "Tụ tập thành từng đám dày đặc trắng như tuyết (do phủ lớp sáp trắng) ở ngọn cây, nách lá. Chích hút nhựa cây làm chồi non xoăn tít lại (bunchy top). Rệp tiết ra chất mật ngọt (honeydew) làm nấm bồ hóng đen xì phát triển, ngăn cản quang hợp.",
+      "symptoms_en": "Gather in dense, snow-white clusters (covered in white wax) at the top of the plant and leaf axils. Sucking sap causes young shoots to curl tightly (bunchy top). Mealybugs secrete honeydew which promotes black sooty mold, preventing photosynthesis.",
+      "epidemiology_vi": "Bùng phát vô cùng mãnh liệt trong những tháng mùa khô, nắng nóng kéo dài. Gió phát tán rệp đi rất xa.",
+      "epidemiology_en": "Outbreaks are extremely fierce during dry, prolonged hot months. Wind disperses them very far.",
+      "management_vi": "Biện pháp hiệu quả và bền vững nhất là thả ong ký sinh (Apoanagyrus lopezi) để kiểm soát sinh học. Phun thuốc trừ sâu có tính lưu dẫn mạnh khi rệp mới chớm xuất hiện ở giai đoạn nhộng mỏng vỏ.",
+      "management_en": "The most effective and sustainable measure is releasing parasitic wasps (Apoanagyrus lopezi) for biological control. Spray systemic insecticides when mealybugs first appear in the thin-shelled nymph stage."
+    },
+    {
+      "id": 13,
+      "name_vi": "Nhện đỏ (Red spider mite)",
+      "name_en": "Red Spider Mite",
+      "scientific_name": "Tetranychus urticae / Mononychellus tanajoa",
+      "category_vi": "Nhện hại",
+      "category_en": "Mites",
+      "pathogen_vi": "Nhện đỏ sắn",
+      "pathogen_en": "Cassava Red Mite",
+      "symptoms_vi": "Nhện đỏ (kích thước li ti <1mm) chích hút mặt dưới lá. Ban đầu lá xuất hiện các chấm vàng lấm tấm, sau đó lan ra làm toàn bộ lá chuyển sang vàng sạm, gỉ đồng, khô héo rụng lả tả. Cây trơ trụi chỉ còn thân.",
+      "symptoms_en": "Red mites (tiny <1mm) suck sap from the underside of leaves. Initially, leaves show speckled yellow dots, then the entire leaf turns dull yellow, bronzed, dries up, and falls off. The plant is left bare with only the stem.",
+      "epidemiology_vi": "Sinh sôi nảy nở cực kỳ khủng khiếp vào mùa khô hạn khốc liệt. Vòng đời rất ngắn (10-15 ngày) nên kháng thuốc BVTV rất nhanh.",
+      "epidemiology_en": "Multiplies terribly during fierce droughts. The life cycle is very short (10-15 days), so they develop pesticide resistance very quickly.",
+      "management_vi": "Sử dụng dòng giống kháng nhện (có lông tơ dưới lá, ví dụ KM140). Bơm tưới phun sương để tăng độ ẩm bề mặt làm chết nhện. Luân phiên sử dụng các gốc thuốc đặc trị nhện (Abamectin, Propargite, Diafenthiuron).",
+      "management_en": "Use mite-resistant varieties (with trichomes under the leaves, e.g., KM140). Use mist irrigation to increase surface humidity and kill mites. Rotate specific miticides (Abamectin, Propargite, Diafenthiuron)."
+    },
+    {
+      "id": 14,
+      "name_vi": "Bọ phấn trắng (Whitefly)",
+      "name_en": "Whitefly",
+      "scientific_name": "Bemisia tabaci",
+      "category_vi": "Côn trùng chích hút",
+      "category_en": "Sucking Insects",
+      "pathogen_vi": "Bọ phấn trắng",
+      "pathogen_en": "Whitefly",
+      "symptoms_vi": "Côn trùng nhỏ như hạt vừng, màu trắng, bay túa lên như bụi phấn khi chạm vào cây. Chích hút nhựa lá. Triệu chứng lớn nhất không phải do bọ hút nhựa, mà là bọ truyền virus khảm lá CMD.",
+      "symptoms_en": "Insects as small as sesame seeds, white, flying up like chalk dust when the plant is touched. They suck leaf sap. The biggest symptom is not from sucking, but transmitting the CMD mosaic virus.",
+      "epidemiology_vi": "Quần thể tăng mạnh ở giai đoạn sắn mọc mầm đến 4 tháng tuổi. Thích nghi rộng với mọi loại thời tiết.",
+      "epidemiology_en": "Populations surge from sprouting to 4 months of age. Broadly adaptable to all weather types.",
+      "management_vi": "Đây là mục tiêu chính trong quản lý bệnh khảm lá. Đặt bẫy dính màu vàng xung quanh ruộng. Phun thuốc trừ côn trùng nhóm Neonicotinoid (như Imidacloprid, Thiamethoxam).",
+      "management_en": "This is the primary target in cassava mosaic management. Place yellow sticky traps around the field. Spray Neonicotinoid insecticides (like Imidacloprid, Thiamethoxam)."
+    },
+    {
+      "id": 15,
+      "name_vi": "Bọ trĩ (Thrips)",
+      "name_en": "Thrips",
+      "scientific_name": "Scirtothrips spp.",
+      "category_vi": "Côn trùng chích hút",
+      "category_en": "Sucking Insects",
+      "pathogen_vi": "Bọ trĩ",
+      "pathogen_en": "Thrips",
+      "symptoms_vi": "Tấn công vào mô phân sinh ở chồi non và lá non mới nhú. Lá bị cắn gặm mô biến dạng, quăn queo, rìa lá bị cháy khô nâu. Cây lùn sịt, ra nhiều nhánh phụ li ti.",
+      "symptoms_en": "Attacks the meristem in young shoots and newly emerging leaves. Leaves are gnawed, deformed, curled, with brown necrotic edges. Plants are stunted and produce many tiny side branches.",
+      "epidemiology_vi": "Phát triển rầm rộ vào lúc giao mùa, khí hậu oi bức, thiếu nước.",
+      "epidemiology_en": "Develops robustly during season transitions, sweltering weather, and water shortages.",
+      "management_vi": "Tưới tiêu hợp lý để cây phát triển vượt qua giai đoạn nhạy cảm. Thường thiên địch tự nhiên đủ sức kiểm soát, hiếm khi cần thuốc hóa học trên sắn.",
+      "management_en": "Proper irrigation helps the plant grow past the sensitive stage. Natural enemies are usually sufficient for control; chemical pesticides are rarely needed on cassava."
+    },
+    {
+      "id": 16,
+      "name_vi": "Sừng hươu lá sắn (Hornworm)",
+      "name_en": "Cassava Hornworm",
+      "scientific_name": "Erinnyis ello",
+      "category_vi": "Côn trùng",
+      "category_en": "Insects",
+      "pathogen_vi": "Sâu khoang sừng hươu",
+      "pathogen_en": "Hornworm caterpillar",
+      "symptoms_vi": "Sâu non khổng lồ (dài 8-10cm), trên lưng có một cái gai vươn lên như sừng hươu. Sức ăn kinh hoàng, một đàn sâu có thể gặm trụi sạch lá của cả sào sắn chỉ trong vòng 1-2 đêm, để lại những cành cây trơ trụi.",
+      "symptoms_en": "Giant larvae (8-10cm long), with a horn-like spine on their back. Terrifying eating capacity; a swarm can strip a whole field of leaves in 1-2 nights, leaving bare branches.",
+      "epidemiology_vi": "Bướm đêm cái bay đi tìm nơi đẻ trứng vào đầu mùa mưa. Ẩn nấp mặt dưới lá.",
+      "epidemiology_en": "Female moths fly to find laying sites at the beginning of the rainy season. Hide under leaves.",
+      "management_vi": "Nuôi và thả ong Trichogramma ký sinh vào trứng sâu. Phun chế phẩm sinh học vi khuẩn Bacillus thuringiensis (Bt) trị sâu rất hiệu quả mà không làm chết thiên địch.",
+      "management_en": "Rear and release parasitic Trichogramma wasps into the eggs. Spraying Bacillus thuringiensis (Bt) biological preparations is highly effective without killing natural enemies."
+    },
+    {
+      "id": 17,
+      "name_vi": "Bệnh thối thân (Stem rot)",
+      "name_en": "Stem Rot",
+      "scientific_name": "Diplodia spp.",
+      "category_vi": "Nấm",
+      "category_en": "Fungus",
+      "pathogen_vi": "Nấm hoại sinh và ký sinh",
+      "pathogen_en": "Saprophytic and parasitic fungi",
+      "symptoms_vi": "Hom sắn sau khi cắm xuống đất bị nấm tấn công, thân hom chuyển đen, mục nát không thể nảy mầm (thối hom). Hoặc ở cây trưởng thành, rễ chết khô làm nấm lan lên gốc thân, thối đen bốc mùi hôi.",
+      "symptoms_en": "Cassava cuttings planted in the soil are attacked by fungi, turning black, rotting, and failing to sprout. Or in mature plants, dead roots allow fungi to spread up the stem base, turning it black with a foul odor.",
+      "epidemiology_vi": "Hom bị xước sát, tổn thương nhiều trong quá trình vận chuyển. Đất quá ướt, bí khí.",
+      "epidemiology_en": "Cuttings severely scratched or damaged during transport. Overly wet, poorly aerated soil.",
+      "management_vi": "Sát khuẩn dao chặt. Ngâm hom qua dung dịch nước vôi trong 2% trước khi trồng. Không dùng Benomyl vì hoạt chất này đã bị loại khỏi danh mục thuốc được phép sử dụng tại Việt Nam từ năm 2017. Để khô mủ 1-2 ngày trong bóng râm mới đem cắm.",
+      "management_en": "Disinfect cutting knives. Soak cuttings in 2% limewater before planting. Do not use Benomyl, which was removed from the list of permitted pesticides in Vietnam in 2017. Let the sap dry for 1-2 days in the shade before planting."
+    },
+    {
+      "id": 18,
+      "name_vi": "Thiếu Kẽm (Zinc Deficiency)",
+      "name_en": "Zinc Deficiency",
+      "scientific_name": "Sinh lý dinh dưỡng",
+      "category_vi": "Dinh dưỡng",
+      "category_en": "Nutrition",
+      "pathogen_vi": "Do thiếu hụt vi lượng Kẽm",
+      "pathogen_en": "Due to lack of Zinc micronutrient",
+      "symptoms_vi": "Các lá non ở ngọn bị mất màu xanh giữa các gân lá (chlorosis), tạo thành hiện tượng 'cháy mép' hoặc 'bạc đỉnh'. Lá nhỏ lại, hẹp, hình lưỡi liềm. Lóng ngọn rụt lại. Ảnh hưởng trực tiếp làm sắn không tạo củ hoặc củ rất còi cọc.",
+      "symptoms_en": "Young leaves at the top lose green color between veins (chlorosis), creating 'edge burn' or 'tip bleaching'. Leaves become smaller, narrower, sickle-shaped. Top internodes shrink. Directly causes failure to form roots or very stunted roots.",
+      "epidemiology_vi": "Cực kỳ phổ biến trên vùng đất đỏ Bazan, đất đá vôi (pH cao) nơi kẽm bị cố định trong đất và rễ không thể hấp thu.",
+      "epidemiology_en": "Extremely common on red basalt soils, limestone soils (high pH) where zinc is fixed in the soil and roots cannot absorb it.",
+      "management_vi": "Phun qua lá các loại phân bón lá chứa vi lượng Kẽm (Zinc chelate - Zn EDTA) hoặc kẽm sunfat. Bón phân chuồng ủ hoai để cải tạo độ màu mỡ của đất.",
+      "management_en": "Foliar spray with fertilizers containing Zinc micronutrient (Zinc chelate - Zn EDTA) or zinc sulfate. Apply well-rotted manure to improve soil fertility."
+    },
+    {
+      "id": 19,
+      "name_vi": "Thiếu Kali (Potassium Deficiency)",
+      "name_en": "Potassium Deficiency",
+      "scientific_name": "Sinh lý dinh dưỡng",
+      "category_vi": "Dinh dưỡng",
+      "category_en": "Nutrition",
+      "pathogen_vi": "Thiếu hụt đa lượng Kali",
+      "pathogen_en": "Macronutrient Potassium deficiency",
+      "symptoms_vi": "Mép và chóp lá của những lá dưới thấp bị chuyển sang màu vàng, sau đó cháy xém khô nâu (hoại tử). Phần cháy lan dần vào phía gân chính. Sắn bị sượng, lõi xốp, hàm lượng tinh bột cực thấp.",
+      "symptoms_en": "Edges and tips of lower leaves turn yellow, then scorch to dry brown (necrosis). The burn gradually spreads towards the main vein. Roots become hard, spongy, and starch content is extremely low.",
+      "epidemiology_vi": "Sắn là cây 'ăn' rất nhiều Kali. Những ruộng canh tác liên tục nhiều vụ không bón bổ sung Kali sẽ cạn kiệt.",
+      "epidemiology_en": "Cassava is a heavy Potassium 'eater'. Fields cultivated continuously for many seasons without Potassium supplementation will become depleted.",
+      "management_vi": "Bón lót và bón thúc đầy đủ phân Kali Clorua (KCl) đúng giai đoạn tạo củ (tháng thứ 3 - thứ 5). Bón tro bếp cũng là một cách bổ sung Kali hữu hiệu.",
+      "management_en": "Adequately apply Potassium Chloride (KCl) as basal and top dressing during the root formation stage (months 3-5). Applying wood ash is also an effective way to supplement Potassium."
+    },
+    {
+      "id": 20,
+      "name_vi": "Ngộ độc thuốc diệt cỏ (Herbicide injury)",
+      "name_en": "Herbicide Injury",
+      "scientific_name": "Tác động hóa học",
+      "category_vi": "Hóa học",
+      "category_en": "Chemical",
+      "pathogen_vi": "Con người / Hóa chất",
+      "pathogen_en": "Humans / Chemicals",
+      "symptoms_vi": "Lá biến dạng cực kỳ kỳ dị: nhăn nheo, thu hẹp, cong queo như sừng cừu, gân lá sưng to và gồ ghề. Cây đâm ra nhiều chồi bất thường (Rất dễ nhầm với bệnh chổi rồng hoặc vi-rút khảm).",
+      "symptoms_en": "Extremely bizarre leaf deformation: wrinkled, narrowed, curled like ram's horns, veins swollen and rough. Plants sprout many abnormal shoots (Easily confused with witches' broom or mosaic virus).",
+      "epidemiology_vi": "Do nông dân sử dụng thuốc trừ cỏ lá rộng nhóm hormone (như 2,4-D, MCPA) phun quá gần cây sắn, hoặc phun khi gió to làm thuốc tạt vào lá sắn.",
+      "epidemiology_en": "Caused by farmers using hormone-type broadleaf herbicides (like 2,4-D, MCPA) too close to cassava plants, or spraying during strong winds causing drift.",
+      "management_vi": "Tuân thủ nghiêm ngặt kỹ thuật sử dụng thuốc trừ cỏ. Dùng phễu chụp vòi phun khi phun cỏ giữa các hàng sắn. Nếu lỡ dính nhẹ, phun phân bón lá chứa Amino Acid để giải độc cho cây.",
+      "management_en": "Strictly follow herbicide application techniques. Use a spray shield when spraying weeds between cassava rows. If lightly affected, spray Amino Acid foliar fertilizer to detoxify the plant."
+    }
+  ],
+  "genomics_references": [
+    {
+      "id": "gref_reference_1",
+      "group": "reference",
+      "title": "Ensembl Plants: Manihot esculenta assembly and gene annotation",
+      "source": "Ensembl Plants",
+      "url": "https://plants.ensembl.org/Manihot_esculenta/Info/Annotation/",
+      "note_vi": "Trang tra cứu bộ gen tham chiếu AM560-2. Bộ gen v8.1 có 32.447 locus mã hoá protein, do DOE-JGI chú giải.",
+      "note_en": "Browser page for the AM560-2 reference genome. The v8.1 gene set has 32,447 protein-coding loci annotated by DOE-JGI."
+    },
+    {
+      "id": "gref_reference_2",
+      "group": "reference",
+      "title": "Sequencing wild and cultivated cassava and related species reveals extensive interspecific hybridization and genetic diversity",
+      "source": "Bredeson et al. 2016, Nature Biotechnology",
+      "url": "https://doi.org/10.1038/nbt.3535",
+      "note_vi": "Bộ gen tham chiếu cấp nhiễm sắc thể của dòng thuần AM560-2. Bài còn cho thấy sắn có lai giữa các loài và có nhân đôi toàn bộ hệ gen chung với cao su.",
+      "note_en": "Chromosome-scale reference of the inbred line AM560-2. It also shows interspecific hybridization and a whole-genome duplication shared with rubber."
+    },
+    {
+      "id": "gref_reference_3",
+      "group": "reference",
+      "title": "Cassava genome from a wild ancestor to cultivated varieties",
+      "source": "Wang et al. 2014, Nature Communications",
+      "url": "https://doi.org/10.1038/ncomms6110",
+      "note_vi": "Giải trình tự dòng hoang W14 và giống trồng KU50. Các gen quang hợp và tích luỹ tinh bột chịu chọn lọc dương ở giống trồng.",
+      "note_en": "Sequences the wild line W14 and the cultivated variety KU50. Genes for photosynthesis and starch accumulation show positive selection in the cultivated variety."
+    },
+    {
+      "id": "gref_reference_4",
+      "group": "reference",
+      "title": "The cassava genome: current progress, future directions",
+      "source": "Prochnik et al. 2012, Tropical Plant Biology",
+      "url": "https://doi.org/10.1007/s12042-011-9088-z",
+      "note_vi": "Bản phác thảo bộ gen đầu tiên, phủ 96% vùng chứa gen mã hoá protein và dự đoán 30.666 gen.",
+      "note_en": "The first draft genome. It covers 96% of the protein-coding gene space and predicts 30,666 genes."
+    },
+    {
+      "id": "gref_reference_5",
+      "group": "reference",
+      "title": "Current status and impending progress for cassava structural genomics",
+      "source": "Plant Molecular Biology 2021",
+      "url": "https://doi.org/10.1007/s11103-020-01104-w",
+      "note_vi": "Bài tổng quan về các phiên bản bộ gen tham chiếu AM560-2 và hướng phát triển tiếp theo.",
+      "note_en": "Review of the releases of the AM560-2 reference genome and where the work goes next."
+    },
+    {
+      "id": "gref_population_1",
+      "group": "population",
+      "title": "Cassava haplotype map highlights fixation of deleterious mutations during clonal propagation",
+      "source": "Ramu et al. 2017, Nature Genetics",
+      "url": "https://doi.org/10.1038/ng.3845",
+      "note_vi": "Bản đồ haplotype từ 241 mẫu giống với hơn 28 triệu biến dị. Có 150 đột biến có hại đã cố định mà lai tạo thông thường không loại bỏ được.",
+      "note_en": "Haplotype map from 241 accessions with more than 28 million variants. It finds 150 fixed deleterious mutations that ordinary breeding cannot remove."
+    },
+    {
+      "id": "gref_population_2",
+      "group": "population",
+      "title": "A global overview of cassava genetic diversity",
+      "source": "Ferguson et al. 2019, PLOS ONE",
+      "url": "https://doi.org/10.1371/journal.pone.0224763",
+      "note_vi": "Đánh giá đa dạng di truyền của sắn trên quy mô toàn cầu bằng chỉ thị SNP, dùng mẫu giống của CIAT và IITA.",
+      "note_en": "Global assessment of cassava genetic diversity with SNP markers, using accessions from CIAT and IITA."
+    },
+    {
+      "id": "gref_collection_1",
+      "group": "collection",
+      "title": "Cassava core collection",
+      "source": "Genesys",
+      "url": "https://www.genesys-pgr.org/subsets/0adb72a4-59f0-4b14-ab7c-793824101644",
+      "note_vi": "Danh mục tập đoàn lõi của CIAT, khoảng 630 mẫu giống chọn từ hơn 5.000 mẫu của ngân hàng gen.",
+      "note_en": "Catalogue of the CIAT core collection, about 630 accessions chosen from more than 5,000 in the genebank."
+    },
+    {
+      "id": "gref_collection_2",
+      "group": "collection",
+      "title": "Definition of a core collection of cassava",
+      "source": "CGIAR",
+      "url": "https://gender.cgiar.org/publications/definition-core-collection-cassava",
+      "note_vi": "Bài mô tả phương pháp chọn tập đoàn lõi của sắn.",
+      "note_en": "The paper that describes how the cassava core collection was chosen."
+    },
+    {
+      "id": "gref_collection_3",
+      "group": "collection",
+      "title": "Adding value to cassava genetic resources conserved at CIAT, part I: a review of fifty years",
+      "source": "Alliance Bioversity and CIAT",
+      "url": "https://alliancebioversityciat.org/publications-data/adding-value-cassava-genetic-resources-conserved-ciat-part-i-review-fifty-years",
+      "note_vi": "Tổng quan 50 năm bảo tồn nguồn gen sắn tại CIAT.",
+      "note_en": "Review of fifty years of cassava genetic resource conservation at CIAT."
+    },
+    {
+      "id": "gref_collection_4",
+      "group": "collection",
+      "title": "DNA fingerprinting reveals varietal composition of Vietnamese cassava germplasm from farmers' field and genebank collections",
+      "source": "Ocampo et al. 2021, Plant Molecular Biology",
+      "url": "https://doi.org/10.1007/s11103-021-01124-0",
+      "note_vi": "Phân tích 1.570 dòng sắn ở Việt Nam, xác định 85 nhóm di truyền. Giống KM94 chiếm 38% số mẫu khảo sát.",
+      "note_en": "Analysis of 1,570 cassava clones in Vietnam that finds 85 genetic groups. The variety KM94 makes up 38% of the sampled farms."
+    },
+    {
+      "id": "gref_gwas_1",
+      "group": "gwas",
+      "title": "Genome-wide association and prediction reveals genetic architecture of cassava mosaic disease resistance and prospects for rapid genetic improvement",
+      "source": "Wolfe et al. 2016, The Plant Genome",
+      "url": "https://doi.org/10.3835/plantgenome2015.11.0118",
+      "note_vi": "GWAS đầu tiên trên sắn, dùng tới 6.128 dòng và 42.113 SNP. Một vùng trên nhiễm sắc thể 8 giải thích 30 đến 66% tính kháng bệnh khảm lá.",
+      "note_en": "The first cassava GWAS, with up to 6,128 lines and 42,113 SNPs. One region on chromosome 8 explains 30 to 66% of mosaic disease resistance."
+    },
+    {
+      "id": "gref_gwas_2",
+      "group": "gwas",
+      "title": "High resolution mapping of resistance to cassava mosaic geminiviruses in cassava using genotyping-by-sequencing and its implications for breeding",
+      "source": "Rabbi et al. 2014, Virus Research",
+      "url": "https://doi.org/10.1016/j.virusres.2013.12.028",
+      "note_vi": "Lập bản đồ gen kháng bệnh khảm lá trên quần thể 180 cá thể. Chỉ có một locus hiệu quả lớn, giải thích 74% biến thiên.",
+      "note_en": "Maps resistance to mosaic disease in a population of 180 individuals. A single large-effect locus explains 74% of the variation."
+    },
+    {
+      "id": "gref_gwas_3",
+      "group": "gwas",
+      "title": "Mutations in DNA polymerase δ subunit 1 co-segregate with CMD2-type resistance to Cassava Mosaic Geminiviruses",
+      "source": "Lim et al. 2022, Nature Communications",
+      "url": "https://doi.org/10.1038/s41467-022-31414-0",
+      "note_vi": "Thu hẹp locus kháng CMD2 xuống 190 kb và xác định gen ứng viên MePOLD1.",
+      "note_en": "Narrows the CMD2 resistance locus to 190 kb and identifies the candidate gene MePOLD1."
+    }
+  ],
+  "publications": [
+    {
+      "id": "1st-asian-cassava-workshop",
+      "type": "proceedings",
+      "year": 1984,
+      "title_vi": "Hội thảo sắn châu Á lần 1",
+      "title_en": "1st Asian Cassava Workshop",
+      "authors": "",
+      "topics": [
+        "country",
+        "socioeconomic"
+      ],
+      "countries": [
+        "asia"
+      ],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "2nd-asian-cassava-workshop",
+      "type": "proceedings",
+      "year": 1987,
+      "title_vi": "Hội thảo sắn châu Á lần 2",
+      "title_en": "2nd Asian Cassava Workshop",
+      "authors": "",
+      "topics": [
+        "varieties",
+        "agronomy"
+      ],
+      "countries": [
+        "asia"
+      ],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "3rd-asian-cassava-workshop",
+      "type": "proceedings",
+      "year": 1990,
+      "title_vi": "Hội thảo sắn châu Á lần 3",
+      "title_en": "3rd Asian Cassava Workshop",
+      "authors": "",
+      "topics": [
+        "varieties",
+        "agronomy"
+      ],
+      "countries": [
+        "asia"
+      ],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "4th-asian-cassava-workshop",
+      "type": "proceedings",
+      "year": 1993,
+      "title_vi": "Hội thảo sắn châu Á lần 4",
+      "title_en": "4th Asian Cassava Workshop",
+      "authors": "",
+      "topics": [
+        "varieties",
+        "agronomy"
+      ],
+      "countries": [
+        "asia"
+      ],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "5th-asian-cassava-workshop",
+      "type": "proceedings",
+      "year": 1996,
+      "title_vi": "Hội thảo sắn châu Á lần 5",
+      "title_en": "5th Asian Cassava Workshop",
+      "authors": "",
+      "topics": [
+        "varieties",
+        "agronomy"
+      ],
+      "countries": [
+        "asia"
+      ],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "6th-asian-cassava-workshop",
+      "type": "proceedings",
+      "year": 2000,
+      "title_vi": "Hội thảo sắn châu Á lần 6",
+      "title_en": "6th Asian Cassava Workshop",
+      "authors": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "vn",
+        "th",
+        "id",
+        "in",
+        "cn",
+        "ph",
+        "my",
+        "asia",
+        "latam"
+      ],
+      "parts_preview": "Opening Address: Strengthening International Cooperation in Cassava Research and Development Programs (Prof. Dr. Ngo The Dan, Vice Minister); The Role of Improved Cassava Cultivars in Generating Income for Better Farm Management (Kazuo Kawano); Present Situation of Cassava Production and the Research and Development Strategy in Vietnam (Pham Van Bien, Hoang Kim, Joel J. Wang and Reinhardt H. Howeler); Present Situation and Future Potential of Cassava in Thailand (Klanarong Sriroth, Chareinsuk Rojanaridpiched, Vicharn Vichukit, Preecha Suriyaphan and Christopher G. Oates); Present Situation and Future Potential of Cassava in Indonesia (Nasir Saleh, Koes Hartojo and Suyamto); Present Situation and Future Potential of Cassava in India (S. Edison); Present Situation and Future Potential of Cassava in China (Tian Yinong, Lin Xiong and Jin Shuren); Status and Potentials of the Philippines Cassava Industry (Jose L. Bacusmo); Present Situation and Future Potential of Cassava in Malaysia (Tan Swee Lian and Khatijah Idris); Cassava in Asia: Designing Crop Research for Competitive Markets (Clair H. Hershey and Reinhardt H. Howeler); Cassava Breeding and Varietal Dissemination in Vietnam from 1975 to 2000 (Hoang Kim, Pham Van Bien, Tran Ngoc Quyen, Tran Ngoc Ngoan, Trinh Phuong Loan and Kazuo Kawano); Cassava Breeding and Varietal Dissemination in Thailand - Major Achievements during the Past 25 years (Supachai Sarakarn, Atchara Limsila, Watana Watananonta, Danai Suparhan and Preecha Suriyapan)",
+      "parts_count": 43
+    },
+    {
+      "id": "7th-asian-cassava-workshop",
+      "type": "proceedings",
+      "year": 2002,
+      "title_vi": "Hội thảo sắn châu Á lần 7",
+      "title_en": "7th Asian Cassava Workshop",
+      "authors": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "th",
+        "in",
+        "vn",
+        "cn",
+        "kh",
+        "ph",
+        "id",
+        "my",
+        "latam",
+        "asia"
+      ],
+      "parts_preview": "Workshop Opening Adress (Dr. Suthep Limthongkul); A New Outlook for Cassava in Thailand -Keynote Address- (Charae Chutharatkul); Cassava Research and Development Strategies in India (S. Edison); New Developments in the Cassava Sector of Vietnam (Pham Van Bien, Hoang Kim, Tran Ngoc Ngoan, Reinhardt H. Howeler and Joel J. Wang); Cassava Production for Industrial Utilization in China - Present and Future Perspectives (Wenquan Wang); Cassava Production and Utilization in Cambodia (Huang Jie, Seng Srey, Kang Aun, Chiv Phiny, Suon Serey and Tian Yinong); Production and Utilization of Cassava in Integrated Farming Systems for Smallholder Farmers in Vietnam and Cambodia (T.R. Preston); Cassava Germplasm Conservation and Crop Improvement in Thailand (Supachai Sarakarn, Atchara Limsila, Danai Suparhan, Prapit Wongtiem, Jinnajar Hansetasuk and Watana Watananonta); Breeding and Dissemination of New Cassava Varieties in Thailand (Chareinsuk Rojanaridpiched, Vicharn Vichukit, Ed Sarobol and Prapart Changlek); Cassava Germplasm Conservation and Improvement in India (M. Unnikrishnan, C.S. Easwari Amma, M.T. Sreekumari M.N. Sheela and C. Mohan); Cassava Breeding and Varietal Release in China (Tian Yinong and Li Kaimian); Cassava Breeding and Varietal Release in the Philippines (Algerico M. Mariscal, Reynaldo V. Bergantin and Anita D. Troyo)",
+      "parts_count": 58
+    },
+    {
+      "id": "8th-asian-cassava-workshop",
+      "type": "proceedings",
+      "year": 2008,
+      "title_vi": "Hội thảo sắn châu Á lần 8",
+      "title_en": "8th Asian Cassava Workshop",
+      "authors": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "id",
+        "vn",
+        "in",
+        "cn",
+        "kh",
+        "ph",
+        "my",
+        "mm",
+        "la",
+        "africa"
+      ],
+      "parts_preview": "Welcome (Rod Lefroy, Regional Coordinator of CIAT-in-Asia); Opening of Workshop (Dr. Monthathip Chanphengxay, Director General of NAFRI); High-value Cassava: From a Dream to a Concrete Reality (Hernan Ceballos, T. Sanchez, A. Rosero, A.P. Tofini, K. Denyer, A. Smith, D. Defour, N. Moranto, J.C. Perez, M. Fregene and C. Egesi); Cassava in Asia: A Potential New Green Revolution in the Making (Reinhardt H. Howeler); Institutional Collaboration to Develop Cassava for the Benefit of the Cassava Sector in Thailand (Morakot Tanticharoen); Traditional and New Uses of Cassava Roots in Indonesia (J. Wargiono and N. Richana); Harmonizing the Supply of Cassava to Meet the Increasing Demand for Food and Various Other Uses in Indonesia (Yudi Widodo); Current Situation of Cassava in Vietnam (Hoang Kim, Nguyen Van Bo, Hoang Long, Nguyen Trong Hien, Hernan Ceballos and Reinhardt Howeler); Cassava Research and Development Strategies in India (K. Abraham and S. Edison); A New Future for Cassava in Animal Feed and Biofuel in China (Tian Yinong); Current Situation and Future Potential of Cassava in Cambodia (Ung Sopheap); Cassava Research and Development in the Philippines (Algerico M. Mariscal)",
+      "parts_count": 44
+    },
+    {
+      "id": "cassava-handbook-a-reference-manual-2012",
+      "type": "book",
+      "year": 2012,
+      "title_vi": "Sổ tay cây sắn, tài liệu tham khảo 2012",
+      "title_en": "Cassava Handbook, a reference manual 2012",
+      "authors": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "latam",
+        "africa"
+      ],
+      "parts_preview": "Recent Trends in Production and Utilization of Cassava in Asia (Reinhardt H. Howeler); Cassava: A Basic Energy Source in the Tropics (James H. Cock); Cassava Growth and Development (James H. Cock); Basic Concepts of Quantitative Genetics (Juan Carlos Pérez, Hernán Ceballos, Fernando Calle, Nelson Morante and Jorge Ivan Lenis); Cassava Genetic Improvement (Juan Carlos Pérez, Hernán Ceballos, Fernando Calle, Nelson Morante and Jorge Ivan Lenis); Heterosis and Inbreeding in Cassava: Experimental Results and Perspectives (Hernán Ceballos, Fernando Calle, Juan Carlos Pérez, Nelson Morante and Jorge Ivan Lenis); Use of Biotechnology Tools in Cassava Breeding (E. Okogbenin, S.S. Kahya and M. Fregene); Use of Tissue Culture for Germplasm Conservation and Transfer (E. Okogbenin, E.N.A. Mbanaso and F. Ewa); Theory and Use of Molecular Markers (E. Okogbenin, S.S. Kahya, B. Olasanmi and M. Fregene); Cassava Pests in Latin America, Africa and Asia (Anthony C. Bellotti, Carlos Julio Herrera, María del Pilar Hernández, Bernardo Arias, José María Guerrero and Elsa L. Melo); Cassava Diseases in Latin America, Africa and Asia (Elizabeth Alvarez, Germán Alberto Llano and Juan Fernando Mejía); Diagnosis of Nutritional Problems of Cassava (Reinhardt H. Howeler)",
+      "parts_count": 28
+    },
+    {
+      "id": "vietnam-cassava-survey-workshop",
+      "type": "proceedings",
+      "year": 1992,
+      "title_vi": "Hội thảo điều tra sắn Việt Nam",
+      "title_en": "Vietnam Cassava Survey Workshop",
+      "authors": "",
+      "topics": [
+        "country",
+        "socioeconomic"
+      ],
+      "countries": [
+        "vn"
+      ],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "cassava-starch-workshop",
+      "type": "proceedings",
+      "year": 1996,
+      "title_vi": "Hội thảo tinh bột sắn",
+      "title_en": "Cassava Starch Workshop",
+      "authors": "",
+      "topics": [
+        "processing"
+      ],
+      "countries": [
+        "asia"
+      ],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "integrated-cassava-based-cropping-systems",
+      "type": "proceedings",
+      "year": 2003,
+      "title_vi": "Hệ thống canh tác tổng hợp dựa trên cây sắn",
+      "title_en": "Integrated Cassava-Based Cropping Systems",
+      "authors": "",
+      "topics": [
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "cn",
+        "th",
+        "vn"
+      ],
+      "parts_preview": "Background and General Methodology Used in the Nippon Foundation Project (Reinhardt H. Howeler); Adoption of New Technologies and their Impact on Cassava Production in China (Li Kaimian, Tian Yinong, Huang Jie, Ye Jianqiu and Li Jun); The FPR Project in Hainan Province of China (Huang Jie, Li Kaimian, Ye Jianqiu, Liu Guodao and R.H. Howeler); The FPR Project in Guangxi Province of China (Tian Yinong and Li Jun); Farmer Participatory Research (FPR) and Extension (FPE) Methodologies Used in Thailand (Wilawan Vongkasem, Kaival Klakhaeng, Kitti Srakaew, Ratana Sevatasai, Watana Watananonta and R.H. Howeler); The Use of a Farmer Participatory Approach in Cassava Technology Transfer in Thailand (Banyat Vankaew, Preecha Petpraphai, Watana Watananonta, Wilawan Vongkasem and R.H. Howeler); Adoption of New Technologies and their Impact on Cassava Production in Thailand (Watana Watananonta, Kaival Klakhaeng, Wilawan Vongkasem and R.H. Howeler); Working Together for Success in Thailand: A Case Study of Khut Dook “Cassava Development Village” (Surapong Charoenrath, Anurat Srisura, Kaival Klakhaeng and Watana Watananonta); Evolution of FPR Methodologies Used and Results Obtained in Vietnam (Tran Ngoc Ngoan); The FPR Cassava Project and its Impact in Thai Nguyen, Tuyen Quang and Phu Tho Provinces of North Vietnam (Nguyen The Dang, Nguyen Viet Hung, Nguyen Duc Nhuan, Thai Phien and Tran Minh Tien); The FPR Cassava Project and its Impact in Ha Tay, Hoa Binh and Thanh Hoa Provinces of North Vietnam (Trinh Thi Phuong Loan, Thai Phien, Hoang Van Tat, Dao Huy Chien, Nguyen Hue, Nguyen Thi Bong and R.H. Howeler); The FPR Cassava Project in Thua Thien-Hue Province of Central Vietnam (Nguyen Thi Cach)",
+      "parts_count": 16
+    },
+    {
+      "id": "use-of-cassava-roots-and-leaves-for-animal-feeding",
+      "type": "proceedings",
+      "year": 2005,
+      "title_vi": "Sử dụng củ và lá sắn làm thức ăn chăn nuôi",
+      "title_en": "Use of Cassava Roots and Leaves for Animal Feeding",
+      "authors": "",
+      "topics": [
+        "agronomy",
+        "processing",
+        "country"
+      ],
+      "countries": [
+        "asia",
+        "th",
+        "vn",
+        "id",
+        "kh",
+        "cn"
+      ],
+      "parts_preview": "Cassava in Asia: Present Situation and its Future Potential (Reinhardt H. Howeler); Working with Farmers in Asia: Spreading New Varieties, Improved Practices …….. and New Hope (Reinhardt H. Howeler); Cassava Leaf Production Research Conducted in Rayong and Khon Kaen, Thailand (Chalaem Martwana, Peaingphen Sarawat, Atchara Limsila, Saowaree Tangsakul, Chairote Wongwiwatchai, Suk Kebwai, Watana Watananonta and Reinhardt Howeler); Cassava Leaf Production Research in Vietnam (Nguyen Huu Hy, Nguyen Thi Cach and Tong Quoc An); Cassava Leaf and Forage Crops for Ruminant Feed in Cassava-Livestock Integrated Farming Systems (J. Wargiono); Characteristics and Management of Cassava Used for Animal Feeding (Julian A. Buitrago); Potential Uses of Cassava as Ruminant Feeds (Metha Wanapat); Establishment and Development of Cassava-based Local Feed Resources for Smallholder Dairy Farmers in the Northeast of Thailand (M.Wanapat, Anan Petlum, C. Wachirapakorn, N. Wongnen, N. Chantaraprasan and D. Thong-untang); Effect of Cassava Hay in High-Quality Feed Block as an Anthelmintic in Steers Grazing on Ruzi Grass (Metha Wanapat and Sittisak Khampa); Ensiled Cassava Tops Used as a Ruminant Feed (Ngo Van Man, Duong Nguyen Khang and Hans Wiktorsson); The Use of Cassava Roots and Leaves in Livestock Feeding in Indonesia (J. Marjuki, Soebarinoto and Wani Hadi Utomo); Research on the Use of Cassava Leaves for Livestock Feeding in Cambodia (Khieu Borin, Chhay Ty, T.R. Preston and R.B. Ogle)",
+      "parts_count": 18
+    },
+    {
+      "id": "cassava-fact-sheets-for-laos",
+      "type": "extension",
+      "year": 2012,
+      "title_vi": "Bộ tờ thông tin kỹ thuật sắn tại Lào",
+      "title_en": "Cassava fact sheets for Laos",
+      "authors": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "la"
+      ],
+      "parts_preview": "Selection of appropriate land, land preparation and planting methods for Lao PDR; Improved Cassava Varieties for Smallholder Farmers in Lao PDR; Selection Storage and preparation of quality planting materials for Lao PDR; Intercropping for food security weed control soil fertility improvement in Lao PDR; Balanced fertilizer application to maintain or improve soil fertility in Laos; Erosion control practices in Lao PDR; Emerging pests and diseases in Lao PDR; Crop duration and harvest practices in Lao PDR; Does cassava degrade soils in Lao PDR; Use of roots and leaves for feeding various animals in Lao PDR",
+      "parts_count": 10
+    },
+    {
+      "id": "cassava-fact-sheets-for-cambodia",
+      "type": "extension",
+      "year": 2012,
+      "title_vi": "Bộ tờ thông tin kỹ thuật sắn tại Campuchia",
+      "title_en": "Cassava fact sheets for Cambodia",
+      "authors": "",
+      "topics": [
+        "varieties",
+        "agronomy",
+        "pests",
+        "processing",
+        "socioeconomic"
+      ],
+      "countries": [
+        "kh"
+      ],
+      "parts_preview": "Improved cassava varieties for smallholder farmers in Cambodia; Selection Storage and preparation of quality planting materials in Cambodia; Selection of appropriate land, land preparation and planting methods in Cambodia; Intercropping for food security weed control soil fertility improvement in Cambodia; Crop duration and harvest practices in Cambodia; Does cassava degrade soils in Cambodia; Balanced fertilizer application to maintain or improve soil fertility in Cambodia; Emerging pests and diseases in Cambodia; Use of roots and leaves for feeding various animals in Cambodia",
+      "parts_count": 9
+    },
+    {
+      "id": "1G_glQH0nXGihn1Kj9kmXQPZjQqyEOSCB",
+      "type": "article",
+      "year": 2011,
+      "title_vi": "Cultivos de tejidos …",
+      "title_en": "Cultivos de tejidos …",
+      "authors": "Aranzales and Guzman",
+      "topics": [
+        "varieties"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1Vfmho3SEOXE_pKXzTQ4IHUefY3MuIkDr",
+      "type": "article",
+      "year": 2011,
+      "title_vi": "Use of tissue culture techniques …",
+      "title_en": "Use of tissue culture techniques …",
+      "authors": "Aranzales et al",
+      "topics": [
+        "varieties"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1ayMpffY0x9EQEVKrBISLVtig1XpT3eQU",
+      "type": "article",
+      "year": 2011,
+      "title_vi": "… Calidad sanitaria de la coleccion de yuca …",
+      "title_en": "… Calidad sanitaria de la coleccion de yuca …",
+      "authors": "Cuervo et-al",
+      "topics": [
+        "varieties"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1KAt3vJVpRpBDNikPIISDhr1eprJFUIa-",
+      "type": "article",
+      "year": null,
+      "title_vi": "Implementation of a cryopreservation system …",
+      "title_en": "Implementation of a cryopreservation system …",
+      "authors": "Escobar et al",
+      "topics": [
+        "varieties"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1frdScabxQir2NotmE1uTLuGWVcm5cNQx",
+      "type": "article",
+      "year": 2009,
+      "title_vi": "Cassava cryopreservation …",
+      "title_en": "Cassava cryopreservation …",
+      "authors": "Escobar, et al",
+      "topics": [
+        "varieties"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1lrTcOT9hFi8JGI_VEbuTuveGL3t0maOP",
+      "type": "article",
+      "year": 2007,
+      "title_vi": "… cryopreservation techniques …",
+      "title_en": "… cryopreservation techniques …",
+      "authors": "Gonzalez-Arnao et al",
+      "topics": [
+        "varieties"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1PEsn-d0Kn1mongbfE0tIjA-2ok4mQkaJ",
+      "type": "book",
+      "year": 2010,
+      "title_vi": "Handbook of Procedures: Health Certification of Cassava Germplasm",
+      "title_en": "Handbook of Procedures: Health Certification of Cassava Germplasm",
+      "authors": "CIAT",
+      "topics": [
+        "varieties"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1ZoxuZQ-xnIla3P32jgX9prQNLmyoI_UG",
+      "type": "book",
+      "year": 2010,
+      "title_vi": "Handbook of Procedures: In vitro",
+      "title_en": "Handbook of Procedures: In vitro",
+      "authors": "CIAT",
+      "topics": [
+        "varieties"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1PxKMFokJc8XxexApOAfWxFU9QsHBe3wt",
+      "type": "article",
+      "year": 2008,
+      "title_vi": "(GCDT) A global conservation strategy …",
+      "title_en": "(GCDT) A global conservation strategy …",
+      "authors": "Hershey",
+      "topics": [
+        "varieties"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1bOTelL-2QyYg2-WsJW2Pft8DPVaWRiWv",
+      "type": "article",
+      "year": null,
+      "title_vi": "Access and benefit-sharing",
+      "title_en": "Access and benefit-sharing",
+      "authors": "Mafla, et al",
+      "topics": [
+        "varieties"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1fUU98S09i8C_p-4OPWs9igdqrU0h9A5d",
+      "type": "article",
+      "year": null,
+      "title_vi": "Distribution of cassava germplasm",
+      "title_en": "Distribution of cassava germplasm",
+      "authors": "Mafla, et al",
+      "topics": [
+        "varieties"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1zXWyA3xq4FBjkFelT1T4yaJMT0CMEzI7",
+      "type": "article",
+      "year": null,
+      "title_vi": "Flowchart of operations",
+      "title_en": "Flowchart of operations",
+      "authors": "Mafla, et al",
+      "topics": [
+        "varieties"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1vhYOPkca-SXgR_JUFNNW98rzO5fyMJPs",
+      "type": "article",
+      "year": null,
+      "title_vi": "Many countries bring cassava to the table …",
+      "title_en": "Many countries bring cassava to the table …",
+      "authors": "Mafla, et al",
+      "topics": [
+        "varieties"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1h0LkGPhPP0l0Wgn4xU2SoLBHIT9aeFQk",
+      "type": "article",
+      "year": 2011,
+      "title_vi": "Las tres calidades en conservacion …",
+      "title_en": "Las tres calidades en conservacion …",
+      "authors": "Santos et al",
+      "topics": [
+        "varieties"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1knyehjzufqsR-MfY3IZUqzhfahC-QHiL",
+      "type": "article",
+      "year": 2010,
+      "title_vi": "Embryo rescue as a method to develop and multiply …",
+      "title_en": "Embryo rescue as a method to develop and multiply …",
+      "authors": "Akinbo et al",
+      "topics": [
+        "varieties"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1XNovIP6nT9if7hv2UVn8zDdN1ceHkk8j",
+      "type": "article",
+      "year": 2010,
+      "title_vi": "Variabilidad Genetica de la Yuca Cultivada…",
+      "title_en": "Variabilidad Genetica de la Yuca Cultivada…",
+      "authors": "Alzate et al",
+      "topics": [
+        "varieties"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "15eYSfwng6hEb9AQSU-N2AWTQj3CsFpdi",
+      "type": "article",
+      "year": 2009,
+      "title_vi": "Quantitative analysis of transgenes in cassava …",
+      "title_en": "Quantitative analysis of transgenes in cassava …",
+      "authors": "Beltran et al",
+      "topics": [
+        "varieties"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1q2-PKS96V_VspkLSP4DIbNDxHXFsuVG3",
+      "type": "article",
+      "year": 2010,
+      "title_vi": "…glutamic acid-rich protein gene promoter …",
+      "title_en": "…glutamic acid-rich protein gene promoter …",
+      "authors": "Beltran et al",
+      "topics": [
+        "varieties"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1qu1k7-fYV7jp-4JdPoIBp4H6x7f6UOOP",
+      "type": "article",
+      "year": 2011,
+      "title_vi": "Adaptation of Cassava to Changing Climates",
+      "title_en": "Adaptation of Cassava to Changing Climates",
+      "authors": "Ceballos et al",
+      "topics": [
+        "varieties"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1yo4LcCqPfhk6ADkFQH2swpv2S9QXIwG3",
+      "type": "article",
+      "year": 2012,
+      "title_vi": "Cassava Breeding Current Status…",
+      "title_en": "Cassava Breeding Current Status…",
+      "authors": "Ceballos et al",
+      "topics": [
+        "varieties"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1QLm2ZJ4Hl2_0fCDwnnq7Fzhvx1rK-t1a",
+      "type": "article",
+      "year": 2012,
+      "title_vi": "Plant Breeding Reviews",
+      "title_en": "Plant Breeding Reviews",
+      "authors": "Ceballos et al",
+      "topics": [
+        "varieties"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1ZyLx7BoGHoHtqGiH7-c3acY9o39gEjmW",
+      "type": "article",
+      "year": 2011,
+      "title_vi": "Pre-breeding an alternative to add value…",
+      "title_en": "Pre-breeding an alternative to add value…",
+      "authors": "Guimaraes et al",
+      "topics": [
+        "varieties"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1IUSFKOR6Hr0HhbAu7tTcp4i46ZceusUp",
+      "type": "article",
+      "year": 2012,
+      "title_vi": "Is Cassava the Answer to African…",
+      "title_en": "Is Cassava the Answer to African…",
+      "authors": "Jarvis et al",
+      "topics": [
+        "varieties"
+      ],
+      "countries": [
+        "africa"
+      ],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1eKnHeoPKXNTR0euvFZpHmEQ_A5ACS1DS",
+      "type": "article",
+      "year": 2011,
+      "title_vi": "Breeding for Enhanced B-Carotene…",
+      "title_en": "Breeding for Enhanced B-Carotene…",
+      "authors": "Njoku et al",
+      "topics": [
+        "varieties"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1UydwblfZm5yctJX0de9RzYqIcI0luQzv",
+      "type": "article",
+      "year": 2010,
+      "title_vi": "Yield traits as selection indices…",
+      "title_en": "Yield traits as selection indices…",
+      "authors": "Ojulong et al",
+      "topics": [
+        "varieties"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1XAzmW0HD8maQeiG3pbG-QluE7Njl1TQq",
+      "type": "article",
+      "year": 2009,
+      "title_vi": "Analysis on Inbreeding Depression in Eight S1…",
+      "title_en": "Analysis on Inbreeding Depression in Eight S1…",
+      "authors": "Rojas et al",
+      "topics": [
+        "varieties"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1fhEJrP1H4P1yNA9vG9z1iJO4TaT6RlQH",
+      "type": "article",
+      "year": 2010,
+      "title_vi": "Provitamin A Accumulation … Phytoene Synthase Gene",
+      "title_en": "Provitamin A Accumulation … Phytoene Synthase Gene",
+      "authors": "Welsch et al",
+      "topics": [
+        "varieties",
+        "processing"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1_4ZRyZak-Yp9M1bWWm_-xUGsTgBzOojH",
+      "type": "article",
+      "year": 2011,
+      "title_vi": "Informal ‘‘Seed’’ Systems",
+      "title_en": "Informal ‘‘Seed’’ Systems",
+      "authors": "Dyer et al",
+      "topics": [
+        "agronomy"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1Yd5pp16DJfe8SfxISsfq3lE-8_vUU192",
+      "type": "article",
+      "year": null,
+      "title_vi": "Cassava propagation",
+      "title_en": "Cassava propagation",
+      "authors": "Escobar et al",
+      "topics": [
+        "agronomy"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "139nk1lElMvcUiaaea6HxNjSbCqyGtfcc",
+      "type": "article",
+      "year": 2010,
+      "title_vi": "Adjustment for missing plants in Cassava…",
+      "title_en": "Adjustment for missing plants in Cassava…",
+      "authors": "Perez et al",
+      "topics": [
+        "agronomy"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1VMzCK8nMu1DFJLGJXF62WkCZCw927aR4",
+      "type": "article",
+      "year": 2011,
+      "title_vi": "Farmers’ perceptions on cassava",
+      "title_en": "Farmers’ perceptions on cassava",
+      "authors": "Sopheap et al",
+      "topics": [
+        "agronomy",
+        "socioeconomic"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1Bi-ewqz2oo65fEvxfC65pxEvNOguuYuA",
+      "type": "article",
+      "year": 2011,
+      "title_vi": "Nutrient balances for cassava",
+      "title_en": "Nutrient balances for cassava",
+      "authors": "Sopheap et al",
+      "topics": [
+        "agronomy"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1qtVWEP8lbwSl-3YdkU2JzXJuR18XEoQf",
+      "type": "article",
+      "year": 2012,
+      "title_vi": "Unveiling constraints",
+      "title_en": "Unveiling constraints",
+      "authors": "Sopheap et al",
+      "topics": [
+        "agronomy"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1oeQGyYcdRJVtyRcCdJRyETLozJ5TPCBF",
+      "type": "article",
+      "year": null,
+      "title_vi": "Real-time PCR … cassava frogskin disease",
+      "title_en": "Real-time PCR … cassava frogskin disease",
+      "authors": "Alvarez et al",
+      "topics": [
+        "pests"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1OZ5m7zBZ6KIb101NHYQR6tr8C6bVdbmt",
+      "type": "article",
+      "year": 2009,
+      "title_vi": "…Phytoplasma associated with frogskin disease …",
+      "title_en": "…Phytoplasma associated with frogskin disease …",
+      "authors": "Alvarez et al",
+      "topics": [
+        "pests"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1NMafvEZWgTwfyx0nAk17aUdSsNrYUfRG",
+      "type": "article",
+      "year": 2010,
+      "title_vi": "…Real-time PCR … cassava frogskin disease …",
+      "title_en": "…Real-time PCR … cassava frogskin disease …",
+      "authors": "Alvarez et al",
+      "topics": [
+        "pests"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "16kXjRnWYMCNyie9n90I8LBn0lO1_15d5",
+      "type": "article",
+      "year": 2012,
+      "title_vi": "Cassava Production and Pest Management…",
+      "title_en": "Cassava Production and Pest Management…",
+      "authors": "Bellotti et al",
+      "topics": [
+        "pests"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1WWaHUCxpCk-TwwSsffzzrLnbvwh8XFfF",
+      "type": "article",
+      "year": 2010,
+      "title_vi": "Resistance to the whitefly… M. tristis …",
+      "title_en": "Resistance to the whitefly… M. tristis …",
+      "authors": "Carabali et al",
+      "topics": [
+        "pests"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "11lB0_HDPpuJo-8TS8722srOm6Iri8gu4",
+      "type": "extension",
+      "year": null,
+      "title_vi": "Brief 13: Anagyrus lopezi parasitic wasp in Asia",
+      "title_en": "Brief 13: Anagyrus lopezi parasitic wasp in Asia",
+      "authors": "CIAT",
+      "topics": [
+        "pests"
+      ],
+      "countries": [
+        "asia"
+      ],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1qSkq0HrOiOu-q4--mw7eYND7BF7GJKW_",
+      "type": "article",
+      "year": null,
+      "title_vi": "… Detection of cassava frogskin virus",
+      "title_en": "… Detection of cassava frogskin virus",
+      "authors": "Cuervo, et al",
+      "topics": [
+        "pests"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1YnJ9NGSE5jRihzoUjXOD5S_YurVahMEs",
+      "type": "extension",
+      "year": null,
+      "title_vi": "Fact sheet: Cassava mealybug",
+      "title_en": "Fact sheet: Cassava mealybug",
+      "authors": "CIAT",
+      "topics": [
+        "pests"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1pX3TVxGSFBRVrZA7tzhYrcWC18ElaiAH",
+      "type": "article",
+      "year": 2011,
+      "title_vi": "Threats to Cassava Production Known…",
+      "title_en": "Threats to Cassava Production Known…",
+      "authors": "Herrera et al",
+      "topics": [
+        "pests"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1fNWDO5DEoFSG4ZPUpflG1YQ2-x3yqyIb",
+      "type": "report",
+      "year": null,
+      "title_vi": "IFAD-EPD-SEA Survey Protocols, version 1",
+      "title_en": "IFAD-EPD-SEA Survey Protocols, version 1",
+      "authors": "IFAD",
+      "topics": [
+        "pests"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1ASeErcWAeZ9RDD_Fw_BQT5pl8V5imv3S",
+      "type": "article",
+      "year": 2011,
+      "title_vi": "…Vectores … Cuero de Sapo …",
+      "title_en": "…Vectores … Cuero de Sapo …",
+      "authors": "Mejia et al",
+      "topics": [
+        "pests"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1feIzf3_8z-4LUl72Ea7z5hJZKm10UPoF",
+      "type": "article",
+      "year": 2012,
+      "title_vi": "Cassava mealybug identification in Asia",
+      "title_en": "Cassava mealybug identification in Asia",
+      "authors": "Parsa et al",
+      "topics": [
+        "pests"
+      ],
+      "countries": [
+        "asia"
+      ],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1wqvJKyFXIvOmPiucfS3zZ5VKPlKfPqlb",
+      "type": "article",
+      "year": 2011,
+      "title_vi": "Early Detection and Monitoring of Cassava Pests in Asia",
+      "title_en": "Early Detection and Monitoring of Cassava Pests in Asia",
+      "authors": "Parsa",
+      "topics": [
+        "pests"
+      ],
+      "countries": [
+        "asia"
+      ],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1FPJqHWiT6uSwiV5u0k58e0xuutTLCrvQ",
+      "type": "article",
+      "year": 2008,
+      "title_vi": "Cassava Starch Processing at Small Scale…",
+      "title_en": "Cassava Starch Processing at Small Scale…",
+      "authors": "Da et al",
+      "topics": [
+        "processing"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1yz6_mmtIWfeF1ofv2ke8Pqc1wC1hyhlE",
+      "type": "article",
+      "year": 2011,
+      "title_vi": "…Public-private research partnerships …",
+      "title_en": "…Public-private research partnerships …",
+      "authors": "Ospina",
+      "topics": [
+        "processing"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1MOBwpwbanpn96rMpVD2YmxauWV2GbHTH",
+      "type": "article",
+      "year": 2009,
+      "title_vi": "Screening of Starch Quality Traits…",
+      "title_en": "Screening of Starch Quality Traits…",
+      "authors": "Sanchez et al",
+      "topics": [
+        "processing"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1_5Fmnfp7YUfErKxjwMXGcUAHY-66TrOv",
+      "type": "report",
+      "year": 2011,
+      "title_vi": "Annual Report 2011",
+      "title_en": "Annual Report 2011",
+      "authors": "CIAT",
+      "topics": [
+        "socioeconomic"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "19Ss996IfVF46f3xvOXFx_yK2pQ0B2vNe",
+      "type": "report",
+      "year": 2011,
+      "title_vi": "Asia Strategy 2011-2015",
+      "title_en": "Asia Strategy 2011-2015",
+      "authors": "CIAT",
+      "topics": [
+        "socioeconomic"
+      ],
+      "countries": [
+        "asia"
+      ],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1E3jBzFk8vnh5afLhcIxvwyAbYYW221bZ",
+      "type": "report",
+      "year": null,
+      "title_vi": "Cassava Program Synthesis",
+      "title_en": "Cassava Program Synthesis",
+      "authors": "CIAT",
+      "topics": [
+        "socioeconomic"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1XrHUI1JTKHHMfUXwwiFcBNG0KIsXhZMO",
+      "type": "report",
+      "year": null,
+      "title_vi": "Impacts of CIAT's Collaborative Research",
+      "title_en": "Impacts of CIAT's Collaborative Research",
+      "authors": "CIAT",
+      "topics": [
+        "socioeconomic"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1P33NKiMNSqtXOZ_7Zp_XRCZJdEqAln7Q",
+      "type": "report",
+      "year": null,
+      "title_vi": "The Promise of Tropical Agriculture",
+      "title_en": "The Promise of Tropical Agriculture",
+      "authors": "CIAT",
+      "topics": [
+        "socioeconomic"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    },
+    {
+      "id": "1PuDR4cPSidz6g_pczQ6QRZK7XvapinFO",
+      "type": "report",
+      "year": null,
+      "title_vi": "Eco-efficiency: From Vision to Reality",
+      "title_en": "Eco-efficiency: From Vision to Reality",
+      "authors": "CIAT",
+      "topics": [
+        "socioeconomic"
+      ],
+      "countries": [],
+      "parts_preview": "",
+      "parts_count": 0
+    }
+  ],
+  "curated": [
+    {
+      "id": "genomics_reference_v8",
+      "category": "genomics",
+      "title_vi": "Hệ gen tham chiếu cây sắn Manihot esculenta v8.1 (GCF_001659605.2)",
+      "title_en": "Cassava Reference Genome Manihot esculenta v8.1 (GCF_001659605.2)",
+      "keywords": "Manihot esculenta v8 v8.1 GCF_001659605.2 AM560-2 2n=36 18 chromosomes genome reference DOE-JGI NCBI Ensembl Plants 36299 29735",
+      "content_vi": "### Hệ gen tham chiếu cây sắn (*Manihot esculenta* Crantz)\n\n- **Dòng tham chiếu:** `AM560-2` (dòng cận giao một phần, chuẩn quốc tế của DOE-JGI / NCBI RefSeq / Ensembl Plants).\n- **Phiên bản lắp ráp:** `M.esculenta_v8` (RefSeq Accession: `GCF_001659605.2`), cấp độ nhiễm sắc thể hoàn chỉnh.\n- **Cấu trúc nhiễm sắc thể:** Loài lưỡng bội **2n = 36** (**18 cặp nhiễm sắc thể**), kích thước hệ gen ước tính khoảng **~750 Mbp**.\n- **Dữ liệu trên Cassava Hub:** Đã lập chỉ mục **36.299 gen** và **29.735 trình tự mã hóa (CDS)** cho phép tra cứu trực tiếp, chạy **Local BLAST**, **Thiết kế mồi PCR** và xem trên **IGV.js** tại mục **Tra cứu Gen** (`/tra-cuu-gen`).",
+      "content_en": "### Cassava (*Manihot esculenta* Crantz) Reference Genome\n\n- **Reference line:** `AM560-2` (partially inbred genotype maintained by DOE-JGI / NCBI RefSeq / Ensembl Plants).\n- **Assembly:** `M.esculenta_v8` (RefSeq Accession: `GCF_001659605.2`), chromosome-level assembly.\n- **Karyotype:** Diploid **2n = 36** (**18 chromosomes**), estimated genome size **~750 Mbp**.\n- **Cassava Hub coverage:** **36,299 indexed genes** and **29,735 RefSeq coding sequences (CDS)** available for search, **Local BLAST**, **PCR Primer Design**, and **IGV.js** visualization in **Gene Lookup** (`/tra-cuu-gen`)."
+    },
+    {
+      "id": "genomics_cmd2_resistance",
+      "category": "genomics",
+      "title_vi": "Locus kháng bệnh khảm lá sắn CMD2 trên nhiễm sắc thể số 12",
+      "title_en": "CMD2 Cassava Mosaic Disease Resistance Locus on Chromosome 12",
+      "keywords": "CMD2 MeCMD2 chromosome 12 NST 12 khang kham la SLCMV mosaic resistance marker S12_7926132 TMEB419 HN1 HN3 HN5",
+      "content_vi": "### Locus kháng bệnh khảm lá sắn `CMD2`\n\n- **Vị trí hệ gen:** Định vị trên **Nhiễm sắc thể số 12 (Chromosome 12)** của hệ gen *Manihot esculenta*, liên kết chặt với các chỉ thị phân tử như `S12_7926132`.\n- **Cơ chế di truyền:** Locus trội tự nhiên giúp cây sắn kháng mạnh các chủng virus gây bệnh khảm lá (CMD / SLCMV) mà không làm giảm năng suất củ.\n- **Ứng dụng chọn giống tại Việt Nam:** Được chuyển nạp thông qua lai hữu tính và chọn lọc bằng chỉ thị phân tử (MAS) để phát triển các giống sắn kháng CMD như **HN1, HN3, HN5** (nguồn gốc từ dòng TMEB419/TME3 của IITA-CIAT).",
+      "content_en": "### `CMD2` Cassava Mosaic Disease Resistance Locus\n\n- **Genomic location:** Mapped to **Chromosome 12** of *Manihot esculenta* (closely linked to SNP markers such as `S12_7926132`).\n- **Genetics:** A major dominant resistance locus conferring strong protection against cassava mosaic begomoviruses (including SLCMV).\n- **Breeding impact:** Deployed via marker-assisted selection (MAS) in Vietnam and Southeast Asia to breed CMD-resistant cultivars such as **HN1, HN3, and HN5**."
+    },
+    {
+      "id": "genomics_megbss1_starch",
+      "category": "genomics",
+      "title_vi": "Gen MeGBSS1 (Granule-Bound Starch Synthase 1) và tổng hợp tinh bột sắn",
+      "title_en": "MeGBSS1 (Granule-Bound Starch Synthase 1) and Cassava Starch Biosynthesis",
+      "keywords": "MeGBSS1 GBSS1 LOC110609003 110609003 amylose amylopectin waxy starch tinh bot CRISPR/Cas9",
+      "content_vi": "### Gen `MeGBSS1` (Granule-Bound Starch Synthase 1)\n\n- **Mã tham chiếu trên Cassava Hub:** `LOC110609003` (GeneID: `110609003`).\n- **Chức năng sinh học:** Mã hóa enzyme tổng hợp **amylose** gắn hạt tinh bột — enzyme then chốt quyết định tỷ lệ amylose/amylopectin trong củ sắn.\n- **Ứng dụng công nghệ sinh học:** Đột biến hoặc chỉnh sửa gen `MeGBSS1` bằng **CRISPR/Cas9** tạo ra giống **sắn nếp (waxy cassava)** gần như không có amylose (~100% amylopectin), có giá trị cao trong công nghiệp thực phẩm và tinh bột biến tính.",
+      "content_en": "### `MeGBSS1` (Granule-Bound Starch Synthase 1)\n\n- **Cassava Hub ID:** `LOC110609003` (GeneID: `110609003`).\n- **Function:** Encodes the primary enzyme responsible for **amylose** synthesis in cassava storage root starch granules.\n- **Biotechnology:** Loss-of-function mutations or **CRISPR/Cas9** editing of `MeGBSS1` produce **waxy (amylose-free)** cassava starch with superior freeze-thaw stability for food and industrial applications."
+    },
+    {
+      "id": "genomics_sweet_transporters",
+      "category": "genomics",
+      "title_vi": "Họ gen vận chuyển đường MeSWEET ở cây sắn",
+      "title_en": "MeSWEET Sugar Transporter Gene Family in Cassava",
+      "keywords": "SWEET MeSWEET MeSWEET10a sugar transporter phloem loading storage root sink Xanthomonas CBB",
+      "content_vi": "### Họ gen vận chuyển đường `MeSWEET`\n\n- **Chức năng:** Mã hóa các protein vận chuyển đường (sucrose/hexose) qua màng tế bào, đóng vai trò trung tâm trong nạp đường vào mạch rây (phloem loading), phân phối carbon từ lá xuống củ (sink strength) và tích lũy tinh bột.\n- **Liên quan đến bệnh hại:** Một số gen như `MeSWEET10a` bị vi khuẩn gây bạc lá sắn (*Xanthomonas phaseoli* pv. *manihotis*) kích hoạt thông qua effector TAL để hút đường nuôi vi khuẩn. Chỉnh sửa vùng promoter của `MeSWEET10a` là hướng nghiên cứu hàng đầu để tạo giống sắn kháng bệnh bạc lá (CBB).",
+      "content_en": "### `MeSWEET` Sugar Transporter Gene Family\n\n- **Function:** Encodes plasma-membrane sugar transporters essential for phloem loading, carbon partitioning from source leaves to storage roots, and starch accumulation.\n- **Disease susceptibility:** Bacterial blight (*Xanthomonas phaseoli* pv. *manihotis*) uses TAL effectors to hijack `MeSWEET10a` for sugar efflux. Promoter editing of `MeSWEET10a` is a leading genome-editing strategy for CBB resistance."
+    },
+    {
+      "id": "genomics_cyanide_safety",
+      "category": "safety",
+      "title_vi": "Độc tố HCN (Linamarin), gen CYP79D1/CYP79D2 và an toàn thực phẩm khi chế biến sắn",
+      "title_en": "Cyanogenic Glucosides (HCN), CYP79D1/CYP79D2 Genes, and Cassava Food Safety",
+      "keywords": "HCN cyanide linamarin lotaustralin CYP79D1 CYP79D2 an song ngo doc san che bien luoc phoi kho food safety",
+      "content_vi": "### Độc tố Cyanogenic (HCN) và An toàn Thực phẩm\n\n- **Cơ chế sinh học:** Hai gen song song **`CYP79D1`** và **`CYP79D2`** (họ Cytochrome P450) xúc tác bước mở đầu tổng hợp **linamarin** và **lotaustralin** — khi mô củ bị phá vỡ, enzyme linamarase thủy phân chúng giải phóng khí độc **HCN**.\n- **Cảnh báo an toàn tuyệt đối:** **Không bao giờ ăn sắn sống hoặc chưa chế biến kỹ**, đặc biệt là các giống sắn công nghiệp/sắn đắng (như KM94, Rayong 9). Cần gọt sạch vỏ (nơi tập trung nhiều HCN nhất), ngâm nước sạch, luộc kỹ mở vung hoặc phơi/lên men đúng quy trình trước khi sử dụng.\n- **Hướng nghiên cứu:** Chỉnh sửa đồng thời `CYP79D1` và `CYP79D2` bằng CRISPR/Cas9 giúp giảm mạnh hàm lượng HCN trong lá và củ, nâng cao an toàn thực phẩm.",
+      "content_en": "### Cyanogenic Glucosides (HCN) & Food Safety\n\n- **Genetics:** Paralogous cytochrome P450 genes **`CYP79D1`** and **`CYP79D2`** catalyze the first committed step in synthesizing **linamarin** and **lotaustralin**, which release toxic hydrogen cyanide (**HCN**) upon tissue damage.\n- **Food safety rule:** **Never eat raw or improperly processed cassava**, especially bitter/industrial varieties. Always peel thoroughly (peels hold the highest cyanogen levels), soak, and boil uncovered or ferment/dry properly before consumption.\n- **Genome editing:** Knocking out `CYP79D1` and `CYP79D2` via CRISPR/Cas9 markedly reduces cyanogen levels in cassava tissues."
+    },
+    {
+      "id": "agronomy_ipm_pesticide_safety",
+      "category": "agronomy",
+      "title_vi": "Quản lý dịch hại tổng hợp (IPM), hệ thống hom giống sạch và an toàn thuốc BVTV tại Việt Nam",
+      "title_en": "Integrated Pest Management (IPM), Clean Seed Systems, and Pesticide Safety in Vietnam",
+      "keywords": "IPM hom giong sach clean seed tissue culture nuoi cay mo thuoc BVTV pesticide Benomyl carbendazim paraquat 2,4-D quy trinh trong san",
+      "content_vi": "### Quản lý Dịch hại Tổng hợp (IPM) & Quy tắc An toàn BVTV\n\n1. **Hom giống sạch bệnh (ưu tiên số 1):** Trên 80% dịch bệnh nghiêm trọng ở sắn (CMD, Chổi rồng *Ceratobasidium theobromae*, Bạc lá CBB) lây lan qua hom giống. Chỉ chọn hom từ ruộng sạch bệnh, ưu tiên nhân giống bằng **nuôi cấy mô** hoặc nhà lưới.\n2. **Giống kháng bệnh:** Vùng có dịch khảm lá (SLCMV) nên chuyển sang các giống kháng/chống chịu như **HN1, HN3, HN5, KM505**.\n3. **Vệ sinh đồng ruộng & luân canh:** Nhổ bỏ, tiêu hủy cây bệnh sớm (roguing); luân canh với ngô, lạc, đậu hoặc lúa để cắt cầu nối sâu bệnh và cải tạo đất.\n4. **Lưu ý pháp lý về thuốc BVTV tại Việt Nam:** **Tuyệt đối không sử dụng các hoạt chất bị cấm tại Việt Nam** như *Benomyl, Carbendazim, Paraquat, 2,4-D*. Trước khi phun bất kỳ thuốc BVTV nào, cần kiểm tra thuốc có nằm trong **Danh mục thuốc BVTV được phép sử dụng trên cây sắn** của Cục Bảo vệ Thực vật.",
+      "content_en": "### Integrated Pest Management (IPM) & Vietnam Pesticide Safety\n\n1. **Clean planting material:** Major cassava diseases (CMD/SLCMV, Witches' Broom caused by *Ceratobasidium theobromae*, CBB) spread primarily via infected stem cuttings. Source stakes from certified disease-free fields or tissue culture.\n2. **Resistant cultivars:** In CMD-endemic regions, adopt resistant/tolerant varieties such as **HN1, HN3, HN5, and KM505**.\n3. **Sanitation & rotation:** Rogue infected plants early and rotate cassava with maize, legumes, or rice to break pest/pathogen cycles.\n4. **Pesticide compliance:** **Never use pesticides banned in Vietnam** (such as *Benomyl, Carbendazim, Paraquat, or 2,4-D*). Always verify that any product is officially registered for cassava before application."
+    },
+    {
+      "id": "tools_cassava_hub_guide",
+      "category": "tools",
+      "title_vi": "Hướng dẫn sử dụng các công cụ sinh tin học trên Cassava Hub",
+      "title_en": "Guide to Bioinformatics Tools on Cassava Hub",
+      "keywords": "BLAST primer PCR IGV.js batch lookup workspace FASTA tra cuu gen cong cu huong dan",
+      "content_vi": "### Các công cụ sinh tin học tích hợp trên Cassava Hub\n\n- **Tra cứu Gen (`/tra-cuu-gen`):** Tìm kiếm 36.299 gen sắn theo tên (`MeGBSS1`, `SWEET`), mô tả (`starch synthase`), mã Locus (`LOC110609003`), hoặc lọc theo 18 nhiễm sắc thể.\n- **Local BLAST (`/blast`):** So sánh trình tự DNA/CDS trực tiếp với 29.735 trình tự mã hóa RefSeq của sắn ngay trên máy chủ, không cần chờ NCBI.\n- **Thiết kế mồi PCR (`/thiet-ke-moi`):** Tự động tính Tm, %GC, kiểm tra dimer/hairpin và kiểm tra độ đặc hiệu mồi trên toàn bộ hệ gen sắn.\n- **Trình duyệt hệ gen IGV.js & Workspace:** Xem trực quan vị trí gen, tải nhanh hàng loạt trình tự FASTA và trích dẫn chuẩn **APA / BibTeX / RIS**.",
+      "content_en": "### Bioinformatics Tools on Cassava Hub\n\n- **Gene Lookup (`/tra-cuu-gen`):** Search 36,299 cassava genes by symbol (`MeGBSS1`, `SWEET`), description (`starch synthase`), Locus ID (`LOC110609003`), or browse all 18 chromosomes.\n- **Local BLAST (`/blast`):** Fast local sequence alignment against 29,735 RefSeq cassava coding sequences.\n- **PCR Primer Design (`/thiet-ke-moi`):** Calculates Tm, GC%, secondary structures, and checks genome-wide amplicon specificity.\n- **IGV.js, Workspace & Citations:** Visualize loci, bulk-export FASTA files, and export **APA / BibTeX / RIS** citations."
+    }
+  ]
+}

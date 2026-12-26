@@ -15,6 +15,7 @@ from core.rate_limit import RateLimit, client_ip
 from services import chat_cache
 from services import document_search
 from services import gene_cache
+from services.local_ai import local_ai
 router = APIRouter(prefix="/api/chat", tags=["Chat"])
 logger = logging.getLogger(__name__)
 
@@ -255,15 +256,30 @@ def _excerpt_answer(hits: list[dict], language: str):
     return "\n".join(lines), sources
 
 
-def _local_answer(message: str, language: str, has_image: bool):
-    """The answer without the model, with the library passages it rests on."""
-    query = (message or "").strip()
-    if query and not has_image and not chat_cache.search_qa(query, language) \
-            and not gene_cache.search_local_genes(query, limit=1):
-        hits = document_search.search(query, 4)
-        if hits:
-            return _excerpt_answer(hits, language)
-    return _offline_knowledge_fallback(message, language, has_image), []
+def _local_answer(
+    message: str,
+    language: str,
+    has_image: bool,
+    history: list[ChatHistoryMessage] | None = None,
+):
+    """Answer using the trained 100% offline Local Cassava AI engine."""
+    hist_dicts = [{"role": item.role, "content": item.content} for item in (history or [])]
+    return local_ai.answer(
+        message=message,
+        language=language,
+        history=hist_dicts,
+        has_image=has_image,
+    )
+
+
+@router.get("/ai-status")
+def get_ai_status():
+    """Return status and training statistics of the local API-free AI engine."""
+    ai_mode = os.getenv("AI_MODE", "local").strip().lower()
+    return {
+        "mode": ai_mode,
+        "local_ai": local_ai.stats(),
+    }
 
 
 @router.post("/search")
@@ -283,10 +299,12 @@ def generate_chat_response(req: GenerateChatRequest, request: Request):
         )
 
     _validate_history(req.history)
+    ai_mode = os.getenv("AI_MODE", "local").strip().lower()
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
 
-    if not api_key or api_key.startswith("replace-with-"):
-        answer, sources = _local_answer(req.message, req.language, bool(req.image))
+    # Default mode is 100% local & API-free. External Gemini is only used if explicitly opted in via AI_MODE=gemini.
+    if ai_mode != "gemini" or not api_key or api_key.startswith("replace-with-"):
+        answer, sources = _local_answer(req.message, req.language, bool(req.image), req.history)
         return {"answer": answer, "source": "local_knowledge", "sources": sources}
 
     visitor = client_ip(request)
