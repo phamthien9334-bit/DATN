@@ -76,12 +76,38 @@ _GENE_TOPIC_PATTERN = re.compile(
     re.IGNORECASE,
 )
 _VARIETY_RANK_PATTERN = re.compile(
-    r"\b(giong.*(nao|tot|cao|khang|nhieu|an tuoi|ngon)|"
-    r"(top|nhung|cac|danh sach|goi y|de xuat).*giong|"
-    r"(best|top|which|recommend).*variet|"
-    r"khang.*kham la|khang cmd|nang suat cao|tinh bot cao|nhieu tinh bot|it hcn|an tuoi)\b",
+    r"\b(giong(\s+san)?\s*(nao|tot|cao|khang|nhieu|an tuoi|ngon)|"
+    r"(top|nhung|cac|danh sach|goi y|de xuat)\s+giong|"
+    r"(best|top|which|recommend)\w*\s+(cassava\s+)?variet)",
     re.IGNORECASE,
 )
+_HOWTO_AGRONOMY_PATTERN = re.compile(
+    r"\b(cach trong|ky thuat trong|thoi vu|mat do|khoang cach|bon phan|phan bon|npk|"
+    r"xoi mon|dat doc|trong xen|bao quan|sau thu hoach|chi xanh|ppd|nuoi cay mo|hom giong|"
+    r"how to plant|fertiliz|spacing|post-?harvest|soil erosion|meristem)\b",
+    re.IGNORECASE,
+)
+
+def _detect_aspect(plain_q: str) -> str | None:
+    if any(k in plain_q for k in ("phong tru", "chua", "tri benh", "xu ly", "khac phuc", "thuoc", "management", "control", "treat")):
+        return "management"
+    if any(k in plain_q for k in ("trieu chung", "bieu hien", "dau hieu", "nhan biet", "symptom", "sign")):
+        return "symptoms"
+    if any(k in plain_q for k in ("nguyen nhan", "tac nhan", "do dau", "vi khuan", "virus", "nam gi", "pathogen", "cause")):
+        return "cause"
+    if any(k in plain_q for k in ("lay lan", "lay qua", "truyen benh", "moi gioi", "dich te", "spread", "vector", "transmit")):
+        return "spread"
+    if any(k in plain_q for k in ("nang suat", "tan/ha", "san luong", "yield")):
+        return "yield"
+    if any(k in plain_q for k in ("tinh bot", "chat kho", "starch", "amylose")):
+        return "starch"
+    if any(k in plain_q for k in ("khang benh", "chong chiu", "man cam", "khang kham", "resistant", "resistance")):
+        return "resistance"
+    if any(k in plain_q for k in ("nguon goc", "lai tao", "nam nao", "origin", "breeder")):
+        return "origin"
+    if any(k in plain_q for k in ("an tuoi", "luoc", "an duoc khong", "doc khong", "hcn", "edible", "eat", "boil")):
+        return "edible"
+    return None
 _GREETING_PATTERN = re.compile(
     r"^(xin chao|chao|hello|hi|hey|alo|ban la ai|who are you|help|huong dan)\b",
     re.IGNORECASE,
@@ -373,17 +399,71 @@ class LocalCassavaAI:
         return ranked[:limit]
 
     # --- Formatters ---
-    def _format_variety(self, v: dict[str, Any], is_vi: bool) -> str:
+    def _format_variety(self, v: dict[str, Any], is_vi: bool, aspect: str | None = None) -> str:
         chars_plain = strip_accents(v["characteristics_vi"]).lower()
         proactive_note = ""
         if "man cam" in chars_plain and ("kham" in chars_plain or "cmd" in chars_plain):
             proactive_note = (
-                "\n\n> **Gợi ý chủ động:** Giống này có mức độ mẫn cảm với bệnh Khảm lá (CMD). "
-                "Nếu khu vực của bạn đang có áp lực dịch CMD, nên ưu tiên hom sạch bệnh hoặc cân nhắc chuyển sang các giống kháng như **HN 1, HN 3, HN 5, KM 505**."
+                "\n\n> **Lưu ý chủ động:** Giống này mẫn cảm với bệnh Khảm lá (CMD). "
+                "Nếu khu vực bạn đang có dịch CMD, nên dùng hom sạch bệnh hoặc cân nhắc giống kháng **HN 1, HN 3, HN 5, KM 505**."
                 if is_vi
-                else "\n\n> **Proactive note:** This variety is susceptible to Cassava Mosaic Disease (CMD). "
-                "In CMD-endemic regions, use certified clean stakes or consider resistant alternatives such as **HN 1, HN 3, HN 5, or KM 505**."
+                else "\n\n> **Proactive note:** This variety is susceptible to CMD. "
+                "In CMD-endemic regions, use clean stakes or resistant alternatives (**HN 1, HN 3, HN 5, KM 505**)."
             )
+
+        # Focused direct answer when the user asks about a specific trait
+        if aspect and is_vi:
+            if aspect == "yield":
+                return (
+                    f"**Trọng tâm:** Giống **{v['name']}** cho năng suất củ tươi **`{v['yield_str']}` tấn/ha** "
+                    f"(hàm lượng tinh bột `{v['starch_str']}%`).\n\n"
+                    f"- **Nguồn gốc:** {v['origin_vi']} ({v['year']})\n"
+                    f"- **Tóm tắt nông học:** {v['characteristics_vi'].splitlines()[0]}{proactive_note}"
+                )
+            if aspect == "starch":
+                return (
+                    f"**Trọng tâm:** Giống **{v['name']}** có hàm lượng tinh bột **`{v['starch_str']}%`** "
+                    f"(năng suất củ tươi `{v['yield_str']}` tấn/ha).\n\n"
+                    f"- **Tóm tắt:** {v['characteristics_vi'].splitlines()[0]}{proactive_note}"
+                )
+            if aspect == "origin":
+                return (
+                    f"**Trọng tâm:** Giống **{v['name']}** có nguồn gốc từ **{v['origin_vi']}**, "
+                    f"do **{v['creator_vi']}** chọn tạo/công nhận năm **{v['year']}**.\n\n"
+                    f"- **Năng suất:** `{v['yield_str']}` tấn/ha · **Tinh bột:** `{v['starch_str']}%`."
+                )
+            if aspect == "edible":
+                edible_warn = (
+                    "⚠️ **Cảnh báo an toàn:** Không bao giờ ăn sắn sống. Với các giống công nghiệp/HCN cao, chỉ dùng chế biến tinh bột; "
+                    "ngay cả giống ăn tươi cũng phải gọt sạch vỏ, ngâm và luộc chín kỹ mở vung."
+                )
+                return (
+                    f"**Trọng tâm về khả năng ăn tươi / chế biến của {v['name']}:**\n\n"
+                    f"{v['characteristics_vi']}\n\n{edible_warn}"
+                )
+            if aspect == "resistance":
+                return (
+                    f"**Trọng tâm về khả năng chống chịu sâu bệnh của {v['name']}:**\n\n"
+                    f"{v['characteristics_vi']}{proactive_note}"
+                )
+        elif aspect and not is_vi:
+            if aspect == "yield":
+                return (
+                    f"**Direct answer:** **{v['name_en']}** yields **`{v['yield_str']}` tons/ha** of fresh roots "
+                    f"(starch content `{v['starch_str']}%`).\n\n"
+                    f"- **Summary:** {v['characteristics_en'].splitlines()[0]}{proactive_note}"
+                )
+            if aspect == "starch":
+                return (
+                    f"**Direct answer:** **{v['name_en']}** has a starch content of **`{v['starch_str']}%`** "
+                    f"(fresh root yield `{v['yield_str']}` tons/ha).{proactive_note}"
+                )
+            if aspect == "origin":
+                return (
+                    f"**Direct answer:** **{v['name_en']}** originates from **{v['origin_en']}** "
+                    f"({v['creator_en']}, {v['year']})."
+                )
+
         if is_vi:
             return (
                 f"### Giống sắn **{v['name']}**\n\n"
@@ -585,7 +665,58 @@ class LocalCassavaAI:
         lines.append("\n*Ask to compare any varieties (e.g., \"compare KM94 vs HN5\") or filter all varieties at `/giong-cay`.*")
         return "\n".join(lines)
 
-    def _format_disease(self, d: dict[str, Any], is_vi: bool) -> str:
+    def _format_disease(self, d: dict[str, Any], is_vi: bool, aspect: str | None = None) -> str:
+        safety_vi = (
+            "\n\n*Lưu ý an toàn: Chỉ dùng thuốc BVTV nằm trong danh mục cho phép trên cây sắn tại Việt Nam "
+            "(tuyệt đối không dùng Benomyl, Carbendazim, Paraquat, 2,4-D).*"
+        )
+        safety_en = (
+            "\n\n*Safety note: Only use crop protection products registered for cassava "
+            "(never Benomyl, Carbendazim, Paraquat, or 2,4-D).*"
+        )
+
+        if aspect and is_vi:
+            if aspect == "management":
+                return (
+                    f"### Cách phòng trừ **{d['name_vi']}** (*{d['scientific_name']}*)\n\n"
+                    f"**Biện pháp quản lý trọng tâm (IPM):** {d['management_vi']}\n\n"
+                    f"- **Tác nhân:** {d['pathogen_vi']}\n"
+                    f"- **Đường lây lan cần chặn:** {d['epidemiology_vi']}{safety_vi}"
+                )
+            if aspect == "symptoms":
+                return (
+                    f"### Triệu chứng nhận diện **{d['name_vi']}** (*{d['scientific_name']}*)\n\n"
+                    f"**Dấu hiệu đặc trưng:** {d['symptoms_vi']}\n\n"
+                    f"- **Tác nhân:** {d['pathogen_vi']} ({d['category_vi']})\n"
+                    f"- **Khuyến nghị nhanh:** {d['management_vi']}"
+                )
+            if aspect == "cause":
+                return (
+                    f"### Nguyên nhân gây **{d['name_vi']}** (*{d['scientific_name']}*)\n\n"
+                    f"- **Nhóm tác nhân:** {d['category_vi']}\n"
+                    f"- **Tác nhân gây hại:** {d['pathogen_vi']}\n"
+                    f"- **Cách lây lan:** {d['epidemiology_vi']}"
+                )
+            if aspect == "spread":
+                return (
+                    f"### Con đường lây lan của **{d['name_vi']}** (*{d['scientific_name']}*)\n\n"
+                    f"**Dịch tễ & lây truyền:** {d['epidemiology_vi']}\n\n"
+                    f"- **Cách cắt nguồn lây:** {d['management_vi']}"
+                )
+        elif aspect and not is_vi:
+            if aspect == "management":
+                return (
+                    f"### Managing **{d['name_en']}** (*{d['scientific_name']}*)\n\n"
+                    f"**Core IPM steps:** {d['management_en']}\n\n"
+                    f"- **Pathogen:** {d['pathogen_en']}{safety_en}"
+                )
+            if aspect == "symptoms":
+                return (
+                    f"### Symptoms of **{d['name_en']}** (*{d['scientific_name']}*)\n\n"
+                    f"**Key signs:** {d['symptoms_en']}\n\n"
+                    f"- **Pathogen:** {d['pathogen_en']} ({d['category_en']})"
+                )
+
         if is_vi:
             return (
                 f"### {d['name_vi']} (*{d['scientific_name']}*)\n\n"
@@ -593,9 +724,7 @@ class LocalCassavaAI:
                 f"- **Tác nhân gây hại:** {d['pathogen_vi']}\n"
                 f"- **Triệu chứng nhận diện:** {d['symptoms_vi']}\n"
                 f"- **Dịch tễ & con đường lây lan:** {d['epidemiology_vi']}\n"
-                f"- **Biện pháp quản lý & phòng trừ (IPM):** {d['management_vi']}\n\n"
-                f"*Lưu ý an toàn: Nếu sử dụng thuốc BVTV, chỉ dùng các hoạt chất được đăng ký cho cây sắn tại Việt Nam "
-                f"(tuyệt đối không dùng Benomyl, Carbendazim, Paraquat, 2,4-D). Xem ảnh minh họa tại `/benh-cay`.*"
+                f"- **Biện pháp quản lý & phòng trừ (IPM):** {d['management_vi']}{safety_vi}"
             )
         return (
             f"### {d['name_en']} (*{d['scientific_name']}*)\n\n"
@@ -603,9 +732,7 @@ class LocalCassavaAI:
             f"- **Pathogen / Pest:** {d['pathogen_en']}\n"
             f"- **Symptoms:** {d['symptoms_en']}\n"
             f"- **Epidemiology:** {d['epidemiology_en']}\n"
-            f"- **Integrated Management (IPM):** {d['management_en']}\n\n"
-            f"*Safety note: Verify that any crop protection product is legally registered for cassava before use "
-            f"(never use banned substances such as Benomyl, Carbendazim, Paraquat, or 2,4-D). See photos at `/benh-cay`.*"
+            f"- **Integrated Management (IPM):** {d['management_en']}{safety_en}"
         )
 
     def _format_genes(self, query: str, gene_hits: list[dict[str, Any]], is_vi: bool) -> str:
@@ -640,22 +767,29 @@ class LocalCassavaAI:
         language: str = "vi",
         history: list[dict[str, str]] | None = None,
         has_image: bool = False,
-    ) -> tuple[str, list[dict[str, Any]], list[str]]:
-        text, sources = self.answer(message=message, language=language, history=history, has_image=has_image)
+    ) -> tuple[str, list[dict[str, Any]], list[str], list[str]]:
+        thinking: list[str] = []
+        text, sources = self.answer(
+            message=message,
+            language=language,
+            history=history,
+            has_image=has_image,
+            thinking=thinking,
+        )
         is_vi = (language or "vi").lower().startswith("vi")
         plain = strip_accents(f"{message} {text[:240]}").lower()
 
         if any(k in plain for k in ("giong san", "cassava variety", "so sanh", "nang suat", "tinh bot")):
             matched_v = self._match_varieties(message or text[:120])
             entity = matched_v[0]["name"] if matched_v else ""
-            return text, sources, self._suggestions_for("variety", is_vi, entity=entity)
+            return text, sources, self._suggestions_for("variety", is_vi, entity=entity), thinking
         if any(k in plain for k in ("benh", "kham la", "choi rong", "bac la", "thoi cu", "cmd", "cwbd", "cbb", "disease", "pathogen")):
-            return text, sources, self._suggestions_for("disease", is_vi)
+            return text, sources, self._suggestions_for("disease", is_vi), thinking
         if any(k in plain for k in ("gen ", "gene", "loc110", "gbss1", "cmd2", "sweet", "cyp79", "nhiem sac the", "chromosome", "blast", "primer")):
-            return text, sources, self._suggestions_for("gene", is_vi)
+            return text, sources, self._suggestions_for("gene", is_vi), thinking
         if any(k in plain for k in ("bon phan", "thoi vu", "ppd", "chi xanh", "vung trong", "ky thuat trong", "fertiliz", "planting")):
-            return text, sources, self._suggestions_for("agronomy", is_vi)
-        return text, sources, self._suggestions_for("default", is_vi)
+            return text, sources, self._suggestions_for("agronomy", is_vi), thinking
+        return text, sources, self._suggestions_for("default", is_vi), thinking
 
     # --- Main Answer Entrypoint ---
     def answer(
@@ -664,13 +798,20 @@ class LocalCassavaAI:
         language: str = "vi",
         history: list[dict[str, str]] | None = None,
         has_image: bool = False,
+        thinking: list[str] | None = None,
     ) -> tuple[str, list[dict[str, Any]]]:
         self.load()
         is_vi = (language or "vi").lower().startswith("vi")
         raw_query = (message or "").strip()
+        trace = thinking if thinking is not None else []
+
+        def log_step(vi_msg: str, en_msg: str) -> None:
+            trace.append(vi_msg if is_vi else en_msg)
 
         # 0. Image-only or image-assisted visual guide
         if has_image and not raw_query:
+            log_step("Nhận diện câu hỏi kèm hình ảnh → kích hoạt hướng dẫn chẩn đoán triệu chứng trực quan.",
+                     "Detected image-only query → opening visual symptom diagnostic guide.")
             return self._image_guide(is_vi), []
 
         # 1. Resolve short conversational follow-ups using previous history turn
@@ -679,35 +820,60 @@ class LocalCassavaAI:
             prev_users = [m["content"] for m in history if m.get("role") == "user"]
             if prev_users:
                 effective_query = f"{prev_users[-1]} {raw_query}"
+                log_step(f"Gắn ngữ cảnh câu hỏi trước đó: \"{prev_users[-1][:60]}\".",
+                         f"Linked prior conversation context: \"{prev_users[-1][:60]}\".")
 
         # 2. Exact QA cache match (fast path for curated/verified Q&A)
         if raw_query and not has_image:
             cached = chat_cache.search_qa(raw_query, language)
             if cached:
+                log_step("Khớp chính xác câu hỏi trong bộ nhớ đệm tri thức đã xác thực.",
+                         "Exact match found in verified QA cache.")
                 return cached["answer"], []
 
         # 3. Greeting / Help
         if not effective_query or (len(effective_query.split()) <= 4 and _GREETING_PATTERN.search(strip_accents(effective_query))):
+            log_step("Xác định lời chào / yêu cầu hướng dẫn → tổng hợp năng lực hỗ trợ.",
+                     "Detected greeting / help intent → summarizing capabilities.")
             return self._welcome_message(is_vi), []
 
         plain_q = strip_accents(effective_query).lower()
+        aspect = _detect_aspect(plain_q)
+        if aspect:
+            log_step(f"Xác định trọng tâm câu hỏi thuộc khía cạnh: `{aspect}`.",
+                     f"Identified specific question focus aspect: `{aspect}`.")
 
         # 4. Comparison intent (2+ varieties)
         matched_varieties = self._match_varieties(effective_query)
         if len(matched_varieties) >= 2 and (_COMPARE_PATTERN.search(plain_q) or len(effective_query.split()) <= 10):
+            names = ", ".join(v["name"] for v in matched_varieties[:4])
+            log_step(f"Phát hiện yêu cầu so sánh giống sắn: {names} → lập bảng đối chiếu chỉ tiêu nông học.",
+                     f"Detected variety comparison intent ({names}) → building agronomic comparison table.")
             return self._format_variety_comparison(matched_varieties, is_vi), []
 
-        # 5. Variety ranking / recommendation intent
+        # 5. Agronomy / cultivation / fertilizer / PPD questions take precedence over variety rankings
+        if _HOWTO_AGRONOMY_PATTERN.search(plain_q) and not matched_varieties:
+            kb_agro = self.retrieve(effective_query, limit=3)
+            for score, entry in kb_agro:
+                if entry["kind"] == "curated" and score >= 0.14:
+                    log_step(f"Phát hiện câu hỏi kỹ thuật canh tác/bảo quản → truy xuất chuyên đề \"{entry['title_vi']}\" (điểm khớp {score:.2f}).",
+                             f"Detected agronomy/post-harvest intent → retrieved \"{entry['title_en']}\" (score {score:.2f}).")
+                    return entry["payload"]["content_vi" if is_vi else "content_en"], []
+
+        # 6. Variety ranking / recommendation intent
         if _VARIETY_RANK_PATTERN.search(plain_q) and not matched_varieties:
             ranked = self._format_variety_ranking(effective_query, is_vi)
             if ranked:
+                log_step("Phát hiện yêu cầu gợi ý/xếp hạng giống → lọc và sắp xếp từ 56 giống sắn trong CSDL.",
+                         "Detected variety recommendation intent → filtering and ranking 56 indexed varieties.")
                 return ranked, []
 
-        # 6. Direct gene / genomics lookup (live gene_cache.db + curated genomics)
+        # 7. Direct gene / genomics lookup (live gene_cache.db + curated genomics)
         gene_code_match = _GENE_CODE_PATTERN.search(effective_query)
         if gene_code_match or _GENE_TOPIC_PATTERN.search(plain_q):
+            log_step("Xác định câu hỏi di truyền học/gen → tra cứu song song CSDL 36.299 gen và tri thức hệ gen v8.1.",
+                     "Detected genomics/gene intent → querying 36,299 indexed genes and v8.1 reference knowledge.")
             parts = []
-            # Include any strong curated genomics match first (e.g., CMD2, MeGBSS1, CYP79D1, v8 genome)
             top_kb = self.retrieve(effective_query, limit=5)
             curated_added = False
             for score, entry in top_kb:
@@ -721,15 +887,21 @@ class LocalCassavaAI:
                     if entry["kind"] == "curated" and code_l in (entry["payload"].get("keywords", "").lower()):
                         parts.append(entry["payload"]["content_vi" if is_vi else "content_en"])
                         break
+            if not curated_added:
+                for score, entry in top_kb:
+                    if entry["kind"] == "gene_family" and score >= 0.18:
+                        parts.append(self._format_gene_family(entry["payload"], is_vi))
+                        break
 
             search_term = gene_code_match.group(0) if gene_code_match else effective_query
             gene_hits = gene_cache.search_local_genes(search_term, limit=5)
             if not gene_hits and search_term != effective_query:
                 gene_hits = gene_cache.search_local_genes(effective_query, limit=5)
             if gene_hits:
+                log_step(f"Tìm thấy {len(gene_hits)} bản ghi gen khớp trực tiếp trong `gene_cache.db`.",
+                         f"Found {len(gene_hits)} live gene records in `gene_cache.db`.")
                 parts.append(self._format_genes(search_term, gene_hits, is_vi))
 
-            # Append matching peer-reviewed genomics references if relevant
             grefs = [e["payload"] for s, e in top_kb if e["kind"] == "genomics_ref" and s >= 0.20]
             if grefs:
                 ref_heading = "**Tài liệu tham khảo hệ gen liên quan:**" if is_vi else "**Related genomics references:**"
@@ -742,33 +914,42 @@ class LocalCassavaAI:
             if parts:
                 return "\n\n".join(parts), []
 
-        # 7. Exact single variety or disease match (plus fuzzy fallback for minor typos)
+        # 8. Exact single variety or disease match (plus fuzzy fallback for minor typos)
         matched_diseases = self._match_diseases(effective_query)
         if not matched_varieties and not matched_diseases:
             fuzzy_v = self._fuzzy_variety_match(effective_query)
             if fuzzy_v:
                 matched_varieties = [fuzzy_v]
         if matched_varieties and not matched_diseases:
-            return self._format_variety(matched_varieties[0], is_vi), []
+            log_step(f"Nhận diện giống sắn **{matched_varieties[0]['name']}** → tổng hợp câu trả lời theo đúng khía cạnh được hỏi.",
+                     f"Matched cassava variety **{matched_varieties[0]['name_en']}** → answering requested aspect.")
+            return self._format_variety(matched_varieties[0], is_vi, aspect=aspect), []
         if matched_diseases and not matched_varieties:
-            out = self._format_disease(matched_diseases[0], is_vi)
+            log_step(f"Nhận diện sâu bệnh **{matched_diseases[0]['name_vi']}** → trích xuất thông tin trọng tâm & kiểm tra an toàn BVTV.",
+                     f"Matched disease **{matched_diseases[0]['name_en']}** → extracting focused guidance & IPM safety checks.")
+            out = self._format_disease(matched_diseases[0], is_vi, aspect=aspect)
             if has_image:
                 out += (
-                    "\n\n*Lưu ý: Phân tích hiện dựa trên mô tả văn bản kết hợp Cẩm nang bệnh hại nội bộ (chế độ Local AI không dùng API ngoài).*"
+                    "\n\n*Lưu ý: Chẩn đoán dựa trên mô tả kết hợp Cẩm nang bệnh hại nội bộ (Local AI không dùng API ngoài).*"
                     if is_vi
-                    else "\n\n*Note: Diagnosis is based on text description and the local disease handbook (100% offline Local AI mode).*"
+                    else "\n\n*Note: Diagnosis combines your description with the local disease handbook (100% offline Local AI).*"
                 )
             return out, []
         if matched_varieties and matched_diseases:
+            log_step(f"Nhận diện cả giống **{matched_varieties[0]['name']}** và bệnh **{matched_diseases[0]['name_vi']}** → phân tích kết hợp.",
+                     f"Matched both variety **{matched_varieties[0]['name_en']}** and disease **{matched_diseases[0]['name_en']}**.")
             return (
-                self._format_variety(matched_varieties[0], is_vi)
+                self._format_variety(matched_varieties[0], is_vi, aspect=aspect)
                 + "\n\n---\n\n"
-                + self._format_disease(matched_diseases[0], is_vi)
+                + self._format_disease(matched_diseases[0], is_vi, aspect=aspect)
             ), []
 
-        # 8. Hybrid BM25 + TF-IDF Cosine Retrieval across the entire trained knowledge base
+        # 9. Hybrid BM25 + TF-IDF Cosine Retrieval across the entire trained knowledge base
         kb_hits = self.retrieve(effective_query, limit=4)
         pdf_hits = document_search.search(effective_query, limit=3)
+        if kb_hits:
+            log_step(f"Truy xuất lai BM25 + TF-IDF trên 404 tài liệu → khớp cao nhất: \"{kb_hits[0][1]['title_vi']}\" (điểm {kb_hits[0][0]:.2f}).",
+                     f"Hybrid BM25 + TF-IDF retrieval over 404 docs → top hit: \"{kb_hits[0][1]['title_en']}\" (score {kb_hits[0][0]:.2f}).")
 
         sources: list[dict[str, Any]] = []
         sections: list[str] = []

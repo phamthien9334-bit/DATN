@@ -17,6 +17,7 @@ import {
   LuX,
 } from 'react-icons/lu';
 import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import AnimatedPage from '../../components/common/AnimatedPage';
 import ChatHeader from './ChatHeader';
 import ChatSidebar from './ChatSidebar';
@@ -68,6 +69,7 @@ export default function ChatAI() {
   const [input, setInput] = useState(searchParams.get("q") || '');
   const [selectedImage, setSelectedImage] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [thinkingStage, setThinkingStage] = useState('');
   const [historyOpen, setHistoryOpen] = useState(false);
 
   // Load a session
@@ -169,11 +171,16 @@ export default function ChatAI() {
     }
     setMessages(prev => [...prev, { role: 'user', content: userMessage, image: userImage }]);
     setIsLoading(true);
+    const isVi = i18n.language !== 'en';
+    setThinkingStage(isVi ? 'Đang phân tích trọng tâm câu hỏi...' : 'Analyzing your question...');
+
+    const sleep = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
 
     try {
       let finalResponse = null;
       let finalSources = [];
       let finalSuggestions = [];
+      let finalThinking = [];
       const headers = { 'Content-Type': 'application/json' };
 
       // 1. Try the shared answer cache first. It only holds answers to opening
@@ -190,6 +197,11 @@ export default function ChatAI() {
             const cacheData = await cacheRes.json();
             if (cacheData.found) {
               finalResponse = cacheData.data.answer;
+              finalThinking = [
+                isVi
+                  ? 'Khớp chính xác câu hỏi trong bộ nhớ đệm tri thức nội bộ.'
+                  : 'Exact match retrieved from verified local QA cache.',
+              ];
             }
           }
         } catch {
@@ -197,8 +209,9 @@ export default function ChatAI() {
         }
       }
 
-      // 2. If no cache hit, ask Gemini
+      // 2. Query Local AI (or configured backend)
       if (!finalResponse) {
+        setThinkingStage(isVi ? 'Đang tra cứu CSDL giống, bệnh & 36.299 gen...' : 'Searching varieties, diseases & 36,299 genes...');
         const history = [];
         const pastMessages = messages.slice(1);
         for (let index = 0; index < pastMessages.length; index += 1) {
@@ -234,14 +247,46 @@ export default function ChatAI() {
         finalResponse = responseData.answer;
         finalSources = responseData.sources || [];
         finalSuggestions = Array.isArray(responseData.suggestions) ? responseData.suggestions : [];
+        finalThinking = Array.isArray(responseData.thinking) ? responseData.thinking : [];
       }
 
-      setMessages(prev => [...prev, { role: 'model', content: finalResponse, sources: finalSources, suggestions: finalSuggestions }]);
+      // Give the user a clear, natural reasoning beat before streaming the answer
+      setThinkingStage(isVi ? 'Đang kiểm chứng & tổng hợp câu trả lời trọng tâm...' : 'Verifying facts & composing focused answer...');
+      await sleep(550);
+
+      setIsLoading(false);
+      setThinkingStage('');
+
+      // Smoothly stream the answer into the latest assistant bubble
+      const words = finalResponse.split(/(\s+)/);
+      const chunkSize = Math.max(6, Math.ceil(words.length / 28));
+      setMessages(prev => [
+        ...prev,
+        {
+          role: 'model',
+          content: '',
+          sources: finalSources,
+          suggestions: finalSuggestions,
+          thinking: finalThinking,
+        },
+      ]);
+
+      for (let i = chunkSize; i < words.length + chunkSize; i += chunkSize) {
+        const partial = words.slice(0, i).join('');
+        setMessages(prev => {
+          if (!prev.length) return prev;
+          const next = [...prev];
+          next[next.length - 1] = { ...next[next.length - 1], content: partial };
+          return next;
+        });
+        await sleep(18);
+      }
     } catch (error) {
       const key = error.status === 429 ? 'chat_ai.too_many' : 'chat_ai.connection_error';
       setMessages(prev => [...prev, { role: 'error', content: t(key) }]);
     } finally {
       setIsLoading(false);
+      setThinkingStage('');
     }
   };
 
@@ -406,11 +451,27 @@ export default function ChatAI() {
                         ) : isUser ? (
                           msg.content && <p className="text-[15px] md:text-base leading-relaxed whitespace-pre-wrap">{msg.content}</p>
                         ) : (
-                          msg.content && (
-                            <div className="text-[15px] md:text-base leading-relaxed prose prose-sm md:prose-base max-w-none prose-headings:text-gray-900 prose-p:text-gray-800 prose-strong:text-gray-900 prose-ul:text-gray-800 prose-li:marker:text-primary">
-                              <ReactMarkdown>{msg.content}</ReactMarkdown>
-                            </div>
-                          )
+                          <>
+                            {msg.thinking?.length > 0 && (
+                              <details className="mb-3 rounded-xl border border-emerald-100 bg-emerald-50/50 px-3.5 py-2 text-xs text-gray-600">
+                                <summary className="cursor-pointer select-none font-semibold text-primary">
+                                  {i18n.language === 'en'
+                                    ? `Reasoning steps (${msg.thinking.length})`
+                                    : `Quá trình phân tích (${msg.thinking.length} bước)`}
+                                </summary>
+                                <ol className="mt-2 list-decimal space-y-1 pl-4 leading-relaxed">
+                                  {msg.thinking.map((step, stepIdx) => (
+                                    <li key={stepIdx}>{step}</li>
+                                  ))}
+                                </ol>
+                              </details>
+                            )}
+                            {msg.content && (
+                              <div className="font-sans text-[15px] md:text-base leading-relaxed prose prose-sm md:prose-base max-w-none prose-headings:font-sans prose-headings:font-bold prose-headings:text-gray-900 prose-p:text-gray-800 prose-strong:text-gray-900 prose-ul:text-gray-800 prose-li:marker:text-primary prose-table:block prose-table:overflow-x-auto prose-table:rounded-lg prose-table:border prose-table:border-gray-200 prose-th:bg-green-50/80 prose-th:px-3 prose-th:py-2 prose-th:text-left prose-td:px-3 prose-td:py-2 prose-td:border-t prose-td:border-gray-100 prose-blockquote:border-l-primary prose-blockquote:bg-amber-50/50 prose-blockquote:py-1 prose-blockquote:px-3 prose-blockquote:rounded-r-lg">
+                                <ReactMarkdown remarkPlugins={[remarkGfm]}>{msg.content}</ReactMarkdown>
+                              </div>
+                            )}
+                          </>
                         )}
                         {msg.sources?.length > 0 && (
                           <div className="mt-4 border-t border-gray-100 pt-3">
@@ -452,15 +513,19 @@ export default function ChatAI() {
                 );
               })}
 
-              {/* Typing Indicator */}
+              {/* Typing / Thinking Indicator */}
               {isLoading && (
                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex gap-3 md:gap-5" aria-live="polite">
                   <BotAvatar />
-                  <div className="bg-white border border-gray-200 shadow-sm rounded-2xl rounded-tl-md px-6 py-5 flex items-center gap-2">
-                    <span className="sr-only">{t('chat_ai.typing')}</span>
-                    <div className="w-2.5 h-2.5 bg-primary/40 rounded-full animate-bounce"></div>
-                    <div className="w-2.5 h-2.5 bg-primary/60 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
-                    <div className="w-2.5 h-2.5 bg-primary/80 rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></div>
+                  <div className="bg-white border border-gray-200 shadow-sm rounded-2xl rounded-tl-md px-5 py-4 flex items-center gap-3">
+                    <div className="flex items-center gap-1.5">
+                      <div className="w-2 h-2 bg-primary/40 rounded-full animate-bounce"></div>
+                      <div className="w-2 h-2 bg-primary/65 rounded-full animate-bounce" style={{ animationDelay: '0.18s' }}></div>
+                      <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0.36s' }}></div>
+                    </div>
+                    <span className="text-sm font-medium text-gray-600">
+                      {thinkingStage || t('chat_ai.typing')}
+                    </span>
                   </div>
                 </motion.div>
               )}

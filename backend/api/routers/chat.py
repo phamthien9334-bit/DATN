@@ -304,8 +304,14 @@ def generate_chat_response(req: GenerateChatRequest, request: Request):
 
     # Default mode is 100% local & API-free. External Gemini is only used if explicitly opted in via AI_MODE=gemini.
     if ai_mode != "gemini" or not api_key or api_key.startswith("replace-with-"):
-        answer, sources, suggestions = _local_answer(req.message, req.language, bool(req.image), req.history)
-        return {"answer": answer, "source": "local_knowledge", "sources": sources, "suggestions": suggestions}
+        answer, sources, suggestions, thinking = _local_answer(req.message, req.language, bool(req.image), req.history)
+        return {
+            "answer": answer,
+            "source": "local_knowledge",
+            "sources": sources,
+            "suggestions": suggestions,
+            "thinking": thinking,
+        }
 
     visitor = client_ip(request)
     _answers_per_minute.check(visitor)
@@ -353,8 +359,14 @@ def generate_chat_response(req: GenerateChatRequest, request: Request):
             logger.warning("Gemini model %s failed: %s: %s", model_name, type(error).__name__, error)
 
     if not answer:
-        answer, sources, suggestions = _local_answer(req.message, req.language, bool(req.image), req.history)
-        return {"answer": answer, "source": "local_knowledge", "sources": sources, "suggestions": suggestions}
+        answer, sources, suggestions, thinking = _local_answer(req.message, req.language, bool(req.image), req.history)
+        return {
+            "answer": answer,
+            "source": "local_knowledge",
+            "sources": sources,
+            "suggestions": suggestions,
+            "thinking": thinking,
+        }
 
     # A follow-up question only makes sense within its own conversation. An
     # answer built from the library is not saved, because the saved copy would
