@@ -1,14 +1,38 @@
-import { Suspense } from "react";
+import { Suspense, lazy, useState, useRef, useEffect } from "react";
 import PageSkeletonLoader from "../common/PageSkeletonLoader";
-import { useState, useRef, useEffect } from "react";
 import { Outlet, Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "framer-motion";
-import { RiMailFill, RiPhoneFill, RiArrowDownSLine, RiMenu3Fill } from "react-icons/ri";
+import { RiMailFill, RiPhoneFill, RiArrowDownSLine, RiMenu3Fill, RiSearchLine } from "react-icons/ri";
 import { partners } from "../../data/partners";
 import logoCompact from "../../assets/brand/logo-compact.svg";
 import logoMark from "../../assets/brand/logo-mark.svg";
 import logoFullDark from "../../assets/brand/logo-full-dark.svg";
+
+const CommandPalette = lazy(() => import("../common/CommandPalette"));
+
+function FlagIcon({ code, className = "w-5 h-5" }) {
+  if (code === "en") {
+    return (
+      <svg viewBox="0 0 60 30" className={`${className} rounded-full object-cover border border-gray-200`} aria-hidden="true">
+        <clipPath id="gb-flag"><rect width="60" height="30" rx="15" /></clipPath>
+        <g clipPath="url(#gb-flag)">
+          <rect width="60" height="30" fill="#012169" />
+          <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" strokeWidth="6" />
+          <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" strokeWidth="3" />
+          <path d="M30,0 V30 M0,15 H60" stroke="#fff" strokeWidth="10" />
+          <path d="M30,0 V30 M0,15 H60" stroke="#C8102E" strokeWidth="6" />
+        </g>
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 60 40" className={`${className} rounded-full object-cover border border-gray-200`} aria-hidden="true">
+      <rect width="60" height="40" fill="#DA251D" />
+      <polygon fill="#FFFF00" points="30,8 33.5,18.5 44.5,18.5 35.5,25 39,35.5 30,29 21,35.5 24.5,25 15.5,18.5 26.5,18.5" />
+    </svg>
+  );
+}
 
 export default function Layout() {
   const location = useLocation();
@@ -17,12 +41,13 @@ export default function Layout() {
   const [isLangOpen, setIsLangOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isLibraryOpen, setIsLibraryOpen] = useState(false);
+  const [isCommandOpen, setIsCommandOpen] = useState(false);
   const langRef = useRef(null);
   const libraryRef = useRef(null);
 
   const languages = [
-    { code: "vi", label: "Tiếng Việt", flag: "https://flagcdn.com/w40/vn.png" },
-    { code: "en", label: "English", flag: "https://flagcdn.com/w40/gb.png" }
+    { code: "vi", label: "Tiếng Việt" },
+    { code: "en", label: "English" }
   ];
 
   const currentLang = languages.find(l => l.code === i18n.language) || languages[0];
@@ -42,15 +67,19 @@ export default function Layout() {
         setIsLibraryOpen(false);
       }
     };
-    const handleEscape = (event) => {
+    const handleKeyDown = (event) => {
       if (event.key === "Escape") setIsLibraryOpen(false);
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setIsCommandOpen((open) => !open);
+      }
     };
-    document.addEventListener("keydown", handleEscape);
+    document.addEventListener("keydown", handleKeyDown);
     document.addEventListener("mousedown", handleClickOutside);
     
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("keydown", handleEscape);
+      document.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
 
@@ -81,6 +110,12 @@ export default function Layout() {
 
   return (
     <div className="min-h-screen relative font-sans flex flex-col global-bg">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white focus:shadow-lg"
+      >
+        {t("a11y.skip_to_content")}
+      </a>
       {/* Header */}
       <header className="fixed left-0 right-0 top-0 z-50 border-b border-gray-300 bg-white">
         <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between px-6 lg:px-8 py-2.5">
@@ -91,14 +126,24 @@ export default function Layout() {
             </picture>
           </Link>
           
-          {/* Mobile Menu Button */}
-          <button 
-            aria-label="Toggle menu"
-            className="xl:hidden p-2 text-gray-600 hover:text-primary transition-colors"
-            onClick={() => setIsMobileMenuOpen(true)}
-          >
-            <RiMenu3Fill className="w-6 h-6" />
-          </button>
+          {/* Mobile Action Buttons */}
+          <div className="flex items-center gap-1 xl:hidden">
+            <button
+              type="button"
+              aria-label={t("cmd.title")}
+              className="p-2 text-gray-600 hover:text-primary transition-colors"
+              onClick={() => setIsCommandOpen(true)}
+            >
+              <RiSearchLine className="w-5 h-5" />
+            </button>
+            <button 
+              aria-label="Toggle menu"
+              className="p-2 text-gray-600 hover:text-primary transition-colors"
+              onClick={() => setIsMobileMenuOpen(true)}
+            >
+              <RiMenu3Fill className="w-6 h-6" />
+            </button>
+          </div>
 
           {/* Desktop Navigation */}
           <nav className="hidden xl:flex items-center space-x-1 ml-4 whitespace-nowrap">
@@ -166,13 +211,25 @@ export default function Layout() {
               </Link>
             ))}
             
+            {/* Quick Command Palette Trigger (Ctrl+K) */}
+            <button
+              type="button"
+              onClick={() => setIsCommandOpen(true)}
+              aria-label={t("cmd.title")}
+              title={`${t("cmd.title")} (Ctrl+K)`}
+              className="ml-2 flex items-center gap-2 rounded-md border border-gray-300 bg-gray-50 px-2.5 py-1.5 text-xs font-semibold text-gray-600 transition-colors hover:border-primary hover:bg-white hover:text-primary"
+            >
+              <RiSearchLine className="h-4 w-4" aria-hidden="true" />
+              <kbd className="rounded border border-gray-200 bg-white px-1.5 py-0.5 text-[11px] font-bold text-gray-500">Ctrl K</kbd>
+            </button>
+
             {/* Custom Language Switcher */}
             <div className="relative ml-2 pl-2 2xl:ml-4 2xl:pl-4 border-l border-gray-200" ref={langRef}>
               <button
                 onClick={() => setIsLangOpen(!isLangOpen)}
                 className="flex items-center gap-2 px-3 py-2 rounded-md border border-gray-300 bg-white hover:border-gray-500 transition-colors group"
               >
-                <img src={currentLang.flag} alt={currentLang.label} className="w-5 h-5 rounded-full object-cover border border-gray-100 shadow-sm" />
+                <FlagIcon code={currentLang.code} />
                 <span className="text-sm font-bold text-gray-700 uppercase">{currentLang.code}</span>
                 <RiArrowDownSLine className={`text-gray-500 transition-transform duration-300 ${isLangOpen ? 'rotate-180' : ''}`} />
               </button>
@@ -196,7 +253,7 @@ export default function Layout() {
                             : "text-gray-700 hover:bg-gray-50 font-medium"
                         }`}
                       >
-                        <img src={lang.flag} alt={lang.label} className="w-5 h-5 rounded-full object-cover border border-gray-100 shadow-sm" />
+                        <FlagIcon code={lang.code} />
                         <span>{lang.label}</span>
                       </button>
                     ))}
@@ -281,7 +338,7 @@ export default function Layout() {
                           : "border-gray-200 text-gray-700 hover:bg-gray-50"
                       }`}
                     >
-                      <img src={lang.flag} alt="" className="w-5 h-5 rounded-full object-cover" />
+                      <FlagIcon code={lang.code} />
                       {lang.label}
                     </button>
                   ))}
@@ -293,11 +350,17 @@ export default function Layout() {
       </AnimatePresence>
 
       {/* Main Content */}
-      <main className="flex-grow">
+      <main id="main-content" className="flex-grow">
         <Suspense fallback={<PageSkeletonLoader />}>
           <Outlet />
         </Suspense>
       </main>
+
+      {isCommandOpen && (
+        <Suspense fallback={null}>
+          <CommandPalette open={isCommandOpen} onClose={() => setIsCommandOpen(false)} />
+        </Suspense>
+      )}
 
       {/* Footer */}
       <footer className="relative z-10 bg-slate-900 text-slate-300 py-16 mt-20">
@@ -306,7 +369,7 @@ export default function Layout() {
           {/* Col 1: Brand & Desc */}
           <div className="col-span-1 md:col-span-12 lg:col-span-4">
             <Link to="/" className="inline-block mb-6">
-              <img src={logoFullDark} alt="Cassava Hub" className="w-full max-w-sm h-auto" />
+              <img src={logoFullDark} alt="Cassava Hub" loading="lazy" decoding="async" className="w-full max-w-sm h-auto" />
             </Link>
             <p className="text-slate-400 max-w-md leading-relaxed text-lg text-justify">
               {t("footer.desc")}
@@ -382,8 +445,13 @@ export default function Layout() {
 
         {/* Bottom bar */}
         <div className="max-w-[1600px] mx-auto px-6 lg:px-8 mt-10 pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500">
-          <p className="text-lg">{t("footer.copyright")}</p>
-          <div className="flex gap-8 text-lg">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-center sm:text-left">
+            <p className="text-base">{t("footer.copyright")}</p>
+            <span className="inline-flex items-center rounded-full border border-slate-700 bg-slate-800/80 px-3 py-0.5 font-mono text-xs text-slate-300">
+              Ref: Manihot esculenta v8.1 (GCF_001659605.2)
+            </span>
+          </div>
+          <div className="flex gap-8 text-base">
             <Link to="/chinh-sach-bao-mat" className="hover:text-white transition-colors">{t("footer.privacy_policy")}</Link>
             <Link to="/dieu-khoan-su-dung" className="hover:text-white transition-colors">{t("footer.terms_of_use")}</Link>
             <Link to="/cai-dat-cookie" className="hover:text-white transition-colors">{t("cookie.title")}</Link>

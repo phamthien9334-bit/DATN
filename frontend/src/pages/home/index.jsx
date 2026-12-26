@@ -1,6 +1,6 @@
 import { FaMagnifyingGlass, FaArrowRightLong } from "react-icons/fa6";
 import { Link, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import AnimatedPage from "../../components/common/AnimatedPage";
@@ -27,7 +27,27 @@ const routeFor = (query) => {
 export default function Home() {
   const { t, i18n } = useTranslation();
   const [searchQuery, setSearchQuery] = useState("");
+  const [geneStats, setGeneStats] = useState({ total: 36299, proteinCoding: 29735 });
   const navigate = useNavigate();
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/genes/stats")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data) return;
+        const total = Number(data.total_genes ?? data.total ?? 0);
+        const coding = Number(data.protein_coding ?? data.cds_count ?? 0);
+        if (total > 0) {
+          setGeneStats((prev) => ({
+            total,
+            proteinCoding: coding > 0 ? coding : prev.proteinCoding,
+          }));
+        }
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -94,11 +114,11 @@ export default function Home() {
             <p className="text-gray-500 font-medium">{t("home.stats_diseases")}</p>
           </div>
           <div className="text-center px-4 w-1/2 md:w-1/4">
-            <h4 className="text-3xl md:text-4xl font-black text-primary mb-1">{(36299).toLocaleString(i18n.language)}</h4>
+            <h4 className="text-3xl md:text-4xl font-black text-primary mb-1">{geneStats.total.toLocaleString(i18n.language)}</h4>
             <p className="text-gray-500 font-medium">{t("home.stats_genes")}</p>
           </div>
           <div className="text-center px-4 w-1/2 md:w-1/4">
-            <h4 className="text-3xl md:text-4xl font-black text-primary mb-1">{(29735).toLocaleString(i18n.language)}</h4>
+            <h4 className="text-3xl md:text-4xl font-black text-primary mb-1">{geneStats.proteinCoding.toLocaleString(i18n.language)}</h4>
             <p className="text-gray-500 font-medium">{t("home.stats_ai")}</p>
           </div>
         </div>
@@ -136,7 +156,7 @@ export default function Home() {
             >
               <div className="h-56 overflow-hidden relative">
                 <div className="absolute inset-0 bg-slate-900/20 group-hover:bg-transparent transition-colors z-10"></div>
-                <img src={cat.bgImage} alt={cat.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <img src={cat.bgImage} alt={cat.title} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               </div>
               <div className="p-5 md:p-6 flex flex-col flex-grow bg-white">
                 <h4 className="text-2xl font-bold text-gray-900 mb-4">{cat.title}</h4>

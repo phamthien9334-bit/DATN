@@ -3,6 +3,8 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-route
 
 import Layout from "./components/layout";
 import ScrollToTop from "./components/common/ScrollToTop";
+import RouteMeta from "./components/common/RouteMeta";
+import { ToastProvider } from "./components/common/Toast";
 import GlobalLoader from "./components/common/GlobalLoader";
 import ErrorBoundary from "./components/common/ErrorBoundary";
 import PageSkeletonLoader from "./components/common/PageSkeletonLoader";
@@ -82,9 +84,12 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <ErrorBoundary>
-        <AnimatedRoutes />
-      </ErrorBoundary>
+      <RouteMeta />
+      <ToastProvider>
+        <ErrorBoundary>
+          <AnimatedRoutes />
+        </ErrorBoundary>
+      </ToastProvider>
     </BrowserRouter>
   );
 }

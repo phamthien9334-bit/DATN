@@ -394,7 +394,7 @@ export default function ChatAI() {
                             : 'bg-white text-gray-800 rounded-tl-md border border-gray-200 shadow-sm'
                       }`}>
                         {msg.image && (
-                          <img src={msg.image} alt={t('chat_ai.uploaded_image')} className="mb-3 max-w-full max-h-60 rounded-xl object-contain bg-black/10" />
+                          <img loading="lazy" decoding="async" src={msg.image} alt={t('chat_ai.uploaded_image')} className="mb-3 max-w-full max-h-60 rounded-xl object-contain bg-black/10" />
                         )}
                         {isWelcome ? (
                           <WelcomeCard />
@@ -460,7 +460,7 @@ export default function ChatAI() {
                       className="px-5 pt-4 overflow-hidden"
                     >
                       <div className="relative inline-block">
-                        <img src={selectedImage} alt={t('chat_ai.image_preview')} className="h-20 md:h-24 object-contain rounded-xl border border-gray-200 shadow-sm" />
+                        <img loading="lazy" decoding="async" src={selectedImage} alt={t('chat_ai.image_preview')} className="h-20 md:h-24 object-contain rounded-xl border border-gray-200 shadow-sm" />
                         <button
                           type="button"
                           onClick={() => setSelectedImage(null)}

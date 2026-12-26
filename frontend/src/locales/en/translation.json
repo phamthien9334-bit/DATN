@@ -27,7 +27,8 @@
     "about_us": "About Us",
     "privacy_policy": "Privacy Policy",
     "terms_of_use": "Terms of Use",
-    "copyright": "© 2026 Cassava Hub. All rights reserved."
+    "copyright": "© 2026 Cassava Hub. All rights reserved.",
+    "assembly_badge": "Reference assembly: Manihot esculenta v8.1 (GCF_001659605.2)"
   },
   "common": {
     "language": "Language"
@@ -236,8 +237,6 @@
     "tab_overview": "Overview",
     "tab_seq": "Sequence Analysis",
     "tab_exp": "Gene Expression",
-    "tab_path": "Pathway",
-    "tab_lit": "Literature",
     "cs_badge": "Awaiting Integration",
     "cs_seq_title": "Sequence Analysis (FASTA/Protein)",
     "cs_seq_desc": "The system will connect to the Backend to automatically download and analyze FASTA codes, predict 3D Protein structure, and identify conserved Domains.",
@@ -1221,5 +1220,45 @@
     "source_link": "View this gene on Ensembl Plants",
     "browser_show": "Open genome browser",
     "browser_hide": "Collapse"
+  },
+  "seo": {
+    "site_name": "Cassava Hub — Cassava Genomics & Research Portal",
+    "default_desc": "Open scientific platform for cassava (Manihot esculenta) genomics, varieties, diseases, and bioinformatics tools.",
+    "home_desc": "Open scientific portal for cassava (Manihot esculenta): 36,299 genes, local RefSeq BLAST, PCR primer design, varieties, diseases, and literature.",
+    "about_desc": "About Cassava Hub — an open cassava genomics and agronomy portal developed by UET-VNU and Agricultural Genetics Institute (AGI).",
+    "varieties_desc": "Catalog of Vietnamese and international cassava varieties with yield, starch content, disease resistance, and side-by-side comparison.",
+    "diseases_desc": "Diagnostic and management handbook for cassava pests and diseases including CMD, witches' broom, bacterial blight, mealybugs, and whiteflies.",
+    "gene_lookup_desc": "Search 36,299 cassava (Manihot esculenta v8) genes, inspect FASTA sequences, tissue expression, run local BLAST, and design PCR primers.",
+    "ai_desc": "AI research assistant for cassava genetics, plant pathology, and agronomic practices.",
+    "news_desc": "Latest peer-reviewed publications and preprints in global cassava research.",
+    "documents_desc": "Searchable library of cassava research books, conference proceedings, handbooks, and reference genome links.",
+    "guide_desc": "User guide for gene lookup, local BLAST, PCR primer design, and document search on Cassava Hub.",
+    "contact_desc": "Contact the Cassava Hub research and engineering team.",
+    "primer_desc": "Design PCR primers and verify amplicon specificity against the Manihot esculenta v8 reference genome.",
+    "blast_desc": "Run fast local BLAST sequence similarity searches against 29,735 cassava RefSeq coding sequences."
+  },
+  "a11y": {
+    "skip_to_content": "Skip to main content"
+  },
+  "cmd": {
+    "title": "Quick search",
+    "placeholder": "Search genes (MeGBSS1, SWEET...), varieties, diseases, documents, or tools...",
+    "searching_genes": "Searching gene database...",
+    "no_results": "No matching results. Press Enter to search in Gene Lookup.",
+    "hint_nav": "↑↓ navigate · Enter open · Esc close",
+    "ai_sub": "Ask questions on cassava genetics and agronomy",
+    "varieties_sub": "Cassava variety catalog & comparison",
+    "diseases_sub": "Pest and disease diagnostic handbook",
+    "docs_sub": "Research literature & reference genomics",
+    "close": "Close"
+  },
+  "cite": {
+    "button": "Cite",
+    "modal_title": "Cite this record",
+    "copy": "Copy citation",
+    "copied": "Citation copied to clipboard",
+    "copied_short": "Copied",
+    "copy_failed": "Could not copy to clipboard.",
+    "download": "Download file"
   }
 }

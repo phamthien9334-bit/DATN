@@ -11,7 +11,7 @@ export default function About() {
       {/* Hero Banner */}
       <section className="relative w-full h-[300px] flex items-center justify-center pt-16 overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img 
+          <img loading="lazy" decoding="async" 
             src="/images/about_hero_bg.webp" 
             alt={t("gd.alt_field")} 
             className="w-full h-full object-cover"
@@ -69,7 +69,7 @@ export default function About() {
             transition={{ duration: 0.8 }}
             className="w-full lg:w-1/2 relative"
           >
-            <img 
+            <img loading="lazy" decoding="async" 
               src="/images/about_history.webp" 
               alt={t("gd.alt_plant")} 
               className="relative z-10 rounded-lg border border-gray-300 object-cover aspect-[4/3] w-full"
@@ -94,7 +94,7 @@ export default function About() {
             transition={{ duration: 0.8 }}
             className="w-full lg:w-1/2 relative"
           >
-            <img 
+            <img loading="lazy" decoding="async" 
               src="/images/about_biology.webp" 
               alt={t("gd.alt_bio")} 
               className="relative z-10 rounded-lg border border-gray-300 object-cover aspect-[4/3] w-full"
@@ -158,7 +158,7 @@ export default function About() {
             transition={{ duration: 0.8 }}
             className="w-full lg:w-1/2 relative"
           >
-            <img 
+            <img loading="lazy" decoding="async" 
               src="/images/about_disease.webp" 
               alt={t("gd.alt_dis")} 
               className="relative z-10 rounded-lg border border-gray-300 object-cover aspect-[4/3] w-full"
@@ -180,7 +180,7 @@ export default function About() {
             transition={{ duration: 0.8 }}
             className="w-full lg:w-1/2 relative"
           >
-            <img 
+            <img loading="lazy" decoding="async" 
               src="/images/var_farm.webp"
               alt={t("gd.alt_harvest")} 
               className="relative z-10 rounded-lg border border-gray-300 object-cover aspect-[4/3] w-full"

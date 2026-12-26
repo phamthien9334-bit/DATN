@@ -6,6 +6,8 @@ import {
   FaRegStar, FaExternalLinkAlt, FaDatabase 
 } from 'react-icons/fa';
 import { useTranslation } from "react-i18next";
+import { useToast } from '../common/Toast';
+import CiteButton from '../common/CiteButton';
 
 // Modular Tab Components
 import GeneReportTab from './tabs/GeneReportTab';
@@ -26,6 +28,7 @@ export default function GeneDashboard({
   onRemoveFromWorkspace 
 }) {
   const { t } = useTranslation();
+  const toast = useToast();
   
   // Tab State
   const tabNavRef = useRef(null);
@@ -157,7 +160,7 @@ export default function GeneDashboard({
         rnaTranscript: data.rna_transcript || t("gd.unsupported")
       });
     } catch {
-      alert(t("gd.analyze_failed"));
+      toast.error(t("gd.analyze_failed"));
     } finally {
       setCustomLoading(false);
     }
@@ -195,7 +198,13 @@ export default function GeneDashboard({
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5 self-end sm:self-auto">
+        <div className="flex flex-wrap items-center gap-2.5 self-end sm:self-auto">
+          <CiteButton
+            id={gene.uid || gene.name}
+            title={gene.name || gene.symbol || gene.uid}
+            subtitle={gene.description || "Manihot esculenta gene"}
+            kind="gene"
+          />
           {onAddToWorkspace && (
             <button 
               onClick={() => isInWorkspace ? onRemoveFromWorkspace?.() : onAddToWorkspace?.(gene)}

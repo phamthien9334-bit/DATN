@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { FaSpinner, FaDownload, FaTrash, FaTimes, FaRegStar } from 'react-icons/fa';
+import { useToast } from '../../components/common/Toast';
 
 // Saved genes list. Opens as a side drawer and downloads all saved sequences as one FASTA file.
 export default function WorkspaceDrawer({ open, onClose, workspace, onSelect, onRemove, onClear }) {
   const { t } = useTranslation();
+  const toast = useToast();
   const [bulkDownloading, setBulkDownloading] = useState(false);
 
   // Bulk FASTA download
@@ -32,7 +34,7 @@ export default function WorkspaceDrawer({ open, onClose, workspace, onSelect, on
       a.click();
       URL.revokeObjectURL(url);
     } catch (err) {
-      alert(`${t("gd.fasta_error")}: ${err.message}`);
+      toast.error(`${t("gd.fasta_error")}: ${err.message}`);
     } finally {
       setBulkDownloading(false);
     }

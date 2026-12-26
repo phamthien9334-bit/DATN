@@ -27,7 +27,8 @@
     "about_us": "Về chúng tôi",
     "privacy_policy": "Chính sách bảo mật",
     "terms_of_use": "Điều khoản sử dụng",
-    "copyright": "© 2026 Cassava Hub. All rights reserved."
+    "copyright": "© 2026 Cassava Hub. All rights reserved.",
+    "assembly_badge": "Hệ gen tham chiếu: Manihot esculenta v8.1 (GCF_001659605.2)"
   },
   "common": {
     "language": "Ngôn ngữ"
@@ -237,7 +238,6 @@
     "tab_seq": "Phân tích trình tự",
     "tab_exp": "Biểu hiện gen",
     "tab_bioinfo": "Tin sinh học",
-    "tab_experimental": "Cấu trúc 3D",
     "cs_badge": "Chờ tích hợp",
     "cs_seq_title": "Phân tích trình tự (FASTA/Protein)",
     "cs_seq_desc": "Hệ thống sẽ kết nối với Backend để tự động tải về và phân tích các đoạn mã FASTA, dự đoán cấu trúc 3D của protein, và nhận diện vùng domain bảo thủ.",
@@ -1215,5 +1215,45 @@
     "source_link": "Xem gen này trên Ensembl Plants",
     "browser_show": "Mở trình duyệt bộ gen",
     "browser_hide": "Thu gọn"
+  },
+  "seo": {
+    "site_name": "Cassava Hub — Cổng Dữ Liệu Di Truyền Sắn",
+    "default_desc": "Nền tảng tra cứu di truyền học, giống sắn, sâu bệnh hại và công cụ sinh tin học cho cây sắn (Manihot esculenta).",
+    "home_desc": "Cổng thông tin khoa học mở về cây sắn (Manihot esculenta): tra cứu 36.299 gen, BLAST, thiết kế mồi PCR, giống sắn, sâu bệnh hại và thư viện tài liệu.",
+    "about_desc": "Giới thiệu dự án Cassava Hub — nền tảng dữ liệu sinh học và nông học cây sắn hợp tác giữa UET-VNU và Viện Di truyền Nông nghiệp (AGI).",
+    "varieties_desc": "Danh mục giống sắn Việt Nam và quốc tế với năng suất, hàm lượng tinh bột, khả năng kháng bệnh và bộ lọc so sánh trực quan.",
+    "diseases_desc": "Cẩm nang nhận diện và phòng trừ sâu bệnh hại cây sắn: bệnh khảm lá CMD, chổi rồng, cháy lá vi khuẩn, rệp sáp và bọ phấn trắng.",
+    "gene_lookup_desc": "Tra cứu 36.299 gen sắn (Manihot esculenta v8), xem trình tự FASTA, biểu hiện mô, chạy BLAST cục bộ và thiết kế mồi PCR.",
+    "ai_desc": "Trợ lý AI chuyên sâu hỗ trợ giải đáp di truyền học, bệnh hại và kỹ thuật canh tác cây sắn.",
+    "news_desc": "Cập nhật bài báo khoa học và tin tức nghiên cứu mới nhất về cây sắn trên thế giới.",
+    "documents_desc": "Thư viện tài liệu, kỷ yếu hội thảo, sách chuyên khảo và tài nguyên tham chiếu hệ gen cây sắn.",
+    "guide_desc": "Hướng dẫn sử dụng các công cụ tra cứu gen, BLAST, thiết kế mồi PCR và thư viện tài liệu trên Cassava Hub.",
+    "contact_desc": "Liên hệ nhóm nghiên cứu và phát triển cổng thông tin Cassava Hub.",
+    "primer_desc": "Công cụ thiết kế mồi PCR và kiểm tra độ đặc hiệu trên hệ gen sắn Manihot esculenta v8.",
+    "blast_desc": "Chạy tìm kiếm tương đồng trình tự BLAST cục bộ trên 29.735 trình tự mã hóa (CDS) của cây sắn."
+  },
+  "a11y": {
+    "skip_to_content": "Chuyển thẳng tới nội dung chính"
+  },
+  "cmd": {
+    "title": "Tìm kiếm nhanh",
+    "placeholder": "Tìm gen (MeGBSS1, SWEET...), giống sắn, bệnh hại, tài liệu hoặc công cụ...",
+    "searching_genes": "Đang tìm kiếm trong cơ sở dữ liệu gen...",
+    "no_results": "Không tìm thấy kết quả phù hợp. Nhấn Enter để tìm trong Tra cứu gen.",
+    "hint_nav": "↑↓ di chuyển · Enter mở · Esc đóng",
+    "ai_sub": "Hỏi đáp chuyên sâu về di truyền và canh tác sắn",
+    "varieties_sub": "Danh mục giống sắn & bộ lọc so sánh",
+    "diseases_sub": "Cẩm nang nhận diện và phòng trừ sâu bệnh",
+    "docs_sub": "Thư viện tài liệu và tham chiếu hệ gen",
+    "close": "Đóng"
+  },
+  "cite": {
+    "button": "Trích dẫn",
+    "modal_title": "Trích dẫn nguồn dữ liệu",
+    "copy": "Sao chép trích dẫn",
+    "copied": "Đã sao chép trích dẫn",
+    "copied_short": "Đã sao chép",
+    "copy_failed": "Không thể sao chép vào clipboard.",
+    "download": "Tải tệp"
   }
 }

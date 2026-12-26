@@ -245,7 +245,7 @@ export default function NewsPortal({ search }) {
           <section aria-labelledby="intro-heading">
             <BlockTitle id="intro-heading" to="/gioi-thieu" linkLabel={t("home.btn_details")}>{t("home.intro_label")}</BlockTitle>
             <div className="mt-5 grid gap-6 md:grid-cols-[280px_minmax(0,1fr)]">
-              <img src="/images/home/intro-field.webp" alt={t("news.intro_alt")} className="h-56 w-full rounded-xl object-cover md:h-full md:max-h-80" />
+              <img loading="lazy" decoding="async" src="/images/home/intro-field.webp" alt={t("news.intro_alt")} className="h-56 w-full rounded-xl object-cover md:h-full md:max-h-80" />
               <div>
                 <h3 className="text-xl font-bold leading-snug text-gray-900 md:text-2xl">{t("home.intro_heading")}</h3>
                 <p className="mt-3 leading-relaxed text-gray-700">{t("home.intro_p2")}</p>

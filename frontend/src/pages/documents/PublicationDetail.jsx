@@ -6,6 +6,7 @@ import { FaBookOpen, FaChevronDown, FaFileAlt, FaImages, FaListUl, FaSearch, FaT
 import { normalize } from "../varieties/varietyUtils";
 import { placeOf, pubTitle, sectionsOf } from "./libraryUtils";
 import { TopicChips, TypeBadge } from "./PublicationCard";
+import CiteButton from "../../components/common/CiteButton";
 
 function PartRow({ part, onOpen, t }) {
   const main = part.title || part.authors || t("docs.untitled");
@@ -113,6 +114,13 @@ export default function PublicationDetail({ pub, matchIds, paused, onOpen, onClo
                 {pub.place?.en?.includes("Vietnam") && (
                   <span className="rounded bg-gray-100 px-2.5 py-0.5 text-xs font-semibold text-primary">{t("docs.in_vietnam")}</span>
                 )}
+                <CiteButton
+                  id={pub.id}
+                  title={title}
+                  subtitle={meta}
+                  kind="document"
+                  className="ml-auto !py-1 !px-2.5 !text-xs"
+                />
               </div>
               <h2 id="publication-title" className="text-xl sm:text-2xl font-bold text-gray-900 break-words">{title}</h2>
               {pub.original && <p className="mt-1 italic text-gray-600 break-words">{pub.original}</p>}
