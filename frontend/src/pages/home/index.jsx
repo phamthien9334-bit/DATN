@@ -1,4 +1,4 @@
-import { FaMagnifyingGlass, FaArrowRightLong } from "react-icons/fa6";
+import { FaMagnifyingGlass, FaArrowRightLong, FaSeedling, FaBug, FaDna } from "react-icons/fa6";
 import { Link, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
@@ -59,35 +59,38 @@ export default function Home() {
     {
       title: t("nav.varieties"),
       desc: t("home.cat_varieties_desc"),
+      icon: <FaSeedling className="w-8 h-8 text-primary" />,
       link: "/giong-cay",
-      bgImage: "/images/home/cat-varieties.webp"
+      bgImage: "/images/home/cat-varieties.webp",
     },
     {
       title: t("nav.diseases"),
       desc: t("home.cat_diseases_desc"),
+      icon: <FaBug className="w-8 h-8 text-[#E76F51]" />,
       link: "/benh-cay",
-      bgImage: "/images/cat-benh.webp"
+      bgImage: "/images/cat-benh.webp",
     },
     {
       title: t("nav.gene_lookup"),
       desc: t("home.cat_genes_desc"),
+      icon: <FaDna className="w-8 h-8 text-[#2A9D8F]" />,
       link: "/tra-cuu-gen",
-      bgImage: "/images/cat-gen.webp"
-    }
+      bgImage: "/images/cat-gen.webp",
+    },
   ];
 
   return (
     <AnimatedPage className="pb-20">
       <NewsPortal
         search={(
-          <form onSubmit={handleSearch} role="search" className="flex h-12 overflow-hidden rounded-lg border border-gray-300 bg-white focus-within:border-primary">
+          <form onSubmit={handleSearch} role="search" className="flex h-12 overflow-hidden rounded-full border border-slate-200/90 bg-white shadow-sm focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10 transition-all">
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t("home.search_placeholder")}
               aria-label={t("home.search_btn")}
-              className="min-w-0 flex-1 bg-transparent px-4 text-gray-900 outline-none placeholder-gray-500"
+              className="min-w-0 flex-1 bg-transparent pl-5 pr-3 text-gray-900 outline-none placeholder-gray-400"
             />
             <button type="submit" aria-label={t("home.search_btn")} className="flex w-14 shrink-0 items-center justify-center bg-primary text-white transition-colors hover:bg-primary-dark">
               <FaMagnifyingGlass />
@@ -152,20 +155,23 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: index * 0.15 }}
-              className="group premium-card premium-hover rounded-lg overflow-hidden flex flex-col"
+              className="group premium-card premium-hover rounded-3xl overflow-hidden flex flex-col"
             >
               <div className="h-56 overflow-hidden relative">
                 <div className="absolute inset-0 bg-slate-900/20 group-hover:bg-transparent transition-colors z-10"></div>
-                <img src={cat.bgImage} alt={cat.title} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <img src={cat.bgImage} alt={cat.title} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
               </div>
-              <div className="p-5 md:p-6 flex flex-col flex-grow bg-white">
-                <h4 className="text-2xl font-bold text-gray-900 mb-4">{cat.title}</h4>
+              <div className="p-6 md:p-8 flex flex-col flex-grow relative bg-white/80 backdrop-blur-sm">
+                <div className="absolute -top-10 right-7 bg-white border border-slate-100 shadow-lg p-3.5 rounded-2xl z-20 group-hover:scale-110 transition-transform duration-300">
+                  {cat.icon}
+                </div>
+                <h4 className="text-2xl font-bold text-gray-900 mb-4 pr-14">{cat.title}</h4>
                 <p className="text-gray-600 mb-8 flex-grow text-base leading-relaxed text-justify">{cat.desc}</p>
                 <Link 
                   to={cat.link}
-                  className="inline-flex items-center gap-2 self-start border border-primary text-primary hover:bg-primary hover:text-white px-5 py-2 mt-4 rounded-md font-semibold text-base group/btn transition-colors"
+                  className="inline-flex items-center justify-center gap-2.5 bg-primary hover:bg-primary-dark text-white px-6 py-3 mt-4 rounded-full font-bold text-base group/btn transition-all duration-300 shadow-md shadow-primary/20 hover:shadow-xl hover:-translate-y-0.5 active:scale-[0.98]"
                 >
-                  {t("home.btn_view_more")} <FaArrowRightLong className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform" />
+                  {t("home.btn_view_more")} <FaArrowRightLong className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                 </Link>
               </div>
             </motion.div>

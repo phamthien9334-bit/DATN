@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { FaLeaf, FaSeedling, FaChartLine, FaHandHoldingHeart, FaRobot, FaDatabase, FaBookOpen, FaFileAlt } from "react-icons/fa";
+import { FaLeaf, FaSeedling, FaGlobeAmericas, FaChartLine, FaDna, FaHandHoldingHeart, FaRobot, FaDatabase, FaBookOpen, FaFileAlt } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
 
 export default function About() {
@@ -9,7 +9,7 @@ export default function About() {
     <div className="min-h-screen pb-20 w-full overflow-hidden">
       
       {/* Hero Banner */}
-      <section className="relative w-full h-[300px] flex items-center justify-center pt-16 overflow-hidden">
+      <section className="relative w-full h-[52vh] min-h-[440px] flex items-center justify-center pt-20 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img loading="lazy" decoding="async" 
             src="/images/about_hero_bg.webp" 
@@ -17,6 +17,7 @@ export default function About() {
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-slate-900/70"></div>
+          <div className="absolute bottom-0 w-full h-28 bg-gradient-to-t from-background to-transparent"></div>
         </div>
 
         <div className="relative z-10 max-w-[1600px] mx-auto px-6 lg:px-8 text-center">
@@ -25,10 +26,10 @@ export default function About() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 leading-tight">
-              {t("about.hero_title_1")} <span>{t("about.hero_title_2")}</span> {t("about.hero_title_3")}
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white mb-5 leading-tight drop-shadow-2xl">
+              {t("about.hero_title_1")} <span className="text-emerald-300">{t("about.hero_title_2")}</span> {t("about.hero_title_3")}
             </h1>
-            <p className="text-base md:text-lg text-white max-w-3xl mx-auto leading-relaxed">
+            <p className="text-base md:text-lg text-white/95 max-w-3xl mx-auto font-medium leading-relaxed drop-shadow-lg">
               {t("about.hero_desc")}
             </p>
           </motion.div>
@@ -36,8 +37,9 @@ export default function About() {
       </section>
 
       {/* Content Section 1: Nguồn Gốc & Lịch Sử */}
-      <section className="max-w-[1600px] mx-auto px-6 lg:px-8 py-12 relative">
+      <section className="max-w-[1600px] mx-auto px-6 lg:px-8 py-20 relative">
         <div className="absolute inset-0 pointer-events-none overflow-hidden -z-10">
+          <FaGlobeAmericas className="absolute top-20 -left-20 w-96 h-96 text-primary/5 -rotate-12" />
         </div>
         
         <div className="flex flex-col lg:flex-row gap-10 lg:gap-14 items-center">
@@ -67,23 +69,25 @@ export default function About() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8 }}
-            className="w-full lg:w-1/2 relative"
+            className="w-full lg:w-1/2 relative group"
           >
+            <div className="absolute inset-0 bg-[#2A9D8F]/12 rounded-3xl transform translate-x-4 translate-y-4 group-hover:translate-x-5 group-hover:translate-y-5 transition-transform duration-500"></div>
             <img loading="lazy" decoding="async" 
               src="/images/about_history.webp" 
               alt={t("gd.alt_plant")} 
-              className="relative z-10 rounded-lg border border-gray-300 object-cover aspect-[4/3] w-full"
+              className="relative z-10 rounded-3xl shadow-2xl object-cover aspect-[4/3] w-full group-hover:scale-[1.015] transition-transform duration-500"
             />
           </motion.div>
         </div>
       </section>
 
       {/* Divider */}
-      <div className="w-full max-w-[1600px] mx-auto px-6 lg:px-8"><hr className="border-gray-300" /></div>
+      <div className="w-full max-w-4xl mx-auto h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent my-4"></div>
 
       {/* Content Section 2: Đặc điểm Sinh học */}
-      <section className="max-w-[1600px] mx-auto px-6 lg:px-8 py-12 relative">
+      <section className="max-w-[1600px] mx-auto px-6 lg:px-8 py-20 relative">
         <div className="absolute inset-0 pointer-events-none overflow-hidden -z-10">
+          <FaDna className="absolute top-36 -right-20 w-80 h-80 text-primary/5 rotate-45" />
         </div>
         
         <div className="flex flex-col-reverse lg:flex-row gap-10 lg:gap-14 items-center">
@@ -92,12 +96,13 @@ export default function About() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8 }}
-            className="w-full lg:w-1/2 relative"
+            className="w-full lg:w-1/2 relative group"
           >
+            <div className="absolute inset-0 bg-primary/10 rounded-3xl transform -translate-x-4 translate-y-4 group-hover:-translate-x-5 group-hover:translate-y-5 transition-transform duration-500"></div>
             <img loading="lazy" decoding="async" 
               src="/images/about_biology.webp" 
               alt={t("gd.alt_bio")} 
-              className="relative z-10 rounded-lg border border-gray-300 object-cover aspect-[4/3] w-full"
+              className="relative z-10 rounded-3xl shadow-2xl object-cover aspect-[4/3] w-full group-hover:scale-[1.015] transition-transform duration-500"
             />
           </motion.div>
 
@@ -156,34 +161,36 @@ export default function About() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8 }}
-            className="w-full lg:w-1/2 relative"
+            className="w-full lg:w-1/2 relative group"
           >
+            <div className="absolute inset-0 bg-primary/10 rounded-3xl transform translate-x-4 translate-y-4 group-hover:translate-x-5 group-hover:translate-y-5 transition-transform duration-500"></div>
             <img loading="lazy" decoding="async" 
               src="/images/about_disease.webp" 
               alt={t("gd.alt_dis")} 
-              className="relative z-10 rounded-lg border border-gray-300 object-cover aspect-[4/3] w-full"
+              className="relative z-10 rounded-3xl shadow-2xl object-cover aspect-[4/3] w-full group-hover:scale-[1.015] transition-transform duration-500"
             />
           </motion.div>
         </div>
       </section>
 
       {/* Divider */}
-      <div className="w-full max-w-[1600px] mx-auto px-6 lg:px-8"><hr className="border-gray-300" /></div>
+      <div className="w-full max-w-4xl mx-auto h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent my-4"></div>
 
       {/* Content Section 4: Kỹ Thuật Canh Tác & Thu Hoạch */}
-      <section className="max-w-[1600px] mx-auto px-6 lg:px-8 py-12 relative">
+      <section className="max-w-[1600px] mx-auto px-6 lg:px-8 py-20 relative">
         <div className="flex flex-col-reverse lg:flex-row gap-10 lg:gap-14 items-center">
           <motion.div 
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8 }}
-            className="w-full lg:w-1/2 relative"
+            className="w-full lg:w-1/2 relative group"
           >
+            <div className="absolute inset-0 bg-primary/10 rounded-3xl transform -translate-x-4 translate-y-4 group-hover:-translate-x-5 group-hover:translate-y-5 transition-transform duration-500"></div>
             <img loading="lazy" decoding="async" 
               src="/images/var_farm.webp"
               alt={t("gd.alt_harvest")} 
-              className="relative z-10 rounded-lg border border-gray-300 object-cover aspect-[4/3] w-full"
+              className="relative z-10 rounded-3xl shadow-2xl object-cover aspect-[4/3] w-full group-hover:scale-[1.015] transition-transform duration-500"
             />
           </motion.div>
 

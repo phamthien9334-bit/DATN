@@ -178,11 +178,11 @@ export default function GeneDashboard({
   return (
     <div className="w-full max-w-[1600px] mx-auto pt-1 pb-12 flex flex-col gap-4">
       {/* Top Header Bar: Back Button & Gene Quick Summary */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white px-5 py-3.5 rounded-2xl md:rounded-3xl border border-gray-100 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/95 backdrop-blur-md px-5 py-3.5 rounded-3xl border border-slate-200/85 shadow-sm">
         <div className="flex items-center gap-3">
           <button 
             onClick={onBack}
-            className="flex items-center gap-2 text-gray-700 hover:text-primary font-bold text-sm md:text-base transition-colors bg-white px-4 py-2 rounded-xl shadow-xs hover:shadow-sm border border-gray-200"
+            className="tab-pill-btn flex items-center gap-2 text-slate-700 hover:text-primary font-bold text-sm md:text-base bg-white px-4 py-2 rounded-full shadow-2xs hover:shadow-sm border border-slate-200 hover:border-primary/40"
           >
             <FaArrowLeft /> {t("gene.db_back") || "Quay lại danh sách"}
           </button>
@@ -234,7 +234,7 @@ export default function GeneDashboard({
       {/* Horizontal Tab Navigation Bar — scrolls cleanly (never overlaps content), full untruncated labels */}
       <div 
         ref={tabNavRef}
-        className="w-full bg-white rounded-2xl p-1.5 border border-slate-200/90 shadow-sm"
+        className="w-full bg-white/95 backdrop-blur-md rounded-3xl lg:rounded-full p-1.5 border border-slate-200/90 shadow-md shadow-slate-900/[0.04]"
       >
         <nav 
           aria-label="Gene details tabs" 
@@ -247,17 +247,17 @@ export default function GeneDashboard({
                 key={tab.id}
                 type="button"
                 onClick={() => handleTabClick(tab.id)}
-                className={`group relative flex-1 min-w-[140px] flex items-center justify-center gap-2.5 text-center py-3 px-4 rounded-xl transition-all duration-200 active:scale-[0.98] ${
+                className={`tab-pill-btn group flex-1 min-w-[145px] flex items-center justify-center gap-2.5 text-center py-3 px-4 rounded-2xl lg:rounded-full ${
                   isActive
                     ? 'text-white font-bold'
-                    : 'text-slate-600 hover:text-primary hover:bg-emerald-50/80 font-semibold'
+                    : 'text-slate-600 hover:text-primary hover:bg-emerald-50/85 font-semibold'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="gene-detail-tab-pill"
-                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-xl bg-primary shadow-md shadow-primary/25"
+                    transition={{ type: "spring", stiffness: 440, damping: 30 }}
+                    className="absolute inset-0 rounded-2xl lg:rounded-full bg-gradient-to-r from-primary-dark via-primary to-primary-light shadow-md shadow-primary/30"
                   />
                 )}
                 <span className={`relative z-10 text-base shrink-0 transition-transform duration-200 group-hover:scale-110 ${
@@ -265,7 +265,7 @@ export default function GeneDashboard({
                 }`}>
                   {tab.icon}
                 </span>
-                <span className="relative z-10 text-sm whitespace-nowrap leading-snug">
+                <span className="relative z-10 text-sm md:text-[15px] whitespace-nowrap leading-snug">
                   {tab.label}
                 </span>
               </button>

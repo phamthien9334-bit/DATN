@@ -350,7 +350,11 @@ export default function GeneLookup() {
   };
 
   return (
-    <AnimatedPage className="min-h-screen flex flex-col w-full relative overflow-x-clip pb-20 border-b border-gray-100">
+    <AnimatedPage className="min-h-screen flex flex-col w-full relative overflow-x-clip bg-gradient-to-br from-emerald-50/45 via-white to-slate-50/40 pb-20 border-b border-slate-100">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+        <div className="absolute top-16 right-0 w-[680px] h-[680px] bg-primary/[0.045] rounded-full blur-3xl -translate-y-1/3 translate-x-1/3"></div>
+        <div className="absolute bottom-0 left-0 w-[560px] h-[560px] bg-emerald-200/20 rounded-full blur-3xl translate-y-1/3 -translate-x-1/4"></div>
+      </div>
 
       <WorkspaceDrawer
         open={showWorkspace}
@@ -395,7 +399,7 @@ export default function GeneLookup() {
             {/* Workspace FAB */}
             <button
               onClick={() => setShowWorkspace(true)}
-              className="fixed bottom-4 right-4 md:bottom-8 md:right-8 z-40 bg-primary hover:bg-primary-dark text-white w-12 h-12 md:w-16 md:h-16 rounded-full flex items-center justify-center transition-all hover:scale-105 active:scale-95"
+              className="fixed bottom-4 right-4 md:bottom-8 md:right-8 z-40 bg-primary hover:bg-primary-dark text-white w-12 h-12 md:w-16 md:h-16 rounded-full shadow-2xl shadow-primary/35 flex items-center justify-center transition-all hover:scale-105 active:scale-95"
               title={t("gene.workspace_title") || "Danh sách gen đã lưu"}
             >
               <FaStar className="w-5 h-5 md:w-6 md:h-6" />
@@ -420,8 +424,8 @@ export default function GeneLookup() {
               )}
 
               {/* Mode Toggle Tabs — scrolls naturally (never overlaps content), full labels without clipping */}
-              <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-center w-full max-w-5xl mb-8">
-                <div className="flex flex-wrap items-center justify-center bg-white rounded-2xl p-1.5 border border-slate-200/90 shadow-sm w-full lg:w-auto gap-1">
+              <div className="flex flex-col xl:flex-row gap-3.5 items-center justify-center w-full max-w-6xl mb-9 z-10">
+                <div className="flex flex-wrap items-center justify-center bg-white/95 backdrop-blur-md rounded-3xl sm:rounded-full p-1.5 border border-slate-200/90 shadow-md shadow-slate-900/[0.04] w-full xl:w-auto gap-1">
                   {[
                     { id: 'search', active: mode === 'search' && !isExploreMode, icon: FaSearch, label: t("gene.tab_search") || "Tra cứu gen" },
                     { id: 'batch', active: mode === 'batch', icon: FaListUl, label: t("gene.tab_batch") },
@@ -435,15 +439,15 @@ export default function GeneLookup() {
                         key={tab.id}
                         type="button"
                         onClick={() => { setMode(tab.id); setIsExploreMode(false); setError(null); }}
-                        className={`relative py-2.5 px-4 rounded-xl font-semibold text-sm md:text-[15px] transition-all duration-200 active:scale-[0.97] flex items-center justify-center gap-2 whitespace-nowrap ${
+                        className={`tab-pill-btn py-2.5 px-4 sm:px-5 rounded-full font-semibold text-sm md:text-[15px] flex items-center justify-center gap-2 whitespace-nowrap ${
                           tab.active ? 'text-white' : 'text-slate-600 hover:bg-emerald-50/90 hover:text-primary'
                         }`}
                       >
                         {tab.active && (
                           <motion.span
                             layoutId="gene-mode-pill"
-                            transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                            className="absolute inset-0 rounded-xl bg-primary shadow-md shadow-primary/25"
+                            transition={{ type: "spring", stiffness: 440, damping: 30 }}
+                            className="absolute inset-0 rounded-full bg-gradient-to-r from-primary-dark via-primary to-primary-light shadow-md shadow-primary/30"
                           />
                         )}
                         <Icon className="relative z-10 w-3.5 h-3.5 shrink-0" />
@@ -456,10 +460,10 @@ export default function GeneLookup() {
                 <button
                   type="button"
                   onClick={onExploreGenes}
-                  className={`px-5 py-3 rounded-2xl font-semibold text-sm transition-all duration-200 active:scale-[0.97] whitespace-nowrap border flex items-center justify-center gap-2 shadow-sm hover:shadow-md ${
+                  className={`tab-pill-btn px-6 py-3 rounded-full font-semibold text-sm md:text-[15px] whitespace-nowrap border flex items-center justify-center gap-2 shadow-md ${
                     isExploreMode
-                      ? 'bg-primary text-white border-primary shadow-primary/25'
-                      : 'bg-white text-primary border-primary/25 hover:border-primary hover:bg-emerald-50/70'
+                      ? 'bg-gradient-to-r from-primary-dark via-primary to-primary-light text-white border-primary shadow-primary/30'
+                      : 'bg-white text-primary border-primary/25 hover:border-primary hover:bg-emerald-50/75'
                   }`}
                 >
                   <FaCompass className="w-4 h-4 shrink-0" />
@@ -469,8 +473,9 @@ export default function GeneLookup() {
 
               {/* Search Form */}
               {mode === 'search' && !isExploreMode && (
-                <form onSubmit={onSearchSubmit} className="w-full max-w-4xl relative group">
-                  <div className="relative flex flex-wrap sm:flex-nowrap items-center bg-white border border-slate-200/90 rounded-2xl p-2 shadow-sm hover:border-slate-300 focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10 transition-all duration-200">
+                <form onSubmit={onSearchSubmit} className="w-full max-w-4xl relative group z-10">
+                  <div className="absolute -inset-1 bg-gradient-to-r from-primary/15 via-emerald-400/15 to-primary/15 blur-xl rounded-full opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+                  <div className="relative flex flex-wrap sm:flex-nowrap items-center bg-white border border-slate-200/90 rounded-3xl sm:rounded-full p-2 shadow-xl shadow-slate-900/[0.06] hover:border-primary/35 focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/12 transition-all duration-250">
                     <div className="order-last sm:order-none w-full sm:w-auto mt-2 sm:mt-0 pt-2 pb-1 sm:py-0 pl-4 sm:pl-6 pr-2 text-gray-500 border-t sm:border-t-0 sm:border-r border-gray-100 flex items-center">
                       <FaSearch className="w-5 h-5 mr-3 text-gray-500" />
                       <select 
@@ -510,7 +515,7 @@ export default function GeneLookup() {
                     <button 
                       type="submit"
                       disabled={loading}
-                      className="bg-primary hover:bg-primary-dark text-white px-6 md:px-8 py-3.5 rounded-md font-bold text-base md:text-lg transition-all flex items-center gap-2.5 disabled:opacity-70 disabled:cursor-not-allowed shadow-md"
+                      className="bg-primary hover:bg-primary-dark text-white px-7 md:px-9 py-3.5 rounded-full font-bold text-base md:text-lg transition-all flex items-center gap-2.5 disabled:opacity-70 disabled:cursor-not-allowed shadow-md shadow-primary/25 active:scale-[0.98]"
                     >
                       {loading ? <FaSpinner className="animate-spin w-5 h-5" /> : (t("gene.btn_search") || "Tìm kiếm")}
                     </button>
@@ -552,7 +557,7 @@ export default function GeneLookup() {
                       key={example}
                       type="button"
                       onClick={() => { setSearchField('all'); runSearch(example, 'all'); }}
-                      className="px-3 py-1.5 rounded-md bg-white border border-gray-300 font-semibold text-gray-700 hover:border-primary hover:text-primary transition-colors"
+                      className="tab-pill-btn px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 font-semibold text-slate-700 shadow-2xs hover:border-primary/50 hover:bg-emerald-50/70 hover:text-primary"
                     >
                       {example}
                     </button>
@@ -596,7 +601,7 @@ export default function GeneLookup() {
                     <button 
                       onClick={onAnalyzeSubmit}
                       disabled={loading}
-                      className="mt-8 bg-primary hover:bg-primary-dark text-white px-6 md:px-12 py-4 rounded-md font-bold text-lg transition-all flex items-center gap-3 disabled:opacity-70 shadow-lg"
+                      className="mt-8 bg-primary hover:bg-primary-dark text-white px-8 md:px-12 py-4 rounded-full font-bold text-lg transition-all flex items-center gap-3 disabled:opacity-70 shadow-lg shadow-primary/25 active:scale-[0.98]"
                     >
                       {loading ? <FaSpinner className="animate-spin w-5 h-5" /> : t("gene.btn_analyze_now")}
                     </button>

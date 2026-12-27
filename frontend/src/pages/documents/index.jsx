@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { FaSearch, FaTimes } from "react-icons/fa";
+import { FaSearch, FaStar, FaTimes } from "react-icons/fa";
 import { RiFilter3Line } from "react-icons/ri";
 import AnimatedPage from "../../components/common/AnimatedPage";
 import PageHeader from "../../components/common/PageHeader";
@@ -29,7 +29,7 @@ function FeaturedStrip({ publications, onSelect, lang, t }) {
   return (
     <section aria-labelledby="featured-title" className="mb-8">
       <h2 id="featured-title" className="flex items-center gap-2 text-lg font-bold text-gray-900">
-        {t("docs.featured")}
+        <FaStar className="text-amber-500" aria-hidden="true" /> {t("docs.featured")}
       </h2>
       <p className="mt-1 mb-4 text-sm text-gray-500">{t("docs.featured_desc")}</p>
       <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -38,7 +38,7 @@ function FeaturedStrip({ publications, onSelect, lang, t }) {
             <button
               type="button"
               onClick={() => onSelect(pub)}
-              className="group flex h-full w-full flex-col items-start gap-1.5 rounded-md border border-gray-300 bg-white p-4 text-left hover:border-gray-500 transition-colors"
+              className="group flex h-full w-full flex-col items-start gap-1.5 rounded-2xl border border-amber-200/90 bg-gradient-to-br from-amber-50/70 to-white p-4 text-left shadow-xs hover:border-amber-400 hover:shadow-md hover:-translate-y-0.5 transition-all"
             >
               <TypeBadge pub={pub} />
               <span className="font-bold leading-snug text-gray-900 group-hover:text-primary">{pubTitle(pub, lang)}</span>

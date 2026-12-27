@@ -116,9 +116,9 @@ export default function Layout() {
       >
         {t("a11y.skip_to_content")}
       </a>
-      {/* Header */}
-      <header className="fixed left-0 right-0 top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-md shadow-[0_1px_12px_rgba(15,23,42,0.04)]">
-        <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between px-5 sm:px-6 lg:px-8 py-2.5">
+      {/* Floating Glass Pill Header (International Portal Navigation) */}
+      <header className="fixed left-0 right-0 top-3.5 sm:top-4 z-50 flex justify-center px-3 sm:px-5 pointer-events-none">
+        <div className="pointer-events-auto flex w-full max-w-[1680px] items-center justify-between rounded-full border border-white/90 bg-white/92 backdrop-blur-xl px-4 sm:px-6 lg:px-7 py-2.5 shadow-[0_10px_36px_-6px_rgba(15,23,42,0.10),0_2px_10px_-2px_rgba(44,76,59,0.07)] ring-1 ring-slate-900/[0.06]">
           <Link to="/" className="flex items-center shrink-0 transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]">
             <picture>
               <source media="(min-width: 640px)" srcSet={logoCompact} />
@@ -127,18 +127,18 @@ export default function Layout() {
           </Link>
           
           {/* Mobile Action Buttons */}
-          <div className="flex items-center gap-1 xl:hidden">
+          <div className="flex items-center gap-1.5 xl:hidden">
             <button
               type="button"
               aria-label={t("cmd.title")}
-              className="p-2 text-gray-600 hover:text-primary transition-colors"
+              className="p-2.5 rounded-full text-slate-600 hover:bg-emerald-50 hover:text-primary active:scale-95 transition-all"
               onClick={() => setIsCommandOpen(true)}
             >
               <RiSearchLine className="w-5 h-5" />
             </button>
             <button 
               aria-label="Toggle menu"
-              className="p-2 text-gray-600 hover:text-primary transition-colors"
+              className="p-2.5 rounded-full text-slate-600 hover:bg-emerald-50 hover:text-primary active:scale-95 transition-all"
               onClick={() => setIsMobileMenuOpen(true)}
             >
               <RiMenu3Fill className="w-6 h-6" />
@@ -163,17 +163,17 @@ export default function Layout() {
                       aria-haspopup="menu"
                       aria-expanded={isLibraryOpen}
                       onClick={() => setIsLibraryOpen((open) => !open)}
-                      className={`relative flex items-center gap-1 px-3 2xl:px-3.5 py-2 rounded-full text-[15px] font-semibold transition-all duration-200 active:scale-[0.97] ${
+                      className={`tab-pill-btn flex items-center gap-1 px-3.5 2xl:px-4 py-2 rounded-full text-[15px] font-semibold ${
                         isGroupActive
                           ? "text-white"
-                          : "text-slate-600 hover:bg-emerald-50/90 hover:text-primary"
+                          : "text-slate-600 hover:bg-emerald-50/95 hover:text-primary"
                       }`}
                     >
                       {isGroupActive && (
                         <motion.span
                           layoutId="nav-active-pill"
-                          transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                          className="absolute inset-0 rounded-full bg-primary shadow-md shadow-primary/25 -z-10"
+                          transition={{ type: "spring", stiffness: 440, damping: 30 }}
+                          className="absolute inset-0 rounded-full bg-gradient-to-r from-primary-dark via-primary to-primary-light shadow-md shadow-primary/30 -z-10"
                         />
                       )}
                       <span>{item.label}</span>
@@ -183,22 +183,22 @@ export default function Layout() {
                       {isLibraryOpen && (
                         <motion.div
                           role="menu"
-                          initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                          initial={{ opacity: 0, y: 10, scale: 0.96 }}
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: 6, scale: 0.96 }}
-                          transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                          className="absolute left-0 top-full pt-2 z-50"
+                          transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                          className="absolute left-0 top-full pt-2.5 z-50"
                         >
-                          <div className="w-60 overflow-hidden rounded-2xl border border-slate-200/90 bg-white/98 backdrop-blur-md p-1.5 shadow-xl shadow-slate-900/10">
+                          <div className="w-64 overflow-hidden rounded-2xl border border-slate-200/90 bg-white/98 backdrop-blur-xl p-2 shadow-2xl shadow-slate-900/12">
                             {item.children.map((child) => (
                               <Link
                                 key={child.label}
                                 role="menuitem"
                                 to={{ pathname: child.path, hash: child.hash || "" }}
-                                className={`block rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-150 ${
+                                className={`block rounded-xl px-4 py-2.5 text-[14.5px] font-semibold transition-all duration-150 ${
                                   isChildActive(child)
-                                    ? "bg-primary text-white shadow-xs"
-                                    : "text-slate-700 hover:bg-emerald-50 hover:text-primary hover:translate-x-0.5"
+                                    ? "bg-primary text-white shadow-sm shadow-primary/25"
+                                    : "text-slate-700 hover:bg-emerald-50 hover:text-primary hover:translate-x-1"
                                 }`}
                               >
                                 {child.label}
@@ -216,17 +216,17 @@ export default function Layout() {
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`relative px-3 2xl:px-3.5 py-2 rounded-full text-[15px] font-semibold transition-all duration-200 active:scale-[0.97] ${
+                  className={`tab-pill-btn px-3.5 2xl:px-4 py-2 rounded-full text-[15px] font-semibold ${
                     isActive
                       ? "text-white"
-                      : "text-slate-600 hover:bg-emerald-50/90 hover:text-primary"
+                      : "text-slate-600 hover:bg-emerald-50/95 hover:text-primary"
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="nav-active-pill"
-                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-primary shadow-md shadow-primary/25 -z-10"
+                      transition={{ type: "spring", stiffness: 440, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-primary-dark via-primary to-primary-light shadow-md shadow-primary/30 -z-10"
                     />
                   )}
                   <span>{item.label}</span>
@@ -240,17 +240,17 @@ export default function Layout() {
               onClick={() => setIsCommandOpen(true)}
               aria-label={t("cmd.title")}
               title={`${t("cmd.title")} (Ctrl+K)`}
-              className="ml-2 flex items-center gap-2 rounded-md border border-gray-300 bg-gray-50 px-2.5 py-1.5 text-xs font-semibold text-gray-600 transition-colors hover:border-primary hover:bg-white hover:text-primary"
+              className="tab-pill-btn ml-2 flex items-center gap-2 rounded-full border border-slate-200/90 bg-slate-50/90 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:border-primary/40 hover:bg-emerald-50/70 hover:text-primary shadow-2xs"
             >
               <RiSearchLine className="h-4 w-4" aria-hidden="true" />
-              <kbd className="rounded border border-gray-200 bg-white px-1.5 py-0.5 text-[11px] font-bold text-gray-500">Ctrl K</kbd>
+              <kbd className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-bold text-slate-500">Ctrl K</kbd>
             </button>
 
             {/* Custom Language Switcher */}
-            <div className="relative ml-2 pl-2 2xl:ml-4 2xl:pl-4 border-l border-gray-200" ref={langRef}>
+            <div className="relative ml-2 pl-2 2xl:ml-3 2xl:pl-3 border-l border-slate-200" ref={langRef}>
               <button
                 onClick={() => setIsLangOpen(!isLangOpen)}
-                className="flex items-center gap-2 px-3 py-2 rounded-md border border-gray-300 bg-white hover:border-gray-500 transition-colors group"
+                className="tab-pill-btn flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200/90 bg-white hover:bg-emerald-50/60 hover:border-primary/40 shadow-2xs group"
               >
                 <FlagIcon code={currentLang.code} />
                 <span className="text-sm font-bold text-gray-700 uppercase">{currentLang.code}</span>
@@ -306,7 +306,7 @@ export default function Layout() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.25 }}
-              className="fixed top-16 left-4 right-4 bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-gray-100 p-6 z-40 xl:hidden overflow-hidden max-h-[calc(100vh-80px)] overflow-y-auto"
+              className="fixed top-22 left-4 right-4 bg-white/96 backdrop-blur-xl rounded-3xl shadow-2xl border border-slate-200/80 p-6 z-40 xl:hidden overflow-hidden max-h-[calc(100vh-104px)] overflow-y-auto"
             >
               <div className="flex flex-col gap-2">
                 {navItems.map((item) => {

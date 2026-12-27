@@ -3,11 +3,11 @@ import { FaBook, FaBookOpen, FaChevronRight, FaClipboardList, FaFileAlt, FaLeaf,
 import { placeOf, pubTitle } from "./libraryUtils";
 
 const TYPE_STYLE = {
-  book: { icon: FaBook, className: "bg-gray-100 text-gray-800" },
-  proceedings: { icon: FaUsers, className: "bg-gray-100 text-gray-800" },
-  article: { icon: FaNewspaper, className: "bg-gray-100 text-gray-800" },
-  extension: { icon: FaLeaf, className: "bg-gray-100 text-gray-800" },
-  report: { icon: FaClipboardList, className: "bg-gray-100 text-gray-800" },
+  book: { icon: FaBook, className: "bg-amber-50 text-amber-800 ring-1 ring-amber-200/70" },
+  proceedings: { icon: FaUsers, className: "bg-emerald-50 text-primary ring-1 ring-emerald-200/70" },
+  article: { icon: FaNewspaper, className: "bg-sky-50 text-sky-800 ring-1 ring-sky-200/70" },
+  extension: { icon: FaLeaf, className: "bg-lime-50 text-lime-800 ring-1 ring-lime-200/70" },
+  report: { icon: FaClipboardList, className: "bg-violet-50 text-violet-800 ring-1 ring-violet-200/70" },
 };
 
 export function TypeBadge({ pub }) {
@@ -62,12 +62,12 @@ export default function PublicationCard({ pub, matches, onSelect, onOpenUnit, co
   }
 
   return (
-    <li className="flex flex-col rounded-md border border-gray-300 bg-white hover:border-gray-500 transition-colors">
+    <li className="flex flex-col rounded-2xl border border-slate-200/90 bg-white shadow-sm hover:border-primary/40 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-250">
       <button type="button" onClick={() => onSelect(pub)} className="group flex flex-1 flex-col gap-2 p-5 text-left">
         <span className="flex flex-wrap items-center gap-2">
           <TypeBadge pub={pub} />
-          {pub.language === "es" && <span className="rounded bg-gray-100 px-2.5 py-0.5 text-xs font-semibold text-gray-800">{t("docs.languages.es")}</span>}
-          {pub.place?.en?.includes("Vietnam") && <span className="rounded bg-gray-100 px-2.5 py-0.5 text-xs font-semibold text-primary">{t("docs.in_vietnam")}</span>}
+          {pub.language === "es" && <span className="rounded-full bg-orange-50 px-2.5 py-0.5 text-xs font-bold text-orange-800">{t("docs.languages.es")}</span>}
+          {pub.place?.en?.includes("Vietnam") && <span className="rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-bold text-red-700">{t("docs.in_vietnam")}</span>}
         </span>
         <span className="text-lg font-bold leading-snug text-gray-900 group-hover:text-primary break-words">{title}</span>
         {pub.original && pub.original !== title && <span className="-mt-1 text-sm italic text-gray-600 break-words">{pub.original}</span>}
@@ -113,7 +113,7 @@ export function UnitRow({ unit, onOpen, onSelectPub }) {
   const lang = i18n.language === "en" ? "en" : "vi";
   const inside = unit.part ? pubTitle(unit.pub, lang) : "";
   return (
-    <li className="flex items-start gap-3 rounded-md border border-gray-300 bg-white px-4 py-3.5 hover:border-gray-500 transition-colors">
+    <li className="flex items-start gap-3 rounded-2xl border border-slate-200/90 bg-white px-4 py-3.5 shadow-sm hover:border-primary/40 hover:shadow-md transition-all">
       <button type="button" onClick={() => onOpen(unit)} className="group min-w-0 flex-1 text-left">
         <span className="block font-semibold text-gray-900 group-hover:text-primary break-words">{unit.title || t("docs.untitled")}</span>
         <span className="block text-sm text-gray-500 break-words">

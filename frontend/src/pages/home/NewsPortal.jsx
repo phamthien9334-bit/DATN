@@ -88,9 +88,9 @@ const pickFeatured = (articles) => {
 function BlockTitle({ id, children, to, linkLabel }) {
   return (
     <div className="flex items-end justify-between gap-4 border-b-2 border-primary">
-      <h2 id={id} className="bg-primary px-5 py-2.5 text-base font-semibold text-white">{children}</h2>
+      <h2 id={id} className="rounded-t-xl bg-primary px-5 py-2.5 text-base font-bold uppercase tracking-wide text-white shadow-xs">{children}</h2>
       {to && (
-        <Link to={to} className="inline-flex items-center gap-2 pb-2 text-sm font-bold text-primary hover:text-primary-dark">
+        <Link to={to} className="inline-flex items-center gap-2 pb-2 text-sm font-bold text-primary hover:text-primary-dark transition-colors">
           {linkLabel} <FaArrowRightLong aria-hidden="true" />
         </Link>
       )}
@@ -122,8 +122,8 @@ function Ticker({ articles }) {
   );
 
   return (
-    <div className="flex h-12 min-w-0 items-center overflow-hidden rounded-lg border border-gray-200 bg-white">
-      <strong className="z-10 flex h-full shrink-0 items-center bg-primary px-4 text-sm text-white">{t("news.ticker")}</strong>
+    <div className="flex h-12 min-w-0 items-center overflow-hidden rounded-full border border-slate-200/90 bg-white shadow-sm">
+      <strong className="z-10 flex h-full shrink-0 items-center bg-[#B3402A] px-5 text-sm font-bold text-white">{t("news.ticker")}</strong>
       <div className={`news-ticker min-w-0 flex-1 overflow-hidden pl-4 ${paused ? "is-paused" : ""}`}>
         <div className="news-ticker-track flex w-max whitespace-nowrap text-sm">
           {copy(false)}
@@ -164,7 +164,7 @@ function Featured({ articles }) {
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className={`grid overflow-hidden rounded-xl bg-white shadow-md ${count ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,3fr)]" : ""}`}
+      className={`grid overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-lg shadow-slate-900/[0.04] ${count ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,3fr)]" : ""}`}
     >
       <div className="relative h-[300px] overflow-hidden bg-gray-900 md:h-[420px]">
         {current?.image.disease ? (
@@ -230,8 +230,8 @@ export default function NewsPortal({ search }) {
   const others = articles.filter((article) => !featuredIds.has(article.id)).slice(0, 4);
 
   return (
-    <div className="mx-auto max-w-[1600px] px-4 pt-28 lg:px-8">
-      <h1 className="mb-5 text-2xl leading-tight text-gray-900 md:text-3xl">
+    <div className="mx-auto max-w-[1600px] px-4 pt-32 lg:px-8">
+      <h1 className="mb-5 text-2xl font-extrabold leading-tight text-gray-900 md:text-3xl lg:text-4xl tracking-tight">
         {t("home.hero_title_1")} <span className="text-primary">{t("home.hero_title_2")}</span> & <span className="text-primary">{t("home.hero_title_3")}</span>
       </h1>
 
@@ -284,7 +284,7 @@ export default function NewsPortal({ search }) {
                   alt={t("news.photo_of", { variety: photo.variety })}
                   title={t("news.photo_of", { variety: photo.variety })}
                   loading="lazy"
-                  className="aspect-[4/3] w-full rounded-md object-cover"
+                  className="aspect-[4/3] w-full rounded-xl object-cover shadow-2xs hover:scale-[1.03] transition-transform duration-300"
                 />
               ))}
             </div>

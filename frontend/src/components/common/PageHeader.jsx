@@ -26,7 +26,7 @@ export default function PageHeader({
   compact = false,
 }) {
   return (
-    <section className={`relative overflow-hidden bg-white border-b border-slate-200/90 ${compact ? "pt-22 pb-5" : "pt-28 pb-9"}`}>
+    <section className={`relative overflow-hidden bg-gradient-to-b from-emerald-50/80 via-green-50/35 to-white border-b border-slate-200/75 ${compact ? "pt-26 pb-5" : "pt-32 pb-10"}`}>
       {image && (
         <img
           src={image}

@@ -21,7 +21,7 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import 'katex/dist/katex.min.css';
 import AnimatedPage from '../../components/common/AnimatedPage';
-import ChatHeader from './ChatHeader';
+import { Helix } from '../../components/common/ScienceDecor';
 import ChatSidebar from './ChatSidebar';
 import { loadSessions, saveSessions, shrinkImage } from './chatStorage';
 
@@ -42,18 +42,23 @@ function WelcomeHero() {
   const { t } = useTranslation();
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18, scale: 0.98 }}
+      initial={{ opacity: 0, y: 20, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="mx-auto my-auto flex max-w-xl flex-col items-center text-center px-4 py-12"
+      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+      className="relative mx-auto my-auto flex max-w-2xl flex-col items-center text-center px-6 py-12"
     >
-      <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br from-primary via-emerald-700 to-emerald-900 text-white shadow-xl shadow-primary/25 ring-8 ring-emerald-50">
-        <LuSparkles className="h-7 w-7" aria-hidden="true" />
+      <Helix className="pointer-events-none absolute -top-6 h-56 w-28 text-primary/[0.06] rotate-12" />
+      <div className="relative mb-6 flex h-18 w-18 items-center justify-center rounded-[1.5rem] bg-gradient-to-br from-primary-dark via-primary to-emerald-600 text-white shadow-xl shadow-primary/25 ring-8 ring-emerald-50">
+        <LuSparkles className="h-8 w-8" aria-hidden="true" />
       </div>
-      <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900">
+      <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-emerald-50/80 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-primary">
+        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
+        Cassava Cognitive AI · v8.1
+      </span>
+      <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900">
         {t('chat_ai.welcome_title')}
       </h2>
-      <p className="mt-3 text-base md:text-lg leading-relaxed text-slate-600">
+      <p className="mt-3.5 text-base md:text-lg leading-relaxed text-slate-600 max-w-xl">
         {t('chat_ai.welcome_intro')}
       </p>
       <p className="mt-2 text-sm md:text-base text-slate-400">
@@ -389,49 +394,84 @@ export default function ChatAI() {
   };
 
   return (
-    <AnimatedPage className="pb-6">
-      <ChatHeader />
-
-      <div className="mt-5 px-4 sm:px-6 lg:px-8 max-w-[1600px] mx-auto w-full">
+    <AnimatedPage className="pt-23 sm:pt-25 pb-6">
+      <div className="px-3 sm:px-6 lg:px-8 max-w-[1680px] mx-auto w-full">
         <motion.div
           initial={{ opacity: 0, y: 18, scale: 0.992 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="relative flex h-[calc(100svh-13.5rem)] min-h-[480px] overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-xl shadow-slate-900/[0.04]"
+          transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+          className="relative flex h-[calc(100svh-7.5rem)] min-h-[540px] overflow-hidden rounded-[2rem] border border-slate-200/90 bg-white shadow-2xl shadow-slate-900/[0.06]"
         >
           {/* Sidebar (desktop) */}
-          <aside className="hidden md:block w-72 lg:w-80 shrink-0 border-r border-slate-200/80 bg-slate-50/60" aria-label={t('chat_ai.history')}>
+          <aside className="hidden md:block w-72 lg:w-80 shrink-0 border-r border-slate-200/80 bg-slate-50/70" aria-label={t('chat_ai.history')}>
             <ChatSidebar {...sidebarProps} />
           </aside>
 
           {/* Sidebar (mobile overlay) */}
           <AnimatePresence>
             {historyOpen && (
-              <motion.aside
-                initial={{ x: '-100%' }}
-                animate={{ x: 0 }}
-                exit={{ x: '-100%' }}
-                transition={{ type: 'spring', stiffness: 360, damping: 34 }}
-                className="md:hidden absolute inset-y-0 left-0 z-30 w-[85%] max-w-xs border-r border-slate-200 bg-white shadow-2xl"
-                aria-label={t('chat_ai.history')}
-              >
-                <ChatSidebar {...sidebarProps} onClose={() => setHistoryOpen(false)} />
-              </motion.aside>
+              <>
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  onClick={() => setHistoryOpen(false)}
+                  className="md:hidden absolute inset-0 z-20 bg-slate-900/35 backdrop-blur-xs"
+                />
+                <motion.aside
+                  initial={{ x: '-100%' }}
+                  animate={{ x: 0 }}
+                  exit={{ x: '-100%' }}
+                  transition={{ type: 'spring', stiffness: 380, damping: 34 }}
+                  className="md:hidden absolute inset-y-0 left-0 z-30 w-[85%] max-w-xs border-r border-slate-200 bg-white shadow-2xl"
+                  aria-label={t('chat_ai.history')}
+                >
+                  <ChatSidebar {...sidebarProps} onClose={() => setHistoryOpen(false)} />
+                </motion.aside>
+              </>
             )}
           </AnimatePresence>
 
           {/* Chat Studio Canvas */}
-          <div className="flex-1 min-w-0 flex flex-col bg-gradient-to-b from-slate-50/40 via-white to-white">
-            {/* Mobile bar */}
-            <div className="md:hidden flex items-center gap-2 px-4 py-3 border-b border-slate-200/80 bg-white/90 backdrop-blur-sm">
-              <button type="button" onClick={() => setHistoryOpen(true)}
-                className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-semibold text-primary hover:bg-emerald-50 transition-colors">
-                <LuHistory className="w-4 h-4" aria-hidden="true" /> {t('chat_ai.history')}
-              </button>
-              <button type="button" onClick={startNewChat}
-                className="ml-auto inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-primary px-3.5 py-2 text-sm font-semibold text-white shadow-sm active:scale-[0.97] transition-all">
-                <LuPlus className="w-4 h-4" aria-hidden="true" /> {t('chat_ai.new_chat')}
-              </button>
+          <div className="flex-1 min-w-0 flex flex-col bg-[radial-gradient(ellipse_75%_50%_at_50%_0%,rgba(209,250,229,0.35),transparent_70%)]">
+            {/* Integrated Studio Header Bar */}
+            <div className="flex items-center justify-between gap-3 px-4 sm:px-6 md:px-8 py-3.5 border-b border-slate-200/75 bg-white/85 backdrop-blur-md">
+              <div className="flex items-center gap-3 min-w-0">
+                <button
+                  type="button"
+                  onClick={() => setHistoryOpen(true)}
+                  className="md:hidden inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-semibold text-primary hover:bg-emerald-50 transition-colors"
+                >
+                  <LuHistory className="w-4 h-4" aria-hidden="true" />
+                  <span>{t('chat_ai.history')}</span>
+                </button>
+                <div className="hidden md:flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-primary ring-1 ring-emerald-200/70">
+                  <LuFlaskConical className="h-4 w-4" aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <h1 className="truncate text-base sm:text-lg font-extrabold text-slate-900 leading-tight">
+                    {t('chat_ai.title_1')} <span className="text-primary">{t('chat_ai.title_2')}</span>
+                  </h1>
+                  <p className="hidden sm:block truncate text-xs text-slate-500">
+                    {t('chat_ai.subtitle')}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0">
+                <span className="hidden sm:inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-emerald-50/80 px-3 py-1 text-xs font-semibold text-primary">
+                  <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
+                  <span>Manihot esculenta v8.1</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={startNewChat}
+                  className="md:hidden inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-3.5 py-1.5 text-sm font-semibold text-white shadow-sm active:scale-95 transition-all"
+                >
+                  <LuPlus className="w-4 h-4" aria-hidden="true" />
+                  <span>{t('chat_ai.new_chat')}</span>
+                </button>
+              </div>
             </div>
 
             {/* Messages Area */}
@@ -540,7 +580,9 @@ export default function ChatAI() {
 
             {/* Studio Floating Composer Dock */}
             <div className="shrink-0 px-4 sm:px-6 md:px-10 pt-2 pb-5 flex flex-col items-center">
-              <div className="w-full max-w-4xl rounded-2xl border border-slate-200/90 bg-white shadow-lg shadow-slate-900/[0.05] focus-within:border-primary/60 focus-within:ring-4 focus-within:ring-primary/10 transition-all duration-200">
+              <div className="group relative w-full max-w-4xl">
+                <div className="pointer-events-none absolute -inset-1 rounded-[1.75rem] bg-gradient-to-r from-primary/12 via-emerald-400/12 to-primary/12 blur-lg opacity-0 group-focus-within:opacity-100 transition-opacity duration-300" />
+                <div className="relative w-full rounded-3xl border border-slate-200/90 bg-white shadow-xl shadow-slate-900/[0.06] focus-within:border-primary/60 focus-within:ring-4 focus-within:ring-primary/10 transition-all duration-200">
                 {/* Image Preview */}
                 <AnimatePresence>
                   {selectedImage && (
@@ -595,10 +637,11 @@ export default function ChatAI() {
                     disabled={isLoading || (!input.trim() && !selectedImage)}
                     aria-label={t('chat_ai.send')}
                     title={t('chat_ai.send')}
-                    className="w-10 h-10 md:w-11 md:h-11 shrink-0 flex items-center justify-center rounded-xl bg-primary text-white shadow-sm shadow-primary/25 hover:bg-primary-dark hover:shadow-md active:scale-95 disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none transition-all"
+                    className="w-10 h-10 md:w-11 md:h-11 shrink-0 flex items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-primary-dark text-white shadow-md shadow-primary/25 hover:shadow-lg active:scale-95 disabled:from-slate-200 disabled:to-slate-200 disabled:text-slate-400 disabled:shadow-none transition-all"
                   >
                     <LuSend className="w-4 h-4 -translate-x-px translate-y-px" />
                   </button>
+                </div>
                 </div>
               </div>
             </div>
