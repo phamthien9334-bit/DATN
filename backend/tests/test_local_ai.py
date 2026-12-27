@@ -147,3 +147,10 @@ def test_local_ai_live_dna_sequence_analyzer_and_chr12(client):
     assert chr12.status_code == 200
     assert "1,718" in chr12.json()["answer"]
     assert "CMD2" in chr12.json()["answer"]
+
+    gibberish = client.post(
+        "/api/chat/generate",
+        json={"message": "asdfghjkl qwerty zxcvbn", "language": "vi"},
+    )
+    assert gibberish.status_code == 200
+    assert "chưa tìm thấy" in gibberish.json()["answer"].lower()

@@ -7,7 +7,8 @@ router = APIRouter(prefix="/api/documents", tags=["Documents"])
 
 
 # HEAD lets the page ask whether the server holds a file before it opens it.
-@router.api_route("/{file_id}", methods=["GET", "HEAD"])
+@router.get("/{file_id}")
+@router.head("/{file_id}", include_in_schema=False)
 def get_document(file_id: str, download: bool = Query(False), name: str = Query("", max_length=150)):
     """Serve a library PDF. It opens in the browser's reader unless `download` is set."""
     path = document_store.find(file_id)

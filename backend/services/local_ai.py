@@ -381,7 +381,7 @@ class LocalCassavaAI:
             s_lsa = float(lsa_scores[idx])
             s_bm25 = bm25_map.get(doc_id, 0.0)
             fused = 0.45 * s_tfidf + 0.25 * s_lsa + 0.30 * s_bm25
-            if fused < 0.11:
+            if (s_bm25 == 0.0 and s_tfidf < 0.22) or fused < 0.16:
                 continue
             if entry["kind"] in ("curated", "variety", "disease"):
                 fused *= 1.12
@@ -473,14 +473,14 @@ class LocalCassavaAI:
                          f"Executed Reimann specific gravity calculator (SG = {sg:.4f}) → computed % DM & starch.")
                 if is_vi:
                     return (
-                        f"### Kết quả Tính Chất khô & Chữ bột theo Cân Reimann (Chuẩn CIAT)\n\n"
+                        "### Kết quả Tính Chất khô & Chữ bột theo Cân Reimann (Chuẩn CIAT)\n\n"
                         + (f"- **Số liệu đầu vào:** {note}\n" if note else "")
                         + f"- **Tỷ trọng củ tươi (SG):** **`{sg:.4f}`**\n"
                         f"- **Hàm lượng chất khô ước tính (% DM = 158,1 × SG − 136,4):** **`{dm:.2f}%`**\n"
                         f"- **Hàm lượng tinh bột tươi ước tính:** **`~{starch:.1f}%`**\n"
                     )
                 return (
-                    f"### Reimann Balance Dry Matter & Starch Calculation (CIAT Formula)\n\n"
+                    "### Reimann Balance Dry Matter & Starch Calculation (CIAT Formula)\n\n"
                     + (f"- **Inputs:** {note}\n" if note else "")
                     + f"- **Specific Gravity (SG):** **`{sg:.4f}`**\n"
                     f"- **Estimated Dry Matter (% DM):** **`{dm:.2f}%`**\n"

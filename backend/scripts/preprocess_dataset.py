@@ -106,7 +106,7 @@ def preprocess_genes():
         writer.writeheader()
         writer.writerows(cleaned_rows)
         
-    print(f"\n--- Preprocessing Results ---")
+    print("\n--- Preprocessing Results ---")
     print(f"Total rows processed: {total_rows}")
     print(f"Valid unique genes extracted: {len(cleaned_rows)}")
     print(f"Duplicates removed: {duplicates}")
