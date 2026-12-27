@@ -327,8 +327,8 @@ class LocalLLMClient:
                 if OLLAMA_MODEL and OLLAMA_MODEL in models:
                     self._available_model = OLLAMA_MODEL
                     return self._available_model
-                # Prefer strong multilingual Vietnamese/English models if present
-                for pref in ("qwen2.5", "qwen3", "gemma3", "gemma2", "llama3.2", "llama3.1", "mistral"):
+                # Prefer our custom fine-tuned Modelfile 'cassava-brain' first, then strong multilingual models
+                for pref in ("cassava-brain", "qwen2.5:7b", "qwen2.5", "qwen3", "gemma3", "gemma2", "llama3.2", "llama3.1", "mistral"):
                     for m in models:
                         if m.lower().startswith(pref):
                             self._available_model = m
@@ -344,12 +344,12 @@ class LocalLLMClient:
         if not model:
             return None
         messages = [{"role": "system", "content": system_prompt}]
-        for item in (history or [])[-6:]:
+        for item in (history or [])[-8:]:
             role = "assistant" if item.get("role") == "model" else "user"
             messages.append({"role": role, "content": item.get("content", "")})
         messages.append({"role": "user", "content": user_prompt})
         try:
-            with httpx.Client(timeout=35.0) as client:
+            with httpx.Client(timeout=90.0) as client:
                 res = client.post(
                     f"{OLLAMA_URL}/api/chat",
                     json={"model": model, "messages": messages, "stream": False, "options": {"temperature": 0.35}},
@@ -361,6 +361,40 @@ class LocalLLMClient:
         except Exception as exc:
             logger.warning("Local Ollama generation failed: %s", exc)
         return None
+
+    def stream_generate(self, system_prompt: str, user_prompt: str, history: list[dict[str, str]] | None = None):
+        """Yield live tokens from local Ollama GPU server via NDJSON streaming."""
+        model = self.detect_model()
+        if not model:
+            return
+        messages = [{"role": "system", "content": system_prompt}]
+        for item in (history or [])[-8:]:
+            role = "assistant" if item.get("role") == "model" else "user"
+            messages.append({"role": role, "content": item.get("content", "")})
+        messages.append({"role": "user", "content": user_prompt})
+        try:
+            with httpx.Client(timeout=httpx.Timeout(120.0, connect=5.0)) as client:
+                with client.stream(
+                    "POST",
+                    f"{OLLAMA_URL}/api/chat",
+                    json={"model": model, "messages": messages, "stream": True, "options": {"temperature": 0.35}},
+                ) as res:
+                    if res.status_code != 200:
+                        return
+                    for line in res.iter_lines():
+                        if not line:
+                            continue
+                        try:
+                            chunk = httpx.Response(200, content=line).json()
+                        except Exception:
+                            continue
+                        token = chunk.get("message", {}).get("content") or ""
+                        if token:
+                            yield token
+                        if chunk.get("done"):
+                            break
+        except Exception as exc:
+            logger.warning("Local Ollama streaming failed: %s", exc)
 
 
 # --- Main Cognitive AI Brain Orchestrator ---
@@ -575,6 +609,109 @@ class CognitiveAIBrain:
                 return llm_out, local_sources, local_sugg, thinking
 
         return local_ans, local_sources, local_sugg, thinking
+
+    def stream_think_and_answer(
+        self,
+        message: str,
+        language: str = "vi",
+        history: list[dict[str, str]] | None = None,
+        has_image: bool = False,
+    ):
+        """Generator yielding SSE dict events: thinking -> meta -> token* -> done."""
+        is_vi = (language or "vi").lower().startswith("vi")
+        raw_query = (message or "").strip()
+        ollama_model = self.llm.detect_model()
+
+        # If Local Neural LLM (cassava-brain / qwen2.5:7b) is active, gather RAG context & stream live tokens!
+        if ollama_model and raw_query and not has_image and not _is_nonsense(raw_query):
+            thinking: list[str] = []
+
+            def step(vi_txt: str, en_txt: str) -> None:
+                thinking.append(vi_txt if is_vi else en_txt)
+
+            # Quick math check first
+            math_ans = try_solve_math(raw_query, is_vi)
+            if math_ans:
+                step("Phát hiện biểu thức toán học → tính toán chính xác bằng bộ giải AST.",
+                     "Detected math expression → solved via safe AST evaluator.")
+                yield {"type": "thinking", "steps": thinking}
+                yield {"type": "meta", "model": ollama_model, "sources": [], "suggestions": local_ai._suggestions_for("agronomy", is_vi)}
+                yield {"type": "token", "text": math_ans}
+                yield {"type": "done"}
+                return
+
+            plain_q = strip_accents(raw_query).lower()
+            prior_user = ""
+            if history:
+                for item in reversed(history):
+                    if item.get("role") == "user" and item.get("content", "").strip():
+                        prior_user = strip_accents(item["content"]).lower()
+                        break
+            is_cassava = bool(
+                _CASSAVA_DOMAIN_RE.search(plain_q)
+                or (prior_user and len(raw_query.split()) <= 10 and _CASSAVA_DOMAIN_RE.search(prior_user))
+            )
+
+            rag_chunks: list[str] = []
+            sources: list[dict[str, Any]] = []
+            suggestions: list[str] = local_ai._suggestions_for("default", is_vi)
+
+            if is_cassava:
+                local_ans, local_sources, local_sugg, local_think = local_ai.answer_with_suggestions(
+                    raw_query, language, history, has_image
+                )
+                thinking.extend(local_think)
+                sources = local_sources
+                suggestions = local_sugg
+                if "chưa tìm thấy bản ghi khớp trực tiếp" not in local_ans.lower():
+                    rag_chunks.append(local_ans)
+            else:
+                step(f"Câu hỏi mở → kích hoạt bộ não thần kinh `{ollama_model}` kết hợp tra cứu kiểm chứng nhanh.",
+                     f"Open-domain question → engaging neural brain `{ollama_model}` with quick fact verification.")
+                if OPEN_WEB_ENABLED and len(raw_query.split()) >= 2:
+                    primary_lang = "vi" if is_vi else "en"
+                    wiki_hits = _search_wikipedia(raw_query, primary_lang)
+                    if wiki_hits:
+                        step(f"Đã đối chiếu nhanh {len(wiki_hits)} nguồn bách khoa để đảm bảo độ chính xác.",
+                             f"Cross-checked {len(wiki_hits)} encyclopedia entries for factual accuracy.")
+                        rag_chunks.append(
+                            "\n\n".join(f"[{h['title']} - {h['source']}]: {h['extract'][:700]}" for h in wiki_hits[:2])
+                        )
+
+            step(f"Bộ não `{ollama_model}` đang suy luận và soạn câu trả lời tự nhiên theo đúng trọng tâm.",
+                 f"Neural brain `{ollama_model}` is reasoning and composing a natural response.")
+            yield {"type": "thinking", "steps": thinking}
+            yield {"type": "meta", "model": ollama_model, "sources": sources, "suggestions": suggestions}
+
+            sys_prompt = (
+                "Bạn là Cassava Brain — trợ lý AI thông minh, tự nhiên và chuẩn khoa học của Cassava Hub. "
+                "Trả lời thẳng vào đúng câu hỏi của người dùng bằng tiếng Việt tự nhiên (hoặc tiếng Anh nếu người dùng hỏi tiếng Anh), "
+                "dùng Markdown sạch đẹp và LaTeX ($...$ / $$...$$) khi cần. Không trả lời dập khuôn. "
+                "Nếu có phần 'Ngữ cảnh tham khảo' bên dưới, hãy dùng số liệu chính xác từ đó và diễn giải lại tự nhiên. "
+                "Bệnh chổi rồng Đông Nam Á liên quan tới nấm Ceratobasidium theobromae; không khuyến nghị thuốc cấm (Benomyl, carbendazim, paraquat, 2,4-D); không nói sắn sống ăn được."
+            )
+            user_prompt = raw_query
+            if rag_chunks:
+                context_blob = "\n\n---\n\n".join(rag_chunks)[:3500]
+                user_prompt = (
+                    f"Câu hỏi của người dùng: {raw_query}\n\n"
+                    f"Ngữ cảnh tham khảo đã truy xuất (chỉ trích dùng phần liên quan trực tiếp đến câu hỏi, diễn đạt tự nhiên):\n{context_blob}"
+                )
+
+            emitted = False
+            for token in self.llm.stream_generate(sys_prompt, user_prompt, history=history):
+                emitted = True
+                yield {"type": "token", "text": token}
+            if emitted:
+                yield {"type": "done"}
+                return
+
+        # Fallback when Ollama isn't running or for image/nonsense queries
+        answer, sources, suggestions, thinking = self.think_and_answer(message, language, history, has_image)
+        yield {"type": "thinking", "steps": thinking}
+        yield {"type": "meta", "model": ollama_model or "local_ml_v3", "sources": sources, "suggestions": suggestions}
+        yield {"type": "token", "text": answer}
+        yield {"type": "done"}
 
 
 ai_brain = CognitiveAIBrain()

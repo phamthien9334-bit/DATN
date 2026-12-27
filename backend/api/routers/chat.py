@@ -1,4 +1,5 @@
 import base64
+import json
 import logging
 import os
 import re
@@ -6,6 +7,7 @@ from typing import Literal
 
 import httpx
 from fastapi import APIRouter, HTTPException, Request, status
+from fastapi.responses import StreamingResponse
 from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types
@@ -288,6 +290,34 @@ def search_chat_cache(req: CacheSearchRequest):
     if result:
         return {"found": True, "data": result}
     return {"found": False}
+
+
+@router.post("/stream")
+def stream_chat_response(req: GenerateChatRequest):
+    """Stream real-time tokens (SSE) from the local neural LLM Brain (cassava-brain / Qwen 2.5 7B)."""
+    if not req.message.strip() and not req.image:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="A message or image is required.",
+        )
+
+    _validate_history(req.history)
+    hist_dicts = [{"role": item.role, "content": item.content} for item in req.history]
+
+    def event_stream():
+        for event in ai_brain.stream_think_and_answer(
+            message=req.message,
+            language=req.language,
+            history=hist_dicts,
+            has_image=bool(req.image),
+        ):
+            yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+
+    return StreamingResponse(
+        event_stream(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
 
 
 @router.post("/generate")

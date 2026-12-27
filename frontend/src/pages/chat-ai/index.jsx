@@ -241,18 +241,15 @@ export default function ChatAI() {
     setMessages(prev => [...prev, { role: 'user', content: userMessage, image: userImage }]);
     setIsLoading(true);
     const isVi = i18n.language !== 'en';
-    setThinkingStage(isVi ? 'Đang phân tích trọng tâm câu hỏi...' : 'Analyzing your question...');
-
-    const sleep = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
+    setThinkingStage(isVi ? 'Cassava Brain đang phân tích và suy luận...' : 'Cassava Brain is thinking...');
 
     try {
-      let finalResponse = null;
       let finalSources = [];
       let finalSuggestions = [];
       let finalThinking = [];
       const headers = { 'Content-Type': 'application/json' };
 
-      setThinkingStage(isVi ? 'Đang suy luận ML (TF-IDF + SVD-LSA + BM25 + 36.299 gen)...' : 'Running ML reasoning (TF-IDF + SVD-LSA + BM25 + 36,299 genes)...');
+      setThinkingStage(isVi ? 'Cassava Brain đang phân tích và suy luận...' : 'Cassava Brain is thinking...');
       const history = [];
       const pastMessages = messages.slice(1);
       for (let index = 0; index < pastMessages.length; index += 1) {
@@ -266,7 +263,8 @@ export default function ChatAI() {
           index += 1;
         }
       }
-      const response = await fetch('/api/chat/generate', {
+
+      const response = await fetch('/api/chat/stream', {
         method: 'POST',
         headers,
         body: JSON.stringify({
@@ -276,50 +274,80 @@ export default function ChatAI() {
           language: i18n.language,
         }),
       });
-      if (!response.ok) {
+      if (!response.ok || !response.body) {
         const failure = new Error('AI request failed');
         failure.status = response.status;
         throw failure;
       }
-      const responseData = await response.json();
-      if (!responseData.answer) {
-        throw new Error('AI response was empty');
-      }
-      finalResponse = responseData.answer;
-      finalSources = responseData.sources || [];
-      finalSuggestions = Array.isArray(responseData.suggestions) ? responseData.suggestions : [];
-      finalThinking = Array.isArray(responseData.thinking) ? responseData.thinking : [];
 
-      // Give the user a clear, natural reasoning beat before streaming the answer
-      setThinkingStage(isVi ? 'Đang kiểm chứng & tổng hợp câu trả lời trọng tâm...' : 'Verifying facts & composing focused answer...');
-      await sleep(550);
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder('utf-8');
+      let buffer = '';
+      let bubbleCreated = false;
+      let streamedText = '';
 
-      setIsLoading(false);
-      setThinkingStage('');
+      const ensureBubble = () => {
+        if (bubbleCreated) return;
+        bubbleCreated = true;
+        setIsLoading(false);
+        setThinkingStage('');
+        setMessages((prev) => [
+          ...prev,
+          {
+            role: 'model',
+            content: '',
+            sources: finalSources,
+            suggestions: finalSuggestions,
+            thinking: finalThinking,
+          },
+        ]);
+      };
 
-      // Smoothly stream the answer into the latest assistant bubble
-      const words = finalResponse.split(/(\s+)/);
-      const chunkSize = Math.max(6, Math.ceil(words.length / 28));
-      setMessages(prev => [
-        ...prev,
-        {
-          role: 'model',
-          content: '',
-          sources: finalSources,
-          suggestions: finalSuggestions,
-          thinking: finalThinking,
-        },
-      ]);
-
-      for (let i = chunkSize; i < words.length + chunkSize; i += chunkSize) {
-        const partial = words.slice(0, i).join('');
-        setMessages(prev => {
+      const updateLastBubble = (patch) => {
+        setMessages((prev) => {
           if (!prev.length) return prev;
           const next = [...prev];
-          next[next.length - 1] = { ...next[next.length - 1], content: partial };
+          next[next.length - 1] = { ...next[next.length - 1], ...patch };
           return next;
         });
-        await sleep(18);
+      };
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const events = buffer.split('\n\n');
+        buffer = events.pop() || '';
+        for (const rawEvent of events) {
+          const line = rawEvent.trim();
+          if (!line.startsWith('data:')) continue;
+          let evt;
+          try {
+            evt = JSON.parse(line.slice(5).trim());
+          } catch {
+            continue;
+          }
+          if (evt.type === 'thinking') {
+            finalThinking = Array.isArray(evt.steps) ? evt.steps : [];
+            if (finalThinking.length > 0) {
+              setThinkingStage(finalThinking[finalThinking.length - 1]);
+            }
+          } else if (evt.type === 'meta') {
+            finalSources = evt.sources || [];
+            finalSuggestions = Array.isArray(evt.suggestions) ? evt.suggestions : [];
+            if (bubbleCreated) {
+              updateLastBubble({ sources: finalSources, suggestions: finalSuggestions, thinking: finalThinking });
+            }
+          } else if (evt.type === 'token' && evt.text) {
+            ensureBubble();
+            streamedText += evt.text;
+            updateLastBubble({ content: streamedText });
+          }
+        }
+      }
+
+      if (!bubbleCreated && !streamedText) {
+        throw new Error('AI response was empty');
       }
     } catch (error) {
       const key = error.status === 429 ? 'chat_ai.too_many' : 'chat_ai.connection_error';
