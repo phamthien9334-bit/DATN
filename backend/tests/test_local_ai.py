@@ -154,3 +154,38 @@ def test_local_ai_live_dna_sequence_analyzer_and_chr12(client):
     )
     assert gibberish.status_code == 200
     assert "chưa tìm thấy" in gibberish.json()["answer"].lower()
+
+
+def test_cognitive_brain_math_and_open_domain(client, monkeypatch):
+    math_res = client.post(
+        "/api/chat/generate",
+        json={"message": "Tính 158.1 * 1.13 - 136.4", "language": "vi"},
+    )
+    assert math_res.status_code == 200
+    assert "42.253" in math_res.json()["answer"]
+    assert "$$" in math_res.json()["answer"]
+
+    # Verify open-domain Wikipedia synthesis & episodic memory without depending on network in CI
+    import services.ai_brain as brain_mod
+
+    monkeypatch.setattr(
+        brain_mod,
+        "_search_wikipedia",
+        lambda q, lang="vi": [
+            {
+                "title": "Quang hợp",
+                "extract": "Quang hợp là quá trình thực vật sử dụng năng lượng ánh sáng mặt trời để tổng hợp chất hữu cơ từ CO2 và nước.",
+                "url": "https://vi.wikipedia.org/wiki/Quang_hợp",
+                "source": "Wikipedia (VI)",
+            }
+        ],
+    )
+    monkeypatch.setattr(brain_mod, "_search_europepmc", lambda q: [])
+
+    open_res = client.post(
+        "/api/chat/generate",
+        json={"message": "Quá trình quang hợp ở thực vật hoạt động như thế nào?", "language": "vi"},
+    )
+    assert open_res.status_code == 200
+    assert "Quang hợp" in open_res.json()["answer"]
+    assert "Wikipedia" in open_res.json()["answer"]

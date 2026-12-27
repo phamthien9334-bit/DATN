@@ -15,7 +15,7 @@ from core.rate_limit import RateLimit, client_ip
 from services import chat_cache
 from services import document_search
 from services import gene_cache
-from services.local_ai import local_ai
+from services.ai_brain import ai_brain
 router = APIRouter(prefix="/api/chat", tags=["Chat"])
 logger = logging.getLogger(__name__)
 
@@ -262,9 +262,9 @@ def _local_answer(
     has_image: bool,
     history: list[ChatHistoryMessage] | None = None,
 ):
-    """Answer using the trained 100% offline Local Cassava AI engine with proactive follow-ups."""
+    """Answer using the 4-layer Cognitive AI Brain (Local Cassava ML + Open-Web RAG + Memory + Optional Local LLM)."""
     hist_dicts = [{"role": item.role, "content": item.content} for item in (history or [])]
-    return local_ai.answer_with_suggestions(
+    return ai_brain.think_and_answer(
         message=message,
         language=language,
         history=hist_dicts,
@@ -274,11 +274,11 @@ def _local_answer(
 
 @router.get("/ai-status")
 def get_ai_status():
-    """Return status and training statistics of the local API-free AI engine."""
+    """Return status and training statistics of the Cognitive AI Brain."""
     ai_mode = os.getenv("AI_MODE", "local").strip().lower()
     return {
         "mode": ai_mode,
-        "local_ai": local_ai.stats(),
+        "local_ai": ai_brain.status(),
     }
 
 

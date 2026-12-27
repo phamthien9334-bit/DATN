@@ -20,6 +20,9 @@ import {
 } from 'react-icons/lu';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
+import 'katex/dist/katex.min.css';
 import AnimatedPage from '../../components/common/AnimatedPage';
 import ChatHeader from './ChatHeader';
 import ChatSidebar from './ChatSidebar';
@@ -106,6 +109,20 @@ const MARKDOWN_COMPONENTS = {
   pre: ({ children }) => <>{children}</>,
   code: CodeBlock,
 };
+
+// Normalize \(...\) and \[...\] LaTeX delimiters to $...$ / $$...$$ outside code blocks
+function normalizeMathDelimiters(text) {
+  if (!text) return '';
+  return text
+    .split(/(```[\s\S]*?```)/g)
+    .map((segment) => {
+      if (segment.startsWith('```')) return segment;
+      return segment
+        .replace(/\\\[([\s\S]*?)\\\]/g, (_, expr) => `\n$$\n${expr.trim()}\n$$\n`)
+        .replace(/\\\(([\s\S]*?)\\\)/g, (_, expr) => `$${expr.trim()}$`);
+    })
+    .join('');
+}
 
 export default function ChatAI() {
   const { t, i18n } = useTranslation();
@@ -491,7 +508,13 @@ export default function ChatAI() {
                             )}
                             {msg.content && (
                               <div className="font-sans text-[15px] md:text-base leading-relaxed prose prose-sm md:prose-base max-w-none prose-headings:font-sans prose-headings:font-bold prose-headings:text-gray-900 prose-p:text-gray-800 prose-strong:text-gray-900 prose-ul:text-gray-800 prose-li:marker:text-primary prose-table:block prose-table:overflow-x-auto prose-table:rounded-lg prose-table:border prose-table:border-gray-200 prose-th:bg-green-50/80 prose-th:px-3 prose-th:py-2 prose-th:text-left prose-td:px-3 prose-td:py-2 prose-td:border-t prose-td:border-gray-100 prose-blockquote:border-l-primary prose-blockquote:bg-amber-50/50 prose-blockquote:py-1 prose-blockquote:px-3 prose-blockquote:rounded-r-lg">
-                                <ReactMarkdown remarkPlugins={[remarkGfm]} components={MARKDOWN_COMPONENTS}>{msg.content}</ReactMarkdown>
+                                <ReactMarkdown
+                                  remarkPlugins={[remarkGfm, remarkMath]}
+                                  rehypePlugins={[rehypeKatex]}
+                                  components={MARKDOWN_COMPONENTS}
+                                >
+                                  {normalizeMathDelimiters(msg.content)}
+                                </ReactMarkdown>
                               </div>
                             )}
                           </>
