@@ -53,10 +53,10 @@ function WelcomeHero() {
       <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900">
         {t('chat_ai.welcome_title')}
       </h2>
-      <p className="mt-3 text-[15px] md:text-base leading-relaxed text-slate-600">
+      <p className="mt-3 text-base md:text-lg leading-relaxed text-slate-600">
         {t('chat_ai.welcome_intro')}
       </p>
-      <p className="mt-2 text-sm text-slate-400">
+      <p className="mt-2 text-sm md:text-base text-slate-400">
         {t('chat_ai.welcome_outro')}
       </p>
     </motion.div>
@@ -392,7 +392,7 @@ export default function ChatAI() {
     <AnimatedPage className="pb-6">
       <ChatHeader />
 
-      <div className="mt-5 px-4 sm:px-6 lg:px-8 max-w-[1440px] mx-auto w-full">
+      <div className="mt-5 px-4 sm:px-6 lg:px-8 max-w-[1600px] mx-auto w-full">
         <motion.div
           initial={{ opacity: 0, y: 18, scale: 0.992 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -439,7 +439,7 @@ export default function ChatAI() {
               {isEmptyChat ? (
                 <WelcomeHero />
               ) : (
-                <div className="mx-auto w-full max-w-3xl space-y-6">
+                <div className="mx-auto w-full max-w-4xl space-y-6">
                   {messages.slice(1).map((msg, idx) => {
                     const isUser = msg.role === 'user';
                     const isError = msg.role === 'error';
@@ -477,10 +477,10 @@ export default function ChatAI() {
                               <img loading="lazy" decoding="async" src={msg.image} alt={t('chat_ai.uploaded_image')} className="mb-3 max-w-full max-h-60 rounded-xl object-contain bg-black/5" />
                             )}
                             {isUser ? (
-                              msg.content && <p className="text-[15px] leading-relaxed whitespace-pre-wrap">{msg.content}</p>
+                              msg.content && <p className="text-base leading-relaxed whitespace-pre-wrap text-justify">{msg.content}</p>
                             ) : (
                               msg.content && (
-                                <div className="font-sans text-[15px] leading-[1.7] prose prose-sm md:prose-base max-w-none prose-headings:font-bold prose-headings:text-slate-900 prose-p:text-slate-800 prose-strong:text-slate-900 prose-ul:text-slate-800 prose-li:marker:text-primary prose-table:block prose-table:overflow-x-auto prose-table:rounded-xl prose-table:border prose-table:border-slate-200 prose-th:bg-slate-50 prose-th:px-3.5 prose-th:py-2 prose-th:text-left prose-td:px-3.5 prose-td:py-2 prose-td:border-t prose-td:border-slate-100 prose-blockquote:border-l-primary prose-blockquote:bg-emerald-50/50 prose-blockquote:py-1 prose-blockquote:px-3.5 prose-blockquote:rounded-r-xl">
+                                <div className="font-sans text-base leading-[1.72] prose prose-base max-w-none prose-headings:font-bold prose-headings:text-slate-900 prose-p:text-slate-800 prose-strong:text-slate-900 prose-ul:text-slate-800 prose-li:marker:text-primary prose-table:block prose-table:overflow-x-auto prose-table:rounded-xl prose-table:border prose-table:border-slate-200 prose-th:bg-slate-50 prose-th:px-3.5 prose-th:py-2 prose-th:text-left prose-td:px-3.5 prose-td:py-2 prose-td:border-t prose-td:border-slate-100 prose-blockquote:border-l-primary prose-blockquote:bg-emerald-50/50 prose-blockquote:py-1 prose-blockquote:px-3.5 prose-blockquote:rounded-r-xl">
                                   <ReactMarkdown
                                     remarkPlugins={[remarkGfm, remarkMath]}
                                     rehypePlugins={[rehypeKatex]}
@@ -540,7 +540,7 @@ export default function ChatAI() {
 
             {/* Studio Floating Composer Dock */}
             <div className="shrink-0 px-4 sm:px-6 md:px-10 pt-2 pb-5 flex flex-col items-center">
-              <div className="w-full max-w-3xl rounded-2xl border border-slate-200/90 bg-white shadow-lg shadow-slate-900/[0.05] focus-within:border-primary/60 focus-within:ring-4 focus-within:ring-primary/10 transition-all duration-200">
+              <div className="w-full max-w-4xl rounded-2xl border border-slate-200/90 bg-white shadow-lg shadow-slate-900/[0.05] focus-within:border-primary/60 focus-within:ring-4 focus-within:ring-primary/10 transition-all duration-200">
                 {/* Image Preview */}
                 <AnimatePresence>
                   {selectedImage && (
@@ -586,7 +586,7 @@ export default function ChatAI() {
                     onPaste={handlePaste}
                     placeholder={isNarrow ? t('chat_ai.placeholder_short') : t('chat_ai.placeholder')}
                     aria-label={t('chat_ai.placeholder')}
-                    className="flex-1 min-w-0 bg-transparent border-none px-2 py-2 max-h-[180px] text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-0 resize-none text-[15px] leading-relaxed"
+                    className="flex-1 min-w-0 bg-transparent border-none px-2 py-2 max-h-[180px] text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-0 resize-none text-base leading-relaxed"
                     rows={1}
                   />
                   <button

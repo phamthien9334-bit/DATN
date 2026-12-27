@@ -11,7 +11,7 @@ export default function GenomicsReferences() {
       <h2 id="genomics-refs-title" className="flex items-center gap-2 text-2xl font-bold text-gray-900">
         <FaDna className="text-primary" aria-hidden="true" /> {t("genomics_refs.title")}
       </h2>
-      <p className="mt-2 max-w-3xl text-gray-600 leading-relaxed">{t("genomics_refs.desc")}</p>
+      <p className="mt-2 max-w-3xl text-gray-600 leading-relaxed text-justify">{t("genomics_refs.desc")}</p>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         {GENOMICS_REFERENCES.map((group) => (
@@ -25,7 +25,7 @@ export default function GenomicsReferences() {
                     {item.title} <FaExternalLinkAlt className="inline w-3 h-3 align-baseline" aria-hidden="true" />
                   </a>
                   <p className="mt-0.5 text-xs font-semibold uppercase tracking-wide text-gray-500">{item.source}</p>
-                  <p className="mt-1 text-sm text-gray-700 leading-relaxed">{item.note[lang]}</p>
+                  <p className="mt-1 text-sm text-gray-700 leading-relaxed text-justify">{item.note[lang]}</p>
                   {item.free && (
                     <a href={item.free} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-sm font-semibold text-primary-dark hover:underline">
                       {t("genomics_refs.free")}

@@ -118,7 +118,7 @@ export default function Layout() {
       </a>
       {/* Header */}
       <header className="fixed left-0 right-0 top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-md shadow-[0_1px_12px_rgba(15,23,42,0.04)]">
-        <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-5 sm:px-6 lg:px-8 py-2.5">
+        <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between px-5 sm:px-6 lg:px-8 py-2.5">
           <Link to="/" className="flex items-center shrink-0 transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]">
             <picture>
               <source media="(min-width: 640px)" srcSet={logoCompact} />
@@ -163,7 +163,7 @@ export default function Layout() {
                       aria-haspopup="menu"
                       aria-expanded={isLibraryOpen}
                       onClick={() => setIsLibraryOpen((open) => !open)}
-                      className={`relative flex items-center gap-1 px-3.5 py-2 rounded-full text-[14px] font-semibold transition-all duration-200 active:scale-[0.97] ${
+                      className={`relative flex items-center gap-1 px-3 2xl:px-3.5 py-2 rounded-full text-[15px] font-semibold transition-all duration-200 active:scale-[0.97] ${
                         isGroupActive
                           ? "text-white"
                           : "text-slate-600 hover:bg-emerald-50/90 hover:text-primary"
@@ -216,7 +216,7 @@ export default function Layout() {
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`relative px-3.5 py-2 rounded-full text-[14px] font-semibold transition-all duration-200 active:scale-[0.97] ${
+                  className={`relative px-3 2xl:px-3.5 py-2 rounded-full text-[15px] font-semibold transition-all duration-200 active:scale-[0.97] ${
                     isActive
                       ? "text-white"
                       : "text-slate-600 hover:bg-emerald-50/90 hover:text-primary"
@@ -394,7 +394,7 @@ export default function Layout() {
             <Link to="/" className="inline-block mb-6">
               <img src={logoFullDark} alt="Cassava Hub" loading="lazy" decoding="async" className="w-full max-w-sm h-auto" />
             </Link>
-            <p className="text-slate-400 max-w-md leading-relaxed text-[15px] text-left">
+            <p className="text-slate-400 max-w-md leading-relaxed text-base text-justify">
               {t("footer.desc")}
             </p>
           </div>

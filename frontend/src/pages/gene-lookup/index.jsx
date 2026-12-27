@@ -435,7 +435,7 @@ export default function GeneLookup() {
                         key={tab.id}
                         type="button"
                         onClick={() => { setMode(tab.id); setIsExploreMode(false); setError(null); }}
-                        className={`relative py-2.5 px-4 rounded-xl font-semibold text-sm transition-all duration-200 active:scale-[0.97] flex items-center justify-center gap-2 whitespace-nowrap ${
+                        className={`relative py-2.5 px-4 rounded-xl font-semibold text-sm md:text-[15px] transition-all duration-200 active:scale-[0.97] flex items-center justify-center gap-2 whitespace-nowrap ${
                           tab.active ? 'text-white' : 'text-slate-600 hover:bg-emerald-50/90 hover:text-primary'
                         }`}
                       >
@@ -781,8 +781,8 @@ export default function GeneLookup() {
                             </span>
                           </div>
                         </div>
-                        <p className="text-gray-700 text-base font-normal mb-4 text-left leading-relaxed">{gene.description}</p>
-                        {gene.summary && gene.summary.trim().toLowerCase() !== (gene.description || "").trim().toLowerCase() && <p className="text-gray-500 text-sm line-clamp-3 text-left leading-relaxed">{t(`gd.note_${gene.uid}`, { defaultValue: gene.summary })}</p>}
+                        <p className="text-gray-700 text-base font-normal mb-4 text-justify leading-relaxed">{gene.description}</p>
+                        {gene.summary && gene.summary.trim().toLowerCase() !== (gene.description || "").trim().toLowerCase() && <p className="text-gray-500 text-sm line-clamp-3 text-justify leading-relaxed">{t(`gd.note_${gene.uid}`, { defaultValue: gene.summary })}</p>}
                       </div>
                       
                       <div className="mt-6 pt-5 border-t border-gray-100 flex gap-4">

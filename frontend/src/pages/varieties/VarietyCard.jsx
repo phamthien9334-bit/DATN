@@ -65,7 +65,7 @@ export default function VarietyCard({ variety, onOpen, compared, onToggleCompare
             {t(`var_ui.region_${region}`)} · {year}
             {hasEvidence(variety) && <span title={t("var_ui.sourced_hint")} className="ml-2 text-primary font-medium">{t("var_ui.sourced")}</span>}
           </p>
-          {intro && <p className="mt-2 text-sm text-gray-700 leading-snug line-clamp-3">{intro}</p>}
+          {intro && <p className="mt-2 text-sm text-gray-700 leading-relaxed line-clamp-3 text-justify">{intro}</p>}
         </div>
       </div>
 

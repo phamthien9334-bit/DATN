@@ -63,12 +63,24 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 100%;
+  font-size: 103.125%;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 106.25%;
+  }
 }
 
 @media (min-width: 1024px) {
   html {
-    font-size: 100%;
+    font-size: 109.375%;
+  }
+}
+
+@media (min-width: 1440px) {
+  html {
+    font-size: 112.5%;
   }
 }
 
@@ -104,8 +116,26 @@ h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;
 }
 
-/* Balanced left-aligned rhythm without jagged justification gaps */
-.prose p, main p {
+/* Word-style balanced justify alignment (Ctrl+J): even left & right edges, natural left-aligned last line */
+.prose p,
+.prose li,
+.prose dd,
+.prose blockquote p {
+  text-align: justify;
+  text-align-last: left;
+  text-justify: inter-word;
+  hyphens: none;
+}
+
+.prose th,
+.prose td {
+  text-align: left;
+}
+
+.text-justify {
+  text-align: justify;
+  text-align-last: left;
+  text-justify: inter-word;
   hyphens: none;
 }
 

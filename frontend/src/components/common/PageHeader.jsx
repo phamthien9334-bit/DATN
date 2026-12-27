@@ -22,7 +22,7 @@ export default function PageHeader({
   image,
   aside,
   children,
-  width = "max-w-[1440px]",
+  width = "max-w-[1600px]",
   compact = false,
 }) {
   return (
@@ -58,7 +58,7 @@ export default function PageHeader({
               {subtitle && <p className="mt-1.5 text-lg md:text-xl font-medium italic text-slate-600">{subtitle}</p>}
             </div>
             {description && (
-              <p className={`${compact ? "mt-2 text-sm md:text-[15px]" : "mt-3.5 text-base md:text-[17px]"} text-slate-600 leading-relaxed max-w-2xl`}>
+              <p className={`${compact ? "mt-2 text-[15px] md:text-base" : "mt-3.5 text-base md:text-lg"} text-slate-600 leading-relaxed max-w-2xl text-justify`}>
                 {description}
               </p>
             )}

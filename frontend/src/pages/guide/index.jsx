@@ -50,10 +50,10 @@ export default function Guide() {
             return (
               <section key={id} id={id} className="scroll-mt-32">
                 <h2 className="text-2xl font-bold text-gray-900">{t(`guide.${key}.title`)}</h2>
-                <ol className="mt-4 space-y-3 list-decimal pl-6 marker:font-bold marker:text-primary text-gray-700 leading-relaxed">
+                <ol className="mt-4 space-y-3 list-decimal pl-6 marker:font-bold marker:text-primary text-gray-700 leading-relaxed text-justify">
                   {t(`guide.${key}.steps`, { returnObjects: true }).map((step) => <li key={step}>{step}</li>)}
                 </ol>
-                {note && <p className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-gray-700 leading-relaxed">{note}</p>}
+                {note && <p className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-gray-700 leading-relaxed text-justify">{note}</p>}
                 <Link to={to} className="inline-block mt-5 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white font-semibold text-sm transition-colors">
                   {t(`guide.${key}.open`)}
                 </Link>
@@ -67,7 +67,7 @@ export default function Guide() {
               {TERMS.map((term) => (
                 <div key={term} className="py-4 sm:grid sm:grid-cols-[200px_1fr] sm:gap-6">
                   <dt className="font-semibold text-gray-900">{t(`guide.terms.${term}.name`)}</dt>
-                  <dd className="text-gray-600 leading-relaxed">{t(`guide.terms.${term}.text`)}</dd>
+                  <dd className="text-gray-600 leading-relaxed text-justify">{t(`guide.terms.${term}.text`)}</dd>
                 </div>
               ))}
             </dl>

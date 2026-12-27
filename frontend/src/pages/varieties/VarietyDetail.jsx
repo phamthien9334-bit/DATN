@@ -121,12 +121,12 @@ export default function VarietyDetail({ variety, onClose, onPrev, onNext, positi
 
           <section>
             <h3 className="text-lg font-bold text-gray-900 mb-3">{t("var_ui.lbl_chars")}</h3>
-            {intro && <p className="text-gray-700 leading-relaxed mb-5">{intro}</p>}
+            {intro && <p className="text-gray-700 text-base leading-relaxed mb-5 text-justify">{intro}</p>}
             <div className="space-y-4">
               {sections.map((section, index) => (
                 <div key={index} className="border-l-4 border-primary/30 pl-4">
                   {section.label && <h4 className="font-semibold text-primary mb-1">{section.label}</h4>}
-                  <p className="text-gray-700 leading-relaxed">{section.text}</p>
+                  <p className="text-gray-700 text-base leading-relaxed text-justify">{section.text}</p>
                 </div>
               ))}
             </div>

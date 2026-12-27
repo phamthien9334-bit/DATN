@@ -248,7 +248,7 @@ export default function NewsPortal({ search }) {
               <img loading="lazy" decoding="async" src="/images/home/intro-field.webp" alt={t("news.intro_alt")} className="h-56 w-full rounded-xl object-cover md:h-full md:max-h-80" />
               <div>
                 <h3 className="text-xl font-bold leading-snug text-gray-900 md:text-2xl">{t("home.intro_heading")}</h3>
-                <p className="mt-3 leading-relaxed text-gray-700">{t("home.intro_p2")}</p>
+                <p className="mt-3 text-base md:text-lg leading-relaxed text-gray-700 text-justify">{t("home.intro_p2")}</p>
               </div>
             </div>
           </section>

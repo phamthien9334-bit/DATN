@@ -202,7 +202,7 @@ export default function Diseases() {
                     <h3 className="text-xl font-bold text-gray-900 mb-3">
                       {t("dis_ui.sec_pathogen")}
                     </h3>
-                    <p className="text-gray-700 text-[1.1rem] leading-relaxed">
+                    <p className="text-gray-700 text-[1.1rem] leading-relaxed text-justify">
                       {selectedDisease.pathogen}
                     </p>
                   </section>
@@ -212,7 +212,7 @@ export default function Diseases() {
                     <h3 className="text-xl font-bold text-gray-900 mb-3">
                       {t("dis_ui.sec_symptoms")}
                     </h3>
-                    <p className="text-gray-700 text-[1.1rem] leading-relaxed whitespace-pre-line">
+                    <p className="text-gray-700 text-[1.1rem] leading-relaxed whitespace-pre-line text-justify">
                       {selectedDisease.symptoms}
                     </p>
                   </section>
@@ -222,7 +222,7 @@ export default function Diseases() {
                     <h3 className="text-xl font-bold text-gray-900 mb-3">
                       {t("dis_ui.sec_epi")}
                     </h3>
-                    <p className="text-gray-700 text-[1.1rem] leading-relaxed whitespace-pre-line">
+                    <p className="text-gray-700 text-[1.1rem] leading-relaxed whitespace-pre-line text-justify">
                       {selectedDisease.epidemiology}
                     </p>
                   </section>
@@ -232,10 +232,10 @@ export default function Diseases() {
                     <h3 className="text-xl font-bold text-gray-900 mb-3">
                       {t("dis_ui.sec_mgm")}
                     </h3>
-                    <p className="text-gray-700 text-[1.1rem] leading-relaxed whitespace-pre-line">
+                    <p className="text-gray-700 text-[1.1rem] leading-relaxed whitespace-pre-line text-justify">
                       {selectedDisease.management}
                     </p>
-                    <p className="mt-4 border-l-4 border-gray-300 pl-4 text-gray-700 leading-relaxed">{t("dis_ui.pesticide_note")}</p>
+                    <p className="mt-4 border-l-4 border-gray-300 pl-4 text-gray-700 leading-relaxed text-justify">{t("dis_ui.pesticide_note")}</p>
                   </section>
 
                   {selectedDisease.sources && (

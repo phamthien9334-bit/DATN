@@ -28,7 +28,7 @@ export default function NewsCard({ article, isNew = false }) {
         <time dateTime={article.published}>{date}</time>
         {article.journal && <> · <span lang="en">{article.journal}</span></>}
       </p>
-      {article.summary && <p lang="en" className="mt-3 text-gray-600 leading-relaxed line-clamp-4">{article.summary}</p>}
+      {article.summary && <p lang="en" className="mt-3 text-gray-600 leading-relaxed line-clamp-4 text-justify">{article.summary}</p>}
       <a
         href={article.url}
         target="_blank"
