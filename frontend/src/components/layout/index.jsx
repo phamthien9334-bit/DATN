@@ -117,12 +117,12 @@ export default function Layout() {
         {t("a11y.skip_to_content")}
       </a>
       {/* Header */}
-      <header className="fixed left-0 right-0 top-0 z-50 border-b border-gray-300 bg-white">
-        <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between px-6 lg:px-8 py-2.5">
-          <Link to="/" className="flex items-center shrink-0">
+      <header className="fixed left-0 right-0 top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-md shadow-[0_1px_12px_rgba(15,23,42,0.04)]">
+        <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-5 sm:px-6 lg:px-8 py-2.5">
+          <Link to="/" className="flex items-center shrink-0 transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]">
             <picture>
               <source media="(min-width: 640px)" srcSet={logoCompact} />
-              <img src={logoMark} alt="Cassava Hub" className="h-10 w-auto" />
+              <img src={logoMark} alt="Cassava Hub" className="h-9 sm:h-10 w-auto" />
             </picture>
           </Link>
           
@@ -146,70 +146,93 @@ export default function Layout() {
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden xl:flex items-center space-x-1 ml-4 whitespace-nowrap">
-            {navItems.map((item) => item.children ? (
-              <div
-                key={item.label}
-                ref={libraryRef}
-                className="relative"
-                onMouseEnter={() => setIsLibraryOpen(true)}
-                onMouseLeave={() => setIsLibraryOpen(false)}
-              >
-                <button
-                  type="button"
-                  aria-haspopup="menu"
-                  aria-expanded={isLibraryOpen}
-                  onClick={() => setIsLibraryOpen((open) => !open)}
-                  className={`flex items-center gap-1 px-2.5 2xl:px-5 py-2.5 border-b-2 text-sm 2xl:text-base font-semibold transition-colors ${
-                    item.children.some(isChildActive)
-                      ? "border-primary text-primary"
-                      : "border-transparent text-gray-700 hover:text-primary"
+          <nav className="hidden xl:flex items-center gap-1 ml-4 whitespace-nowrap">
+            {navItems.map((item) => {
+              if (item.children) {
+                const isGroupActive = item.children.some(isChildActive);
+                return (
+                  <div
+                    key={item.label}
+                    ref={libraryRef}
+                    className="relative"
+                    onMouseEnter={() => setIsLibraryOpen(true)}
+                    onMouseLeave={() => setIsLibraryOpen(false)}
+                  >
+                    <button
+                      type="button"
+                      aria-haspopup="menu"
+                      aria-expanded={isLibraryOpen}
+                      onClick={() => setIsLibraryOpen((open) => !open)}
+                      className={`relative flex items-center gap-1 px-3.5 py-2 rounded-full text-[14px] font-semibold transition-all duration-200 active:scale-[0.97] ${
+                        isGroupActive
+                          ? "text-white"
+                          : "text-slate-600 hover:bg-emerald-50/90 hover:text-primary"
+                      }`}
+                    >
+                      {isGroupActive && (
+                        <motion.span
+                          layoutId="nav-active-pill"
+                          transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                          className="absolute inset-0 rounded-full bg-primary shadow-md shadow-primary/25 -z-10"
+                        />
+                      )}
+                      <span>{item.label}</span>
+                      <RiArrowDownSLine className={`w-4 h-4 transition-transform duration-200 ${isLibraryOpen ? "rotate-180" : ""}`} />
+                    </button>
+                    <AnimatePresence>
+                      {isLibraryOpen && (
+                        <motion.div
+                          role="menu"
+                          initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: 6, scale: 0.96 }}
+                          transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                          className="absolute left-0 top-full pt-2 z-50"
+                        >
+                          <div className="w-60 overflow-hidden rounded-2xl border border-slate-200/90 bg-white/98 backdrop-blur-md p-1.5 shadow-xl shadow-slate-900/10">
+                            {item.children.map((child) => (
+                              <Link
+                                key={child.label}
+                                role="menuitem"
+                                to={{ pathname: child.path, hash: child.hash || "" }}
+                                className={`block rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-150 ${
+                                  isChildActive(child)
+                                    ? "bg-primary text-white shadow-xs"
+                                    : "text-slate-700 hover:bg-emerald-50 hover:text-primary hover:translate-x-0.5"
+                                }`}
+                              >
+                                {child.label}
+                              </Link>
+                            ))}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              }
+              const isActive = location.pathname === item.path;
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`relative px-3.5 py-2 rounded-full text-[14px] font-semibold transition-all duration-200 active:scale-[0.97] ${
+                    isActive
+                      ? "text-white"
+                      : "text-slate-600 hover:bg-emerald-50/90 hover:text-primary"
                   }`}
                 >
-                  {item.label}
-                  <RiArrowDownSLine className={`w-5 h-5 transition-transform ${isLibraryOpen ? "rotate-180" : ""}`} />
-                </button>
-                <AnimatePresence>
-                  {isLibraryOpen && (
-                    <motion.div
-                      role="menu"
-                      initial={{ opacity: 0, y: -6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.15 }}
-                      className="absolute left-0 top-full pt-2 z-50"
-                    >
-                      <div className="w-60 overflow-hidden rounded-2xl border border-gray-100 bg-white py-2 shadow-xl">
-                        {item.children.map((child) => (
-                          <Link
-                            key={child.label}
-                            role="menuitem"
-                            to={{ pathname: child.path, hash: child.hash || "" }}
-                            className={`block px-5 py-2.5 text-sm 2xl:text-base font-semibold transition-colors ${
-                              isChildActive(child) ? "bg-primary/10 text-primary" : "text-gray-700 hover:bg-green-50 hover:text-primary"
-                            }`}
-                          >
-                            {child.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </motion.div>
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-primary shadow-md shadow-primary/25 -z-10"
+                    />
                   )}
-                </AnimatePresence>
-              </div>
-            ) : (
-              <Link
-                key={item.path}
-                to={item.path}
-                className={`px-2.5 2xl:px-5 py-2.5 border-b-2 text-sm 2xl:text-base font-semibold transition-colors ${
-                  location.pathname === item.path
-                    ? "border-primary text-primary"
-                    : "border-transparent text-gray-700 hover:text-primary"
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
             
             {/* Quick Command Palette Trigger (Ctrl+K) */}
             <button
@@ -371,7 +394,7 @@ export default function Layout() {
             <Link to="/" className="inline-block mb-6">
               <img src={logoFullDark} alt="Cassava Hub" loading="lazy" decoding="async" className="w-full max-w-sm h-auto" />
             </Link>
-            <p className="text-slate-400 max-w-md leading-relaxed text-lg text-justify">
+            <p className="text-slate-400 max-w-md leading-relaxed text-[15px] text-left">
               {t("footer.desc")}
             </p>
           </div>

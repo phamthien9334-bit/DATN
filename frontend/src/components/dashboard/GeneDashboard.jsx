@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { 
   FaArrowLeft, FaDna, FaMapMarkerAlt, 
   FaFlask, FaTools, FaReact, FaStar, 
@@ -231,38 +231,43 @@ export default function GeneDashboard({
         </div>
       </div>
 
-      {/* Horizontal Tab Navigation Bar - Balanced & Evenly Distributed Across Full Width */}
+      {/* Horizontal Tab Navigation Bar — scrolls cleanly (never overlaps content), full untruncated labels */}
       <div 
         ref={tabNavRef}
-        className="sm:sticky sm:top-28 z-40 w-full bg-white rounded-2xl md:rounded-3xl p-2 border border-gray-200/80 shadow-md transition-shadow scroll-mt-28"
+        className="w-full bg-white rounded-2xl p-1.5 border border-slate-200/90 shadow-sm"
       >
         <nav 
           aria-label="Gene details tabs" 
-          className="grid grid-cols-2 sm:grid-cols-5 gap-1.5 md:gap-2"
+          className="flex flex-wrap items-center justify-between gap-1.5"
         >
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
+                type="button"
                 onClick={() => handleTabClick(tab.id)}
-                className={`group flex flex-col items-center justify-center text-center py-3 px-2 rounded-xl md:rounded-2xl transition-all duration-200 relative ${
+                className={`group relative flex-1 min-w-[140px] flex items-center justify-center gap-2.5 text-center py-3 px-4 rounded-xl transition-all duration-200 active:scale-[0.98] ${
                   isActive
-                    ? 'bg-primary text-white shadow-md shadow-primary/25 font-bold scale-[1.02]'
-                    : 'bg-white/60 text-gray-700 hover:text-primary hover:bg-green-50/70 hover:shadow-xs font-semibold border border-transparent hover:border-green-100'
+                    ? 'text-white font-bold'
+                    : 'text-slate-600 hover:text-primary hover:bg-emerald-50/80 font-semibold'
                 }`}
               >
-                <span className={`text-lg md:text-xl mb-1.5 transition-transform duration-200 group-hover:scale-110 ${
-                  isActive ? 'text-white' : 'text-gray-500 group-hover:text-primary'
+                {isActive && (
+                  <motion.span
+                    layoutId="gene-detail-tab-pill"
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-xl bg-primary shadow-md shadow-primary/25"
+                  />
+                )}
+                <span className={`relative z-10 text-base shrink-0 transition-transform duration-200 group-hover:scale-110 ${
+                  isActive ? 'text-white' : 'text-slate-500 group-hover:text-primary'
                 }`}>
                   {tab.icon}
                 </span>
-                <span className="text-xs leading-tight line-clamp-2 px-1">
+                <span className="relative z-10 text-sm whitespace-nowrap leading-snug">
                   {tab.label}
                 </span>
-                {isActive && (
-                  <span className="absolute -bottom-1 w-6 h-1 bg-white rounded-full opacity-80"></span>
-                )}
               </button>
             );
           })}

@@ -22,37 +22,46 @@ export default function PageHeader({
   image,
   aside,
   children,
-  width = "max-w-[1600px]",
+  width = "max-w-[1440px]",
   compact = false,
 }) {
   return (
-    <section className={`relative overflow-hidden bg-white border-b border-gray-300 ${compact ? "pt-[4.75rem] pb-4" : "pt-28 pb-8"}`}>
+    <section className={`relative overflow-hidden bg-white border-b border-slate-200/90 ${compact ? "pt-22 pb-5" : "pt-28 pb-9"}`}>
       {image && (
         <img
           src={image}
           alt=""
           aria-hidden="true"
-          className="hidden lg:block absolute right-0 top-0 h-full w-[44%] object-cover opacity-90 pointer-events-none select-none"
+          className="hidden lg:block absolute right-0 top-0 h-full w-[42%] object-cover opacity-85 pointer-events-none select-none"
           style={PHOTO_STYLE}
         />
       )}
-      <div className={`relative ${width} mx-auto px-6 lg:px-8`}>
+      <div className={`relative ${width} mx-auto px-5 sm:px-6 lg:px-8`}>
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-3xl"
           >
-            {eyebrow && <p className="text-sm font-bold uppercase tracking-wider text-primary-light">{eyebrow}</p>}
-            <div className={`border-l-4 border-primary pl-5 ${eyebrow ? "mt-4" : ""}`}>
-              <h1 className="text-3xl md:text-4xl font-black text-gray-900 leading-tight">
+            {eyebrow && (
+              <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-primary">
+                <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+                {eyebrow}
+              </p>
+            )}
+            <div className={`border-l-[3px] border-primary pl-4 sm:pl-5 ${eyebrow ? "mt-3" : ""}`}>
+              <h1 className={`${compact ? "text-2xl md:text-3xl" : "text-3xl md:text-4xl"} font-extrabold text-slate-900 leading-[1.18] tracking-tight`}>
                 {title}
                 {accent && <> <span className="text-primary">{accent}</span></>}
               </h1>
-              {subtitle && <p className="mt-1 font-serif italic text-2xl text-gray-700">{subtitle}</p>}
+              {subtitle && <p className="mt-1.5 text-lg md:text-xl font-medium italic text-slate-600">{subtitle}</p>}
             </div>
-            {description && <p className={`${compact ? "mt-2" : "mt-4"} text-lg text-gray-600 leading-relaxed`}>{description}</p>}
+            {description && (
+              <p className={`${compact ? "mt-2 text-sm md:text-[15px]" : "mt-3.5 text-base md:text-[17px]"} text-slate-600 leading-relaxed max-w-2xl`}>
+                {description}
+              </p>
+            )}
           </motion.div>
           {aside && <div className="relative w-full lg:w-auto shrink-0">{aside}</div>}
         </div>

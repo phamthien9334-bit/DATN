@@ -419,53 +419,58 @@ export default function GeneLookup() {
                 </motion.div>
               )}
 
-              {/* Mode Toggle Tabs */}
-              <div className="xl:sticky xl:top-28 xl:z-30 flex flex-col 2xl:flex-row gap-4 items-center justify-center w-full max-w-4xl 2xl:max-w-7xl mb-8">
-                <div className="flex min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden bg-white rounded-lg p-1 border border-gray-300 w-full gap-1 [&>button]:shrink-0 [&>button]:whitespace-nowrap">
-                  <button
-                    onClick={() => { setMode('search'); setIsExploreMode(false); setError(null); }}
-                    className={`lg:flex-auto lg:whitespace-nowrap py-3 px-3 xl:px-4 rounded-md font-semibold text-sm xl:text-base transition-all flex items-center justify-center gap-2 ${mode === 'search' && !isExploreMode ? 'bg-primary text-white' : 'text-gray-600 hover:text-primary'}`}
-                  >
-                    <FaSearch className="w-4 h-4 shrink-0" /> {t("gene.tab_search") || "Tra cứu gen"}
-                  </button>
-                  <button
-                    onClick={() => { setMode('batch'); setIsExploreMode(false); setError(null); }}
-                    className={`lg:flex-auto lg:whitespace-nowrap py-3 px-3 xl:px-4 rounded-md font-semibold text-sm xl:text-base transition-all flex items-center justify-center gap-2 ${mode === 'batch' ? 'bg-primary text-white' : 'text-gray-600 hover:text-primary'}`}
-                  >
-                    <FaListUl className="w-4 h-4 shrink-0" /> {t("gene.tab_batch")}
-                  </button>
-                  <button
-                    onClick={() => { setMode('blast'); setIsExploreMode(false); setError(null); }}
-                    className={`lg:flex-auto lg:whitespace-nowrap py-3 px-3 xl:px-4 rounded-md font-semibold text-sm xl:text-base transition-all flex items-center justify-center gap-2 ${mode === 'blast' ? 'bg-primary text-white' : 'text-gray-600 hover:text-primary'}`}
-                  >
-                    <FaDna className="w-4 h-4 shrink-0" /> {t("gene.tab_blast")}
-                  </button>
-                  <button
-                    onClick={() => { setMode('primer'); setIsExploreMode(false); setError(null); }}
-                    className={`lg:flex-auto lg:whitespace-nowrap py-3 px-3 xl:px-4 rounded-md font-semibold text-sm xl:text-base transition-all flex items-center justify-center gap-2 ${mode === 'primer' ? 'bg-primary text-white' : 'text-gray-600 hover:text-primary'}`}
-                  >
-                    <FaFlask className="w-4 h-4 shrink-0" /> {t("gene.tab_primer")}
-                  </button>
-                  <button
-                    onClick={() => { setMode('analyze'); setIsExploreMode(false); setError(null); }}
-                    className={`lg:flex-auto lg:whitespace-nowrap py-3 px-3 xl:px-4 rounded-md font-semibold text-sm xl:text-base transition-all flex items-center justify-center gap-2 ${mode === 'analyze' ? 'bg-primary text-white' : 'text-gray-600 hover:text-primary'}`}
-                  >
-                    <FaChartBar className="w-4 h-4 shrink-0" /> {t("gene.tab_analyze") || "Phân tích CSV"}
-                  </button>
+              {/* Mode Toggle Tabs — scrolls naturally (never overlaps content), full labels without clipping */}
+              <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-center w-full max-w-5xl mb-8">
+                <div className="flex flex-wrap items-center justify-center bg-white rounded-2xl p-1.5 border border-slate-200/90 shadow-sm w-full lg:w-auto gap-1">
+                  {[
+                    { id: 'search', active: mode === 'search' && !isExploreMode, icon: FaSearch, label: t("gene.tab_search") || "Tra cứu gen" },
+                    { id: 'batch', active: mode === 'batch', icon: FaListUl, label: t("gene.tab_batch") },
+                    { id: 'blast', active: mode === 'blast', icon: FaDna, label: t("gene.tab_blast") },
+                    { id: 'primer', active: mode === 'primer', icon: FaFlask, label: t("gene.tab_primer") },
+                    { id: 'analyze', active: mode === 'analyze', icon: FaChartBar, label: t("gene.tab_analyze") || "Phân tích CSV" },
+                  ].map((tab) => {
+                    const Icon = tab.icon;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => { setMode(tab.id); setIsExploreMode(false); setError(null); }}
+                        className={`relative py-2.5 px-4 rounded-xl font-semibold text-sm transition-all duration-200 active:scale-[0.97] flex items-center justify-center gap-2 whitespace-nowrap ${
+                          tab.active ? 'text-white' : 'text-slate-600 hover:bg-emerald-50/90 hover:text-primary'
+                        }`}
+                      >
+                        {tab.active && (
+                          <motion.span
+                            layoutId="gene-mode-pill"
+                            transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                            className="absolute inset-0 rounded-xl bg-primary shadow-md shadow-primary/25"
+                          />
+                        )}
+                        <Icon className="relative z-10 w-3.5 h-3.5 shrink-0" />
+                        <span className="relative z-10">{tab.label}</span>
+                      </button>
+                    );
+                  })}
                 </div>
                 
                 <button
+                  type="button"
                   onClick={onExploreGenes}
-                  className={`shadow-md hover:shadow-lg px-6 py-3 rounded-md font-semibold text-sm md:text-base transition-all whitespace-nowrap border flex items-center justify-center gap-2 w-full sm:w-auto ${isExploreMode ? 'bg-primary text-white border-primary' : 'bg-white text-primary border-primary/30 hover:bg-green-50'}`}
+                  className={`px-5 py-3 rounded-2xl font-semibold text-sm transition-all duration-200 active:scale-[0.97] whitespace-nowrap border flex items-center justify-center gap-2 shadow-sm hover:shadow-md ${
+                    isExploreMode
+                      ? 'bg-primary text-white border-primary shadow-primary/25'
+                      : 'bg-white text-primary border-primary/25 hover:border-primary hover:bg-emerald-50/70'
+                  }`}
                 >
-                  <FaCompass className="w-4 h-4" /> {t("gene.explore_btn", { count: TOTAL_GENES.toLocaleString(i18n.language) })}
+                  <FaCompass className="w-4 h-4 shrink-0" />
+                  <span>{t("gene.explore_btn", { count: TOTAL_GENES.toLocaleString(i18n.language) })}</span>
                 </button>
               </div>
 
               {/* Search Form */}
               {mode === 'search' && !isExploreMode && (
                 <form onSubmit={onSearchSubmit} className="w-full max-w-4xl relative group">
-                  <div className="relative flex flex-wrap sm:flex-nowrap items-center bg-white border border-gray-300 rounded-lg p-2 hover:border-gray-500 focus-within:border-primary transition-all duration-300">
+                  <div className="relative flex flex-wrap sm:flex-nowrap items-center bg-white border border-slate-200/90 rounded-2xl p-2 shadow-sm hover:border-slate-300 focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10 transition-all duration-200">
                     <div className="order-last sm:order-none w-full sm:w-auto mt-2 sm:mt-0 pt-2 pb-1 sm:py-0 pl-4 sm:pl-6 pr-2 text-gray-500 border-t sm:border-t-0 sm:border-r border-gray-100 flex items-center">
                       <FaSearch className="w-5 h-5 mr-3 text-gray-500" />
                       <select 
@@ -776,8 +781,8 @@ export default function GeneLookup() {
                             </span>
                           </div>
                         </div>
-                        <p className="text-gray-700 text-base font-normal mb-4 text-justify leading-relaxed">{gene.description}</p>
-                        {gene.summary && gene.summary.trim().toLowerCase() !== (gene.description || "").trim().toLowerCase() && <p className="text-gray-500 text-sm line-clamp-3 text-justify leading-relaxed">{t(`gd.note_${gene.uid}`, { defaultValue: gene.summary })}</p>}
+                        <p className="text-gray-700 text-base font-normal mb-4 text-left leading-relaxed">{gene.description}</p>
+                        {gene.summary && gene.summary.trim().toLowerCase() !== (gene.description || "").trim().toLowerCase() && <p className="text-gray-500 text-sm line-clamp-3 text-left leading-relaxed">{t(`gd.note_${gene.uid}`, { defaultValue: gene.summary })}</p>}
                       </div>
                       
                       <div className="mt-6 pt-5 border-t border-gray-100 flex gap-4">

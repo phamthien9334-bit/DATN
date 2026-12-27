@@ -4,16 +4,13 @@ import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   LuCheck,
-  LuChartColumn,
   LuCopy,
-  LuFileText,
   LuFlaskConical,
   LuHistory,
   LuImage,
   LuPlus,
   LuSend,
-  LuShieldPlus,
-  LuSprout,
+  LuSparkles,
   LuTriangleAlert,
   LuUser,
   LuX,
@@ -33,30 +30,36 @@ const TITLE_LENGTH = 40;
 // Helper for generating unique IDs
 const generateId = () => Math.random().toString(36).substring(2, 9);
 
-// Starter topics shown above an empty conversation; clicking one fills the input.
-const TOPICS = [
-  { key: 'varieties', icon: LuSprout },
-  { key: 'diseases', icon: LuShieldPlus },
-  { key: 'data', icon: LuChartColumn },
-  { key: 'papers', icon: LuFileText },
-];
-
 function BotAvatar() {
   return (
-    <div className="w-11 h-11 md:w-12 md:h-12 rounded-full bg-primary flex items-center justify-center text-white">
-      <LuFlaskConical className="w-5 h-5 md:w-6 md:h-6" aria-hidden="true" />
+    <div className="w-9 h-9 md:w-10 md:h-10 rounded-2xl bg-gradient-to-br from-primary to-emerald-800 flex items-center justify-center text-white shadow-md shadow-primary/20 ring-2 ring-emerald-50">
+      <LuFlaskConical className="w-4 h-4 md:w-5 md:h-5" aria-hidden="true" />
     </div>
   );
 }
 
-function WelcomeCard() {
+function WelcomeHero() {
   const { t } = useTranslation();
   return (
-    <div className="text-gray-700 leading-relaxed">
-      <p className="font-bold text-gray-900">{t('chat_ai.welcome_title')}</p>
-      <p className="mt-1">{t('chat_ai.welcome_intro')}</p>
-      <p className="mt-2 text-sm text-gray-500">{t('chat_ai.welcome_outro')}</p>
-    </div>
+    <motion.div
+      initial={{ opacity: 0, y: 18, scale: 0.98 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      className="mx-auto my-auto flex max-w-xl flex-col items-center text-center px-4 py-12"
+    >
+      <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br from-primary via-emerald-700 to-emerald-900 text-white shadow-xl shadow-primary/25 ring-8 ring-emerald-50">
+        <LuSparkles className="h-7 w-7" aria-hidden="true" />
+      </div>
+      <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900">
+        {t('chat_ai.welcome_title')}
+      </h2>
+      <p className="mt-3 text-[15px] md:text-base leading-relaxed text-slate-600">
+        {t('chat_ai.welcome_intro')}
+      </p>
+      <p className="mt-2 text-sm text-slate-400">
+        {t('chat_ai.welcome_outro')}
+      </p>
+    </motion.div>
   );
 }
 
@@ -138,7 +141,6 @@ export default function ChatAI() {
   const [input, setInput] = useState(searchParams.get("q") || '');
   const [selectedImage, setSelectedImage] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [thinkingStage, setThinkingStage] = useState('');
   const [historyOpen, setHistoryOpen] = useState(false);
 
   // Load a session
@@ -240,16 +242,11 @@ export default function ChatAI() {
     }
     setMessages(prev => [...prev, { role: 'user', content: userMessage, image: userImage }]);
     setIsLoading(true);
-    const isVi = i18n.language !== 'en';
-    setThinkingStage(isVi ? 'Cassava Brain đang phân tích và suy luận...' : 'Cassava Brain is thinking...');
 
     try {
       let finalSources = [];
-      let finalSuggestions = [];
-      let finalThinking = [];
       const headers = { 'Content-Type': 'application/json' };
 
-      setThinkingStage(isVi ? 'Cassava Brain đang phân tích và suy luận...' : 'Cassava Brain is thinking...');
       const history = [];
       const pastMessages = messages.slice(1);
       for (let index = 0; index < pastMessages.length; index += 1) {
@@ -290,15 +287,12 @@ export default function ChatAI() {
         if (bubbleCreated) return;
         bubbleCreated = true;
         setIsLoading(false);
-        setThinkingStage('');
         setMessages((prev) => [
           ...prev,
           {
             role: 'model',
             content: '',
             sources: finalSources,
-            suggestions: finalSuggestions,
-            thinking: finalThinking,
           },
         ]);
       };
@@ -327,16 +321,10 @@ export default function ChatAI() {
           } catch {
             continue;
           }
-          if (evt.type === 'thinking') {
-            finalThinking = Array.isArray(evt.steps) ? evt.steps : [];
-            if (finalThinking.length > 0) {
-              setThinkingStage(finalThinking[finalThinking.length - 1]);
-            }
-          } else if (evt.type === 'meta') {
+          if (evt.type === 'meta') {
             finalSources = evt.sources || [];
-            finalSuggestions = Array.isArray(evt.suggestions) ? evt.suggestions : [];
             if (bubbleCreated) {
-              updateLastBubble({ sources: finalSources, suggestions: finalSuggestions, thinking: finalThinking });
+              updateLastBubble({ sources: finalSources });
             }
           } else if (evt.type === 'token' && evt.text) {
             ensureBubble();
@@ -354,7 +342,6 @@ export default function ChatAI() {
       setMessages(prev => [...prev, { role: 'error', content: t(key) }]);
     } finally {
       setIsLoading(false);
-      setThinkingStage('');
     }
   };
 
@@ -390,17 +377,6 @@ export default function ChatAI() {
     }
   };
 
-  const applyTopic = (key) => {
-    setInput(t(`chat_ai.topics.${key}.prompt`));
-    requestAnimationFrame(() => {
-      const el = textareaRef.current;
-      if (el) {
-        el.focus();
-        el.setSelectionRange(el.value.length, el.value.length);
-      }
-    });
-  };
-
   const isEmptyChat = messages.length === 1;
   const isNarrow = window.matchMedia('(max-width: 639px)').matches;
 
@@ -413,17 +389,18 @@ export default function ChatAI() {
   };
 
   return (
-    <AnimatedPage className="pb-4">
+    <AnimatedPage className="pb-6">
       <ChatHeader />
 
-      <div className="mt-4 px-4 lg:px-8 max-w-[1600px] mx-auto w-full">
+      <div className="mt-5 px-4 sm:px-6 lg:px-8 max-w-[1440px] mx-auto w-full">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="relative flex h-[calc(100svh-13rem)] min-h-[420px] overflow-hidden rounded-lg border border-gray-300 bg-white"
+          initial={{ opacity: 0, y: 18, scale: 0.992 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          className="relative flex h-[calc(100svh-13.5rem)] min-h-[480px] overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-xl shadow-slate-900/[0.04]"
         >
           {/* Sidebar (desktop) */}
-          <aside className="hidden md:block w-80 shrink-0 border-r border-gray-100" aria-label={t('chat_ai.history')}>
+          <aside className="hidden md:block w-72 lg:w-80 shrink-0 border-r border-slate-200/80 bg-slate-50/60" aria-label={t('chat_ai.history')}>
             <ChatSidebar {...sidebarProps} />
           </aside>
 
@@ -434,8 +411,8 @@ export default function ChatAI() {
                 initial={{ x: '-100%' }}
                 animate={{ x: 0 }}
                 exit={{ x: '-100%' }}
-                transition={{ type: 'tween', duration: 0.2 }}
-                className="md:hidden absolute inset-y-0 left-0 z-30 w-[85%] max-w-xs border-r border-gray-100 shadow-2xl"
+                transition={{ type: 'spring', stiffness: 360, damping: 34 }}
+                className="md:hidden absolute inset-y-0 left-0 z-30 w-[85%] max-w-xs border-r border-slate-200 bg-white shadow-2xl"
                 aria-label={t('chat_ai.history')}
               >
                 <ChatSidebar {...sidebarProps} onClose={() => setHistoryOpen(false)} />
@@ -443,171 +420,127 @@ export default function ChatAI() {
             )}
           </AnimatePresence>
 
-          {/* Chat Area */}
-          <div className="flex-1 min-w-0 flex flex-col bg-white">
+          {/* Chat Studio Canvas */}
+          <div className="flex-1 min-w-0 flex flex-col bg-gradient-to-b from-slate-50/40 via-white to-white">
             {/* Mobile bar */}
-            <div className="md:hidden flex items-center gap-2 px-4 py-3 border-b border-gray-100">
+            <div className="md:hidden flex items-center gap-2 px-4 py-3 border-b border-slate-200/80 bg-white/90 backdrop-blur-sm">
               <button type="button" onClick={() => setHistoryOpen(true)}
-                className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold text-primary hover:bg-green-50">
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-semibold text-primary hover:bg-emerald-50 transition-colors">
                 <LuHistory className="w-4 h-4" aria-hidden="true" /> {t('chat_ai.history')}
               </button>
               <button type="button" onClick={startNewChat}
-                className="ml-auto inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-white">
+                className="ml-auto inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-primary px-3.5 py-2 text-sm font-semibold text-white shadow-sm active:scale-[0.97] transition-all">
                 <LuPlus className="w-4 h-4" aria-hidden="true" /> {t('chat_ai.new_chat')}
               </button>
             </div>
 
             {/* Messages Area */}
-            <div ref={chatContainerRef} className="flex-1 overflow-y-auto px-4 md:px-8 py-6 space-y-6 scroll-smooth">
-              {isEmptyChat && (
-                <div className="flex gap-2 overflow-x-auto -mx-4 px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 md:gap-3 xl:grid-cols-4 [&>button]:shrink-0 md:[&>button]:shrink">
-                  {TOPICS.map(({ key, icon: Icon }) => (
-                    <button
-                      key={key}
-                      type="button"
-                      onClick={() => applyTopic(key)}
-                      className="group flex items-center gap-2 md:gap-4 rounded-md border border-gray-300 bg-white px-4 py-2.5 md:py-4 text-left whitespace-nowrap md:whitespace-normal shadow-sm hover:border-primary/40 hover:shadow-md hover:-translate-y-0.5 transition-all"
-                    >
-                      <Icon className="w-5 h-5 md:w-8 md:h-8 shrink-0 text-primary" aria-hidden="true" />
-                      <span className="min-w-0">
-                        <span className="block font-bold text-gray-900 group-hover:text-primary transition-colors">{t(`chat_ai.topics.${key}.title`)}</span>
-                        <span className="hidden sm:block mt-0.5 text-xs text-gray-500 leading-snug">{t(`chat_ai.topics.${key}.desc`)}</span>
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              {messages.map((msg, idx) => {
-                const isUser = msg.role === 'user';
-                const isError = msg.role === 'error';
-                const isWelcome = idx === 0 && msg.role === 'model';
-                return (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    key={idx}
-                    className={`flex gap-3 md:gap-5 ${isUser ? 'flex-row-reverse' : 'flex-row'}`}
-                  >
-                    <div className="shrink-0">
-                      {isUser ? (
-                        <div className="w-10 h-10 md:w-11 md:h-11 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center ring-4 ring-white">
-                          <LuUser className="w-5 h-5" aria-hidden="true" />
+            <div ref={chatContainerRef} className="flex-1 overflow-y-auto px-4 sm:px-6 md:px-10 py-6 flex flex-col scroll-smooth">
+              {isEmptyChat ? (
+                <WelcomeHero />
+              ) : (
+                <div className="mx-auto w-full max-w-3xl space-y-6">
+                  {messages.slice(1).map((msg, idx) => {
+                    const isUser = msg.role === 'user';
+                    const isError = msg.role === 'error';
+                    return (
+                      <motion.div
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                        key={idx}
+                        className={`flex gap-3 md:gap-4 ${isUser ? 'flex-row-reverse' : 'flex-row'}`}
+                      >
+                        <div className="shrink-0 mt-0.5">
+                          {isUser ? (
+                            <div className="w-9 h-9 md:w-10 md:h-10 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center border border-slate-200/80">
+                              <LuUser className="w-4 h-4 md:w-5 md:h-5" aria-hidden="true" />
+                            </div>
+                          ) : isError ? (
+                            <div className="w-9 h-9 md:w-10 md:h-10 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center border border-red-100">
+                              <LuTriangleAlert className="w-4 h-4 md:w-5 md:h-5" aria-hidden="true" />
+                            </div>
+                          ) : (
+                            <BotAvatar />
+                          )}
                         </div>
-                      ) : isError ? (
-                        <div className="w-11 h-11 md:w-12 md:h-12 rounded-full bg-red-50 text-red-600 flex items-center justify-center ring-4 ring-red-50/50">
-                          <LuTriangleAlert className="w-5 h-5" aria-hidden="true" />
-                        </div>
-                      ) : (
-                        <BotAvatar />
-                      )}
-                    </div>
 
-                    <div className={`min-w-0 max-w-[92%] md:max-w-[85%] flex flex-col ${isUser ? 'items-end' : 'items-start'}`}>
-                      <div className={`rounded-2xl px-5 py-4 md:px-6 ${
-                        isUser
-                          ? 'bg-primary text-white rounded-tr-md shadow-md shadow-primary/20'
-                          : isError
-                            ? 'bg-red-50 text-red-700 rounded-tl-md border border-red-100'
-                            : 'bg-white text-gray-800 rounded-tl-md border border-gray-200 shadow-sm'
-                      }`}>
-                        {msg.image && (
-                          <img loading="lazy" decoding="async" src={msg.image} alt={t('chat_ai.uploaded_image')} className="mb-3 max-w-full max-h-60 rounded-xl object-contain bg-black/10" />
-                        )}
-                        {isWelcome ? (
-                          <WelcomeCard />
-                        ) : isUser ? (
-                          msg.content && <p className="text-[15px] md:text-base leading-relaxed whitespace-pre-wrap">{msg.content}</p>
-                        ) : (
-                          <>
-                            {msg.thinking?.length > 0 && (
-                              <details className="mb-3 rounded-xl border border-emerald-100 bg-emerald-50/50 px-3.5 py-2 text-xs text-gray-600">
-                                <summary className="cursor-pointer select-none font-semibold text-primary">
-                                  {i18n.language === 'en'
-                                    ? `Reasoning steps (${msg.thinking.length})`
-                                    : `Quá trình phân tích (${msg.thinking.length} bước)`}
-                                </summary>
-                                <ol className="mt-2 list-decimal space-y-1 pl-4 leading-relaxed">
-                                  {msg.thinking.map((step, stepIdx) => (
-                                    <li key={stepIdx}>{step}</li>
+                        <div className={`min-w-0 max-w-[90%] md:max-w-[85%] flex flex-col ${isUser ? 'items-end' : 'items-start'}`}>
+                          <div className={`rounded-2xl px-5 py-3.5 md:px-6 md:py-4 ${
+                            isUser
+                              ? 'bg-primary text-white rounded-tr-sm shadow-md shadow-primary/20'
+                              : isError
+                                ? 'bg-red-50 text-red-700 rounded-tl-sm border border-red-200/80'
+                                : 'bg-white text-slate-800 rounded-tl-sm border border-slate-200/80 shadow-xs'
+                          }`}>
+                            {msg.image && (
+                              <img loading="lazy" decoding="async" src={msg.image} alt={t('chat_ai.uploaded_image')} className="mb-3 max-w-full max-h-60 rounded-xl object-contain bg-black/5" />
+                            )}
+                            {isUser ? (
+                              msg.content && <p className="text-[15px] leading-relaxed whitespace-pre-wrap">{msg.content}</p>
+                            ) : (
+                              msg.content && (
+                                <div className="font-sans text-[15px] leading-[1.7] prose prose-sm md:prose-base max-w-none prose-headings:font-bold prose-headings:text-slate-900 prose-p:text-slate-800 prose-strong:text-slate-900 prose-ul:text-slate-800 prose-li:marker:text-primary prose-table:block prose-table:overflow-x-auto prose-table:rounded-xl prose-table:border prose-table:border-slate-200 prose-th:bg-slate-50 prose-th:px-3.5 prose-th:py-2 prose-th:text-left prose-td:px-3.5 prose-td:py-2 prose-td:border-t prose-td:border-slate-100 prose-blockquote:border-l-primary prose-blockquote:bg-emerald-50/50 prose-blockquote:py-1 prose-blockquote:px-3.5 prose-blockquote:rounded-r-xl">
+                                  <ReactMarkdown
+                                    remarkPlugins={[remarkGfm, remarkMath]}
+                                    rehypePlugins={[rehypeKatex]}
+                                    components={MARKDOWN_COMPONENTS}
+                                  >
+                                    {normalizeMathDelimiters(msg.content)}
+                                  </ReactMarkdown>
+                                </div>
+                              )
+                            )}
+                            {msg.sources?.length > 0 && (
+                              <div className="mt-4 border-t border-slate-100 pt-3">
+                                <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">{t('chat_ai.sources')}</p>
+                                <ol className="space-y-1 text-sm">
+                                  {msg.sources.map((source) => (
+                                    <li key={`${source.file_id}-${source.page}`} className="flex gap-2">
+                                      <span className="shrink-0 font-semibold text-slate-400">[{source.n}]</span>
+                                      <a
+                                        href={`/api/documents/${source.file_id}#page=${source.page}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="font-semibold text-primary hover:underline"
+                                      >
+                                        {source.title}{source.year ? `, ${source.year}` : ''}, {t('chat_ai.page', { page: source.page })}
+                                      </a>
+                                    </li>
                                   ))}
                                 </ol>
-                              </details>
-                            )}
-                            {msg.content && (
-                              <div className="font-sans text-[15px] md:text-base leading-relaxed prose prose-sm md:prose-base max-w-none prose-headings:font-sans prose-headings:font-bold prose-headings:text-gray-900 prose-p:text-gray-800 prose-strong:text-gray-900 prose-ul:text-gray-800 prose-li:marker:text-primary prose-table:block prose-table:overflow-x-auto prose-table:rounded-lg prose-table:border prose-table:border-gray-200 prose-th:bg-green-50/80 prose-th:px-3 prose-th:py-2 prose-th:text-left prose-td:px-3 prose-td:py-2 prose-td:border-t prose-td:border-gray-100 prose-blockquote:border-l-primary prose-blockquote:bg-amber-50/50 prose-blockquote:py-1 prose-blockquote:px-3 prose-blockquote:rounded-r-lg">
-                                <ReactMarkdown
-                                  remarkPlugins={[remarkGfm, remarkMath]}
-                                  rehypePlugins={[rehypeKatex]}
-                                  components={MARKDOWN_COMPONENTS}
-                                >
-                                  {normalizeMathDelimiters(msg.content)}
-                                </ReactMarkdown>
                               </div>
                             )}
-                          </>
-                        )}
-                        {msg.sources?.length > 0 && (
-                          <div className="mt-4 border-t border-gray-100 pt-3">
-                            <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-gray-500">{t('chat_ai.sources')}</p>
-                            <ol className="space-y-1 text-sm">
-                              {msg.sources.map((source) => (
-                                <li key={`${source.file_id}-${source.page}`} className="flex gap-2">
-                                  <span className="shrink-0 font-semibold text-gray-500">[{source.n}]</span>
-                                  <a
-                                    href={`/api/documents/${source.file_id}#page=${source.page}`}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="font-semibold text-primary hover:underline"
-                                  >
-                                    {source.title}{source.year ? `, ${source.year}` : ''}, {t('chat_ai.page', { page: source.page })}
-                                  </a>
-                                </li>
-                              ))}
-                            </ol>
                           </div>
-                        )}
-                      </div>
-                      {!isUser && !isError && !isWelcome && msg.suggestions?.length > 0 && idx === messages.length - 1 && !isLoading && (
-                        <div className="mt-2.5 flex flex-wrap gap-2">
-                          {msg.suggestions.map((suggestion) => (
-                            <button
-                              key={suggestion}
-                              type="button"
-                              onClick={() => handleSend(suggestion)}
-                              className="rounded-full border border-primary/25 bg-green-50/70 px-3.5 py-1.5 text-left text-xs font-semibold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white"
-                            >
-                              {suggestion}
-                            </button>
-                          ))}
                         </div>
-                      )}
-                    </div>
-                  </motion.div>
-                );
-              })}
+                      </motion.div>
+                    );
+                  })}
 
-              {/* Typing / Thinking Indicator */}
-              {isLoading && (
-                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex gap-3 md:gap-5" aria-live="polite">
-                  <BotAvatar />
-                  <div className="bg-white border border-gray-200 shadow-sm rounded-2xl rounded-tl-md px-5 py-4 flex items-center gap-3">
-                    <div className="flex items-center gap-1.5">
-                      <div className="w-2 h-2 bg-primary/40 rounded-full animate-bounce"></div>
-                      <div className="w-2 h-2 bg-primary/65 rounded-full animate-bounce" style={{ animationDelay: '0.18s' }}></div>
-                      <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0.36s' }}></div>
-                    </div>
-                    <span className="text-sm font-medium text-gray-600">
-                      {thinkingStage || t('chat_ai.typing')}
-                    </span>
-                  </div>
-                </motion.div>
+                  {/* Minimalist 3-dot Thinking Indicator (no status text) */}
+                  {isLoading && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="flex gap-3 md:gap-4"
+                      aria-live="polite"
+                    >
+                      <BotAvatar />
+                      <div className="bg-white border border-slate-200/80 shadow-xs rounded-2xl rounded-tl-sm px-5 py-4 flex items-center gap-1.5">
+                        <span className="sr-only">{t('chat_ai.typing')}</span>
+                        <span className="w-2 h-2 bg-primary/45 rounded-full animate-bounce" />
+                        <span className="w-2 h-2 bg-primary/70 rounded-full animate-bounce" style={{ animationDelay: '0.16s' }} />
+                        <span className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0.32s' }} />
+                      </div>
+                    </motion.div>
+                  )}
+                </div>
               )}
             </div>
 
-            {/* Input Area */}
-            <div className="shrink-0 px-4 md:px-8 pt-3 pb-4 md:pb-5 flex flex-col items-center">
-              <div className="w-full max-w-4xl rounded-[1.75rem] border border-gray-200 bg-white shadow-lg shadow-gray-200/60 focus-within:border-primary/50 focus-within:ring-4 focus-within:ring-primary/10 transition-all">
+            {/* Studio Floating Composer Dock */}
+            <div className="shrink-0 px-4 sm:px-6 md:px-10 pt-2 pb-5 flex flex-col items-center">
+              <div className="w-full max-w-3xl rounded-2xl border border-slate-200/90 bg-white shadow-lg shadow-slate-900/[0.05] focus-within:border-primary/60 focus-within:ring-4 focus-within:ring-primary/10 transition-all duration-200">
                 {/* Image Preview */}
                 <AnimatePresence>
                   {selectedImage && (
@@ -615,15 +548,15 @@ export default function ChatAI() {
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: 'auto' }}
                       exit={{ opacity: 0, height: 0 }}
-                      className="px-5 pt-4 overflow-hidden"
+                      className="px-4 pt-3.5 overflow-hidden"
                     >
                       <div className="relative inline-block">
-                        <img loading="lazy" decoding="async" src={selectedImage} alt={t('chat_ai.image_preview')} className="h-20 md:h-24 object-contain rounded-xl border border-gray-200 shadow-sm" />
+                        <img loading="lazy" decoding="async" src={selectedImage} alt={t('chat_ai.image_preview')} className="h-20 md:h-24 object-contain rounded-xl border border-slate-200 shadow-xs" />
                         <button
                           type="button"
                           onClick={() => setSelectedImage(null)}
                           aria-label={t('chat_ai.remove_image')}
-                          className="absolute -top-2 -right-2 bg-gray-800 text-white p-1 rounded-full hover:bg-red-500 transition-colors shadow-md"
+                          className="absolute -top-2 -right-2 bg-slate-800 text-white p-1 rounded-full hover:bg-red-500 transition-colors shadow-md"
                         >
                           <LuX className="w-3 h-3" />
                         </button>
@@ -636,13 +569,13 @@ export default function ChatAI() {
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="w-11 h-11 shrink-0 flex items-center justify-center rounded-md text-gray-600 hover:text-primary hover:bg-gray-50 transition-colors"
+                    className="w-10 h-10 shrink-0 flex items-center justify-center rounded-xl text-slate-500 hover:text-primary hover:bg-emerald-50 active:scale-95 transition-all"
                     title={t('chat_ai.upload_image')}
                     aria-label={t('chat_ai.upload_image')}
                   >
-                    <LuImage className="w-6 h-6" />
+                    <LuImage className="w-5 h-5" />
                   </button>
-                  <span className="mb-3 h-6 w-px bg-gray-200 shrink-0" aria-hidden="true" />
+                  <span className="mb-2.5 h-5 w-px bg-slate-200 shrink-0" aria-hidden="true" />
                   <input type="file" accept="image/*" ref={fileInputRef} onChange={handleImageUpload} className="hidden" />
 
                   <textarea
@@ -653,18 +586,18 @@ export default function ChatAI() {
                     onPaste={handlePaste}
                     placeholder={isNarrow ? t('chat_ai.placeholder_short') : t('chat_ai.placeholder')}
                     aria-label={t('chat_ai.placeholder')}
-                    className="flex-1 min-w-0 bg-transparent border-none px-2 py-2.5 max-h-[200px] text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-0 resize-none text-[15px] md:text-base leading-relaxed"
+                    className="flex-1 min-w-0 bg-transparent border-none px-2 py-2 max-h-[180px] text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-0 resize-none text-[15px] leading-relaxed"
                     rows={1}
                   />
                   <button
                     type="button"
-                    onClick={handleSend}
+                    onClick={() => handleSend()}
                     disabled={isLoading || (!input.trim() && !selectedImage)}
                     aria-label={t('chat_ai.send')}
                     title={t('chat_ai.send')}
-                    className="w-11 h-11 md:w-12 md:h-12 shrink-0 flex items-center justify-center rounded-md bg-primary text-white hover:bg-primary-dark disabled:bg-gray-300 disabled:shadow-none disabled:cursor-not-allowed transition-colors"
+                    className="w-10 h-10 md:w-11 md:h-11 shrink-0 flex items-center justify-center rounded-xl bg-primary text-white shadow-sm shadow-primary/25 hover:bg-primary-dark hover:shadow-md active:scale-95 disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none transition-all"
                   >
-                    <LuSend className="w-5 h-5 -translate-x-px translate-y-px" />
+                    <LuSend className="w-4 h-4 -translate-x-px translate-y-px" />
                   </button>
                 </div>
               </div>
