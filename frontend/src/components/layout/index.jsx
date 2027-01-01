@@ -1,5 +1,6 @@
 import { Suspense, lazy, useState, useRef, useEffect } from "react";
 import PageSkeletonLoader from "../common/PageSkeletonLoader";
+import ChatWidget from "../common/ChatWidget";
 import { Outlet, Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "framer-motion";
@@ -92,7 +93,6 @@ export default function Layout() {
     { label: t("nav.varieties"), path: "/giong-cay" },
     { label: t("nav.diseases"), path: "/benh-cay" },
     { label: t("nav.gene_lookup"), path: "/tra-cuu-gen" },
-    { label: t("nav.ai_assistant"), path: "/tro-chuyen-ai" },
     {
       label: t("nav.library"),
       children: [
@@ -116,6 +116,8 @@ export default function Layout() {
       >
         {t("a11y.skip_to_content")}
       </a>
+      <ChatWidget />
+
       {/* Floating Glass Pill Header (International Portal Navigation) */}
       <header className="fixed left-0 right-0 top-3.5 sm:top-4 z-50 flex justify-center px-3 sm:px-5 pointer-events-none">
         <div className="pointer-events-auto flex w-full max-w-[1680px] items-center justify-between rounded-full border border-white/90 bg-white/92 backdrop-blur-xl px-4 sm:px-6 lg:px-7 py-2.5 shadow-[0_10px_36px_-6px_rgba(15,23,42,0.10),0_2px_10px_-2px_rgba(44,76,59,0.07)] ring-1 ring-slate-900/[0.06]">
@@ -386,7 +388,7 @@ export default function Layout() {
       )}
 
       {/* Footer */}
-      <footer className="relative z-10 bg-slate-900 text-slate-300 py-16 mt-20">
+      <footer className="relative z-10 bg-slate-900 text-slate-300 pt-16 pb-36 mt-20">
         <div className="max-w-[1600px] mx-auto px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8">
           
           {/* Col 1: Brand & Desc */}

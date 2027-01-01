@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { FaTools, FaChartBar, FaCut, FaExclamationTriangle } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
 import ColoredSequence from '../../common/ColoredSequence';
+import SectionIntro from '../../common/SectionIntro';
 
 export default function GeneBioinfoTab({ analysisData }) {
   const { t } = useTranslation();
@@ -22,23 +23,24 @@ export default function GeneBioinfoTab({ analysisData }) {
 
   // Restriction Enzymes Definition
   const restrictionEnzymes = [
-    { name: 'EcoRI', site: 'GAATTC' },
-    { name: 'BamHI', site: 'GGATCC' },
-    { name: 'HindIII', site: 'AAGCTT' },
-    { name: 'TaqI', site: 'TCGA' },
-    { name: 'NotI', site: 'GCGGCCGC' },
-    { name: 'XhoI', site: 'CTCGAG' }
+    { name: 'EcoRI', site: 'GAATTC', cut: 'G^AATTC' },
+    { name: 'BamHI', site: 'GGATCC', cut: 'G^GATCC' },
+    { name: 'HindIII', site: 'AAGCTT', cut: 'A^AGCTT' },
+    { name: 'TaqI', site: 'TCGA', cut: 'T^CGA' },
+    { name: 'NotI', site: 'GCGGCCGC', cut: 'GC^GGCCGC' },
+    { name: 'XhoI', site: 'CTCGAG', cut: 'C^TCGAG' }
   ];
 
   const findRestrictionSites = (sequence) => {
     if (!sequence) return [];
     const results = [];
     restrictionEnzymes.forEach(enzyme => {
-      let regex = new RegExp(enzyme.site, 'gi');
+      let regex = new RegExp(`(?=${enzyme.site})`, 'gi');
       let match;
       const positions = [];
       while ((match = regex.exec(sequence)) !== null) {
-        positions.push(match.index);
+        positions.push(match.index + 1); // nucleotides are numbered from 1
+        regex.lastIndex += 1;
       }
       if (positions.length > 0) {
         results.push({ ...enzyme, count: positions.length, positions });
@@ -60,6 +62,8 @@ export default function GeneBioinfoTab({ analysisData }) {
         <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 flex items-center gap-3 mb-6">
           <FaTools className="text-primary" /> {t("gene.tab_bioinfo") || "Công cụ Tin sinh học nâng cao"}
         </h2>
+
+        <SectionIntro name="bioinfo" className="-mt-3 mb-6" />
 
         {!analysisData ? (
           <div className="bg-amber-50 border border-amber-200 rounded-3xl p-8 md:p-12 text-center flex flex-col items-center justify-center my-4">
@@ -124,7 +128,7 @@ export default function GeneBioinfoTab({ analysisData }) {
                           <div>
                             <span className="font-bold text-gray-900 text-base block">{site.name}</span>
                             <span className="text-sm font-mono text-gray-600 font-semibold">
-                              {t("gd.bio_site")} <ColoredSequence sequence={site.site} />
+                              {t("gd.bio_site")} <ColoredSequence sequence={site.cut} />
                             </span>
                           </div>
                         </div>

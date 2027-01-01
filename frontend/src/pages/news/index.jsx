@@ -5,7 +5,8 @@ import PageHeader from "../../components/common/PageHeader";
 import NewsCard from "../../components/news/NewsCard";
 import useNews from "../../components/news/useNews";
 
-const TOPICS = ["all", "disease", "genetics", "farming", "processing", "other"];
+const SECTIONS = ["domestic", "research"];
+const TOPICS = ["all", "policy", "market", "disease", "genetics", "farming", "processing", "other"];
 const PAGE_SIZE = 12;
 const SEEN_KEY = "newsSeenIds";
 
@@ -20,7 +21,9 @@ const readSeen = () => {
 
 export default function News() {
   const { t, i18n } = useTranslation();
-  const { status, articles, updatedAt } = useNews();
+  const { status, articles: research, domestic, updatedAt } = useNews();
+  const [section, setSection] = useState("domestic");
+  const articles = section === "domestic" ? domestic : research;
   const [topic, setTopic] = useState("all");
   const [visible, setVisible] = useState(PAGE_SIZE);
   // Articles seen on earlier visits. Null on the first visit, when nothing is marked as new.
@@ -29,11 +32,11 @@ export default function News() {
   useEffect(() => {
     if (status !== "ready") return;
     try {
-      localStorage.setItem(SEEN_KEY, JSON.stringify(articles.map((article) => article.id)));
+      localStorage.setItem(SEEN_KEY, JSON.stringify([...domestic, ...research].map((article) => article.id)));
     } catch {
       // Storage is blocked: the page still works, without "new" badges.
     }
-  }, [status, articles]);
+  }, [status, domestic, research]);
 
   const isNew = (article) => seen !== null && !seen.has(article.id);
   const newCount = articles.filter(isNew).length;
@@ -57,6 +60,26 @@ export default function News() {
 
         {status === "ready" && (
           <>
+            <div role="group" aria-label={t("news.section")} className="flex gap-6 mb-6 border-b border-gray-200">
+              {SECTIONS.map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  aria-pressed={section === name}
+                  onClick={() => {
+                    setSection(name);
+                    setTopic("all");
+                    setVisible(PAGE_SIZE);
+                  }}
+                  className={`-mb-px border-b-2 pb-3 text-base font-bold transition-colors ${
+                    section === name ? "border-primary text-primary" : "border-transparent text-gray-600 hover:text-primary"
+                  }`}
+                >
+                  {t(`news.sections.${name}`)}
+                </button>
+              ))}
+            </div>
+
             <div role="group" aria-label={t("news.filter")} className="flex flex-wrap gap-2 mb-8">
               {topics.map((name) => (
                 <button
@@ -93,7 +116,7 @@ export default function News() {
                 </button>
               </div>
             )}
-            <p className="mt-10 text-sm text-gray-500">{t("news.source")}</p>
+            <p className="mt-10 text-sm text-gray-500">{t(section === "domestic" ? "news.domestic_source" : "news.source")}</p>
           </>
         )}
       </div>

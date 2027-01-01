@@ -9,6 +9,7 @@ import TermHelp from '../common/TermHelp';
 import { downloadCsv } from '../common/downloadCsv';
 import ColoredSequence, { NucleotideLegend, ColoredSequenceInput } from '../common/ColoredSequence';
 import { CMD2_FRAGMENT, GBSS1_FRAGMENT, SAMPLE_PRIMER_PAIRS } from '../../data/sampleSequences';
+import SectionIntro from '../common/SectionIntro';
 
 // Same limit as the server: longer templates take too long to scan.
 const MAX_TEMPLATE_LENGTH = 20000;
@@ -263,6 +264,8 @@ export default function PrimerTool({ initialSequence = '', targetGene = null, on
           </div>
         </div>
       </div>
+
+      <SectionIntro name="primer" className="" />
 
       {/* Mode Switcher Tabs */}
       <div className="flex bg-gray-100 p-1.5 rounded-2xl max-w-xl">

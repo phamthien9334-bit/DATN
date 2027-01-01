@@ -1,6 +1,9 @@
 import { motion } from "framer-motion";
 import { FaLeaf, FaSeedling, FaGlobeAmericas, FaChartLine, FaDna, FaHandHoldingHeart, FaRobot, FaDatabase, FaBookOpen, FaFileAlt } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
+import { partners } from "../../data/partners";
+
+const facultyUrl = partners.find((partner) => partner.id === "fat").url;
 
 export default function About() {
   const { t } = useTranslation();
@@ -33,6 +36,57 @@ export default function About() {
               {t("about.hero_desc")}
             </p>
           </motion.div>
+        </div>
+      </section>
+
+      {/* Faculty of Agricultural Technology, content from fat.uet.vnu.edu.vn */}
+      <section className="max-w-[1600px] mx-auto px-6 lg:px-8 py-14 border-b border-slate-200">
+        <div className="text-center max-w-3xl mx-auto mb-10">
+          <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3 leading-tight">{t("about.fat.title")}</h2>
+          <p className="text-gray-600 text-lg">{t("about.fat.subtitle")}</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {["who", "mission", "do"].map((key) => (
+            <div key={key} className="bg-white p-5 md:p-8 rounded-3xl border border-gray-100 border-l-4 border-l-primary shadow-xl shadow-gray-200/50">
+              <h3 className="text-xl font-bold text-gray-900 mb-3 uppercase">{t(`about.fat.${key}_title`)}</h3>
+              <p className="text-gray-600 text-base leading-relaxed">{t(`about.fat.${key}_desc`)}</p>
+            </div>
+          ))}
+        </div>
+
+        <h3 className="text-xl font-bold text-primary uppercase mt-10 mb-4">{t("about.fat.research_title")}</h3>
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[1, 2, 3, 4].map((n) => (
+            <li key={n} className="bg-primary/10 rounded-2xl px-5 py-6 text-lg font-bold text-gray-900">
+              {t(`about.fat.research${n}`)}
+            </li>
+          ))}
+        </ul>
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+          {["lab", "tech", "greenhouse", "field"].map((name) => (
+            <img
+              key={name}
+              loading="lazy"
+              decoding="async"
+              src={`/images/faculty/${name}.webp`}
+              alt={t(`about.fat.alt_${name}`)}
+              className="rounded-2xl shadow-lg object-cover aspect-[4/3] w-full"
+            />
+          ))}
+        </div>
+
+        <div className="text-center mt-10">
+          <p className="text-gray-700 text-lg mb-4">{t("about.fat.more_text")}</p>
+          <a
+            href={facultyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block bg-primary text-white font-bold px-8 py-3 rounded-full hover:opacity-90 transition-opacity"
+          >
+            {t("about.fat.more_link")}
+          </a>
         </div>
       </section>
 
@@ -315,7 +369,7 @@ export default function About() {
           </motion.div>
         </div>
       </section>
-      
+
     </div>
   );
 }

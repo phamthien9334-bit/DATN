@@ -9,6 +9,7 @@ import { downloadCsv } from '../common/downloadCsv';
 import TermHelp from '../common/TermHelp';
 import { ColoredSequenceInput, NucleotideLegend } from '../common/ColoredSequence';
 import { CMD2_FRAGMENT, GBSS1_FRAGMENT, GBSS1_PRIMER } from "../../data/sampleSequences";
+import SectionIntro from '../common/SectionIntro';
 
 export default function BlastTool({ initialSequence = '', onSelectGene, onSendToPrimer }) {
   const { t } = useTranslation();
@@ -122,6 +123,8 @@ export default function BlastTool({ initialSequence = '', onSelectGene, onSendTo
           </div>
         </div>
       </div>
+
+      <SectionIntro name="blast" className="" />
 
       {/* Main Grid Form */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">

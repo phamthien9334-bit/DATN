@@ -14,6 +14,6 @@ export const partners = [
     id: "fat",
     nameKey: "partners.fat",
     logo: fatLogo,
-    url: "https://www.facebook.com/UET.FAT",
+    url: "https://fat.uet.vnu.edu.vn/",
   },
 ];

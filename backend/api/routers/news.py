@@ -14,4 +14,8 @@ def latest_news(limit: int = Query(default=100, ge=1, le=100)):
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Chưa tải được tin mới. Vui lòng thử lại sau.",
         ) from error
-    return {"updated_at": data["updated_at"], "articles": data["articles"][:limit]}
+    return {
+        "updated_at": data["updated_at"],
+        "articles": data["articles"][:limit],
+        "domestic": data.get("domestic", [])[:limit],
+    }

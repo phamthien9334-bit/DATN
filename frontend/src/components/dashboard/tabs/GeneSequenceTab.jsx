@@ -7,6 +7,7 @@ import {
 } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
 import ColoredSequence, { NucleotideLegend } from '../../common/ColoredSequence';
+import SectionIntro from '../../common/SectionIntro';
 
 export default function GeneSequenceTab({
   gene,
@@ -65,6 +66,8 @@ export default function GeneSequenceTab({
             </div>
           )}
         </div>
+
+        <SectionIntro name="sequence" className="-mt-4 mb-6" />
 
         {/* Loading State */}
         {analysisLoading && (
@@ -164,6 +167,7 @@ export default function GeneSequenceTab({
                     </div>
                   );
                 })()}
+                <SectionIntro name={analysisData.type === 'DNA' ? 'gc' : 'pi'} className="" />
               </div>
 
               {/* Right Column: Composition */}
@@ -175,6 +179,7 @@ export default function GeneSequenceTab({
                     </h3>
                     <FaChartBar className="text-gray-500 text-xl" />
                   </div>
+                  <SectionIntro name="composition" />
                   
                   <div className="space-y-4 mb-6">
                     {analysisData.counts && Object.entries(analysisData.counts).sort((a,b) => b[1]-a[1]).map(([base, count]) => {
@@ -269,6 +274,7 @@ export default function GeneSequenceTab({
               </div>
               
               <div className="p-6">
+                <SectionIntro name="fasta" />
                 <NucleotideLegend />
                 <div className="bg-gray-50 rounded-2xl p-5 border border-gray-100 mt-3">
                   <div className={`custom-scrollbar font-mono text-sm text-gray-700 leading-relaxed tracking-wider select-all ${wrapFasta ? 'break-all whitespace-pre-wrap' : 'whitespace-pre overflow-x-auto pb-4'}`}>
@@ -290,6 +296,7 @@ export default function GeneSequenceTab({
                 <h3 className="font-bold text-gray-800 text-xl mb-3 flex items-center gap-2">
                   <FaMicroscope className="text-primary" /> {t("gene.seq_advanced.translation") || "Dịch mã (Protein Sequence)"}
                 </h3>
+                <SectionIntro name="translation" className="mb-3" />
                 <div className="bg-primary/5 rounded-3xl p-6 border border-primary/20 overflow-hidden shadow-inner">
                   <div className="max-h-48 overflow-y-auto custom-scrollbar pr-4">
                     <p className="text-primary font-mono text-sm md:text-base break-all tracking-wider leading-relaxed select-all">
@@ -303,7 +310,8 @@ export default function GeneSequenceTab({
             {/* Functional Domains */}
             <div className="flex flex-col lg:flex-row gap-6">
               <div className="w-full lg:w-1/2 bg-white rounded-3xl p-6 md:p-8 border border-gray-100 shadow-sm flex flex-col">
-                <h3 className="font-bold text-gray-800 text-lg mb-4 shrink-0">{t("gene.seq_domains") || "Miền chức năng protein (InterPro / UniProt)"}</h3>
+                <h3 className="font-bold text-gray-800 text-lg mb-4 shrink-0">{t("gene.seq_domains") || "Miền chức năng protein"}</h3>
+                <SectionIntro name="domains" className="mb-4 shrink-0" />
                 {domainsLoading ? (
                   <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100 border-dashed text-center flex flex-col items-center justify-center flex-1">
                     <FaSpinner className="animate-spin text-3xl text-primary/50 mb-3" />
@@ -338,6 +346,7 @@ export default function GeneSequenceTab({
               {/* Metadata Context */}
               <div className="w-full lg:w-1/2 bg-white rounded-3xl p-6 md:p-8 border border-gray-100 shadow-sm">
                 <h3 className="font-bold text-gray-800 text-lg mb-4">{t("gene.seq_meta") || "Thông tin nguồn giải trình tự"}</h3>
+                <SectionIntro name="metadata" />
                 <div className="bg-primary/5 border border-primary/20 rounded-2xl p-4 flex gap-3 mb-6">
                   <FaInfoCircle className="text-primary text-xl shrink-0 mt-0.5" />
                   <div>

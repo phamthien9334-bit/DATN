@@ -42,6 +42,42 @@ class ParseTests(unittest.TestCase):
         self.assertEqual([a["id"] for a in articles], ["MED:N", "MED:J"])
 
 
+def item(title, domain="vov.vn", outlet="VOV", date="Thu, 24 Dec 2026 20:00:00 GMT"):
+    return (f'<item><title>{title} - {outlet}</title><link>https://news.google.com/{len(title)}</link>'
+            f'<pubDate>{date}</pubDate><source url="https://{domain}">{outlet}</source></item>')
+
+
+class DomesticTests(unittest.TestCase):
+    def test_only_cassava_sector_news_from_trusted_outlets_is_kept(self):
+        feed = "<rss><channel>" + "".join((
+            item("Quyết định phê duyệt đề án ngành sắn"),
+            item("Giá khoai mì tăng", domain="kinhte.congthuong.vn"),
+            item("Giá sắn hôm nay", domain="vietnam.vn"),
+            item("Giá sắn dây tăng"),
+            item("Giá khoáng sản tăng"),
+            item("Người tiểu đường ăn khoai mì"),
+        )) + "</channel></rss>"
+        articles = news_service.parse_domestic([feed, feed])
+        self.assertEqual(
+            sorted((a["title"], a["topic"]) for a in articles),
+            [("Giá khoai mì tăng", "market"), ("Quyết định phê duyệt đề án ngành sắn", "policy")],
+        )
+        self.assertEqual(articles[0]["published"], "2026-12-25")  # Vietnam time
+
+
+class MergeTests(unittest.TestCase):
+    def test_earlier_articles_are_kept_until_they_expire(self):
+        def article(title, published):
+            return {"title": title, "published": published}
+
+        today = news_service.date.today().isoformat()
+        merged = news_service._merge_domestic(
+            [article("Giá sắn", today)],
+            [article("Giá sắn!", today), article("Đề án sắn", today), article("Tin cũ", "2000-01-01")],
+        )
+        self.assertEqual([a["title"] for a in merged], ["Giá sắn", "Đề án sắn"])
+
+
 class RefreshTests(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
@@ -49,6 +85,7 @@ class RefreshTests(unittest.TestCase):
         for patcher in (
             patch.object(news_service, "CACHE_PATH", os.path.join(folder.name, "news.json")),
             patch.dict(news_service._state, {"data": None, "retry_at": 0.0}),
+            patch.object(news_service, "_download_domestic", return_value=([], True)),
         ):
             patcher.start()
             self.addCleanup(patcher.stop)

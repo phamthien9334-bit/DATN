@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { FaSpinner, FaExclamationCircle, FaExternalLinkAlt, FaCopy, FaDownload } from 'react-icons/fa';
 import ExpressionPanel from '../../common/ExpressionPanel';
 import { downloadCsv } from '../../common/downloadCsv';
+import SectionIntro, { IntroText } from '../../common/SectionIntro';
 
 const ENSEMBL_SPECIES = {
   'Arabidopsis thaliana': 'Arabidopsis_thaliana',
@@ -174,7 +175,7 @@ export default function GeneReportTab({ gene }) {
 
   return (
     <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.22 }} className="w-full">
-      <Section id="gene-summary" title={t('gene_report.summary_title')}>
+      <Section id="gene-summary" title={t('gene_report.summary_title')} hint={<IntroText name="summary" />}>
         <dl>
           {annotation && <Row label={t('gene_report.locus_id')}><span className="font-mono font-semibold">{annotation.gene_id}</span></Row>}
           <Row label={t('gene_report.ncbi_id')}>
@@ -239,6 +240,7 @@ export default function GeneReportTab({ gene }) {
             action={<button onClick={exportAnnotation} className="px-4 py-2 rounded-full bg-green-50 text-primary-dark text-sm font-semibold border border-green-100 flex items-center gap-2"><FaDownload /> {t('gene_report.export_annotation')}</button>}
           >
             <h4 className="text-sm font-bold text-gray-700 mb-2">{t('gene_report.pfam')}</h4>
+            <SectionIntro name="pfam" className="mb-3 max-w-3xl" />
             {annotation.pfam.length ? (
               <div className="flex flex-wrap gap-2 mb-6">
                 {annotation.pfam.map((p) => (
@@ -248,6 +250,7 @@ export default function GeneReportTab({ gene }) {
             ) : <p className="text-sm text-gray-500 mb-6">{t('gene_report.none')}</p>}
 
             <h4 className="text-sm font-bold text-gray-700 mb-2">{t('gene_report.interpro')}</h4>
+            <SectionIntro name="interpro" className="mb-3 max-w-3xl" />
             {annotation.interpro.length ? (
               <ul className="mb-6 space-y-1.5 text-sm">
                 {annotation.interpro.map((i) => (
@@ -260,6 +263,7 @@ export default function GeneReportTab({ gene }) {
             ) : <p className="text-sm text-gray-500 mb-6">{t('gene_report.none')}</p>}
 
             <h4 className="text-sm font-bold text-gray-700 mb-2">{t('gene_report.go')}</h4>
+            <SectionIntro name="go" className="mb-3 max-w-3xl" />
             {Object.keys(annotation.go).length ? (
               <div className="grid gap-4 md:grid-cols-3">
                 {Object.entries(annotation.go).map(([domain, terms]) => (
@@ -312,6 +316,7 @@ export default function GeneReportTab({ gene }) {
             <Section
               id="gene-protein"
               title={t('gene_report.protein_title')}
+              hint={<IntroText name="protein" />}
               action={
                 <div className="flex gap-2">
                   <button onClick={copyFasta} className="px-4 py-2 rounded-full bg-gray-50 text-gray-700 text-sm font-semibold border border-gray-200 flex items-center gap-2"><FaCopy /> {copied ? t('gene_report.copied') : t('gene_report.copy')}</button>

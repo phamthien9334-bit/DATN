@@ -2,6 +2,7 @@ import React, { lazy, Suspense } from 'react';
 import { motion } from 'framer-motion';
 import { FaMapMarkerAlt, FaDna, FaSpinner } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
+import SectionIntro from '../../common/SectionIntro';
 
 const IgvBrowser = lazy(() => import('../IgvBrowser'));
 
@@ -32,9 +33,10 @@ export default function GeneBrowserTab({ gene, analysisData, analysisLoading }) 
       className="w-full"
     >
       <div className="bg-white border border-gray-100 rounded-3xl p-6 md:p-8 shadow-sm mb-6">
-        <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 flex items-center gap-3 mb-8">
+        <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 flex items-center gap-3 mb-3">
           <FaMapMarkerAlt className="text-primary" /> {t("gene.genome_title") || "Trình duyệt Gen & Bản đồ Nhiễm sắc thể"}
         </h2>
+        <SectionIntro name="browser" className="mb-8" />
 
         {analysisLoading ? (
           <div className="flex flex-col items-center justify-center py-20 text-gray-500">

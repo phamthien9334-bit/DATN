@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { FaArrowRightLong, FaArrowUpRightFromSquare, FaPause, FaPlay } from "react-icons/fa6";
 import useNews from "../../components/news/useNews";
+import { officialDocuments } from "../../data/officialDocuments";
+import { linkedOrganizations } from "../../data/linkedOrganizations";
 import { cassavaDiseases as viDiseases } from "../../data/cassavaDiseases";
 import { cassavaDiseases as enDiseases } from "../../data/cassavaDiseases_en";
 
@@ -23,30 +25,33 @@ const TOPIC_IMAGES = {
   ],
 };
 
-// Disease page ids with a photo, matched against the English article title.
+// Disease page ids with a photo, matched against the article title in English or Vietnamese.
 const PEST_PHOTOS = [
-  [/whitefl|bemisia|aleyrod/i, 14],
-  [/mealybug|phenacoccus/i, 12],
-  [/mosaic|\bcmd\b|begomovir/i, 1],
+  [/whitefl|bemisia|aleyrod|bọ phấn/i, 14],
+  [/mealybug|phenacoccus|rệp sáp/i, 12],
+  [/mosaic|\bcmd\b|begomovir|khảm lá/i, 1],
   [/brown streak|\bcbsd\b/i, 2],
-  [/witches|phytoplasma/i, 3],
+  [/witches|phytoplasma|chổi rồng/i, 3],
   [/bacterial blight|xanthomonas|\bcbb\b/i, 4],
   [/brown leaf spot|cercospor/i, 5],
   [/anthracnose|colletotrichum/i, 7],
   [/root rot|phytophthora|fusarium/i, 8],
-  [/\bmites?\b|tetranychus|mononychellus/i, 13],
+  [/\bmites?\b|tetranychus|mononychellus|nhện/i, 13],
   [/thrips/i, 15],
   [/hornworm|erinnyis/i, 16],
 ];
-const PEST_FALLBACK = [1, 2, 4, 7, 8];
+// Policy, market and processing news has no photo of its own.
+const FIELD_IMAGES = [...TOPIC_IMAGES.farming, ...TOPIC_IMAGES.genetics];
 const pestImage = (id) => ({ src: `/images/diseases/disease-${String(id).padStart(2, "0")}.webp`, disease: id });
 
 const imageFor = (article, index) => {
   if (article.topic === "disease") {
     const match = PEST_PHOTOS.find(([pattern]) => pattern.test(article.title));
-    return pestImage(match ? match[1] : PEST_FALLBACK[index % PEST_FALLBACK.length]);
+    if (match) return pestImage(match[1]);
+    // A headline that names no pest gets a field photo, not a guessed disease.
+    return FIELD_IMAGES[index % FIELD_IMAGES.length];
   }
-  const images = TOPIC_IMAGES[article.topic];
+  const images = TOPIC_IMAGES[article.topic] ?? FIELD_IMAGES;
   return images[index % images.length];
 };
 
@@ -72,15 +77,38 @@ const GALLERY = [
 const formatDate = (value, language) =>
   new Date(`${value}T00:00:00`).toLocaleDateString(language === "en" ? "en-GB" : "vi-VN");
 
-// Newest articles on the topics growers care about most, each with a picture.
-const pickFeatured = (articles) => {
+// Several outlets often report the same event. The home page shows it once:
+// two headlines count as one story when most words of the shorter one match.
+const words = (title) => new Set(title.toLowerCase().match(/[\p{L}\p{N}]+/gu));
+const onePerStory = (articles) => {
+  const kept = [];
+  for (const article of articles) {
+    const own = words(article.title);
+    const repeated = kept.some((other) => {
+      const shared = [...own].filter((word) => other.words.has(word)).length;
+      return shared / Math.min(own.size, other.words.size) >= 0.6;
+    });
+    if (!repeated) kept.push({ article, words: own });
+  }
+  return kept.map((entry) => entry.article);
+};
+
+// Takes articles in order, but no more than two on the same topic.
+const mixTopics = (articles, count) => {
   const used = {};
   return articles
-    .filter((article) => article.topic === "disease" || TOPIC_IMAGES[article.topic])
-    .slice(0, FEATURED_COUNT)
+    .filter((article) => (used[article.topic] = (used[article.topic] ?? 0) + 1) <= 2)
+    .slice(0, count);
+};
+
+// Newest articles, each with a picture.
+const pickFeatured = (articles) => {
+  const used = {};
+  return mixTopics(articles, FEATURED_COUNT)
     .map((article) => {
-      const index = used[article.topic] ?? 0;
-      used[article.topic] = index + 1;
+      const pool = article.topic === "disease" || article.topic === "farming" ? article.topic : "field";
+      const index = used[pool] ?? 0;
+      used[pool] = index + 1;
       return { ...article, image: imageFor(article, index) };
     });
 };
@@ -111,7 +139,7 @@ function Ticker({ articles }) {
             target="_blank"
             rel="noopener noreferrer"
             tabIndex={hidden ? -1 : undefined}
-            lang="en"
+            lang="vi"
             className="font-semibold text-gray-800 hover:text-primary hover:underline"
           >
             {article.title}
@@ -181,10 +209,10 @@ function Featured({ articles }) {
             <>
               <p className="text-sm font-semibold text-[#E9C46A]">
                 {t(`news.topics.${current.topic}`)} · <time dateTime={current.published}>{formatDate(current.published, i18n.language)}</time>
-                {current.preprint && <> · {t("news.preprint")}</>}
+                {" "}· {current.journal}
               </p>
               <a href={current.url} target="_blank" rel="noopener noreferrer" className="group mt-2 block">
-                <h3 lang="en" className="line-clamp-3 text-xl font-bold leading-snug group-hover:underline md:text-2xl">{current.title}</h3>
+                <h3 lang="vi" className="line-clamp-3 text-xl font-bold leading-snug group-hover:underline md:text-2xl">{current.title}</h3>
                 <span className="mt-3 inline-flex items-center gap-2 text-sm font-bold">
                   {t("news.read")} <FaArrowUpRightFromSquare aria-hidden="true" />
                 </span>
@@ -211,7 +239,7 @@ function Featured({ articles }) {
                   index === active ? "bg-primary text-white" : "text-gray-800 hover:bg-green-50"
                 }`}
               >
-                <span lang="en" className="line-clamp-2 text-sm font-semibold leading-snug">{article.title}</span>
+                <span lang="vi" className="line-clamp-2 text-sm font-semibold leading-snug">{article.title}</span>
               </button>
             </li>
           ))}
@@ -224,10 +252,9 @@ function Featured({ articles }) {
 /** First screen of the home page, laid out like a news portal. `search` is the site search form. */
 export default function NewsPortal({ search }) {
   const { t, i18n } = useTranslation();
-  const { articles } = useNews();
+  const { domestic } = useNews();
+  const articles = onePerStory(domestic);
   const featured = pickFeatured(articles);
-  const featuredIds = new Set(featured.map((article) => article.id));
-  const others = articles.filter((article) => !featuredIds.has(article.id)).slice(0, 4);
 
   return (
     <div className="mx-auto max-w-[1600px] px-4 pt-32 lg:px-8">
@@ -255,24 +282,47 @@ export default function NewsPortal({ search }) {
         </div>
 
         <aside className="order-4 min-w-0 space-y-8">
-          {others.length > 0 && (
-            <section aria-labelledby="other-news-heading">
-              <BlockTitle id="other-news-heading" to="/tin-moi" linkLabel={t("news.view_all")}>{t("news.others")}</BlockTitle>
-              <p className="mt-3 text-xs text-gray-600">{t("news.original_note")}</p>
-              <ul className="divide-y divide-dashed divide-gray-300">
-                {others.map((article) => (
-                  <li key={article.id} className="py-3">
-                    <a href={article.url} target="_blank" rel="noopener noreferrer" className="group block">
-                      <span lang="en" className="line-clamp-2 text-sm font-semibold leading-snug text-gray-900 group-hover:text-primary group-hover:underline">{article.title}</span>
-                      <span className="mt-1 block text-xs text-gray-600">
-                        <time dateTime={article.published}>{formatDate(article.published, i18n.language)}</time> · {t(`news.topics.${article.topic}`)}
-                      </span>
+          <section aria-labelledby="linked-orgs-heading">
+            <BlockTitle id="linked-orgs-heading">{t("linked_orgs.title")}</BlockTitle>
+            <p className="mt-3 text-xs text-gray-600">{t("linked_orgs.subheading")}</p>
+            <ul className="mt-3 space-y-2.5">
+              {linkedOrganizations.map((org) => (
+                <li key={org.id}>
+                  <a
+                    href={org.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center gap-4 rounded-xl border border-slate-200/90 bg-white p-3 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-md"
+                  >
+                    {/* The name is written beside it, so the logo is decorative. */}
+                    <img src={org.logo} alt="" className="h-14 w-20 shrink-0 object-contain" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-bold leading-snug text-gray-900 group-hover:text-primary">{t(`linked_orgs.${org.id}.name`)}</span>
+                      <span className="mt-0.5 block text-xs leading-snug text-gray-600">{t(`linked_orgs.${org.id}.role`)}</span>
+                    </span>
+                    <FaArrowUpRightFromSquare aria-hidden="true" className="h-3 w-3 shrink-0 text-gray-400 group-hover:text-primary" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section aria-labelledby="documents-heading">
+            <BlockTitle id="documents-heading">{t("news.documents")}</BlockTitle>
+            <ul className="divide-y divide-dashed divide-gray-300">
+              {officialDocuments.map((doc) => {
+                const text = doc[i18n.language === "en" ? "en" : "vi"];
+                return (
+                  <li key={doc.url} className="py-3">
+                    <a href={doc.url} target="_blank" rel="noopener noreferrer" className="group block">
+                      <span className="block text-sm font-semibold leading-snug text-gray-900 group-hover:text-primary group-hover:underline">{text.title}</span>
+                      <span className="mt-1 block text-xs text-gray-600">{doc.number} · {text.date}</span>
                     </a>
                   </li>
-                ))}
-              </ul>
-            </section>
-          )}
+                );
+              })}
+            </ul>
+          </section>
 
           <section aria-labelledby="gallery-heading">
             <BlockTitle id="gallery-heading" to="/giong-cay" linkLabel={t("home.gallery_link")}>{t("home.gallery_title")}</BlockTitle>

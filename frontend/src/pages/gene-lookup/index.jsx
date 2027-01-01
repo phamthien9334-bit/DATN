@@ -19,6 +19,7 @@ import AnimatedPage from '../../components/common/AnimatedPage';
 import StatTiles from '../../components/common/StatTiles';
 import ExpressionPanel from '../../components/common/ExpressionPanel';
 import { isManesId, lookupExpression } from '../../components/common/expressionApi';
+import SectionIntro from '../../components/common/SectionIntro';
 
 // Size of the local cassava gene database browsed by /api/genes/all (Manihot esculenta v8).
 const TOTAL_GENES = 36299;
@@ -471,6 +472,10 @@ export default function GeneLookup() {
                 </button>
               </div>
 
+              {mode === 'search' && !isExploreMode && (
+                <SectionIntro name="search" className="w-full max-w-4xl mb-4 z-10" />
+              )}
+
               {/* Search Form */}
               {mode === 'search' && !isExploreMode && (
                 <form onSubmit={onSearchSubmit} className="w-full max-w-4xl relative group z-10">
@@ -569,6 +574,7 @@ export default function GeneLookup() {
               {/* Analyze Upload Form */}
               {mode === 'analyze' && (
                 <div className="w-full max-w-4xl flex flex-col items-center">
+                  <SectionIntro name="analyze" className="mb-4" />
                   <div 
                     onClick={() => fileInputRef.current?.click()}
                     className="w-full bg-white border-2 border-dashed border-primary/40 rounded-3xl p-6 md:p-12 flex flex-col items-center justify-center cursor-pointer hover:bg-primary/5 hover:border-primary transition-all shadow-xl shadow-gray-200/50 group"
@@ -745,6 +751,8 @@ export default function GeneLookup() {
                   </div>
                 </div>
                 
+                {isExploreMode && <SectionIntro name="explore" className="mb-6 max-w-4xl" />}
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {results.map((gene, idx) => (
                     <motion.div 

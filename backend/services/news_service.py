@@ -1,4 +1,4 @@
-"""Latest cassava research, read from the open Europe PMC index."""
+"""Latest cassava news: research from Europe PMC, Vietnamese news from Google News."""
 
 import html
 import json
@@ -7,7 +7,11 @@ import os
 import re
 import threading
 import time
-from datetime import date, timedelta
+import unicodedata
+from datetime import date, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from urllib.parse import urlparse
+from xml.etree import ElementTree
 
 import requests
 
@@ -34,6 +38,31 @@ _TOPICS = (
     ("farming", r"farm|propagation|seed system|yield|soil|cultivat|cropping|agronom|variet|drought|climat|fertili|harvest|smallholder|photosynth|field|weed|irrigat"),
 )
 _NOTICE = re.compile(r"^(correction|corrigendum|erratum|retraction|retracted|expression of concern)\b", re.I)
+
+DOMESTIC_URL = "https://news.google.com/rss/search"
+_DOMESTIC_QUERIES = (
+    '"cây sắn" OR "ngành sắn" OR "tinh bột sắn" OR "khoai mì" when:1y',
+    '"xuất khẩu sắn" OR "giá sắn" OR "khảm lá sắn" OR "giống sắn" OR "vùng nguyên liệu sắn" when:1y',
+)
+# Government portals and licensed newspapers. Anything else is left out.
+TRUSTED_DOMAINS = (
+    "gov.vn", "chinhphu.vn", "dangcongsan.vn", "nhandan.vn", "vietnamplus.vn", "vov.vn", "vtv.vn",
+    "nongnghiepmoitruong.vn", "congthuong.vn", "tapchicongthuong.vn", "vjst.vn", "vneconomy.vn",
+    "baodautu.vn", "vnexpress.net", "tuoitre.vn", "thanhnien.vn", "sggp.org.vn", "dantri.com.vn",
+    "laodong.vn", "danviet.vn", "tienphong.vn", "daidoanket.vn", "baophapluat.vn", "suckhoedoisong.vn",
+    "giaoduc.net.vn", "luatvietnam.vn", "baotayninh.vn", "baosonla.vn", "baothanhhoa.vn",
+    "baonghean.vn", "baoquangtri.vn",
+)
+_CASSAVA_VI = re.compile(r"khoai mì|\bsắn\b(?! dây)")
+_OFF_TOPIC_VI = re.compile(r"tiểu đường|ngộ độc|giảm cân|món ngon|cách nấu|bánh")
+# A title that matches none of these is not sector news and is dropped.
+_DOMESTIC_TOPICS = (
+    ("policy", r"quyết định|thông tư|nghị định|nghị quyết|quy chuẩn|tiêu chuẩn|quy định|đề án|chính sách|chiến lược|kế hoạch|quy hoạch|định hướng|đến năm 20\d\d|đến 20\d\d|chỉ tiêu"),
+    ("disease", r"khảm|bệnh|rệp|sâu |dịch hại|chổi rồng"),
+    ("market", r"giá|xuất khẩu|nhập khẩu|thị trường|usd|thu mua|kim ngạch|tỷ đồng"),
+    ("processing", r"chế biến|nhà máy|tinh bột|ethanol|nhiên liệu"),
+    ("farming", r"trồng|giống|năng suất|vụ |vùng nguyên liệu|canh tác|thu hoạch|diện tích|nông dân"),
+)
 
 _lock = threading.Lock()
 _refreshing = threading.Lock()
@@ -118,6 +147,74 @@ def _download() -> list:
     return articles
 
 
+def parse_domestic(feeds: list) -> list:
+    """Sector news about cassava from trusted Vietnamese outlets, newest first."""
+    by_title = {}
+    for feed in feeds:
+        for item in ElementTree.fromstring(feed).iter("item"):
+            source = item.find("source")
+            link, published = item.findtext("link"), item.findtext("pubDate")
+            if source is None or not link or not published:
+                continue
+            host = (urlparse(source.get("url", "")).hostname or "").removeprefix("www.")
+            if not any(host == domain or host.endswith(f".{domain}") for domain in TRUSTED_DOMAINS):
+                continue
+            outlet = (source.text or host).strip()
+            title = unicodedata.normalize("NFC", item.findtext("title", "")).removesuffix(f" - {outlet}").strip()
+            lowered = title.lower()
+            if not _CASSAVA_VI.search(lowered) or _OFF_TOPIC_VI.search(lowered):
+                continue
+            topic = next((name for name, pattern in _DOMESTIC_TOPICS if re.search(pattern, lowered)), None)
+            if topic is None:
+                continue
+            day = parsedate_to_datetime(published).astimezone(timezone(timedelta(hours=7))).date()
+            by_title[re.sub(r"\W+", "", lowered)] = {
+                "id": item.findtext("guid") or link,
+                "title": title,
+                "journal": outlet,
+                "published": day.isoformat(),
+                "topic": topic,
+                "lang": "vi",
+                "url": link,
+            }
+    return sorted(by_title.values(), key=lambda article: article["published"], reverse=True)[:MAX_ARTICLES]
+
+
+def _download_domestic() -> tuple[list, bool]:
+    """Return the articles and whether every search answered."""
+    feeds, failure = [], None
+    for query in _DOMESTIC_QUERIES:
+        try:
+            response = requests.get(
+                DOMESTIC_URL,
+                params={"q": query, "hl": "vi", "gl": "VN", "ceid": "VN:vi"},
+                headers={"User-Agent": "Mozilla/5.0 (compatible; NewsReader/1.0)"},
+                timeout=REQUEST_TIMEOUT,
+            )
+            response.raise_for_status()
+            feeds.append(response.content)
+        except requests.RequestException as error:
+            failure = error
+            logger.warning("A domestic news search failed: %s", type(error).__name__)
+    if not feeds:
+        raise failure
+    articles = parse_domestic(feeds)
+    if not articles:
+        raise ValueError("Google News returned no trusted articles")
+    return articles, failure is None
+
+
+def _merge_domestic(new: list, old: list) -> list:
+    """Keep earlier articles: a search may fail or no longer list them."""
+    cutoff = (date.today() - timedelta(days=LOOKBACK_DAYS)).isoformat()
+    by_title = {
+        re.sub(r"\W+", "", article["title"].lower()): article
+        for article in old + new
+        if article["published"] >= cutoff
+    }
+    return sorted(by_title.values(), key=lambda article: article["published"], reverse=True)[:MAX_ARTICLES]
+
+
 def _read_saved() -> dict | None:
     try:
         with open(CACHE_PATH, encoding="utf-8") as file:
@@ -139,7 +236,10 @@ def _save(data: dict) -> None:
 
 
 def _is_fresh(data: dict | None) -> bool:
-    return bool(data) and time.time() - data["updated_at"] < REFRESH_SECONDS
+    if not data or "domestic" not in data:
+        return False
+    limit = RETRY_SECONDS if data.get("partial") else REFRESH_SECONDS
+    return time.time() - data["updated_at"] < limit
 
 
 def _refresh() -> None:
@@ -149,6 +249,18 @@ def _refresh() -> None:
         logger.warning("Research news refresh failed: %s: %s", type(error).__name__, error)
         _state["retry_at"] = time.time() + RETRY_SECONDS
         return
+    previous = (_state["data"] or {}).get("domestic", [])
+    try:
+        articles, complete = _download_domestic()
+        data["domestic"] = _merge_domestic(articles, previous)
+        if not complete:
+            data["partial"] = True
+    except (requests.RequestException, ValueError, ElementTree.ParseError) as error:
+        logger.warning("Domestic news refresh failed: %s: %s", type(error).__name__, error)
+        if previous:
+            data["domestic"], data["partial"] = previous, True
+        else:
+            _state["retry_at"] = time.time() + RETRY_SECONDS
     _state["data"] = data
     _save(data)
 

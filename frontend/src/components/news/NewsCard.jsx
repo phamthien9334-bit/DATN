@@ -6,6 +6,8 @@ const TOPIC_STYLES = {
   genetics: "bg-teal-50 text-teal-800",
   processing: "bg-amber-50 text-amber-800",
   farming: "bg-green-50 text-green-800",
+  policy: "bg-indigo-50 text-indigo-800",
+  market: "bg-sky-50 text-sky-800",
   other: "bg-gray-100 text-gray-700",
 };
 
@@ -23,10 +25,10 @@ export default function NewsCard({ article, isNew = false }) {
         {article.preprint && <span className="px-2.5 py-1 rounded-full bg-gray-100 text-gray-700">{t("news.preprint")}</span>}
         {article.open_access && <span className="px-2.5 py-1 rounded-full bg-gray-100 text-gray-700">{t("news.open_access")}</span>}
       </div>
-      <h3 lang="en" className="mt-4 text-lg font-bold text-gray-900 leading-snug">{article.title}</h3>
+      <h3 lang={article.lang ?? "en"} className="mt-4 text-lg font-bold text-gray-900 leading-snug">{article.title}</h3>
       <p className="mt-2 text-sm text-gray-500">
         <time dateTime={article.published}>{date}</time>
-        {article.journal && <> · <span lang="en">{article.journal}</span></>}
+        {article.journal && <> · <span lang={article.lang ?? "en"}>{article.journal}</span></>}
       </p>
       {article.summary && <p lang="en" className="mt-3 text-gray-600 leading-relaxed line-clamp-4 text-justify">{article.summary}</p>}
       <a

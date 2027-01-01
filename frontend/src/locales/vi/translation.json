@@ -3,6 +3,30 @@
     "agi": "Viện Di truyền Nông nghiệp",
     "fat": "Khoa Công nghệ Nông nghiệp"
   },
+  "linked_orgs": {
+    "title": "Tổ chức liên kết hữu ích",
+    "subheading": "Nguồn thông tin chính thức về chính sách, kỹ thuật, nghiên cứu và đào tạo nông nghiệp.",
+    "most": {
+      "name": "Bộ Khoa học và Công nghệ",
+      "role": "Chính sách khoa học, công nghệ và đổi mới sáng tạo"
+    },
+    "mae": {
+      "name": "Bộ Nông nghiệp và Môi trường",
+      "role": "Quản lý nhà nước và quy chuẩn ngành"
+    },
+    "naec": {
+      "name": "Trung tâm Khuyến nông Quốc gia",
+      "role": "Mô hình sản xuất và chuyển giao kỹ thuật"
+    },
+    "vaas": {
+      "name": "Viện Khoa học Nông nghiệp Việt Nam",
+      "role": "Nghiên cứu khoa học và giống cây trồng"
+    },
+    "vnua": {
+      "name": "Học viện Nông nghiệp Việt Nam",
+      "role": "Đào tạo và phát triển nhân lực"
+    }
+  },
   "nav": {
     "documents": "Tài liệu",
     "news": "Tin mới",
@@ -161,7 +185,28 @@
     "grid3_title": "Thư viện",
     "grid3_desc": "Giống sắn, bệnh hại và tài liệu khoa học có thể tìm kiếm.",
     "grid4_title": "Tài liệu khoa học",
-    "grid4_desc": "Tìm toàn văn trong các bài báo đã thu thập và trích dẫn đúng trang."
+    "grid4_desc": "Tìm toàn văn trong các bài báo đã thu thập và trích dẫn đúng trang.",
+    "fat": {
+      "title": "Khoa Công nghệ Nông nghiệp",
+      "subtitle": "Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội",
+      "who_title": "Chúng tôi là ai",
+      "who_desc": "Khoa Công nghệ Nông nghiệp là đơn vị đào tạo đại học và sau đại học của Trường Đại học Công nghệ, đồng thời là cầu nối giữa Đại học Quốc gia Hà Nội với các viện, trường và bộ, ngành trong lĩnh vực nông nghiệp.",
+      "mission_title": "Sứ mạng",
+      "mission_desc": "Đào tạo nguồn nhân lực công nghệ chất lượng cao, trình độ cao. Nghiên cứu phát triển và ứng dụng khoa học công nghệ tiên tiến trong lĩnh vực nông nghiệp.",
+      "do_title": "Chúng tôi làm gì",
+      "do_desc": "Đào tạo hai ngành Công nghệ Nông nghiệp và Công nghệ Sinh học theo nguyên tắc học bằng làm, kết hợp đào tạo với nghiên cứu.",
+      "research_title": "Một số hướng nghiên cứu",
+      "research1": "Công nghệ nano sinh học trong nông nghiệp",
+      "research2": "Nông nghiệp số",
+      "research3": "Công nghệ sinh học và vi sinh",
+      "research4": "Tin sinh học trong nông nghiệp",
+      "alt_lab": "Sinh viên làm thí nghiệm trong phòng thí nghiệm",
+      "alt_tech": "Sinh viên lắp ráp thiết bị công nghệ",
+      "alt_greenhouse": "Nhà lưới công nghệ nông nghiệp",
+      "alt_field": "Sinh viên đi thực tế tại khu nhà lưới",
+      "more_text": "Bạn muốn biết thêm về khoa?",
+      "more_link": "Truy cập trang chính của Khoa Công nghệ Nông nghiệp"
+    }
   },
   "contact": {
     "badge": "Kết nối với chúng tôi",
@@ -323,7 +368,7 @@
     "seq_copy": "Sao chép",
     "seq_download": "Tải tệp",
     "seq_has_seq": "Đã có trình tự",
-    "seq_domains": "Vùng chức năng (Domains)",
+    "seq_domains": "Miền chức năng protein",
     "seq_no_domains": "Không có dữ liệu về vùng chức năng protein.",
     "seq_meta": "Siêu dữ liệu & Ngữ cảnh",
     "seq_provider": "Chú thích của nhà cung cấp",
@@ -513,7 +558,8 @@
     "image_library": "Xem trong thư viện tài liệu"
   },
   "botchat": {
-    "bot_tooltip": "Trợ lý AI Cassava"
+    "bot_tooltip": "Trợ lý AI Cassava",
+    "chat_now": "Chat ngay"
   },
   "terms": {
     "title": "Điều khoản sử dụng",
@@ -668,7 +714,7 @@
     "sample_short": "Đoạn exon 240bp",
     "btn_clear": "Xóa toàn bộ",
     "btn_run_design": "Phân tích và thiết kế mồi ngay",
-    "btn_running_design": "Đang phân tích thuật toán Primer3...",
+    "btn_running_design": "Đang tìm và chấm điểm các cặp mồi...",
     "params_title": "Thông số kỹ thuật mồi",
     "param_product_size": "Kích thước sản phẩm PCR (Product Size, bp)",
     "param_primer_size": "Độ dài mồi (Primer Size, bp)",
@@ -739,7 +785,7 @@
     "tab_3d": "Cấu trúc 3D (AlphaFold)",
     "af_title": "Dự đoán cấu trúc không gian 3D Protein (AlphaFold AI)",
     "af_model": "Mô hình 3D cho {{gene}}",
-    "af_desc": "Mô hình cấu trúc 3 chiều của chuỗi polypeptide được dự đoán với độ chính xác cấp độ nguyên tử bởi hệ thống trí tuệ nhân tạo AlphaFold (Google DeepMind hợp tác cùng EMBL-EBI). Hỗ trợ quan sát vùng cấu trúc thứ cấp (Alpha Helix, Beta Sheet) và vị trí gắn cơ chất.",
+    "af_desc": "Protein gấp lại thành hình ba chiều và hình dạng đó quyết định nó làm được gì. AlphaFold là mô hình trí tuệ nhân tạo dự đoán hình dạng này từ chuỗi axit amin. Dùng để xem vùng nào có cấu trúc chắc chắn, vùng nào linh động và đột biến nằm ở đâu. Đây là dự đoán, không phải cấu trúc đo bằng thực nghiệm. Nút bên dưới tìm gen này trên AlphaFold DB, không phải gen nào cũng có mô hình.",
     "af_open": "Mở trình tương tác 3D trên AlphaFold DB",
     "af_uniprot": "Xem cấu trúc trên UniProt",
     "af_tertiary": "Cấu trúc bậc ba (Tertiary Structure)",
@@ -750,10 +796,10 @@
     "bio_nuc": "Chỉ áp dụng cho trình tự Nucleotide (DNA/RNA)",
     "bio_nuc_desc": "Phân tích Codon Usage và vị trí cắt Enzyme chỉ áp dụng cho chuỗi nucleic acid, không áp dụng trực tiếp cho chuỗi peptide/protein.",
     "bio_codon": "Phân bố tần suất bộ ba mã hóa (Codon Usage Bias)",
-    "bio_codon_desc": "Tần suất xuất hiện của các triplet mã hóa nucleotide trong gen, hữu ích cho thiết kế biểu hiện gen tái tổ hợp trên cây sắn.",
+    "bio_codon_desc": "Codon là bộ ba nucleotide quy định một axit amin. Nhiều codon khác nhau có thể cho cùng một axit amin và mỗi loài thường ưa dùng một số codon hơn. Bảng này đếm số lần mỗi codon xuất hiện trong gen, hữu ích khi muốn đưa gen sang biểu hiện ở cây hoặc vi sinh vật khác.",
     "bio_times": "lần xuất hiện",
-    "bio_cut": "Bản đồ vị trí cắt Enzyme giới hạn (Restriction Sites)",
-    "bio_cut_desc": "Phát hiện các điểm nhận biết của enzyme giới hạn thông dụng (EcoRI, BamHI, HindIII, TaqI, NotI, XhoI) phục vụ nhân dòng và kỹ thuật di truyền.",
+    "bio_cut": "Bản đồ vị trí enzyme cắt giới hạn",
+    "bio_cut_desc": "Enzyme giới hạn là những chiếc kéo phân tử. Mỗi enzyme nhận ra một đoạn trình tự nhất định rồi cắt DNA tại đó. Bảng này tìm vị trí nhận biết của sáu enzyme thông dụng gồm EcoRI, BamHI, HindIII, TaqI, NotI và XhoI. Dấu ^ cho biết điểm cắt trên mạch đang hiển thị. Con số là vị trí nucleotide đầu tiên của vị trí nhận biết, đếm từ 1. Khi nhân dòng, nên chọn enzyme không cắt vào giữa gen bạn muốn giữ nguyên.",
     "bio_cut_none": "Không phát hiện vị trí nhận biết của các enzyme giới hạn khảo sát trong trình tự gen này.",
     "bio_site": "Điểm cắt:",
     "bio_more": "+{{total}} vị trí khác",
@@ -762,7 +808,7 @@
     "gb_igv": "Trình xem tương tác Genome (IGV.js)",
     "gb_igv_loading": "Đang khởi tạo trình xem genome tương tác (IGV.js)...",
     "cu_title": "Nhập trình tự DNA / RNA",
-    "cu_desc": "Nhập hoặc dán trình tự nucleotide tùy ý để tính toán độ dài, tỷ lệ GC%, thành phần ATGC, tạo mạch bổ sung đảo ngược và phiên mã RNA.",
+    "cu_desc": "Công cụ này dùng cho trình tự bất kỳ của bạn, không chỉ gen đang xem. Nó tính độ dài, tỷ lệ GC, số lượng A, T, G, C, tạo mạch bổ sung đảo ngược là mạch còn lại của DNA đọc đúng chiều, và bản RNA trong đó T được thay bằng U. Bản RNA được tạo với giả định trình tự bạn nhập là mạch mã hóa.",
     "cu_ph": "Nhập chuỗi nucleotide (VD: ATGCGTACG...)",
     "cu_running": "Đang xử lý phân tích...",
     "cu_run": "Phân tích trình tự tùy chỉnh",
@@ -978,9 +1024,9 @@
     "featured": "Tin nổi bật",
     "others": "Tin khác",
     "illustration": "Ảnh minh họa",
-    "eyebrow": "Cập nhật nghiên cứu",
+    "eyebrow": "Cập nhật ngành sắn",
     "title": "Tin mới về cây sắn",
-    "desc": "Các nghiên cứu mới công bố về giống, bệnh hại, hệ gen, canh tác và chế biến sắn. Danh sách tự cập nhật hai lần mỗi ngày. Tiêu đề và tóm tắt giữ nguyên tiếng Anh theo bài gốc.",
+    "desc": "Chính sách, quy định, thị trường và tin sản xuất sắn trong nước, cùng các nghiên cứu quốc tế mới công bố. Danh sách tự cập nhật hai lần mỗi ngày.",
     "updated": "Cập nhật lúc {{time}}",
     "new_count": "Có {{total}} bài mới từ lần xem trước",
     "new_badge": "Mới",
@@ -999,11 +1045,21 @@
       "genetics": "Gen và chọn giống",
       "farming": "Canh tác",
       "processing": "Chế biến và thực phẩm",
-      "other": "Chủ đề khác"
+      "other": "Chủ đề khác",
+      "policy": "Chính sách và quy định",
+      "market": "Thị trường"
     },
     "photo_of": "Ảnh chụp thực tế giống {{variety}}",
     "photo_pest": "Ảnh tư liệu: {{name}}",
-    "intro_alt": "Ruộng sắn giống KM 94, ảnh chụp thực tế"
+    "intro_alt": "Ruộng sắn giống KM 94, ảnh chụp thực tế",
+    "domestic_note": "Tin từ báo chí và cổng thông tin chính thống trong nước.",
+    "domestic_source": "Tin được tổng hợp tự động qua Google News, chỉ lấy từ cổng thông tin nhà nước và báo chí chính thống. Nội dung thuộc về cơ quan đăng bài.",
+    "documents": "Văn bản, quy định",
+    "section": "Chọn nguồn tin",
+    "sections": {
+      "domestic": "Tin trong nước",
+      "research": "Nghiên cứu quốc tế"
+    }
   },
   "docs": {
     "eyebrow": "Thư viện",
@@ -1125,7 +1181,7 @@
   },
   "batch_ui": {
     "title": "Tra cứu và quy đổi nhiều mã gen",
-    "desc": "Dán tối đa {{max}} mã gen, mỗi mã một dòng hoặc cách nhau bằng dấu phẩy. Hỗ trợ mã NCBI Gene, tên gen, locus tag và mã LOC.",
+    "desc": "Tra cứu hàng loạt giúp tìm nhiều gen cùng lúc và đổi giữa các loại mã, thay vì tìm từng gen một. Mỗi mã bạn nhập được đối chiếu để trả về mã NCBI Gene, tên gen, nhiễm sắc thể và cho biết gen có dữ liệu biểu hiện hay không. Kết quả tải xuống được dưới dạng CSV. Dán tối đa {{max}} mã, mỗi mã một dòng hoặc cách nhau bằng dấu phẩy.",
     "run": "Tra cứu",
     "example": "Dùng ví dụ",
     "summary": "Tìm thấy {{found}} trên {{total}} mã",
@@ -1180,7 +1236,7 @@
     "no_annotation": "Gen này chưa có chú giải từ Ensembl Plants. Thông tin ở trên lấy từ NCBI.",
     "no_database": "Dữ liệu chú giải đang được cập nhật. Vui lòng quay lại sau.",
     "structure_title": "Cấu trúc gen",
-    "structure_hint": "Mỗi hàng là một transcript. Khối đậm là vùng mã hoá protein, khối nhạt là vùng không dịch mã, đường nối là intron.",
+    "structure_hint": "Sơ đồ cho biết gen được chia thành những đoạn nào. Khối đậm là vùng mã hóa tạo ra protein, khối nhạt là vùng được chép sang RNA nhưng không dịch thành protein, đường nối là intron bị cắt bỏ. Mỗi hàng là một transcript. Dùng để chọn vị trí thiết kế mồi hoặc xem một đột biến rơi vào vùng nào.",
     "legend_cds": "Vùng mã hoá",
     "legend_utr": "Vùng không dịch mã",
     "direction_plus": "Chiều 5' đến 3' từ trái sang phải, mạch xuôi",
@@ -1192,7 +1248,7 @@
     "th_cds": "Vùng mã hoá",
     "th_protein": "Protein",
     "annotation_title": "Chú giải chức năng",
-    "annotation_hint": "Miền protein và thuật ngữ Gene Ontology gán cho gen này.",
+    "annotation_hint": "Chú giải cho biết gen này có thể làm nhiệm vụ gì. Phần lớn được suy ra bằng máy tính từ sự giống nhau với các protein đã biết, nên cần thí nghiệm để khẳng định.",
     "export_annotation": "Tải CSV",
     "pfam": "Miền protein Pfam",
     "interpro": "InterPro",
@@ -1201,7 +1257,7 @@
     "go_molecular_function": "Chức năng phân tử",
     "go_cellular_component": "Thành phần tế bào",
     "orthologs_title": "Gen tương đồng ở loài khác",
-    "orthologs_hint": "Các gen ortholog ở Arabidopsis, lúa, ngô và đậu tương theo phân tích của Ensembl Plants.",
+    "orthologs_hint": "Ortholog là gen ở loài khác cùng bắt nguồn từ một gen của tổ tiên chung, thường giữ chức năng tương tự. Vì Arabidopsis, lúa, ngô và đậu tương đã được nghiên cứu kỹ hơn, xem ortholog giúp đoán chức năng của gen sắn. Cột độ tương đồng càng cao thì hai protein càng giống nhau. Dữ liệu lấy từ Ensembl Plants.",
     "th_species": "Loài",
     "th_gene": "Mã gen",
     "th_name": "Tên",
@@ -1255,5 +1311,34 @@
     "copied_short": "Đã sao chép",
     "copy_failed": "Không thể sao chép vào clipboard.",
     "download": "Tải tệp"
+  },
+  "intro": {
+    "refs": {
+      "blast": "Altschul và cộng sự, Journal of Molecular Biology, 1990",
+      "pfam": "Mistry và cộng sự, Nucleic Acids Research, 2021",
+      "interpro": "Paysan-Lafosse và cộng sự, Nucleic Acids Research, 2023",
+      "go": "Ashburner và cộng sự, Nature Genetics, 2000",
+      "alphafold": "Jumper và cộng sự, Nature, 2021"
+    },
+    "search": "Ô tra cứu dùng để tìm một gen trong hệ gen sắn. Bạn có thể nhập mã gen, tên gen, mã locus bắt đầu bằng Manes hoặc chức năng bằng tiếng Anh, ví dụ starch synthase. Danh sách bên cạnh ô nhập giúp chỉ tìm theo mã, tên, chức năng hoặc nhiễm sắc thể. Mở một kết quả để xem vị trí, cấu trúc, trình tự và chức năng của gen.",
+    "explore": "Đây là danh sách toàn bộ gen sắn trong cơ sở dữ liệu, dùng để duyệt khi bạn chưa có mã gen cụ thể. Bạn có thể lọc theo nhiễm sắc thể rồi mở từng gen để xem chi tiết.",
+    "analyze": "Mục này đọc một bảng tính của bạn và tự tìm các mã gen trong đó, ví dụ mã bắt đầu bằng Manes hoặc LOC. Kết quả cho biết bảng có bao nhiêu dòng, bao nhiêu cột, bao nhiêu ô trống và thông tin của các gen nhận diện được. Dùng khi bạn đã có danh sách gen từ thí nghiệm và muốn biết đó là những gen gì. Tệp phải là CSV hoặc Excel, tối đa 5 MB.",
+    "blast": "BLAST so một đoạn DNA của bạn với trình tự mã hóa của các gen sắn để tìm những gen giống nhất. Dùng khi bạn có một đoạn trình tự mà chưa biết nó thuộc gen nào, hoặc muốn tìm các gen cùng họ. Kết quả càng có độ khớp cao và E-value gần 0 thì càng đáng tin. Công cụ chạy trên máy chủ của Cassava Hub theo nguyên lý BLAST, so các đoạn liền nhau không chèn khoảng trống, nên kết quả có thể khác đôi chút so với BLAST của NCBI.",
+    "primer": "Mồi là hai đoạn DNA ngắn đánh dấu hai đầu của vùng cần nhân bản trong phản ứng PCR. Công cụ này đề xuất cặp mồi từ trình tự bạn đưa vào, rồi kiểm tra xem cặp mồi có nhân nhầm sang gen khác không. Dùng khi bạn chuẩn bị làm PCR để phát hiện hoặc đo biểu hiện một gen. Các cặp mồi chỉ là gợi ý tính toán, cần được thử lại trong phòng thí nghiệm.",
+    "summary": "Các thông tin nhận dạng cơ bản của gen: mã gen, tên, chức năng được mô tả, vị trí trên nhiễm sắc thể và độ dài. Dùng để xác nhận bạn đang xem đúng gen và để ghi vào báo cáo. Transcript là các bản sao RNA khác nhau được tạo ra từ cùng một gen.",
+    "pfam": "Pfam là danh mục các họ miền protein. Miền là một phần của protein có hình dạng và nhiệm vụ riêng, nên mã Pfam gợi ý protein thuộc nhóm nào. Bấm vào mã để đọc mô tả.",
+    "interpro": "InterPro gộp kết quả từ nhiều cơ sở dữ liệu, trong đó có Pfam, để mô tả họ protein, miền và vị trí quan trọng.",
+    "go": "Gene Ontology là bộ từ vựng chuẩn để mô tả gen theo ba mặt: gen làm việc gì ở mức phân tử, tham gia quá trình sinh học nào và nằm ở đâu trong tế bào. Nhờ dùng chung từ vựng, bạn so sánh được gen giữa các loài.",
+    "protein": "Chuỗi axit amin mà gen mã hóa, mỗi chữ cái là một axit amin. Đây là định dạng FASTA, có thể chép hoặc tải về để so sánh với protein khác, dựng cây phát sinh loài hoặc dự đoán cấu trúc.",
+    "browser": "Trình duyệt gen cho thấy gen nằm ở đâu trên nhiễm sắc thể và cho xem trực tiếp từng nucleotide. Vị trí được tính bằng bp, tức số cặp bazơ kể từ đầu nhiễm sắc thể. Mạch cho biết gen được đọc theo chiều xuôi hay chiều ngược. Dùng khi cần tọa độ chính xác để lập bản đồ hoặc thiết kế thí nghiệm.",
+    "sequence": "Mục này đọc trình tự của gen và tính các chỉ số cơ bản. Với phần lớn gen, đây là trình tự mã hóa CDS từ NCBI RefSeq, tức phần được dịch thành protein và không gồm intron. Dùng để lấy trình tự làm thí nghiệm và nắm đặc điểm của gen trước khi thiết kế mồi hay nhân dòng.",
+    "gc": "Tỷ lệ GC là phần trăm G và C trong trình tự. Cặp G với C bám chắc hơn cặp A với T, nên tỷ lệ này ảnh hưởng đến nhiệt độ nóng chảy và điều kiện chạy PCR.",
+    "pi": "Điểm đẳng điện là độ pH tại đó protein không mang điện tích thuần. Dùng khi chọn dung dịch đệm để tách hoặc tinh sạch protein.",
+    "composition": "Số lượng và tỷ lệ của từng đơn vị cấu tạo trong trình tự. Bên dưới là độ dài và vài chỉ số ước tính. Với DNA, nhiệt độ nóng chảy cho biết khoảng nhiệt độ hai mạch tách nhau. Với protein, chỉ số không ổn định trên 40 gợi ý protein dễ bị phân hủy trong ống nghiệm.",
+    "fasta": "FASTA là định dạng văn bản chuẩn để lưu trình tự. Dòng đầu là tên, các dòng sau là chuỗi nucleotide. Bạn có thể chép hoặc tải về để dùng trong phần mềm khác.",
+    "translation": "Trình tự protein suy ra bằng cách đọc DNA theo từng bộ ba kể từ nucleotide đầu tiên. Dấu sao là mã kết thúc. Nếu thấy nhiều dấu sao ở giữa chuỗi thì trình tự không phải vùng mã hóa hoàn chỉnh.",
+    "domains": "Miền chức năng là những đoạn của protein đảm nhận một việc nhất định, ví dụ gắn DNA hoặc xúc tác phản ứng. Hai con số là vị trí axit amin bắt đầu và kết thúc. Dữ liệu lấy từ chú giải protein của NCBI.",
+    "metadata": "Cho biết trình tự đến từ đâu: mã truy cập, cơ sở dữ liệu, loài và bản lắp ráp hệ gen. Nên ghi các thông tin này khi dùng trình tự trong báo cáo.",
+    "bioinfo": "Các phân tích tính trực tiếp từ trình tự, hỗ trợ bước chuẩn bị trước khi làm thí nghiệm chuyển gen hoặc nhân dòng."
   }
 }

@@ -3,6 +3,30 @@
     "agi": "Agricultural Genetics Institute",
     "fat": "Faculty of Agricultural Technology"
   },
+  "linked_orgs": {
+    "title": "Useful linked organisations",
+    "subheading": "Official sources on agricultural policy, technology, research and training.",
+    "most": {
+      "name": "Ministry of Science and Technology",
+      "role": "Science, technology and innovation policy"
+    },
+    "mae": {
+      "name": "Ministry of Agriculture and Environment",
+      "role": "State management and sector standards"
+    },
+    "naec": {
+      "name": "National Agriculture Extension Center",
+      "role": "Production models and technology transfer"
+    },
+    "vaas": {
+      "name": "Vietnam Academy of Agricultural Sciences",
+      "role": "Scientific research and crop varieties"
+    },
+    "vnua": {
+      "name": "Vietnam National University of Agriculture",
+      "role": "Education and workforce development"
+    }
+  },
   "nav": {
     "documents": "Documents",
     "news": "News",
@@ -161,7 +185,28 @@
     "grid3_title": "Library",
     "grid3_desc": "Searchable cassava varieties, diseases and scientific papers.",
     "grid4_title": "Scientific papers",
-    "grid4_desc": "Full-text search across collected papers, with page citations."
+    "grid4_desc": "Full-text search across collected papers, with page citations.",
+    "fat": {
+      "title": "Faculty of Agricultural Technology",
+      "subtitle": "University of Engineering and Technology, Vietnam National University, Hanoi",
+      "who_title": "Who we are",
+      "who_desc": "The Faculty of Agricultural Technology offers undergraduate and graduate education at the University of Engineering and Technology. It links Vietnam National University, Hanoi with institutes, universities and ministries working in agriculture.",
+      "mission_title": "Our mission",
+      "mission_desc": "To train highly skilled, highly qualified people in technology, and to develop and apply advanced science and technology in agriculture.",
+      "do_title": "What we do",
+      "do_desc": "We teach two programmes, Agricultural Technology and Biotechnology, on the principle of learning by doing, and combine teaching with research.",
+      "research_title": "Selected research directions",
+      "research1": "Nanobiotechnology in agriculture",
+      "research2": "Digital agriculture",
+      "research3": "Biotechnology and microbiology",
+      "research4": "Bioinformatics in agriculture",
+      "alt_lab": "Students running an experiment in the laboratory",
+      "alt_tech": "A student assembling a technology device",
+      "alt_greenhouse": "Agricultural technology net house",
+      "alt_field": "Students on a field visit to net houses",
+      "more_text": "Want to know more about the faculty?",
+      "more_link": "Visit the Faculty of Agricultural Technology website"
+    }
   },
   "contact": {
     "badge": "Connect With Us",
@@ -322,7 +367,7 @@
     "seq_copy": "Copy",
     "seq_download": "Download File",
     "seq_has_seq": "Sequence Available",
-    "seq_domains": "Functional Domains",
+    "seq_domains": "Protein functional domains",
     "seq_no_domains": "No protein domains or transcript feature annotations available.",
     "seq_meta": "Metadata & Source Context",
     "seq_provider": "Provider Annotation",
@@ -514,7 +559,8 @@
     "image_library": "See it in the document library"
   },
   "botchat": {
-    "bot_tooltip": "Cassava AI Assistant"
+    "bot_tooltip": "Cassava AI Assistant",
+    "chat_now": "Chat now"
   },
   "terms": {
     "title": "Terms of Use",
@@ -669,7 +715,7 @@
     "sample_short": "240bp Exon Segment",
     "btn_clear": "Clear All",
     "btn_run_design": "Analyze & Design Primers Now",
-    "btn_running_design": "Analyzing with Primer3 algorithm...",
+    "btn_running_design": "Finding and scoring primer pairs...",
     "params_title": "Primer Technical Parameters",
     "param_product_size": "PCR Product Size (bp)",
     "param_primer_size": "Primer Size (bp)",
@@ -740,7 +786,7 @@
     "tab_3d": "3D structure (AlphaFold)",
     "af_title": "Predicted 3D protein structure (AlphaFold)",
     "af_model": "3D model for {{gene}}",
-    "af_desc": "The protein's 3D structure as predicted by AlphaFold (Google DeepMind with EMBL-EBI). Use it to look at secondary structure (alpha helices, beta sheets) and likely substrate-binding sites.",
+    "af_desc": "A protein folds into a 3D shape and that shape determines what it can do. AlphaFold is an AI model that predicts the shape from the amino acid chain. Use it to see which regions are firmly structured, which are flexible and where a mutation sits. It is a prediction, not an experimentally measured structure. The button below searches AlphaFold DB for this gene, and not every gene has a model.",
     "af_open": "Open the 3D viewer on AlphaFold DB",
     "af_uniprot": "View the structure on UniProt",
     "af_tertiary": "Tertiary structure",
@@ -751,10 +797,10 @@
     "bio_nuc": "Only for nucleotide sequences (DNA/RNA)",
     "bio_nuc_desc": "Codon usage and restriction site analysis only apply to nucleic acids, not to peptides or proteins.",
     "bio_codon": "Codon usage",
-    "bio_codon_desc": "How often each codon appears in the gene. Useful when designing recombinant expression in cassava.",
+    "bio_codon_desc": "A codon is three nucleotides that specify one amino acid. Several codons can give the same amino acid and each species prefers some of them. This counts how often each codon appears in the gene, useful when expressing it in another plant or microbe.",
     "bio_times": "times",
     "bio_cut": "Restriction site map",
-    "bio_cut_desc": "Recognition sites of common restriction enzymes (EcoRI, BamHI, HindIII, TaqI, NotI, XhoI), for cloning and genetic engineering.",
+    "bio_cut_desc": "Restriction enzymes are molecular scissors. Each one recognises a specific sequence and cuts the DNA there. This finds the recognition sites of six common ones, EcoRI, BamHI, HindIII, TaqI, NotI and XhoI. The ^ mark shows where the displayed strand is cut. The number is the position of the first nucleotide of the recognition site, counting from 1. When cloning, pick enzymes that do not cut inside the gene you want to keep whole.",
     "bio_cut_none": "None of the enzymes checked has a recognition site in this sequence.",
     "bio_site": "Site:",
     "bio_more": "+{{total}} more",
@@ -763,7 +809,7 @@
     "gb_igv": "Interactive genome viewer (IGV.js)",
     "gb_igv_loading": "Starting the genome viewer (IGV.js)...",
     "cu_title": "Enter a DNA / RNA sequence",
-    "cu_desc": "Type or paste any nucleotide sequence to get its length, GC content, base composition, reverse complement and RNA transcript.",
+    "cu_desc": "This works on any sequence you paste, not only the current gene. It computes length, GC content and counts of A, T, G and C, and produces the reverse complement, which is the other DNA strand read in its own direction, and the RNA version where T becomes U. The RNA version assumes that what you paste is the coding strand.",
     "cu_ph": "Enter a nucleotide sequence (e.g. ATGCGTACG...)",
     "cu_running": "Analyzing...",
     "cu_run": "Analyze sequence",
@@ -979,9 +1025,9 @@
     "featured": "Featured news",
     "others": "More news",
     "illustration": "Illustration",
-    "eyebrow": "Research updates",
+    "eyebrow": "Sector updates",
     "title": "Cassava news",
-    "desc": "Newly published research on cassava varieties, diseases, genomics, farming and processing. The list refreshes automatically twice a day.",
+    "desc": "Policy, regulation, market and production news from Vietnam, plus newly published international research. The list refreshes automatically twice a day.",
     "updated": "Updated {{time}}",
     "new_count": "{{total}} new since your last visit",
     "new_badge": "New",
@@ -1000,11 +1046,21 @@
       "genetics": "Genetics and breeding",
       "farming": "Farming",
       "processing": "Processing and food",
-      "other": "Other topics"
+      "other": "Other topics",
+      "policy": "Policy and regulation",
+      "market": "Market"
     },
     "photo_of": "Field photo of {{variety}}",
     "photo_pest": "Handbook photo: {{name}}",
-    "intro_alt": "A field of the KM 94 variety, field photo"
+    "intro_alt": "A field of the KM 94 variety, field photo",
+    "domestic_note": "From established Vietnamese news outlets and official portals. Headlines are in Vietnamese.",
+    "domestic_source": "Collected automatically through Google News from government portals and established newspapers only. Content belongs to each publisher.",
+    "documents": "Regulations",
+    "section": "Choose a news source",
+    "sections": {
+      "domestic": "Vietnam news",
+      "research": "International research"
+    }
   },
   "docs": {
     "eyebrow": "Library",
@@ -1130,7 +1186,7 @@
   },
   "batch_ui": {
     "title": "Look up and convert many gene IDs",
-    "desc": "Paste up to {{max}} gene IDs, one per line or separated by commas. NCBI Gene IDs, gene names, locus tags and LOC IDs are supported.",
+    "desc": "Batch lookup finds many genes at once and converts between ID types, instead of searching one at a time. For each entry it returns the NCBI Gene ID, gene name, chromosome and whether expression data exists. The results can be downloaded as CSV. Paste up to {{max}} IDs, one per line or separated by commas.",
     "run": "Look up",
     "example": "Use example",
     "summary": "Found {{found}} of {{total}} IDs",
@@ -1185,7 +1241,7 @@
     "no_annotation": "This gene has no Ensembl Plants annotation. The details above come from NCBI.",
     "no_database": "Annotation data is being updated. Please check back soon.",
     "structure_title": "Gene structure",
-    "structure_hint": "Each row is one transcript. Dark blocks are protein-coding sequence, light blocks are untranslated regions and lines are introns.",
+    "structure_hint": "The diagram shows how the gene is divided. Thick blocks are coding regions that make protein, thin blocks are copied to RNA but not translated, and connecting lines are introns that get cut out. Each row is one transcript. Use it to choose where to place primers or to see which region a mutation falls in.",
     "legend_cds": "Coding sequence",
     "legend_utr": "Untranslated region",
     "direction_plus": "Drawn 5' to 3' from left to right, forward strand",
@@ -1197,7 +1253,7 @@
     "th_cds": "Coding sequence",
     "th_protein": "Protein",
     "annotation_title": "Functional annotation",
-    "annotation_hint": "Protein domains and Gene Ontology terms assigned to this gene.",
+    "annotation_hint": "Annotation says what this gene may do. Most of it is inferred by computer from similarity to known proteins, so experiments are needed to confirm it.",
     "export_annotation": "Download CSV",
     "pfam": "Pfam protein domains",
     "interpro": "InterPro",
@@ -1206,7 +1262,7 @@
     "go_molecular_function": "Molecular function",
     "go_cellular_component": "Cellular component",
     "orthologs_title": "Related genes in other species",
-    "orthologs_hint": "Orthologs in Arabidopsis, rice, maize and soybean from the Ensembl Plants analysis.",
+    "orthologs_hint": "An ortholog is a gene in another species descended from the same ancestral gene, often keeping a similar function. Arabidopsis, rice, maize and soybean are better studied, so their orthologs help predict what the cassava gene does. A higher identity means the two proteins are more alike. Data comes from Ensembl Plants.",
     "th_species": "Species",
     "th_gene": "Gene ID",
     "th_name": "Name",
@@ -1260,5 +1316,34 @@
     "copied_short": "Copied",
     "copy_failed": "Could not copy to clipboard.",
     "download": "Download file"
+  },
+  "intro": {
+    "refs": {
+      "blast": "Altschul et al., Journal of Molecular Biology, 1990",
+      "pfam": "Mistry et al., Nucleic Acids Research, 2021",
+      "interpro": "Paysan-Lafosse et al., Nucleic Acids Research, 2023",
+      "go": "Ashburner et al., Nature Genetics, 2000",
+      "alphafold": "Jumper et al., Nature, 2021"
+    },
+    "search": "The search box finds a gene in the cassava genome. You can type a gene ID, a gene name, a locus ID starting with Manes, or a function in English such as starch synthase. The list next to the box limits the search to ID, name, function or chromosome. Open a result to see where the gene is, how it is built, its sequence and its function.",
+    "explore": "This lists every cassava gene in the database, for browsing when you do not have a gene ID yet. You can filter by chromosome and open any gene to see its details.",
+    "analyze": "This reads your spreadsheet and picks out the gene IDs in it, such as IDs starting with Manes or LOC. It reports the number of rows, columns and empty cells, and information on the genes it recognised. Use it when you already have a gene list from an experiment and want to know what those genes are. The file must be CSV or Excel, up to 5 MB.",
+    "blast": "BLAST compares your DNA fragment with the coding sequences of cassava genes to find the most similar ones. Use it when you have a sequence and do not know which gene it belongs to, or to find related genes. A hit is more reliable when identity is high and the E-value is close to 0. It runs on the Cassava Hub server following the BLAST principle, comparing ungapped stretches, so results may differ slightly from NCBI BLAST.",
+    "primer": "Primers are two short DNA pieces marking both ends of the region to be copied in a PCR. This tool suggests primer pairs from your sequence, then checks whether a pair would also amplify other genes. Use it when preparing a PCR to detect a gene or measure its expression. The pairs are computed suggestions and still need testing in the lab.",
+    "summary": "The basic identity of the gene: its IDs, name, described function, position on the chromosome and length. Use it to confirm you have the right gene and to record it in a report. Transcripts are the different RNA copies made from the same gene.",
+    "pfam": "Pfam is a catalogue of protein domain families. A domain is a part of a protein with its own shape and job, so a Pfam code hints at the group the protein belongs to. Click a code to read about it.",
+    "interpro": "InterPro combines several databases, including Pfam, to describe protein families, domains and important sites.",
+    "go": "Gene Ontology is a standard vocabulary describing a gene in three ways: what it does at the molecular level, which biological process it takes part in and where it sits in the cell. The shared wording lets you compare genes across species.",
+    "protein": "The amino acid chain the gene encodes, one letter per amino acid. It is in FASTA format and can be copied or downloaded to compare with other proteins, build a phylogenetic tree or predict structure.",
+    "browser": "The genome browser shows where the gene sits on its chromosome and lets you inspect individual nucleotides. Positions are in bp, the number of base pairs from the start of the chromosome. The strand says whether the gene is read forwards or backwards. Use it when you need exact coordinates for mapping or experiment design.",
+    "sequence": "This reads the gene sequence and computes its basic measures. For most genes it is the coding sequence from NCBI RefSeq, the part translated into protein, without introns. Use it to get the sequence for experiments and to learn the gene's properties before designing primers or cloning.",
+    "gc": "GC content is the percentage of G and C in the sequence. G-C pairs hold more tightly than A-T pairs, so it affects melting temperature and PCR conditions.",
+    "pi": "The isoelectric point is the pH at which the protein has no net charge. It helps choose buffers for separating or purifying the protein.",
+    "composition": "The count and share of each building block in the sequence. Below are the length and a few estimates. For DNA, the melting temperature indicates when the two strands separate. For protein, an instability index above 40 suggests it degrades easily in a test tube.",
+    "fasta": "FASTA is the standard text format for sequences. The first line is the name and the rest is the nucleotide string. Copy or download it to use in other software.",
+    "translation": "The protein deduced by reading the DNA three letters at a time from the first nucleotide. An asterisk marks a stop codon. Many asterisks in the middle mean the sequence is not a complete coding region.",
+    "domains": "Functional domains are stretches of a protein that do a particular job, such as binding DNA or catalysing a reaction. The two numbers are the first and last amino acid. Data comes from NCBI protein annotation.",
+    "metadata": "Where the sequence comes from: accession, database, species and genome assembly. Record these when you use the sequence in a report.",
+    "bioinfo": "Analyses computed straight from the sequence, to help prepare cloning or gene transfer experiments."
   }
 }
